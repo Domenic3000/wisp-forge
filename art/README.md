@@ -100,6 +100,8 @@ code).
   arm so its thumb points the way he walks ("when he walks right the thumb should point right"); while he turns
   it turns over with him, narrowing to an edge at half turned and opening out mirrored, never a sudden flip ("the
   sprite flips are a little off when he turns"); with the claw arm near it hangs a little forward, clear of his body
-  (`brambelthorn_walk_both_ways.png`).
+  Walking left the back of the rose is toward you: the ridged backs of its petals, five green sepals from the
+  middle, light leaking between the petals at the rim ("when branbelthorn is walking left you see the back of the
+  flower") (`brambelthorn_walk_both_ways.png`).
   (`moves2.js`, `brambelthorn_code_moves2.gif`, `brambelthorn_walk_strip.png`).
 - Previews: `art/review/brambelthorn/` (`brambelthorn_code_attacks.gif`, `brambelthorn_hand_turning.png`).

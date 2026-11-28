@@ -217,6 +217,41 @@ function rose(D, c, R, spin = 0, heat = 0, far = 0) {   // (far: a shade darker,
   D.glow(c, 3.5 + heat * 2, GLOW[3], 0.5 + heat * 0.3);
 }
 
+// the back of the rose fist, seen when he walks left (user, 28 Nov: "when branbelthorn is walking left you see the
+// back of the flower instead of the front"): the backs of its outer petals, ridged and darker, curling round; five
+// pointed green sepals spreading from the middle where it grows from his wrist; a little light leaking between the
+// petals at the rim, no glowing core
+function roseBack(D, c, R, spin = 0, heat = 0, toward = 0) {
+  for (let y = Math.floor(c.y - R - 2); y <= c.y + R + 2; y++) for (let x = Math.floor(c.x - R - 2); x <= c.x + R + 2; x++) {
+    const dx = x + 0.5 - c.x, dy = y + 0.5 - c.y, r = Math.hypot(dx, dy), th = Math.atan2(dy, dx) - spin, light = -0.24 * (dx + dy) / R;
+    const n = 7, kk = Math.round((th - 0.2) / (2 * Math.PI / n)), d = th - 0.2 - kk * 2 * Math.PI / n;
+    const t = r / (R + 1.2), half = 0.5 * (1 - Math.pow(Math.max(0, t), 3.4)) + 0.04;
+    if (t > 1 || (t > 0.55 && Math.abs(d) > half)) {
+      // between the petals at the rim: light leaking through
+      if (t > 0.7 && t < 1.05 && Math.abs(d) < half + 0.12 && heat >= 0) D.put(x, y, GLOW[t > 0.9 ? 1 : 0]);
+      continue;
+    }
+    let k = P.band(0.3 + 0.35 * t + light, 6, x, y, 0.3) - 1;
+    if (Math.abs(d) < 0.07 && t > 0.3) k -= 1;                    // each petal's ridge down its back
+    if (t > 0.9) k += 1;                                           // its lip curling over, catching the light
+    D.put(x, y, CRIM[Math.max(0, Math.min(5, k))]);
+  }
+  // the sepals: five green points spreading from the middle, over the petals
+  for (let i = 0; i < 5; i++) {
+    const a = spin + i * (Math.PI * 2 / 5) + 0.5, L = R * 0.72;
+    for (let q = 0; q <= L; q += 0.5) {
+      const w = 1.6 * (1 - q / L) + 0.2, cx = c.x + Math.cos(a) * q, cy = c.y + Math.sin(a) * q;
+      for (let o = -w; o <= w; o += 0.5) {
+        const px = cx - Math.sin(a) * o, py = cy + Math.cos(a) * o, lit = -0.3 * (Math.cos(a) + Math.sin(a)) + (o > 0 ? -0.15 : 0.1);
+        D.put(px, py, MOSS[Math.max(0, Math.min(4, 2 + Math.round(lit * 3) - (q > L - 1 ? 1 : 0)))]);
+      }
+    }
+  }
+  // the calyx: the knot it grows from
+  D.solid([P.ell(c.x, c.y, 2.2, 2.2, 0)], MOSS, 0.5);
+  D.put(c.x - 1, c.y - 1, MOSS[4]);
+}
+
 // ------------------------------------------------------------------ the whole figure
 function draw(pose = {}, opt = {}) {
   // (pad: room round him for a raised arm or a flung claw; the skeleton moves in by it)
@@ -272,7 +307,9 @@ function draw(pose = {}, opt = {}) {
     D.band(s.shF, s.haF, 0.84, 4.0, 0.3);
     D.thorns(s.elF, s.haF, 3.8, 3.6, -1, [0.35], 5);
     rc = add(s.haF, dir(s.aF2, 5.5));
-    rose(D, rc, opt.roseR ?? 9, pose.spin || 0, heat, cols === BARK_FAR ? 1 : 0);
+    // turned sideways with the rose arm near (walking left, once mirrored) its back is toward you
+    if (s.u > 0.5 && !roseFar) roseBack(D, rc, opt.roseR ?? 9, pose.spin || 0, heat);
+    else rose(D, rc, opt.roseR ?? 9, pose.spin || 0, heat, cols === BARK_FAR ? 1 : 0);
   };
   // his left leg (the back one as he faces you) and his right leg (in front)
   const legLeft = (cols) => {
