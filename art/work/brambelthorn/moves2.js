@@ -69,7 +69,7 @@ const walkPose = (p, x) => ({
   side: 1, dx: x, dy: 1 - 1.6 * Math.abs(Math.cos(p)), torso: 0.08 + 0.04 * Math.sin(p * 2),
   legF: -0.5 * Math.sin(p), shinF: 0.9 * Math.max(0, Math.cos(p)),
   legB: 0.5 * Math.sin(p), shinB: 0.9 * Math.max(0, -Math.cos(p)),
-  armB: -0.35 * Math.sin(p), handB: -0.15 * Math.sin(p), armF: 0.3 * Math.sin(p),   // (each arm against its own leg) head: 0.05 * Math.sin(p * 2),
+  armB: -0.35 * Math.sin(p), handB: -0.15 * Math.sin(p), armF: 0.3 * Math.sin(p), roseF: 0.45,   // (the rose hangs pointing down as he walks)   // (each arm against its own leg) head: 0.05 * Math.sin(p * 2),
 });
 idle(2);
 for (let i = 1; i <= 5; i++) add(frame({ side: i / 5, dy: 0 }), 70);     // turning to walk

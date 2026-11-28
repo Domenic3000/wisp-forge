@@ -68,7 +68,8 @@ function skeleton(p = {}) {
   const aF1 = lp(1.0, 1.3) + (p.roseFar ? 0.3 : 0) + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
   const elF = add(shF, dir(aF1, 11)), haF = add(elF, dir(aF2, 9));
   // legs: hip -> knee -> ankle
-  const hB = T(LV(V(-4, 2), V(-1, 2))), hF = T(LV(V(5, 2), V(2, 2)));
+  let hB = T(LV(V(-4, 2), V(-1, 2))), hF = T(LV(V(5, 2), V(2, 2)));
+  if (p.roseFar) [hB, hF] = [hF, hB];       // (and the near hip is his left one)
   const lB1 = lp(1.95, 1.62) + g("legB"), lB2 = lB1 + lp(-0.25, 0) + g("shinB");
   const lF1 = lp(1.2, 1.5) + g("legF"), lF2 = lF1 + lp(0.25, 0) + g("shinF");
   const knB = add(hB, dir(lB1, 13)), anB = add(knB, dir(lB2, 12));
@@ -243,7 +244,11 @@ function draw(pose = {}, opt = {}) {
     const o = add(s.haB, dir(s.aB2, 0.5)), turn = s.aB2 - REST_AB2, cs = Math.cos(-turn), sn = Math.sin(-turn);
     const ox = Math.round(o.x), oy = Math.round(o.y);
     for (let y = -22; y <= 22; y++) for (let x = -22; x <= 22; x++) {
-      const lx = (x + 0.5) * cs - (y + 0.5) * sn, ly = (x + 0.5) * sn + (y + 0.5) * cs;    // (back into the picture)
+      let lx = (x + 0.5) * cs - (y + 0.5) * sn, ly = (x + 0.5) * sn + (y + 0.5) * cs;    // (back into the picture)
+      if (s.u > 0.5) {    // turned sideways the thumb points the way he walks ("the thumb should point right"): the picture mirrored across the arm
+        const dx = Math.cos(REST_AB2), dy = Math.sin(REST_AB2), d = lx * dx + ly * dy;
+        lx = 2 * d * dx - lx; ly = 2 * d * dy - ly;
+      }
       const gx = Math.floor(lx * 8 - HAND8.ox), gy = Math.floor(ly * 8 - HAND8.oy);
       const v = HAND8.g[gy] && HAND8.g[gy][gx];
       if (v != null) D.put(ox + x, oy + y, P.col([v >> 16, (v >> 8) & 255, v & 255]));
@@ -262,14 +267,30 @@ function draw(pose = {}, opt = {}) {
     rc = add(s.haF, dir(s.aF2, 5.5));
     rose(D, rc, opt.roseR ?? 9, pose.spin || 0, heat, cols === BARK_FAR ? 1 : 0);
   };
+  // his left leg (the back one as he faces you) and his right leg (in front)
+  const legLeft = (cols) => {
+    roots(s.anB, cols, [[-9, 0, 1], [-5, -1, 0.9], [2, 0, 0.9], [6, 1, 0.8]]);
+    D.braid(s.hB, s.knB, 4.2, 3.4, cols, 0.4);
+    D.braid(s.knB, s.anB, 3.4, 3.3, cols, 1.6);
+    D.band(s.hB, s.anB, 0.62, 3.6);
+    D.thorns(s.knB, s.anB, 3.4, 3.3, -1, [0.4], 4);
+  };
+  const legRight = (cols) => {
+    D.solid([P.ell(s.knF.x, s.knF.y, 4.4, 3.8, 0.4)], cols, 0.6);
+    roots(s.anF, cols, [[-8, 0, 1], [-3, -1, 0.9], [4, -1, 1], [9, 0, 0.9]]);
+    D.braid(s.hF, s.knF, 4.6, 3.8, cols, 2.4);
+    D.braid(s.knF, s.anF, 3.8, 3.7, cols, 0.7);
+    D.sap(s.hF, s.knF, 0.25, 0.75, 1, 4.2);
+    D.band(s.hF, s.anF, 0.3, 4.4);
+    D.band(s.hF, s.anF, 0.72, 4.0);
+    D.thorns(s.knF, s.anF, 3.8, 3.7, 1, [0.45], 5);
+  };
   const roseFar = !!pose.roseFar;
   if (roseFar) roseArm(BARK_FAR);
-  // --- far side: the back leg, the claw arm
-  roots(s.anB, BARK_FAR, [[-9, 0, 1], [-5, -1, 0.9], [2, 0, 0.9], [6, 1, 0.8]]);
-  D.braid(s.hB, s.knB, 4.2, 3.4, BARK_FAR, 0.4);
-  D.braid(s.knB, s.anB, 3.4, 3.3, BARK_FAR, 1.6);
-  D.band(s.hB, s.anB, 0.62, 3.6);
-  D.thorns(s.knB, s.anB, 3.4, 3.3, -1, [0.4], 4);
+  // --- far side. His right side is the rose arm, the leg in front and the antler sweeping right as he faces you
+  // (user, 28 Nov: "everything on the right side of the character goes to the back when walking right and front
+  // when walking left"); walking right (roseFar) his right side goes behind, darker, and his left comes in front
+  if (roseFar) legRight(BARK_FAR); else legLeft(BARK_FAR);
   if (!roseFar) clawArm(BARK_FAR);
   // --- the body: chest of strands round the heart, waist, pelvis
   const waist = add(s.hips, rot(V(0, -6), s.ta));
@@ -307,14 +328,7 @@ function draw(pose = {}, opt = {}) {
   D.leaf(add(lw, V(3, 0)), add(lw, V(6, 13)), 2.6);
   D.leaf(lw, add(lw, V(0, 16)), 3.2);
   // --- the near leg
-  D.solid([P.ell(s.knF.x, s.knF.y, 4.4, 3.8, 0.4)], BARK, 0.6);
-  roots(s.anF, BARK, [[-8, 0, 1], [-3, -1, 0.9], [4, -1, 1], [9, 0, 0.9]]);
-  D.braid(s.hF, s.knF, 4.6, 3.8, BARK, 2.4);
-  D.braid(s.knF, s.anF, 3.8, 3.7, BARK, 0.7);
-  D.sap(s.hF, s.knF, 0.25, 0.75, 1, 4.2);
-  D.band(s.hF, s.anF, 0.3, 4.4);
-  D.band(s.hF, s.anF, 0.72, 4.0);
-  D.thorns(s.knF, s.anF, 3.8, 3.7, 1, [0.45], 5);
+  if (roseFar) legLeft(BARK); else legRight(BARK);
   // --- the head: a long mask thrust forward, a crest, glowing eyes under the brow; antlers with red leaves
   const hd = s.head, ha = s.ha + s.ta * 0.5;
   const H = (x, y) => add(hd, rot(V(x * 1.2, y * 1.2), ha));
@@ -367,8 +381,10 @@ function draw(pose = {}, opt = {}) {
     D.solid(prims, cols, 0.5);
     for (const t of tips) D.put(t.x, t.y, CRIM[3]);
   };
-  antler(H(-2.5 + 1.5 * s.u, -3.2 - 0.6 * s.u), Math.PI + 0.2 + 0.25 * s.u, 0.3, 8, BARK_FAR);   // the far one, out to the left and up
-  antler(H(1.5 - 0.5 * s.u, -4.2), -0.2 - 0.25 * s.u, -0.3, 8, BARK);                        // the near one, out to the right and up
+  // his left antler (out to the left and up) and his right (out to the right and up); the far one first, darker
+  const antlerL = (cols) => antler(H(-2.5 + 1.5 * s.u, -3.2 - 0.6 * s.u), Math.PI + 0.2 + 0.25 * s.u, 0.3, 8, cols);
+  const antlerR = (cols) => antler(H(1.5 - 0.5 * s.u, -4.2), -0.2 - 0.25 * s.u, -0.3, 8, cols);
+  if (roseFar) { antlerR(BARK_FAR); antlerL(BARK); } else { antlerL(BARK_FAR); antlerR(BARK); }
   // the head (user, 28 Nov: "he has a weird nose. can you make his head more like the reference"): the wooden
   // mask of the pictures, placed pixel by pixel (at this size a face needs every pixel chosen): a wide brow, two
   // slanted eyes glowing in dark sockets, a ridge down the middle, the jaw narrowing to a sharp chin; a crown of

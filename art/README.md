@@ -92,9 +92,12 @@ code).
   back to fight (`brambelthorn_turning.png`).
 - Walk, turned sideways: both legs swing round the line straight down, passing each other, the swinging foot
   lifted; the far leg (his right) goes behind ("his right leg shoud go behind not in front"); each arm swings
-  against its own leg. Facing right the rose arm hangs from the far shoulder behind him, a shade darker, and the claw
-  arm comes in front; facing left he is drawn the other way round and mirrored (`roseFar`; user, 28 Nov: "his flower
-  hand is going to be ion the back when he walks right and in the front when he walks left";
-  `brambelthorn_walk_both_ways.png`)
+  against its own leg; the rose hangs pointing down.
+- His sides (user, 28 Nov: "basically everything on the right side of the character goes to the back when walking
+  right and front when walking left"): his right side is the rose arm, the leg in front and the antler sweeping
+  right as he faces you. Walking right (`roseFar`) his right side is drawn behind and darker, his left in front;
+  walking left he is drawn the other way round and mirrored. Turned sideways the clawed hand is mirrored across the
+  arm so its thumb points the way he walks ("when he walks right the thumb should point right")
+  (`brambelthorn_walk_both_ways.png`).
   (`moves2.js`, `brambelthorn_code_moves2.gif`, `brambelthorn_walk_strip.png`).
 - Previews: `art/review/brambelthorn/` (`brambelthorn_code_attacks.gif`, `brambelthorn_hand_turning.png`).
