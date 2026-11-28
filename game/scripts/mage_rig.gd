@@ -25,6 +25,8 @@ const HAT_COLS := [Color("#863665"), Color("#3c1b40")]
 const WOOD := [Color("#24130a"), Color("#432612"), Color("#6a3f1e"), Color("#8e5c2c"), Color("#b48048")]
 const SKIN := [Color("#7f3462"), Color("#53253a")]     # (his gloves)
 const GOLD := Color("#e2b048")        # (a carried door's knob)
+## (28 Nov, the user's drawing of him standing: the staff's foot straight down under his fist, all of it in front
+## of him, with its outline against his robe)
 ## the staff in its own frame (u along it from the fist, v across it: 0 the middle, + the front): the hooded
 ## reference's staff as the shrinking left it (tools/art/mage10.py): a shaft of orange-brown wood, at the top a
 ## crook hooked forward over the jewel; each cell its wood colour, or for the jewel a step of the gem's ramp
@@ -35,8 +37,7 @@ const STAFF_U1 := 16          # the top of the crook (4 longer than the picture'
 const JEWEL_U := 12.5         # the jewel's middle, up the staff
 const JEWEL_V := 2.0          # and forward of the shaft
 const STAFF_SHAPE := [
-	[-10, -1, "6c371f"], [-9, -1, "984d27"], [-8, -1, "9b4e27"], [-7, -1, "9e5129"], [-6, -1, "9c5129"], [-5, -1, "9d4f28"],
-	[-5, 0, "9e5229"], [-4, 0, "994e28"], [-3, 0, "9a4f29"], [-2, 0, "994d27"], [-1, 0, "9a4f29"], [1, 0, "9a4f29"],
+	[-10, 0, "6c371f"], [-9, 0, "984d27"], [-8, 0, "9b4e27"], [-7, 0, "9e5129"], [-6, 0, "9c5129"], [-5, 0, "9e5229"], [-4, 0, "994e28"], [-3, 0, "9a4f29"], [-2, 0, "994d27"], [1, 0, "9a4f29"],
 	[2, 0, "9a4f29"], [3, 0, "9d5128"], [4, 0, "9a4f29"], [5, 0, "994e28"], [6, 0, "9e5229"], [7, 0, "9d5128"],
 	[8, 0, "6a351e"], [8, 1, "964b25"], [9, 0, "6e361d"], [9, 1, "9e5027"], [10, 0, "69321c"], [10, 1, "9c4e27"],
 	[10, 2, "ae5a2b"], [10, 3, "9f5128"], [11, 0, "9f4f29"], [11, 1, 1], [11, 2, 2], [11, 3, 1],
@@ -163,12 +164,46 @@ func update(pose: String, vel: Vector2, aim: Vector2, wind := Vector2.ZERO, cast
 func _v(a) -> Vector2:
 	return Vector2(float(a[0]), float(a[1]))
 
-## Pixels of the parts drawn behind the body (the staff below his fist): Vector2i -> Color
+## Pixels of the parts drawn behind the body (the cloak where it shows past him): Vector2i -> Color
 func back_pixels() -> Dictionary:
 	var px := {}
 	_cape_pixels(px)
-	_staff_pixels(px, Color(0.35, 0.95, 1.0), true)
+	for p in px.keys():
+		if _on_body(p):
+			px.erase(p)                   # (hidden behind him: no stray outline of its own)
 	return px
+
+## his frame's pixels, or the ring of outline round them
+func _on_body(p: Vector2i) -> bool:
+	for o in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var q: Vector2i = p + o
+		if q.y >= 0 and q.y < _rows.size() and q.x >= 0 and q.x < String(_rows[q.y]).length() and String(_rows[q.y])[q.x] != ".":
+			return true
+	return false
+
+func _opaque(p: Vector2i) -> bool:
+	return p.y >= 0 and p.y < _rows.size() and p.x >= 0 and p.x < String(_rows[p.y]).length() and String(_rows[p.y])[p.x] != "."
+
+## The rim light where the cloak meets him (28 Nov; user: "the games physics engine should have that rim lighting",
+## the blue line on their drawing "where the cape started"): under his back arm the cloak is drawn over his
+## outline, lit, and his robe's back edge takes its light below that; drawn with what's in front of him.
+func _cape_over(px: Dictionary) -> void:
+	if not _anch.has("cape"):
+		return
+	var cape := {}
+	_cape_pixels(cape)
+	var at := int(_v(_anch["cape"]).y)
+	for p in cape:
+		if not _on_body(p):
+			px[p] = cape[p]               # (what shows past him, again: so nothing outlines over it)
+	for y in [at + 1, at + 2, at + 3]:
+		var b := _back_edge(y)
+		if b < 0 or not cape.has(Vector2i(b - 1, y)):
+			continue
+		if y < at + 3:
+			px[Vector2i(b - 1, y)] = CLOAK[3] if y == at + 1 else CLOAK[4]
+		if y > at + 1:
+			px[Vector2i(b, y)] = CLOAK[4] if y == at + 2 else CLOAK[3]
 
 ## The cloak, row by row (user, 28 Nov: "his cape needs parts that fill in the empty space when it flows backwards
 ## since just a corner was showing in the reference"). It hangs from his back all the way down, from the
@@ -233,6 +268,15 @@ func _cape_pixels(px: Dictionary) -> void:
 		if row.is_empty() and edge < back:
 			# a lit edge where there's no corner to finish it; the hem ragged
 			px[Vector2i(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
+		# (its rim lit: the furthest-out pixel of the row, if the row has two or more out past him; user, 28 Nov)
+		var out := 999
+		var cnt := 0
+		for x in range(edge - cw - 2, back):
+			if px.has(Vector2i(x, y)):
+				out = mini(out, x)
+				cnt += 1
+		if cnt >= 2:
+			px[Vector2i(out, y)] = CLOAK[5]
 
 ## the first opaque column of this frame's row y (his back), or -1
 func _back_edge(y: int) -> int:
@@ -248,8 +292,24 @@ func _back_edge(y: int) -> int:
 ## gem: the jewel's colour (the selected spell's).
 func front_pixels(gem: Color) -> Dictionary:
 	var px := {}
-	_raster(hat.p, [1, 1], 1, px)
-	_staff_pixels(px, gem, false)
+	_cape_over(px)
+	var hp := {}
+	_raster(hat.p, [1, 1], 1, hp)
+	for p in hp:
+		# (the floppy tip's rim lit: a pixel with nothing of the tip behind it; user, 28 Nov, the circled tip)
+		px[p] = HAT_COLS[0] if not hp.has(p + Vector2i(-1, 0)) else hp[p]
+	var sp := {}
+	_staff_pixels(sp, gem, false)
+	var hand0 := _v(_anch.get("hand", [13, 13]))
+	for p in sp:
+		# (its foot in front of his robe gets its outline against it)
+		if float(p.y) > hand0.y:
+			for o in [Vector2i(1, 0), Vector2i(-1, 0)]:
+				var q: Vector2i = p + o
+				if not sp.has(q) and _opaque(q):
+					px[q] = OUTLINE
+	for p in sp:
+		px[p] = sp[p]
 	# the fist closes over the staff
 	var hand := _v(_anch.get("hand", [13, 13]))
 	var hi := Vector2i(floori(hand.x), floori(hand.y))
@@ -273,7 +333,10 @@ func _staff_pixels(px: Dictionary, gem: Color, back: bool) -> void:
 	var o := _v(_anch.get("hand", [13, 13])) + Vector2(0.5, 0.5)
 	var d := Vector2(sin(staff_a), -cos(staff_a))
 	var n := Vector2(cos(staff_a), sin(staff_a))
-	var u_lo := STAFF_U0 if back else 0
+	# (all of it in front of him, its foot too: the user's drawing, 28 Nov; `back` draws nothing)
+	if back:
+		return
+	var u_lo := STAFF_U0
 	var u_hi := -1 if back else STAFF_U1
 	# the box the staff's part covers
 	var lo := Vector2(INF, INF)

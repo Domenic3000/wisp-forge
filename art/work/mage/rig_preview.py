@@ -22,7 +22,7 @@ sh = sh[:sh.index('\n]\n')]
 SHAPE = {(int(u), int(v)): (int(c) if not c.startswith('"') else c.strip('"')) for u, v, c in re.findall(r'\[(-?\d+), (-?\d+), ("?[0-9a-f]+"?)\]', sh)}
 hx = lambda h: tuple(int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
 CLOAK = [hx(c) for c in ['24132a', '3c1b40', '562453', '682a5c', '732e61', '863665']]
-HAT_COLS = [hx('863665'), hx('3c1b40')]
+HAT_COLS = [hx(c) for c in re.findall(r'Color\("#([0-9a-f]{6})"\)', R[R.index('const HAT_COLS'):R.index('\n', R.index('const HAT_COLS'))])]
 SKIN = [hx('7f3462'), hx('53253a')]
 OUT = (18, 10, 26)
 EYE = (244, 186, 255)
@@ -94,6 +94,7 @@ class Rig:
             cw = round(-far * (1.0 + s.cst * w))
             edge = back - round(reach)
             if row: edge = min(edge, at[0] + 1 - round(reach))
+            row_px_start = len(px)
             for x in range(edge, back):
                 d = back - x; fold = math.sin(d * 0.8 - y * 0.55 + s.t * 0.18); k = 2 + round(fold)
                 if d == 1: k = 1
@@ -103,13 +104,16 @@ class Rig:
                 if src in row: px[(edge - kk + 1, y)] = row[src]
             if not row and edge < back:
                 px[(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
+            xs = [x for x in range(edge - cw - 2, back) if (x, y) in px]
+            if len(xs) >= 2: px[(min(xs), y)] = CLOAK[5]
     def staff(s, px, back):
         deep = (0.016, 0.04, 0.12); g = GEM
         L = lambda a, b, t: tuple(int((a[i] + (b[i] - a[i]) * t) * 255) for i in range(3))
         gr = [L(g, deep, 0.65), L(g, deep, 0.35), tuple(int(v * 255) for v in g), L(g, (1, 1, 1), 0.45), (250, 255, 255)]
         o = (s.an['hand'][0] + 0.5, s.an['hand'][1] + 0.5)
         d = (math.sin(s.sa), -math.cos(s.sa)); n = (math.cos(s.sa), math.sin(s.sa))
-        lo, hi = (-10, -1) if back else (0, 16)
+        if back: return
+        lo, hi = -10, 16
         for y in range(-12, 34):
             for x in range(-8, 30):
                 cp = (x + 0.5 - o[0], y + 0.5 - o[1])
@@ -140,10 +144,26 @@ class Rig:
             for q in edge: put(q, OUT)
             for q, c in px.items(): put(q, c)
         for x in range(W): P[x, H - 1 - (O[1] < 0)] = P[x, H - 1]
-        back = {}; s.cape(back); s.staff(back, True); pixels(back)
+        on_body = lambda q: any((q[0] + a, q[1] + b) in body for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
+        cape = {}; s.cape(cape)
+        back = {q: c for q, c in cape.items() if not on_body(q)}; pixels(back)
         for q in ring: put(q, OUT)
         for q, c in body.items(): put(q, c)
-        front = {}; s.hatpx(front); s.staff(front, False)
+        front = {q: c for q, c in cape.items() if not on_body(q)}
+        at = s.an['cape'][1]
+        for y in (at + 1, at + 2, at + 3):
+            b_ = s.back_edge(y)
+            if b_ < 0 or (b_ - 1, y) not in cape: continue
+            if y < at + 3: front[(b_ - 1, y)] = CLOAK[3] if y == at + 1 else CLOAK[4]
+            if y > at + 1: front[(b_, y)] = CLOAK[4] if y == at + 2 else CLOAK[3]
+        hp = {}; s.hatpx(hp)
+        for q, c in hp.items(): front[q] = HAT_COLS[0] if (q[0] - 1, q[1]) not in hp else c
+        sp_ = {}; s.staff(sp_, False)
+        for (x, y) in sp_:
+            if y > s.an['hand'][1]:
+                for q in ((x + 1, y), (x - 1, y)):
+                    if q not in sp_ and q in body: front[q] = OUT
+        front.update(sp_)
         hd = s.an['hand']; front[(hd[0], hd[1])] = SKIN[1]; front[(hd[0] + 1, hd[1])] = SKIN[0]
         pixels(front)
         for e in s.an.get('eyes', []): put(tuple(e), EYE)

@@ -194,3 +194,14 @@ lost its last row and sits a column further in, so at rest only one column of it
 marked the column behind his back foot). Sprites with their own outline (chest, mimic, bat, skeletons) drop a
 pixel so it reaches into the ground as the others' does ("i dont see an outline on the new chest that goes one
 pixel into the ground like the rest of the sprites").
+
+## Rim light on his moving parts (28 Nov)
+The user drew him standing over the preview's first frame ("i was trying to show you the games physics engine
+should have that rim lighting. i drew a yellow circle around the floppy cap bit and a blue line where the cape
+started"). In `mage_rig.gd`, not in his frames: the hat tip's pixels with nothing of it behind them are lit; each
+row of cloak out past him has its furthest pixel lit; under his back arm the cloak is drawn over his outline, lit,
+and his robe's back edge takes its light below that (`_cape_over`, drawn with what's in front); cloak pixels hidden
+behind him are dropped, so they leave no stray outline. The staff's foot hangs straight under his fist and is drawn
+in front of him, with its outline against his robe (also from the drawing). Three small shading touches of the
+drawing (two dark pixels beside the staff, one beside the lit cloak edge) aren't in yet.
+
