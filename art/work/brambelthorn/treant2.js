@@ -218,6 +218,7 @@ function draw(pose = {}, opt = {}) {
   const D = drawer(buf);
   const s = skeleton({ ...pose, dx: (pose.dx || 0) + pad, dy: (pose.dy || 0) + pad });
   const heat = pose.heat || 0;
+  let mouthP = V(0, 0);
   // roots: from the ankle, splaying out to the ground, each a short braid
   const roots = (an, cols, spread, ph) => {
     D.solid([P.cap(an.x, an.y - 3, an.x, an.y + 1, 3.6, 4.0)], cols, 0.5);
@@ -401,6 +402,7 @@ function draw(pose = {}, opt = {}) {
     D.put(r1.x, r1.y, CRIM[3]);
   }
   const mo = add(hd, rot(V(-6, -5.5), ha));
+  mouthP = add(mo, rot(V(6.5, 8.5), ha));
   for (let y = Math.floor(hd.y - 9); y <= hd.y + 10; y++) for (let x = Math.floor(hd.x - 9); x <= hd.x + 9; x++) {
     const l = rot(V(x + 0.5 - mo.x, y + 0.5 - mo.y), -ha), mx = Math.floor(l.x), my = Math.floor(l.y);
     if (my < 0 || my >= MASK.length || mx < 0 || mx >= MASK[my].length) continue;
@@ -427,6 +429,7 @@ function draw(pose = {}, opt = {}) {
   out = P.selout(out, BARK[2], OUTLINE);
   out.rose = add(rc, V(1, 1));          // (where the rose's core is, in the outlined picture)
   out.heart = add(hc, V(1, 1));
+  out.mouth = add(mouthP, V(1, 1));
   return out;
 }
 const REST_AB2 = skeleton({}).aB2;

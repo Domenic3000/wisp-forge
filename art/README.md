@@ -38,7 +38,7 @@ code).
 ### Bosses
 | Art | How it's made | Status |
 |---|---|---|
-| Brambelthorn (forest guardian, was Bramblehorn) | code-drawn (`art/work/brambelthorn/treant2.js`), after the user's pictures | in progress: look and four attacks done; walk, petal storm, thorn spit next, then into the game |
+| Brambelthorn (forest guardian, was Bramblehorn) | code-drawn (`art/work/brambelthorn/treant2.js`), after the user's pictures | in progress: look, walk and all seven moves animated; next into the game |
 | 16 other biome guardians (jungle, marsh, tundra, mountain, savanna, desert, grove, ashland, ocean, basalt, kelp, saltflats, mangrove, crystalfields, elder, meadow) | code-grown now; Codixel when the user has pictures | to do |
 | Vulkhar, the Ember Golem (the main villain, temperate worlds' heart) | hand sprite now | to do |
 | 10 other heart bosses (ocean, desert, marsh, frozen, wild, realm, abyss, giant, star, void) | code-grown now | to do |
@@ -84,5 +84,9 @@ code).
   - **Slam:** a leap and a rose-fist smash.
   - **Roar:** his heart flares, rings and falling leaves.
   - **Rose cannon:** the charged bolt from the rose fist ("can he shoot his cannon as well").
-  - **Petal storm** and **thorn spit:** agreed ("yes we can add that"), still to animate.
+  - **Petal storm:** the rose raised and spun, then flung into a whirlwind of petals sweeping along the ground.
+  - **Thorn spit:** the head drawn back, then a fan of thorn darts spat from the mask's mouth, arcing down and
+    sticking in the ground.
+- Walk: both legs swing round the line straight down, passing each other, the swinging foot lifted
+  (`moves2.js`, `brambelthorn_code_moves2.gif`, `brambelthorn_walk_strip.png`).
 - Previews: `art/review/brambelthorn/` (`brambelthorn_code_attacks.gif`, `brambelthorn_hand_turning.png`).
