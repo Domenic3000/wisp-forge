@@ -42,6 +42,9 @@ func _ready() -> void:
 		if Defs.SPRITES[k].get("own_outline", false):
 			_gaps[k] += 1.0
 			_own_drop[k] = 1.0
+	for hk in HAND_DRAWN:
+		tex[hk] = tex[HAND_DRAWN[hk]]
+		_gaps[hk] = _gaps[HAND_DRAWN[hk]]
 	# (a bat asleep under a cave roof has its own frame now, bat_hang: the user's bat, 28 Nov)
 	tex["door_open_30"] = ImageTexture.create_from_image(_door_open_image(30))
 
@@ -732,9 +735,31 @@ func _mimic_frame(e) -> String:
 		return "mimic_c1"
 	return "mimic_peek" if int(game.frame / 12 + e.get_instance_id()) % 5 == 4 else "mimic"
 
+## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
+const HAND_DRAWN := {"c_boar": "boar"}     # foe type -> its picture standing (a carcass is drawn with it)
+
+## The Thornback Boar's frame (28 Nov, the user's sheet: "here is the thornback boar"): braced through the wind-up,
+## driving and gathering (boar_c2..5) as it charges, settling for the first moments after; a 4-frame walk (a
+## passing frame in the air); and breathing slowly the rest of the time, grazing and asleep too.
+func _boar_frame(e) -> String:
+	if e.act == "windup":
+		return "boar_c1"
+	if e.act == "go":
+		return "boar_c%d" % (2 + int(float(game.frame) / 4.0 + e.phase * 7.0) % 4)
+	if e.act == "recover" and e.act_len - e.act_t < 16:
+		return "boar_c6"
+	if e.leaping or e.air_on:
+		return "boar_walk2"
+	if absf(e.vx) > 0.1 and not e.asleep:
+		return "boar_walk%d" % (1 + int(e.anim * 0.6) % 4)
+	var t: int = game.frame + int(e.phase * 977.0)
+	return "boar_breathe" if (t / 45) % 2 == 1 else "boar"
+
 ## a guardian's frame for what it's doing (boss_art.gd names them)
 func _boss_frame(e) -> String:
 	var id: String = e.type
+	if e.type == "c_boar":
+		return _boar_frame(e)
 	var plan: String = e.d["def"]["body"]["plan"]
 	if e.asleep and plan != "serpent":
 		# (asleep, it shows its sleep, never a move it was in the middle of: user, 22 Nov, birds frozen in
@@ -792,6 +817,8 @@ func _beast_idle(e, id: String, plan: String) -> String:
 func _boss_art(e) -> bool:
 	if _boss_made.has(e.type):
 		return true
+	if HAND_DRAWN.has(e.type):
+		return true                    # (the user's own frames, in Defs.SPRITES: nothing to grow)
 	if not _art_jobs.has(e.type):
 		var box := {}
 		var typ: String = e.type

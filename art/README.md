@@ -72,6 +72,7 @@ code).
 | Bat | the user's own pixel art, kept as drawn (`art/work/foes/bat2/build_bat.py`) | done 28 Nov |
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
+| Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
 | Mimic | the user's own pixel sheet, kept as drawn (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
 | Imp | hand sprite | to do: the user is finding pixel art |
 | Chest | the user's own 12 x 9 chest and its 5-frame opening (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
@@ -210,4 +211,13 @@ A day of changes to the cloak (rim light, joining it to his back, keeping it one
 the user's eyes ("nope its still all screwed up"), so it's off: `MageRig.CLOAK_ON := false` ("jjust remove the
 cloak for now"). The hat tip's rim light and the staff's foot in front of him stay. The cloak's code and its lit
 corner (`Defs.MAGE_CAPE`) are kept for when it comes back.
+
+## The Thornback Boar (28 Nov)
+The user's own sheet ("here is the thornback boar"): 22 x 17 frames, right-facing, its own outline, read from the
+native strip (`art/references/foes/boar_strip.png`; the labelled sheet beside it). The first creature drawn from
+hand frames instead of the frames grown for it (overlay `HAND_DRAWN`, `_boar_frame`; boss_art.gd still grows them,
+the beast tests use them): braced (`boar_c1`) through its charge's wind-up, driving and gathering (`boar_c2..5`, 4
+game frames each) while it runs at you, settling (`boar_c6`) for 16 frames after; the 4-frame walk; breathing
+(`boar`, `boar_breathe`) standing, grazing, sniffing and asleep, which have no frames of their own yet. Its body box
+stays 13 x 9; the picture hangs from its feet like every sprite.
 
