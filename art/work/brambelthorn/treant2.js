@@ -214,34 +214,32 @@ function draw(pose = {}, opt = {}) {
   D.braid(s.shB, s.elB, 3.6, 2.9, BARK_FAR, 0.9);
   D.braid(s.elB, s.haB, 2.9, 2.4, BARK_FAR, 2.1);
   D.band(s.shB, s.elB, 0.55, 3.2);
-  // the clawed hand (user, 28 Nov: "all his fingers face up, can you make it look more like a hand"): a palm, and
-  // four long fingers held close together hanging on from it like a hand, each bent at two knuckles and curling
-  // in toward the palm, a thumb under them; the claws carry on the curl, down and in
-  const palm = add(s.haB, dir(s.aB2, 1.8));
-  D.solid([P.ell(palm.x, palm.y, 3.0, 4.6, s.aB2), P.cap(s.haB.x, s.haB.y, palm.x, palm.y, 2.4, 3.2)], BARK, 0.55);
-  const claw = (q, a, n, curl) => {
-    for (let i = 0; i < n; i++) {
-      q = add(q, dir(a, 1.0)); a += curl;
-      D.put(q.x, q.y, i >= n - 1 ? PALE : CRIM[Math.min(5, 1 + i)]);
-      if (i < 2) D.put(q.x + Math.sin(a), q.y - Math.cos(a) * 0 + 1, CRIM[1]);
-    }
-  };
-  // each finger starts at its own knuckle across the palm's wide end (not all from one point), so they read as four
-  // separate fingers with a dark seam between them; long, bending down and in at two joints
-  const across = s.aB2 + Math.PI / 2;
-  const gaps = [];
-  for (let f = 0; f < 4; f++) {
-    const a0 = s.aB2 - 0.3 + f * 0.1;
-    const base = add(add(palm, dir(s.aB2, 1.4)), dir(across, (f - 1.5) * 2.7));
-    const k1 = add(base, dir(a0, 3.4)), k2 = add(k1, dir(a0 - 0.5, 3.2)), k3 = add(k2, dir(a0 - 1.0, 2.0));
-    D.solid([P.cap(base.x, base.y, k1.x, k1.y, 1.05, 0.95), P.cap(k1.x, k1.y, k2.x, k2.y, 0.95, 0.85), P.cap(k2.x, k2.y, k3.x, k3.y, 0.85, 0.7)], BARK, 0.55);
-    D.put(k1.x, k1.y, BARK[5]);                               // a knuckle catching the light
-    claw(k3, a0 - 1.4, 3, -0.3);
-    if (f < 3) gaps.push([base, a0]);
-  }
-  const th0 = add(palm, dir(s.aB2 - 1.45, 2.6)), th1 = add(th0, dir(s.aB2 - 0.9, 2.8));
-  D.solid([P.cap(palm.x, palm.y, th0.x, th0.y, 1.5, 1.2), P.cap(th0.x, th0.y, th1.x, th1.y, 1.2, 0.9)], BARK_FAR, 0.5);
-  claw(th1, s.aB2 - 0.2, 3, 0.35);
+  // the fist (user, 28 Nov: "his left hand looks bad still. can you make it have less fingers and look more like a
+  // fist"): a heavy clenched knot of wood at the end of the arm: a round fist, three knuckles bulging along its front
+  // with dark seams between them, the thumb wrapped across, and three short thorn-claws jutting from the knuckles
+  // at this size a fist needs every pixel chosen, so it is placed from a template, not shaded shapes: the back of the
+  // hand lit on top, the crease of the curled fingers, the thumb's tip laid over it at the front, three knuckles
+  // along the bottom with dark seams between them, and a hooked thorn-claw from each
+  const FIST = [
+    "...23332...",
+    "..2344432..",
+    ".234454332.",
+    "23444433322",
+    "54211111122",
+    "45414541454",
+    "34313431343",
+    ".2...2...2.",
+    ".c...c...c.",
+    "p...c...p..",
+    "...p.......",
+  ];
+  const fist = add(s.haB, dir(s.aB2, 3.0));
+  D.solid([P.cap(s.haB.x, s.haB.y, fist.x, fist.y, 2.6, 3.4)], BARK, 0.55);
+  const fx = Math.round(fist.x) - 5, fy = Math.round(fist.y) - 3;
+  FIST.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch === ".") return;
+    D.put(fx + x, fy + y, ch === "c" ? CRIM[3] : ch === "p" ? PALE : BARK[+ch]);
+  }));
   // --- the body: chest of strands round the heart, waist, pelvis
   const waist = add(s.hips, rot(V(0, -6), s.ta));
   D.braid(waist, s.chest, 4.4, 7.4, BARK, 0.2, 4);
