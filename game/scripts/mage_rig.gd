@@ -238,6 +238,10 @@ func _cape_pixels(px: Dictionary) -> void:
 		hem = maxi(hem, int(ck))
 	var y0 := CAPE_TOP + bob
 	var y1 := int(at.y) + hem
+	# where each row's cloth ends, first: then no row ends more than a pixel further in than the row under it, so
+	# the cloth runs unbroken from his neck to the hem however far the hem streams out (user, 28 Nov: "sometimes it
+	# renders the lower part of the cape without the part connected to the neck")
+	var edges := {}
 	for y in range(y0, y1 + 1):
 		var back := _back_edge(y)
 		if back < 0:
@@ -250,14 +254,34 @@ func _cape_pixels(px: Dictionary) -> void:
 		var breeze := sin(_t * 0.045) * 0.4 * w
 		var reach := maxf(0.0, cape_s * w + maxf(cape_l, 0.0) * w * w * 0.8 + ripple + breeze)
 		var row: Dictionary = corner.get(y - int(at.y), {})
+		var edge := back - roundi(reach)          # where the cloth ends before the corner
+		if not row.is_empty():
+			edge = mini(edge, int(at.x) + 1 - roundi(reach))
+		edges[y] = edge
+	# (it narrows toward his shoulders by half a pixel a row; and once any of it streams out past him, it shows at
+	# least a pixel past his back all the way up to his neck)
+	var streams := false
+	for y in range(y1, y0 - 1, -1):
+		if not edges.has(y):
+			continue
+		if edges.has(y + 1):
+			edges[y] = mini(int(edges[y]), int(edges[y + 1]) + (1 if (y1 - y) % 2 == 0 else 0))
+		if int(edges[y]) <= _back_edge(y) - 2:
+			streams = true
+		elif streams:
+			edges[y] = _back_edge(y) - 2
+	for y in range(y0, y1 + 1):
+		if not edges.has(y):
+			continue
+		var back := _back_edge(y)
+		var w := 0.2 + 0.8 * clampf(float(y - y0) / float(maxi(1, y1 - y0)), 0.0, 1.0)
+		var row: Dictionary = corner.get(y - int(at.y), {})
 		var far := 0
 		for dx in row:
 			far = mini(far, int(dx))
 		# the corner's own width (stretched as it streams out), then the cloth between it and his back
 		var cw := roundi(float(-far) * (1.0 + cape_st * w))
-		var edge := back - roundi(reach)          # where the cloth ends before the corner
-		if not row.is_empty():
-			edge = mini(edge, int(at.x) + 1 - roundi(reach))
+		var edge: int = edges[y]
 		for x in range(edge, back):
 			var d := back - x
 			var fold := sin(float(d) * 0.8 - float(y) * 0.55 + _t * 0.18)

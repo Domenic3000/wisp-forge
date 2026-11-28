@@ -82,6 +82,7 @@ class Rig:
             if sum(cc) / 255 < 0.25: continue
             corner.setdefault(dy, {})[dx] = cc
         hem = max(corner); y0 = 10 + bob; y1 = at[1] + hem
+        edges = {}
         for y in range(y0, y1 + 1):
             back = s.back_edge(y)
             if back < 0: continue
@@ -90,11 +91,23 @@ class Rig:
             breeze = math.sin(s.t * 0.045) * 0.4 * w
             reach = max(0.0, s.cs * w + max(s.cl, 0.0) * w * w * 0.8 + ripple + breeze)
             row = corner.get(y - at[1], {})
-            far = min([0] + list(row))
-            cw = round(-far * (1.0 + s.cst * w))
             edge = back - round(reach)
             if row: edge = min(edge, at[0] + 1 - round(reach))
-            row_px_start = len(px)
+            edges[y] = edge
+        streams = False
+        for y in range(y1, y0 - 1, -1):
+            if y not in edges: continue
+            if y + 1 in edges: edges[y] = min(edges[y], edges[y + 1] + (1 if (y1 - y) % 2 == 0 else 0))
+            if edges[y] <= s.back_edge(y) - 2: streams = True
+            elif streams: edges[y] = s.back_edge(y) - 2
+        for y in range(y0, y1 + 1):
+            if y not in edges: continue
+            back = s.back_edge(y)
+            w = 0.2 + 0.8 * max(0.0, min(1.0, (y - y0) / max(1, y1 - y0)))
+            row = corner.get(y - at[1], {})
+            far = min([0] + list(row))
+            cw = round(-far * (1.0 + s.cst * w))
+            edge = edges[y]
             for x in range(edge, back):
                 d = back - x; fold = math.sin(d * 0.8 - y * 0.55 + s.t * 0.18); k = 2 + round(fold)
                 if d == 1: k = 1
