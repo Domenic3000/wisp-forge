@@ -38,7 +38,7 @@ code).
 ### Bosses
 | Art | How it's made | Status |
 |---|---|---|
-| Brambelthorn (forest guardian, was Bramblehorn) | Codixel from the user's pictures | in progress: pixels and hand fixes done; bones, walk and moves next |
+| Brambelthorn (forest guardian, was Bramblehorn) | code-drawn (`art/work/brambelthorn/treant2.js`), after the user's pictures | in progress: look and four attacks done; walk, petal storm, thorn spit next, then into the game |
 | 16 other biome guardians (jungle, marsh, tundra, mountain, savanna, desert, grove, ashland, ocean, basalt, kelp, saltflats, mangrove, crystalfields, elder, meadow) | code-grown now; Codixel when the user has pictures | to do |
 | Vulkhar, the Ember Golem (the main villain, temperate worlds' heart) | hand sprite now | to do |
 | 10 other heart bosses (ocean, desert, marsh, frozen, wild, realm, abyss, giant, star, void) | code-grown now | to do |
@@ -63,17 +63,26 @@ code).
 ## Brambelthorn
 
 - References: four pictures (the first, a front view, side views, side views with a clearer hand).
-- Pixels: 88 x 96, from the side view facing right (the game mirrors it for left).
-- Hand fixes:
-  - **Antlers:** put back from the picture.
-  - **The leaf between his legs:** pointed, with a midrib and veins.
-  - **The rose:** its lower petals brought to points.
-  - **The clawed hand:** redrawn after the user's picture.
-- Outline: the user's choice is still to come (none, outline only, or rim light and outline).
-- Moves, as the user wants them:
+- Two versions were made (28 Nov): the picture version (88 x 96 pixels from the side view, `9_d_96.png` in the
+  scratch work) and the code version, drawn by `art/work/brambelthorn/treant2.js` on Codixel's shapes with bones,
+  so every pose is drawn fresh. The user refined the code version ("ok it looks pretty good", then "thats decent"),
+  so that is the one going into the game.
+- The code version, as the user shaped it on 28 Nov:
+  - **Head:** a carved wooden mask (wide brow, two slanted glowing eyes, a sharp chin) on a thick braided neck with
+    a moss collar ("his head looks a little detached from his body", "he has a weird nose").
+  - **Antlers:** one curving out to the left and up, the other right and up, with tines ("make the horns look more
+    like antlers").
+  - **Left hand:** the clawed hand of the first 96-pixel picture ("can we go back to this hand", `pichand.json`),
+    hanging at his side when he stands, and turned with the arm like RotSprite (scale2x 8x, then sampled turned;
+    "the new hand doesnt rotate with his arm"). A fist and a gripping claw were tried and turned down.
+  - **Rose fist:** curled petals round a hot core; a big glowing bolt for the cannon ("his bullet ... is a bit small").
+  - **Thorns:** hooked, rooted, crimson to a pale point ("the thorns look a little basic").
+  - Outline: rim light toward the light, then a coloured outline from his own bark (selout).
+- Moves:
   - **Charge:** a lumbering stampede.
-  - **Erupt:** thorny roots bursting up under you.
-  - **Slam:** a rose-fist smash.
-  - **Roar:** his heart flares as he roars.
-  - **Rose cannon:** shoots from the rose fist. The user asked "can he shoot his cannon as well".
-  - **Petal storm** and **thorn spit:** proposed.
+  - **Erupt:** braided thorny roots bursting up under you.
+  - **Slam:** a leap and a rose-fist smash.
+  - **Roar:** his heart flares, rings and falling leaves.
+  - **Rose cannon:** the charged bolt from the rose fist ("can he shoot his cannon as well").
+  - **Petal storm** and **thorn spit:** agreed ("yes we can add that"), still to animate.
+- Previews: `art/review/brambelthorn/` (`brambelthorn_code_attacks.gif`, `brambelthorn_hand_turning.png`).

@@ -193,3 +193,16 @@ Notes for development sessions on this part of the game. The rules that apply ev
   lands). Checked in `_test_pursuit` (hidden and unstruck it gets to you; the Mycelord, with no charge, smashes
   into a brick hut; Bramblehorn calls boars, roused; Vulkhar calls imps in reach). Since bosses break in, a test
   that expects one to "come" accepts it getting to you either way.
+
+## Brambelthorn's fight (agreed 28 Nov, to build)
+- The forest guardian Bramblehorn is renamed Brambelthorn (user: "yes we can rename him"), drawn by the code version
+  in art/ (art/README.md). He is about 96 pixels tall to the mage's 24: his body needs about 40 x 80 cells.
+- Moves: charge, erupt (root burst), slam (leap and rose smash), roar, rose cannon, petal storm, thorn spit.
+- THE FIGHT IS IN AN INSTANCED ARENA (user, 28 Nov: "yea ok", to "should the fight be in its own arena you're taken
+  to"): the summoning ritual takes you there; the arena is built from the materials of the biome round his lair.
+- ANTI-CHEESE (user, 28 Nov: "does he have an anti cheese mechanic too?" ... "yea that sounds good"): everything
+  above (he comes to you, breaks walls, calls help, gives up late), plus two of his own:
+  - his root burst travels through the ground and erupts under wherever you stand, so walls and pillars don't
+    shelter you;
+  - the arena fights back: a hole dug in or a tower built in his arena is overgrown by hurting brambles after a few
+    seconds, only while you stay on it; moving and dodging are never punished.
