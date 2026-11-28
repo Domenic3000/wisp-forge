@@ -45,10 +45,16 @@ for i, k in enumerate(_keys): px[k] = _qq.getpixel((i, 0))
 # like his thumb is in the back ... can you make his hand a little smaller looking"): the shrinking left it three
 # wide with a lighter pixel on its back edge, read as a thumb behind; now two by two, the light on its front
 # (the thumb toward where he faces), the column behind it the robe's shadow
-_light = px[(3, 15)]
-px[(3, 15)] = px[(4, 15)]
-px[(4, 16)] = px[(4, 15)]
-px[(6, 15)] = _light
+# (then: "can you move that hand back by one pixel and remove these 2 pixels": the fist a column further back,
+# and two dark pixels that poked out of his outline, beside the hood's opening and under the capelet at his back)
+_light, _fist, _dark = px[(3, 15)], px[(5, 15)], px[(4, 15)]
+px[(3, 15)] = _dark
+px[(4, 15)], px[(5, 15)] = _fist, _light
+px[(4, 16)], px[(5, 16)] = px[(5, 16)], px[(6, 16)]
+px[(6, 15)], px[(6, 16)] = px[(7, 15)], px[(7, 16)]
+del px[(3, 15)]
+for k in [(12, 5), (3, 13)]:
+    px.pop(k, None)
 cols = sorted(set(px.values()), key=lambda c: sum(c))
 CH = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-+=[]{};:,<>?/|~'
 assert len(cols) + 2 <= len(CH), len(cols)
