@@ -94,12 +94,8 @@ class Rig:
             edge = back - round(reach)
             if row: edge = min(edge, at[0] + 1 - round(reach))
             edges[y] = edge
-        streams = False
-        for y in range(y1, y0 - 1, -1):
-            if y not in edges: continue
-            if y + 1 in edges: edges[y] = min(edges[y], edges[y + 1] + (1 if (y1 - y) % 2 == 0 else 0))
-            if edges[y] <= s.back_edge(y) - 2: streams = True
-            elif streams: edges[y] = s.back_edge(y) - 2
+        for y in range(y1 - 1, y0 - 1, -1):
+            if y in edges and y + 1 in edges: edges[y] = min(edges[y], edges[y + 1] + (1 if (y1 - y) % 2 == 0 else 0))
         for y in range(y0, y1 + 1):
             if y not in edges: continue
             back = s.back_edge(y)
@@ -159,14 +155,13 @@ class Rig:
         for x in range(W): P[x, H - 1 - (O[1] < 0)] = P[x, H - 1]
         on_body = lambda q: any((q[0] + a, q[1] + b) in body for a, b in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
         cape = {}; s.cape(cape)
-        back = {q: c for q, c in cape.items() if not on_body(q)}; pixels(back)
+        back = {q: c for q, c in cape.items() if not on_body(q) or ((q[0] - 1, q[1]) in cape and not on_body((q[0] - 1, q[1])))}; pixels(back)
         for q in ring: put(q, OUT)
         for q, c in body.items(): put(q, c)
         front = {q: c for q, c in cape.items() if not on_body(q)}
         at = s.an['cape'][1]
         for (x, y), c in cape.items():
-            b0 = s.back_edge(y)
-            if b0 >= 0 and x == b0 - 1 and (x - 1, y) in cape and (x - 2, y) in cape: front[(x, y)] = c
+            if on_body((x, y)) and (x, y) not in body and (x - 1, y) in cape and not on_body((x - 1, y)): front[(x, y)] = c
         for y in (at + 1, at + 2, at + 3):
             b_ = s.back_edge(y)
             if b_ < 0 or (b_ - 1, y) not in cape: continue

@@ -169,8 +169,11 @@ func back_pixels() -> Dictionary:
 	var px := {}
 	_cape_pixels(px)
 	for p in px.keys():
-		if _on_body(p):
-			px.erase(p)                   # (hidden behind him: no stray outline of its own)
+		# (hidden behind him: no outline of its own, unless it's the cloth against his back where the cloth runs out
+		# from him, so the outline along the cloak's top runs on into his; user, 28 Nov: "the black outline always
+		# need to connect to him across the top of the cape")
+		if _on_body(p) and not (px.has(p + Vector2i(-1, 0)) and not _on_body(p + Vector2i(-1, 0))):
+			px.erase(p)
 	return px
 
 ## his frame's pixels, or the ring of outline round them
@@ -199,8 +202,10 @@ func _cape_over(px: Dictionary) -> void:
 	# (where cloth streams out past him, it joins his back over his outline, not cut off by it: the title screen's
 	# breeze, user, 28 Nov: "the cape still broken on the main menu")
 	for p in cape:
-		var b0 := _back_edge(p.y)
-		if b0 >= 0 and p.x == b0 - 1 and cape.has(p + Vector2i(-1, 0)) and cape.has(p + Vector2i(-2, 0)):
+		# (user, 28 Nov: "the black outline sometimes goes down through the cape which looks weird. shadows are
+		# fine but not a hard black line going down into it": the cloth against him covers his outline wherever
+		# cloth runs out from there)
+		if _on_body(p) and not _opaque(p) and cape.has(p + Vector2i(-1, 0)) and not _on_body(p + Vector2i(-1, 0)):
 			px[p] = cape[p]
 	for y in [at + 1, at + 2, at + 3]:
 		var b := _back_edge(y)
@@ -238,9 +243,9 @@ func _cape_pixels(px: Dictionary) -> void:
 		hem = maxi(hem, int(ck))
 	var y0 := CAPE_TOP + bob
 	var y1 := int(at.y) + hem
-	# where each row's cloth ends, first: then no row ends more than a pixel further in than the row under it, so
-	# the cloth runs unbroken from his neck to the hem however far the hem streams out (user, 28 Nov: "sometimes it
-	# renders the lower part of the cape without the part connected to the neck")
+	# where each row's cloth ends, first: then it narrows toward his shoulders gently, so the cloth runs on up his
+	# back from a streaming hem (user, 28 Nov: "sometimes it renders the lower part of the cape without the part
+	# connected to the neck"; then "it doesnt need to always connect to his neck")
 	var edges := {}
 	for y in range(y0, y1 + 1):
 		var back := _back_edge(y)
@@ -258,18 +263,10 @@ func _cape_pixels(px: Dictionary) -> void:
 		if not row.is_empty():
 			edge = mini(edge, int(at.x) + 1 - roundi(reach))
 		edges[y] = edge
-	# (it narrows toward his shoulders by half a pixel a row; and once any of it streams out past him, it shows at
-	# least a pixel past his back all the way up to his neck)
-	var streams := false
-	for y in range(y1, y0 - 1, -1):
-		if not edges.has(y):
-			continue
-		if edges.has(y + 1):
+	# (it narrows toward his shoulders by half a pixel a row)
+	for y in range(y1 - 1, y0 - 1, -1):
+		if edges.has(y) and edges.has(y + 1):
 			edges[y] = mini(int(edges[y]), int(edges[y + 1]) + (1 if (y1 - y) % 2 == 0 else 0))
-		if int(edges[y]) <= _back_edge(y) - 2:
-			streams = true
-		elif streams:
-			edges[y] = _back_edge(y) - 2
 	for y in range(y0, y1 + 1):
 		if not edges.has(y):
 			continue
