@@ -366,18 +366,41 @@ static func _door_open_image(h: int, cells := [], dw := 3) -> Image:
 
 # which animation frame a mage shows
 func _mage_frame(m) -> String:
+	# (28 Nov; user: "can he move his arm a bit too and have a walking backwards animation, and any other
+	# animations the new character is missing"): a landing after a fall, swimming, walking backwards (he faces
+	# the cursor, so walking away from it his steps run the other way), a glance back now and then standing
+	var land := false
+	if m.rig != null:
+		if not m.on_ground and not m.in_liquid:
+			m.rig.air_t += 1
+		else:
+			if m.rig.air_t > 14:
+				m.rig.land_t = 7
+			m.rig.air_t = 0
+		if m.rig.land_t > 0:
+			m.rig.land_t -= 1
+			land = m.on_ground
 	if m.iframes > 28 and m.iframes <= 40:
 		return "mage_hurt"            # just hit (a hit gives 40 frames of grace)
 	if game.frame - m.cast_frame < 10:
 		return "mage_cast"
+	if m.in_liquid and not m.on_ground:
+		return "mage_swim%d" % (int(m.anim * 1.2 + float(game.frame) * 0.06) % 2 + 1)
 	if not m.on_ground and not m.in_liquid:
 		if m.floating:
 			return "mage_float"
 		return "mage_jump" if m.vy < 0.0 else "mage_fall"
+	if land and absf(m.vx) <= 0.15:
+		return "mage_land"
 	if absf(m.vx) > 0.15:
-		return "mage_walk%d" % (int(m.anim * 1.5) % 6 + 1)
+		var step := int(m.anim * 1.5) % 6
+		if m.vx * float(m.facing) < 0.0:
+			step = 5 - step               # (walking backwards: the cycle runs the other way)
+		return "mage_walk%d" % (step + 1)
 	if game.frame % 260 < 7:
 		return "mage_blink"
+	if game.frame % 900 >= 600 and game.frame % 900 < 660:
+		return "mage_look"
 	return "mage_idle2" if int(game.frame / 40) % 3 == 2 else "mage"
 
 # two-frame foes: slimes squash as they hop, imps and bats flap, skeletons and golems step, mimics bite

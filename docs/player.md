@@ -27,6 +27,13 @@ Notes for development sessions on this part of the game. The rules that apply ev
   is in `back_pixels` (drawn before the body), the rest in `front_pixels`; a violet glove closes over it. Its
   shaft is 4 pixels longer above the fist than the picture's, so the crook stands over his hood (user: "extend his
   staff higher just a bit since i rarely see the bottom of it which makes it look a bit stubby").
+- More moves (user, 28 Nov: "can he move his arm a bit too and have a walking backwards animation, and any other
+  animations the new character is missing"): his back arm (the gold cuff and brown fist at his front, `ARM` in
+  mage10.py) swings against his steps, rises jumping and casting, flies back when he's hit (the hood thrown back a
+  pixel too); `mage_land` (a squash after a fall of more than 14 frames: `rig.air_t`, `rig.land_t`, set in
+  overlay `_mage_frame`), `mage_swim1`/`2` in water off the ground (kicking, an arm stroking), `mage_look` (a
+  glance back now and then standing). He always faces the cursor, so walking away from it the step cycle runs
+  backwards (overlay `_mage_frame`). Preview: `m10_moves.py` (`art/review/mage/mage_moves.gif`).
 - More life (user, 28 Nov: "can you animate him a little more though he is still very stiff ... also if you could
   make his cape flow around"): walking, his body rides up a pixel as each foot passes under him (`BOB` in
   mage10.py, the anchors with it); his cloak is lifted out of the frames (`Defs.MAGE_CAPE`, hung from the anchors'

@@ -110,6 +110,8 @@ var cape_l := 0.0
 var cape_lv := 0.0
 var cape_st := 0.0
 var _rows: Array = []                 # this frame's rows (for where his back is)
+var air_t := 0                        # frames in the air (overlay's _mage_frame: a landing after a real fall)
+var land_t := 0
 ## What he carries out in front of him (user, 26 Nov: "the main character holding blocks is just it sitting on
 ## his head"): the near arm reaches out over the beard and the thing in hand rests just over his palm, bobbing.
 ## {} = nothing; else {"kind": "solid" | "powder" | "liquid" | "torch" | "door" | "piece" | "plan",

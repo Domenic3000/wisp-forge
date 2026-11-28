@@ -52,8 +52,28 @@ for extra in (DIM, FACE):
 PAL = {v: '#%02x%02x%02x' % k for k, v in ch.items()}
 BACK_BOOT = [(6, 22), (7, 22), (6, 23), (7, 23)]
 FRONT_BOOT = [(11, 22), (12, 22), (13, 22), (11, 23), (12, 23), (13, 23)]
-def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open', bob=0):
+# the back arm (user, 28 Nov: "can he move his arm a bit too"): its gold cuff and brown fist at his front, moved
+# as a piece; what it uncovers is filled from the robe just behind it
+ARM = [(x, y) for y in (14, 15, 16) for x in (3, 4, 5, 6) if (x, y) in px]
+def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open', bob=0, arm=(0, 0), squash=False, look=False, lean=0):
     p = dict(px)
+    if arm != (0, 0):
+        ax, ay = arm
+        piece = {k: p.pop(k) for k in ARM}
+        for (x, y), c in piece.items():
+            if (x + 1, y) in p and (x, y) not in p and x < 6:
+                pass
+        for (x, y) in ARM:              # fill the uncovered robe from the pixel just behind the arm (or in front)
+            if (x, y) not in p:
+                src = (7, y) if (7, y) in px else None
+                if src and not (x == 3 and ax > 0): p[(x, y)] = px[src]
+        for (x, y), c in piece.items():
+            p[(x + ax, y + ay)] = c
+    if lean:         # thrown back by a blow: the hood and shoulders a pixel back
+        q = {}
+        for (x, y), c in p.items():
+            q[(x + lean, y) if y <= 12 else (x, y)] = c
+        p = q
     bdx, fdx, bdy, fdy = boots
     bb = {k: p.pop(k) for k in BACK_BOOT if k in p}
     fb = {k: p.pop(k) for k in FRONT_BOOT if k in p}
@@ -61,6 +81,15 @@ def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open', bob=0):
     for (x, y), c in fb.items(): p[(x + fdx, y + fdy)] = c
     if eyes != 'open':
         for e in EYES: p[e] = FACE if eyes == 'shut' else DIM
+    if look:         # glancing back: the eyes a pixel back in the dark of the hood
+        for e in EYES: p[e] = FACE
+        for (x, y) in EYES: p[(x - 1, y)] = px[EYES[0]]
+    if squash:       # landing: everything over the boots sinks a pixel (the robe a row shorter)
+        q = {}
+        for (x, y), c in p.items():
+            if y <= 20: q[(x, y + 1)] = c
+            else: q[(x, y)] = c if (x, y) not in q else q[(x, y)]
+        p = q
     if bob:          # walking, his body rides up a pixel as a foot passes under him (the robe a row longer)
         q = {}
         for (x, y), c in p.items():
@@ -84,12 +113,18 @@ STEP = {   # (back boot dx, front boot dx, back boot dy, front boot dy): the fee
     'mage_walk1': (-1, 1, 0, 0), 'mage_walk2': (0, 0, -1, 0), 'mage_walk3': (1, -1, -1, 0),
     'mage_walk4': (1, -1, 0, 0), 'mage_walk5': (0, 0, 0, -1), 'mage_walk6': (-1, 1, 0, -1),
 }
+ARMS = {'mage_walk1': (1, 0), 'mage_walk2': (0, 0), 'mage_walk3': (-1, 0), 'mage_walk4': (-1, 0), 'mage_walk5': (0, 0), 'mage_walk6': (1, 0)}
 BOB = {'mage_walk1': 0, 'mage_walk2': 1, 'mage_walk3': 0, 'mage_walk4': 0, 'mage_walk5': 1, 'mage_walk6': 0}
 FRAMES = {
     'mage': frame(), 'mage_idle2': frame(breathe=True), 'mage_blink': frame(eyes='shut'),
-    **{n: frame(b, bob=BOB[n]) for n, b in STEP.items()},
-    'mage_jump': frame((0, 0, -1, -1)), 'mage_fall': frame((-1, 1, 0, 0)), 'mage_float': frame((0, -1, -1, -1)),
-    'mage_cast': frame(), 'mage_hurt': frame(eyes='dim'),
+    **{n: frame(b, bob=BOB[n], arm=ARMS[n]) for n, b in STEP.items()},
+    'mage_jump': frame((0, 0, -1, -1), arm=(0, -1)), 'mage_fall': frame((-1, 1, 0, 0), arm=(-1, -1)),
+    'mage_float': frame((0, -1, -1, -1)),
+    'mage_cast': frame(arm=(1, -1)), 'mage_hurt': frame(eyes='dim', lean=-1, arm=(-1, 0)),
+    # (user: "any other animations the new character is missing"): landing, swimming, a glance back
+    'mage_land': frame((-1, 1, 0, 0), squash=True),
+    'mage_swim1': frame((-1, 0, -1, 0), arm=(1, -1)), 'mage_swim2': frame((0, 1, 0, -1), arm=(-1, 0)),
+    'mage_look': frame(look=True),
 }
 def anchors(name):
     up = 1 if name == 'mage_idle2' or BOB.get(name) else 0
@@ -97,6 +132,12 @@ def anchors(name):
     a = {'hat': [3, 4 - up], 'hand': [15, 13 - up], 'eyes': [[10, 7 - up], [12, 7 - up]], 'cape': [CAPE_AT[0], CAPE_AT[1] - cup]}
     if name == 'mage_cast':
         a['hand'] = [15, 11]
+    if name == 'mage_land':
+        a = {'hat': [3, 5], 'hand': [15, 14], 'eyes': [[10, 8], [12, 8]], 'cape': [CAPE_AT[0], CAPE_AT[1] + 1]}
+    if name == 'mage_look':
+        a['eyes'] = [[9, 7], [11, 7]]
+    if name == 'mage_hurt':
+        a['hat'] = [2, 4]
     if name in ('mage_blink', 'mage_hurt'):
         a['eyes'] = []
     return a
