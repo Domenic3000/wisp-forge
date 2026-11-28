@@ -59,8 +59,8 @@ function petal(b, x, y, a, k = 3) {
 // ---------------- the rose smash
 idle(3);
 const crouch = { torso: 0.12, dy: 4, legF: -0.15, shinF: 0.3, legB: 0.15, shinB: -0.3, armF: 0.25 };
-const up = { torso: -0.16, head: -0.12, armF: -1.65, roseF: -0.5, armB: 0.4, handB: 0.3, legB: 0.25, shinB: -0.5, legF: -0.3, shinF: 0.5, heat: 0.4 };
-const down = { torso: 0.34, head: 0.15, armF: 0.42, roseF: 0.1, armB: -0.25, dy: 4, dx: 3, legF: -0.1, shinF: 0.2, heat: 0.6 };
+const up = { torso: -0.16, head: -0.12, armF: -1.65, roseF: -0.5, armB: 0.75, handB: 0.3, legB: 0.25, shinB: -0.5, legF: -0.3, shinF: 0.5, heat: 0.4 };
+const down = { torso: 0.34, head: 0.15, armF: 0.42, roseF: 0.1, armB: 0.1, dy: 4, dx: 3, legF: -0.1, shinF: 0.2, heat: 0.6 };
 for (let i = 1; i <= 4; i++) add(frame(mix({}, crouch, ease(i / 4))), 70);
 const hop = [10, 20, 27, 31, 33, 33, 31, 27];
 hop.forEach((h, i) => add(frame(mix(crouch, up, ease((i + 1) / 4)), { lift: h }), i < 4 ? 45 : 80));
@@ -92,8 +92,8 @@ for (let i = 1; i <= 6; i++) add(frame(mix(down, {}, ease(i / 6))), 80);
 idle(3);
 
 // ---------------- the rose cannon
-const aim = { torso: 0.04, armF: -0.95, roseF: -0.25, armB: 0.25, dx: -1, heat: 0.3 };
-const kick = { torso: -0.1, armF: -1.2, roseF: -0.45, armB: 0.35, dx: -4, heat: 0.2 };
+const aim = { torso: 0.04, armF: -0.95, roseF: -0.25, armB: 0.6, dx: -1, heat: 0.3 };
+const kick = { torso: -0.1, armF: -1.2, roseF: -0.45, armB: 0.7, dx: -4, heat: 0.2 };
 for (let i = 1; i <= 5; i++) add(frame(mix({}, aim, ease(i / 5))), 80);
 for (let t = 0; t < 12; t++) {
   const pose = { ...aim, heat: 0.3 + t * 0.06, spin: t * 0.35 };
@@ -143,8 +143,8 @@ for (let i = 1; i <= 5; i++) add(frame(mix(aim, {}, ease(i / 5))), 80);
 idle(3);
 
 // ---------------- the root burst
-const lift = { legF: -0.75, shinF: 0.95, torso: -0.08, armB: 0.4, handB: 0.3, armF: -0.35, dy: -2 };
-const stomp = { legF: 0.05, shinF: 0, torso: 0.12, dy: 3, armB: -0.15, armF: 0.2, heat: 0.4 };
+const lift = { legF: -0.75, shinF: 0.95, torso: -0.08, armB: 0.75, handB: 0.3, armF: -0.35, dy: -2 };
+const stomp = { legF: 0.05, shinF: 0, torso: 0.12, dy: 3, armB: 0.2, armF: 0.2, heat: 0.4 };
 for (let i = 1; i <= 6; i++) add(frame(mix({}, lift, ease(i / 6))), 75);
 add(frame(lift), 170);
 for (let i = 1; i <= 2; i++) add(frame(mix(lift, stomp, i / 2)), 45);
@@ -188,7 +188,7 @@ for (let i = 1; i <= 2; i++) add(frame(mix(lift, stomp, i / 2)), 45);
 idle(3);
 
 // ---------------- the roar
-const rear = { head: -0.5, torso: -0.2, armB: 0.85, handB: 0.4, armF: -0.9, roseF: -0.3, dy: -1, heat: 1 };
+const rear = { head: -0.5, torso: -0.2, armB: 1.2, handB: 0.4, armF: -0.9, roseF: -0.3, dy: -1, heat: 1 };
 for (let i = 1; i <= 6; i++) add(frame(mix({}, rear, ease(i / 6))), 75);
 {
   const leaves = Array.from({ length: 20 }, () => ({ x: rnd() * W, y: -rnd() * 60, a: rnd() * 6, s: 0.6 + rnd() * 0.8 }));

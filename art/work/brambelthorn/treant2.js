@@ -38,7 +38,7 @@ function skeleton(p = {}) {
   const shB = T(V(-6, -20)), shF = T(V(9, -19));
   const head = add(neck, rot(V(3, -3), g("head")));
   // arms: shoulder -> elbow -> hand, each a length at an angle
-  const aB1 = 2.25 + ta + g("armB"), aB2 = aB1 + 0.35 + g("handB");
+  const aB1 = 1.9 + ta + g("armB"), aB2 = aB1 + 0.2 + g("handB");   // (user, 28 Nov: hanging down at his side when he stands)
   const elB = add(shB, dir(aB1, 11)), haB = add(elB, dir(aB2, 9));
   const aF1 = 1.0 + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
   const elF = add(shF, dir(aF1, 11)), haF = add(elF, dir(aF2, 9));
