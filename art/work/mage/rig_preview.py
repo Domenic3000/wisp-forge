@@ -94,8 +94,6 @@ class Rig:
             edge = back - round(reach)
             if row: edge = min(edge, at[0] + 1 - round(reach))
             edges[y] = edge
-        for y in range(y1 - 1, y0 - 1, -1):
-            if y in edges and y + 1 in edges: edges[y] = min(edges[y], edges[y + 1] + (1 if (y1 - y) % 2 == 0 else 0))
         for y in range(y0, y1 + 1):
             if y not in edges: continue
             back = s.back_edge(y)

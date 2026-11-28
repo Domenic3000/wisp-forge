@@ -243,9 +243,9 @@ func _cape_pixels(px: Dictionary) -> void:
 		hem = maxi(hem, int(ck))
 	var y0 := CAPE_TOP + bob
 	var y1 := int(at.y) + hem
-	# where each row's cloth ends, first: then it narrows toward his shoulders gently, so the cloth runs on up his
-	# back from a streaming hem (user, 28 Nov: "sometimes it renders the lower part of the cape without the part
-	# connected to the neck"; then "it doesnt need to always connect to his neck")
+	# where each row's cloth ends (each row on its own: drawn up his back toward his neck, a thin strip of it climbed
+	# his back to his hood; user, 28 Nov: "it doesnt need to always connect to his neck", "these frames dont look
+	# right")
 	var edges := {}
 	for y in range(y0, y1 + 1):
 		var back := _back_edge(y)
@@ -263,10 +263,6 @@ func _cape_pixels(px: Dictionary) -> void:
 		if not row.is_empty():
 			edge = mini(edge, int(at.x) + 1 - roundi(reach))
 		edges[y] = edge
-	# (it narrows toward his shoulders by half a pixel a row)
-	for y in range(y1 - 1, y0 - 1, -1):
-		if edges.has(y) and edges.has(y + 1):
-			edges[y] = mini(int(edges[y]), int(edges[y + 1]) + (1 if (y1 - y) % 2 == 0 else 0))
 	for y in range(y0, y1 + 1):
 		if not edges.has(y):
 			continue
