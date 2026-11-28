@@ -15,6 +15,27 @@ the art. even if its alot of work i am commited to finishing this project to be 
   folk_art.gd, buildings.gd...), with the same shading rules: five hue-shifted tones, dither only where tones
   meet, outlines in a deep shade of what they wrap.
 
+## The creature pipeline (agreed 28 Nov, to build)
+
+- The user, 28 Nov, after a pure 3D test ("the 3d one looks worse") and seeing a sprite sheet: "yes i like that" to
+  this plan:
+  - **The drawn look on a skeleton that knows depth.** Parts are drawn by the drawing code the user approved on
+    Brambelthorn (braids, thorns, bands, sap, hand-placed faces and hands, the rose), placed by a skeleton whose
+    joints have depth; the parts are drawn back to front, so a creature's far side is always behind it, walking
+    either way, with nothing swapped by hand. Front, side and back views of faces, hands and the rose are
+    hand-placed pieces chosen by the way it faces.
+  - **Drawn inside the game**, ported to GDScript: the game draws each creature's frames once when a world
+    loads and keeps them (its own sprite sheets, fresh for each world and seed), so creatures can vary by seed
+    and aim at any angle. The JavaScript version (`art/work/`) stays for designing and previews.
+  - **Body plans** (two-legged, four-legged, bird, serpent, toad, blob) with walk, idle, hit, death and turning
+    made once; a creature is a body plan, its parts and its palette.
+  - **What moves to it:** every boss, guardian and warden (Vulkhar too), the 64 wild creatures, and the six small
+    foes (slime, bat, imp, skeleton, archer, mimic). **What stays:** the mage (hand-placed pixels and his own
+    rig), and terrain, sky, buildings, ships, story panels and UI (their own systems).
+  - **Order:** the pipeline with Brambelthorn as its first creature, coming out unchanged; then into the game with
+    his moves, arena and anti-cheese; then the other bosses one at a time with the user's review; then the wild
+    creatures in batches by body plan.
+
 ## Folders
 
 - `references/<subject>/`: the user's pictures, numbered in the order they came.
