@@ -369,6 +369,16 @@ func _mage_frame(m) -> String:
 	# (28 Nov; user: "can he move his arm a bit too and have a walking backwards animation, and any other
 	# animations the new character is missing"): a landing after a fall, swimming, walking backwards (he faces
 	# the cursor, so walking away from it his steps run the other way), a glance back now and then standing
+	# (user, 28 Nov: "a death animation would be nice too"): falling, he staggers, sinks to his knees, folds
+	# forward and lies in a heap of his cloak, the staff falling from his hand, until the death screen
+	if m.dead:
+		if m.rig == null:
+			return "mage_die4"
+		m.rig.dead_t += 1
+		var dt: int = m.rig.dead_t
+		return "mage_die1" if dt < 8 else ("mage_die2" if dt < 16 else ("mage_die3" if dt < 26 else "mage_die4"))
+	if m.rig != null:
+		m.rig.dead_t = 0
 	var land := false
 	if m.rig != null:
 		if not m.on_ground and not m.in_liquid:
@@ -392,6 +402,8 @@ func _mage_frame(m) -> String:
 		return "mage_jump" if m.vy < 0.0 else "mage_fall"
 	if land and absf(m.vx) <= 0.15:
 		return "mage_land"
+	if absf(m.vx) <= 0.15 and m.input.dig and m.on_ground:
+		return "mage_dig1" if int(game.frame / 9) % 2 == 0 else "mage_dig2"   # (leaning into it, heaving)
 	if absf(m.vx) > 0.15:
 		var step := int(m.anim * 1.5) % 6
 		if m.vx * float(m.facing) < 0.0:
@@ -1469,8 +1481,9 @@ func _draw_all() -> void:
 	for m in game.players:
 		if m != game.player and not m.dead and m.aboard == null:
 			_draw_mage(m, m.input.aim, Color("#46e6f0"), true)
-	if not game.dead and game.player.aboard == null:
-		var blink: bool = game.iframes > 0 and (game.iframes / 4) % 2 == 0
+	if game.player.aboard == null:
+		# (dead, he's still drawn: his death animation plays until the death screen; _mage_frame)
+		var blink: bool = game.iframes > 0 and (game.iframes / 4) % 2 == 0 and not game.dead
 		var aim: Vector2 = game.screen_to_world(get_viewport().get_mouse_position() / game.scale_px)
 		_draw_mage(game.player, aim, Defs.SPELLS[game.known[game.sel]]["color"], not blink)
 	bubbles.append_array(game.test_bubbles)

@@ -55,7 +55,8 @@ FRONT_BOOT = [(11, 22), (12, 22), (13, 22), (11, 23), (12, 23), (13, 23)]
 # the back arm (user, 28 Nov: "can he move his arm a bit too"): its gold cuff and brown fist at his front, moved
 # as a piece; what it uncovers is filled from the robe just behind it
 ARM = [(x, y) for y in (14, 15, 16) for x in (3, 4, 5, 6) if (x, y) in px]
-def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open', bob=0, arm=(0, 0), squash=False, look=False, lean=0):
+def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open', bob=0, arm=(0, 0), squash=False, look=False, lean=0,
+          fall=0):
     p = dict(px)
     if arm != (0, 0):
         ax, ay = arm
@@ -105,6 +106,20 @@ def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open', bob=0, arm=(0, 0), squ
         for x in range(W):
             if (x, 15) in p and (x, 14) not in q: q[(x, 14)] = p[(x, 15)]
         p = q
+    if fall:         # dying: he sinks, the robe folding under him, the hood slumping forward over the hem
+        keep = {k: c for k, c in p.items() if k[1] >= 20}             # the hem and boots stay where they are
+        q = dict(keep)
+        for (x, y), c in sorted(p.items(), key=lambda kv: kv[0][1]):
+            if y < 20 - fall + 1 or y < 20:
+                ny = y + fall
+                nx = x + (fall * (19 - y)) // 40                     # (the higher, the further it slumps forward)
+                if ny >= 20 and (x, y) in px and y >= 20 - fall:
+                    continue
+                if ny <= 23: q[(nx, min(ny, 23))] = c
+        if fall >= 6:  # pooled cloth either side of him on the ground
+            for x in range(1, 4): q.setdefault((x, 23), px[(6, 19)])
+            for x in range(13, 15): q.setdefault((x, 23), px[(10, 19)])
+        p = q
     rows = []
     for y in range(H):
         rows.append(''.join(ch[p[(x, y)]] if (x, y) in p else '.' for x in range(W)))
@@ -125,6 +140,14 @@ FRAMES = {
     'mage_land': frame((-1, 1, 0, 0), squash=True),
     'mage_swim1': frame((-1, 0, -1, 0), arm=(1, -1)), 'mage_swim2': frame((0, 1, 0, -1), arm=(-1, 0)),
     'mage_look': frame(look=True),
+    # (user, 28 Nov: "a death animation would be nice too"): he staggers, sinks to his knees, folds forward and
+    # lies still in a heap of his cloak, his eyes going out
+    'mage_die1': frame(eyes='dim', lean=1, arm=(0, 1), fall=1),
+    'mage_die2': frame(eyes='dim', arm=(0, 1), fall=4),
+    'mage_die3': frame(eyes='dim', fall=7),
+    'mage_die4': frame(eyes='shut', fall=9),
+    # digging: leaning into it, the free hand forward on the staff's work, a little heave between the two
+    'mage_dig1': frame(lean=1, arm=(1, -1)), 'mage_dig2': frame(lean=1, arm=(1, 0), bob=1),
 }
 def anchors(name):
     up = 1 if name == 'mage_idle2' or BOB.get(name) else 0
@@ -134,6 +157,13 @@ def anchors(name):
         a['hand'] = [15, 11]
     if name == 'mage_land':
         a = {'hat': [3, 5], 'hand': [15, 14], 'eyes': [[10, 8], [12, 8]], 'cape': [CAPE_AT[0], CAPE_AT[1] + 1]}
+    if name.startswith('mage_die'):
+        n = {'mage_die1': 1, 'mage_die2': 4, 'mage_die3': 7, 'mage_die4': 9}[name]
+        a = {'hat': [3 + n // 3, 4 + n], 'hand': [15, min(13 + n, 22)], 'eyes': []}
+        if n == 1: a['cape'] = [CAPE_AT[0], CAPE_AT[1] + 1]
+    if name in ('mage_dig1', 'mage_dig2'):
+        b = 1 if name == 'mage_dig2' else 0
+        a = {'hat': [4, 4 - b], 'hand': [15, 13 - b], 'eyes': [[11, 7 - b], [13, 7 - b]], 'cape': [CAPE_AT[0], CAPE_AT[1] - b]}
     if name == 'mage_look':
         a['eyes'] = [[9, 7], [11, 7]]
     if name == 'mage_hurt':

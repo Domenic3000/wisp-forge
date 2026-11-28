@@ -34,6 +34,12 @@ Notes for development sessions on this part of the game. The rules that apply ev
   overlay `_mage_frame`), `mage_swim1`/`2` in water off the ground (kicking, an arm stroking), `mage_look` (a
   glance back now and then standing). He always faces the cursor, so walking away from it the step cycle runs
   backwards (overlay `_mage_frame`). Preview: `m10_moves.py` (`art/review/mage/mage_moves.gif`).
+- Digging and dying (user, 28 Nov: "yea ok, lets do that. a death animation would be nice too"): standing and
+  digging, `mage_dig1`/`2` (leaning into it, the free hand forward, a heave between the two). Falling (hp to 0) he
+  stays drawn until the death screen (overlay draws the player when `game.dead` too): `mage_die1`..`4` by
+  `rig.dead_t` (he staggers, sinks to his knees, folds forward, lies in a heap of his cloak with his eyes out),
+  `mage10.py`'s `fall` (everything over the hem sinks and slumps forward, cloth pooled either side); the rig lets
+  the staff fall from his hand to lie on the ground, and no cloak or eye glow from the second frame on.
 - More life (user, 28 Nov: "can you animate him a little more though he is still very stiff ... also if you could
   make his cape flow around"): walking, his body rides up a pixel as each foot passes under him (`BOB` in
   mage10.py, the anchors with it); his cloak is lifted out of the frames (`Defs.MAGE_CAPE`, hung from the anchors'

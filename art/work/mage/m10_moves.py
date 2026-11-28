@@ -35,5 +35,12 @@ for k in range(20): push('mage_swim%d' % ((k // 5) % 2 + 1), 0.4, 0, -2, True)
 for k in range(6): push('mage', 0)
 for k in range(14): push('mage_look', 0)
 for k in range(6): push('mage', 0)
+for k in range(16): push('mage_dig%d' % ((k // 4) % 2 + 1), 0, 0.9)
+for k in range(6): push('mage', 0)
+sa = 0.0
+for k in range(50):
+    n = 'mage_die1' if k < 8 else 'mage_die2' if k < 16 else 'mage_die3' if k < 26 else 'mage_die4'
+    sa += ((0.0 if k < 8 else 1.45) - sa) * 0.25
+    push(n, 0, sa)
 seq[0].save('/mnt/user-data/outputs/mage_moves.gif', save_all=True, append_images=seq[1:], duration=80, loop=0)
 print(len(seq))

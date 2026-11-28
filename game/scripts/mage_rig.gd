@@ -112,6 +112,7 @@ var cape_st := 0.0
 var _rows: Array = []                 # this frame's rows (for where his back is)
 var air_t := 0                        # frames in the air (overlay's _mage_frame: a landing after a real fall)
 var land_t := 0
+var dead_t := 0                       # frames since he fell (his death animation)
 ## What he carries out in front of him (user, 26 Nov: "the main character holding blocks is just it sitting on
 ## his head"): the near arm reaches out over the beard and the thing in hand rests just over his palm, bobbing.
 ## {} = nothing; else {"kind": "solid" | "powder" | "liquid" | "torch" | "door" | "piece" | "plan",
@@ -150,6 +151,8 @@ func update(pose: String, vel: Vector2, aim: Vector2, wind := Vector2.ZERO, cast
 		target = -0.12 - run * 0.12
 	if vel.y < -0.5 and aim == Vector2.ZERO:
 		target -= 0.15
+	if pose.begins_with("mage_die"):
+		target = 0.0 if pose == "mage_die1" else 1.45     # (it falls from his hand and lies on the ground)
 	# close to critically damped: it settles without whipping back and forth
 	var k := 0.32 if casting else 0.22
 	var c := 0.85 if casting else 0.75

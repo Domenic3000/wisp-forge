@@ -17,6 +17,7 @@ def hexc(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 CLOAK = ['24132a', '3c1b40', '562453', '682a5c', '732e61', '863665']
 def cape(an, out, t, cs, cl, cst, rows_s):
     import math as m
+    if 'cape' not in an: return
     at = an['cape']; bob = at[1] - 17
     corner = {}
     for (x, y), c in mage10.CAPE_PX.items():
