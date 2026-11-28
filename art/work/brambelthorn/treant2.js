@@ -53,22 +53,26 @@ function skeleton(p = {}) {
   const g = (k) => p[k] || 0;
   const hips = V(36 + g("dx"), 44 + g("dy"));
   const ta = g("torso");
+  // side: 0 = facing out of the screen as he stands to fight, 1 = turned sideways to walk (user, 28 Nov: "can he
+  // turn sideways somehow?"); in between he is turning. Turned, shoulders and hips close up one behind the other,
+  // the legs hang straight under him and the far ones (his right) go behind ("his right leg shoud go behind")
+  const u = Math.max(0, Math.min(1, g("side"))), lp = (a, b) => a + (b - a) * u, LV = (a, b) => V(lp(a.x, b.x), lp(a.y, b.y));
   const T = (v) => add(hips, rot(v, ta));
-  const chest = T(V(1, -14)), neck = T(V(5, -24));
-  const shB = T(V(-6, -20)), shF = T(V(9, -19));
+  const chest = T(V(1, -14)), neck = T(LV(V(5, -24), V(4, -24)));
+  const shB = T(LV(V(-6, -20), V(-2, -21))), shF = T(LV(V(9, -19), V(1, -19)));
   const head = add(neck, rot(V(3, -3), g("head")));
   // arms: shoulder -> elbow -> hand, each a length at an angle
-  const aB1 = 1.9 + ta + g("armB"), aB2 = aB1 + 0.2 + g("handB");   // (user, 28 Nov: hanging down at his side when he stands)
+  const aB1 = lp(1.9, 1.75) + ta + g("armB"), aB2 = aB1 + 0.2 + g("handB");   // (user, 28 Nov: hanging down at his side when he stands)
   const elB = add(shB, dir(aB1, 11)), haB = add(elB, dir(aB2, 9));
-  const aF1 = 1.0 + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
+  const aF1 = lp(1.0, 1.3) + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
   const elF = add(shF, dir(aF1, 11)), haF = add(elF, dir(aF2, 9));
   // legs: hip -> knee -> ankle
-  const hB = T(V(-4, 2)), hF = T(V(5, 2));
-  const lB1 = 1.95 + g("legB"), lB2 = lB1 - 0.25 + g("shinB");
-  const lF1 = 1.2 + g("legF"), lF2 = lF1 + 0.25 + g("shinF");
+  const hB = T(LV(V(-4, 2), V(-1, 2))), hF = T(LV(V(5, 2), V(2, 2)));
+  const lB1 = lp(1.95, 1.62) + g("legB"), lB2 = lB1 + lp(-0.25, 0) + g("shinB");
+  const lF1 = lp(1.2, 1.5) + g("legF"), lF2 = lF1 + lp(0.25, 0) + g("shinF");
   const knB = add(hB, dir(lB1, 13)), anB = add(knB, dir(lB2, 12));
   const knF = add(hF, dir(lF1, 13)), anF = add(knF, dir(lF2, 12));
-  return { hips, chest, neck, head, shB, elB, haB, aB2, shF, elF, haF, aF2, hB, knB, anB, hF, knF, anF, ta, ha: g("head") };
+  return { hips, chest, neck, head, shB, elB, haB, aB2, shF, elF, haF, aF2, hB, knB, anB, hF, knF, anF, ta, ha: g("head"), u };
 }
 
 // ------------------------------------------------------------------ drawing
@@ -280,7 +284,7 @@ function draw(pose = {}, opt = {}) {
   // --- the body: chest of strands round the heart, waist, pelvis
   const waist = add(s.hips, rot(V(0, -6), s.ta));
   D.braid(waist, s.chest, 4.4, 7.4, BARK, 0.2, 4);
-  D.solid([P.ell(s.chest.x, s.chest.y - 1, 8.2, 7.6, s.ta + 0.15), P.ell(s.hips.x, s.hips.y, 5.6, 3.8, s.ta)], BARK, 0.6);
+  D.solid([P.ell(s.chest.x + s.u, s.chest.y - 1, 8.2 - 1.8 * s.u, 7.6, s.ta + 0.15), P.ell(s.hips.x, s.hips.y, 5.6 - 1.2 * s.u, 3.8, s.ta)], BARK, 0.6);
   D.braid(s.hips, waist, 5.0, 4.4, BARK, 1.1);
   // a vine across the belly; mossy shoulder plates, a thorn on the near one
   D.band(s.chest, s.hips, 0.8, 6.0, -0.5);
@@ -291,9 +295,9 @@ function draw(pose = {}, opt = {}) {
   }
   D.thorn(add(s.shF, V(2, -3)), V(0.6, -1), 4);
   // the heart: a hot core seen through a cage of thin strands, its glow spilling over the wood
-  const hc = add(s.chest, rot(V(1.5, 0), s.ta));
+  const hc = add(s.chest, rot(V(1.5 + 4.4 * s.u, -1.5 * s.u), s.ta)), hrx = 4.4 - 1.8 * s.u;   // (turned, the heart shows at his front)
   for (let y = Math.floor(hc.y - 7); y <= hc.y + 7; y++) for (let x = Math.floor(hc.x - 6); x <= hc.x + 6; x++) {
-    const dx = (x + 0.5 - hc.x) / 4.4, dy = (y + 0.5 - hc.y) / 5.6, q = dx * dx + dy * dy;
+    const dx = (x + 0.5 - hc.x) / hrx, dy = (y + 0.5 - hc.y) / 5.6, q = dx * dx + dy * dy;
     if (q > 1 || !D.has(x, y)) continue;
     D.put(x, y, GLOW[Math.min(4, 1 + P.band(0.95 * (1 - q) + heat * 0.15, 4, x, y, 0.3))]);
   }
@@ -373,8 +377,8 @@ function draw(pose = {}, opt = {}) {
     D.solid(prims, cols, 0.5);
     for (const t of tips) D.put(t.x, t.y, CRIM[3]);
   };
-  antler(H(-2.5, -3.2), Math.PI + 0.2, 0.3, 8, BARK_FAR);     // the far one, out to the left and up
-  antler(H(1.5, -4.2), -0.2, -0.3, 8, BARK);                   // the near one, out to the right and up
+  antler(H(-2.5 + 1.5 * s.u, -3.2 - 0.6 * s.u), Math.PI + 0.2 + 0.25 * s.u, 0.3, 8, BARK_FAR);   // the far one, out to the left and up
+  antler(H(1.5 - 0.5 * s.u, -4.2), -0.2 - 0.25 * s.u, -0.3, 8, BARK);                        // the near one, out to the right and up
   // the head (user, 28 Nov: "he has a weird nose. can you make his head more like the reference"): the wooden
   // mask of the pictures, placed pixel by pixel (at this size a face needs every pixel chosen): a wide brow, two
   // slanted eyes glowing in dark sockets, a ridge down the middle, the jaw narrowing to a sharp chin; a crown of
@@ -394,6 +398,24 @@ function draw(pose = {}, opt = {}) {
     ".....bm.....",
     "......b.....",
   ];
+  // turned sideways, his face in profile, looking the way he walks: the brow jutting over one slanted eye, the
+  // cheek, a crack of a mouth, the long chin thrust forward and down
+  const SIDE_MASK = [
+    "..mll....",
+    ".mlLLl...",
+    "bmlLHHl..",
+    "bmlLkkkL.",
+    "bmlkegkl.",
+    "bmlLLLLLm",
+    "bmmlLHLlm",
+    ".bmmlLLld",
+    "..bmlLLm.",
+    "...bmlLm.",
+    "....bmlb.",
+    ".....bmb.",
+    "......b..",
+  ];
+  const side = s.u > 0.5, MK = side ? SIDE_MASK : MASK;
   const MC = { d: BARK[0], b: BARK[1], m: BARK[2], l: BARK[3], L: BARK[4], H: BARK[5], k: P.col([20, 8, 16]), e: GLOW[4], g: GLOW[2] };
   // the crown of blades behind it
   for (const [x, y, ang, l] of [[-3, -2, -2.65, 4], [-3, 1, -3.0, 3]]) {
@@ -401,16 +423,19 @@ function draw(pose = {}, opt = {}) {
     D.solid([P.cap(r0.x, r0.y, r1.x, r1.y, 1.6, 0.4)], BARK_FAR, 0.5);
     D.put(r1.x, r1.y, CRIM[3]);
   }
-  const mo = add(hd, rot(V(-6, -5.5), ha));
-  mouthP = add(mo, rot(V(6.5, 8.5), ha));
+  const mo = add(hd, rot(side ? V(-3.5, -5.5) : V(-6, -5.5), ha));
+  mouthP = add(mo, rot(side ? V(8, 7.5) : V(6.5, 8.5), ha));
   for (let y = Math.floor(hd.y - 9); y <= hd.y + 10; y++) for (let x = Math.floor(hd.x - 9); x <= hd.x + 9; x++) {
     const l = rot(V(x + 0.5 - mo.x, y + 0.5 - mo.y), -ha), mx = Math.floor(l.x), my = Math.floor(l.y);
-    if (my < 0 || my >= MASK.length || mx < 0 || mx >= MASK[my].length) continue;
-    const ch = MASK[my][mx];
+    if (my < 0 || my >= MK.length || mx < 0 || mx >= MK[my].length) continue;
+    const ch = MK[my][mx];
     if (ch !== ".") D.put(x, y, MC[ch]);
   }
-  const eye1 = add(mo, rot(V(3.5, 4.5), ha)), eye2 = add(mo, rot(V(9.5, 4.5), ha));
-  D.glow(eye1, 3, GLOW[2], 0.45); D.glow(eye2, 3, GLOW[2], 0.45);
+  if (side) D.glow(add(mo, rot(V(4.5, 4.5), ha)), 3.4, GLOW[2], 0.5);
+  else {
+    const eye1 = add(mo, rot(V(3.5, 4.5), ha)), eye2 = add(mo, rot(V(9.5, 4.5), ha));
+    D.glow(eye1, 3, GLOW[2], 0.45); D.glow(eye2, 3, GLOW[2], 0.45);
+  }
   // --- the rose arm, in front
   D.solid([P.ell(s.elF.x, s.elF.y, 4.0, 3.6, 0.6)], BARK, 0.6);
   D.braid(s.shF, s.elF, 4.2, 3.6, BARK, 1.2);

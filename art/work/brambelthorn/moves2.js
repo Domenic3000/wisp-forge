@@ -62,16 +62,18 @@ function petal(b, x, y, a, k = 3) {
 // ---------------- the walk: a heavy lumbering stride, the body rolling over each planted leg, arms swinging against
 // the legs; a foot lifts as its leg swings forward
 const walkPose = (p, x) => ({
-  // (both legs swing round the same line straight down, so each goes from front to back and they pass each
-  // other, the swinging one with its knee bent and its foot lifted)
-  dx: x, dy: 1 - 1.6 * Math.abs(Math.cos(p)), torso: 0.06 + 0.04 * Math.sin(p * 2),
-  legF: 0.37 - 0.42 * Math.sin(p), shinF: -0.25 + 0.8 * Math.max(0, Math.cos(p)),
-  legB: -0.38 + 0.42 * Math.sin(p), shinB: 0.25 + 0.8 * Math.max(0, -Math.cos(p)),
-  armB: 0.22 * Math.sin(p), handB: 0.1 * Math.sin(p), armF: -0.14 * Math.sin(p), head: 0.05 * Math.sin(p * 2),
+  // turned sideways (side 1): both legs swing round the line straight down, passing each other, the swinging one
+  // with its knee bent and its foot lifted; the far leg (his right) behind the near one
+  side: 1, dx: x, dy: 1 - 1.6 * Math.abs(Math.cos(p)), torso: 0.08 + 0.04 * Math.sin(p * 2),
+  legF: -0.5 * Math.sin(p), shinF: 0.9 * Math.max(0, Math.cos(p)),
+  legB: 0.5 * Math.sin(p), shinB: 0.9 * Math.max(0, -Math.cos(p)),
+  armB: -0.35 * Math.sin(p), handB: -0.15 * Math.sin(p), armF: 0.3 * Math.sin(p),   // (each arm against its own leg) head: 0.05 * Math.sin(p * 2),
 });
 idle(2);
+for (let i = 1; i <= 5; i++) add(frame({ side: i / 5, dy: 0 }), 70);     // turning to walk
 for (let i = 0; i < 32; i++) { SCROLL = Math.round(i * 2.6); add(frame(walkPose(i / 8 * Math.PI * 2, 0), {}), 90); }
 SCROLL = 0;
+for (let i = 1; i <= 5; i++) add(frame({ side: 1 - i / 5 }), 70);     // turning back to face you
 idle(3);
 // a strip of one stride for checking the legs
 P.save(P.sheet(Array.from({ length: 8 }, (_, i) => ({ buf: T.draw(walkPose(i / 8 * Math.PI * 2, 0), { pad: 6 }), label: '' + i })), { cols: 8, scale: 3 }), '/home/claude/codixel-work/walk2_strip.png');
@@ -148,6 +150,6 @@ P.save(P.sheet(Array.from({ length: 8 }, (_, i) => ({ buf: T.draw(walkPose(i / 8
   idle(3);
 }
 require("fs").writeFileSync("/mnt/user-data/outputs/brambelthorn_code_moves2.gif", P.gif(frames, { delay: delays, scale: 3 }));
-const pick = [104, 108].filter((i) => i < frames.length);
+const pick = [4, 10, 20, 40].filter((i) => i < frames.length);
 P.save(P.sheet(pick.map((i) => ({ buf: frames[i], label: "" + i })), { cols: 2, scale: 3 }), "/home/claude/codixel-work/moves2_sheet.png");
 console.log(frames.length, "frames");

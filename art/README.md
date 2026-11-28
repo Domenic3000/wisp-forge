@@ -87,6 +87,11 @@ code).
   - **Petal storm:** the rose raised and spun, then flung into a whirlwind of petals sweeping along the ground.
   - **Thorn spit:** the head drawn back, then a fan of thorn darts spat from the mask's mouth, arcing down and
     sticking in the ground.
-- Walk: both legs swing round the line straight down, passing each other, the swinging foot lifted
+- Turning: `side` in the pose (0 facing you as he fights, 1 sideways; user, 28 Nov: "can he tor sideways
+  somehow?"): shoulders and hips close up, the legs hang straight, the face in profile. He turns to walk and turns
+  back to fight (`brambelthorn_turning.png`).
+- Walk, turned sideways: both legs swing round the line straight down, passing each other, the swinging foot
+  lifted; the far leg (his right) goes behind ("his right leg shoud go behind not in front"); each arm swings
+  against its own leg
   (`moves2.js`, `brambelthorn_code_moves2.gif`, `brambelthorn_walk_strip.png`).
 - Previews: `art/review/brambelthorn/` (`brambelthorn_code_attacks.gif`, `brambelthorn_hand_turning.png`).
