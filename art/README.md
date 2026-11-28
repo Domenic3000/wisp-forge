@@ -184,9 +184,13 @@ is centred on its body with room for the tongue in front. The old squash-by-size
 their own outlines.
 
 ## The mage's edge (28 Nov)
-His frames carry his reference's own near-black edge, and the outline the game draws round sprites doubled it
-("a few extra black pixels around the edge where there is more than one black pixel on the edge"):
-`Defs.sprite_texture` now draws no outline beside a pixel that's already near black (no other sprite has any).
-The cloak's corner lost its last row, a purple pixel under his back foot ("one row too many of purple pixels
-below his back arm/behind his back foot").
-
+His frames carried his reference's own near-black edge, and the outline the game draws round sprites doubled it
+("a few extra black pixels around the edge where there is more than one black pixel on the edge").
+`art/work/mage/peel_edge.py` takes the near-black pixels on his outer edge out of the frames (twice, for the few
+it uncovers), so the game's outline stands exactly where his edge was, one pixel thick. (Leaving the outline
+off beside dark pixels, the first try, broke his hat tip and cloak: they hide their own outline wherever his
+body's outline is meant to be; user: "the flopping of the cap and the hat looks broken now".) The cloak's corner
+lost its last row and sits a column further in, so at rest only one column of it shows past his back (the user
+marked the column behind his back foot). Sprites with their own outline (chest, mimic, bat, skeletons) drop a
+pixel so it reaches into the ground as the others' does ("i dont see an outline on the new chest that goes one
+pixel into the ground like the rest of the sprites").

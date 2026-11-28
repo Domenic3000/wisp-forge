@@ -19,6 +19,7 @@ var game
 var tex := {}
 var _door_keys := []          # pictures of damaged open doors made so far (oldest first)
 var _masks := {}
+var _own_drop := {}           # sprites drawn with their own outline: dropped a pixel so it reaches into the ground
 var _boss_made := {}          # guardians whose frames have been grown (boss_art.gd), by type
 
 func _ready() -> void:
@@ -35,6 +36,12 @@ func _ready() -> void:
 		# and lined up by that it hopped up as it swung: user, 28 Nov, "a bounce at the end")
 		if Defs.SPRITES[k].has("gap"):
 			_gaps[k] = float(Defs.SPRITES[k]["gap"])
+		# (a sprite with its own outline: that outline is its lowest row, and it goes a pixel into the ground as
+		# the outline drawn round the others does; user, 28 Nov: "i dont see an outline on the new chest that goes
+		# one pixel into the ground like the rest of the sprites")
+		if Defs.SPRITES[k].get("own_outline", false):
+			_gaps[k] += 1.0
+			_own_drop[k] = 1.0
 	# (a bat asleep under a cave roof has its own frame now, bat_hang: the user's bat, 28 Nov)
 	tex["door_open_30"] = ImageTexture.create_from_image(_door_open_image(30))
 
@@ -990,7 +997,7 @@ func _sprite(key: String, wpos: Vector2, flip: bool, white: bool, body_h: float,
 	# the ground"); and a walk frame with a leg lifted lowers the body onto the other. (Not a door or chest,
 	# `turn`: a door with its bottom burnt off still hangs where it hung.)
 	var ts := t.get_size()
-	draw_texture(t, Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0 + (0.0 if turn else _gap_under(key, t))), mod)
+	draw_texture(t, Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0 + (float(_own_drop.get(key, 0.0)) if turn else _gap_under(key, t))), mod)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 ## how many empty rows a frame has under its lowest opaque row (its feet's outline), cached by key: worked

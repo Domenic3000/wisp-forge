@@ -224,10 +224,12 @@ func _cape_pixels(px: Dictionary) -> void:
 			if d == 1:
 				k = 1                              # (in his shadow, against his back)
 			px[Vector2i(x, y)] = CLOAK[clampi(k, 0, CLOAK.size() - 1)]
+		# (the corner a column further in than the picture had it: at rest its inner column is behind his robe and
+		# only one shows past his back; user, 28 Nov, marking the column of purple behind his back foot)
 		for kk in range(1, cw + 1):
 			var src := clampi(-roundi(float(kk) / (1.0 + cape_st * w)), far, -1)
 			if row.has(src):
-				px[Vector2i(edge - kk, y)] = row[src]
+				px[Vector2i(edge - kk + 1, y)] = row[src]
 		if row.is_empty() and edge < back:
 			# a lit edge where there's no corner to finish it; the hem ragged
 			px[Vector2i(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
