@@ -986,8 +986,8 @@ func _draw_mage(m, aim_w: Vector2, gem: Color, visible_now: bool, place: Array =
 	_pixel_glow(origin + m.rig.crystal(), 3.2, gem_c.lerp(Color.WHITE, 0.2), 0.26 * pulse * flare, mod.a)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-const EYE_GLOW := Color(0.35, 0.9, 1.0)
-const EYE_COL := Color("#c8f4ff")
+const EYE_GLOW := Color(0.85, 0.5, 1.0)     # (violet, as in the user's hooded reference, 28 Nov)
+const EYE_COL := Color("#f4baff")
 ## a soft glow in whole pixels round c (in the current transform's units): each pixel within r, brightest in the
 ## middle, falling off smoothly
 func _pixel_glow(c: Vector2, r: float, col: Color, a: float, alpha: float) -> void:

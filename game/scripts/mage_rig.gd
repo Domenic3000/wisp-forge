@@ -7,6 +7,10 @@ extends RefCounted
 ## (28 Nov, the new look: the dark wizard of the user's reference pictures; no beard or scarf any more, a twisted
 ## staff held in his far hand, so below the fist it passes behind him; his eyes and the staff's jewel glow, drawn
 ## by overlay.gd round `eyes()` and `crystal()`.)
+## (28 Nov, later: the hooded mage, his frames the user's hooded reference shrunk straight to 24 pixels (user: "go
+## as close as possible to the downsampled reference image"; tools/art/mage10.py). The hat's tip is the hood's
+## point now, the staff the picture's own: a crook hooked round the jewel, copied pixel for pixel into
+## STAFF_SHAPE and turned with his casting; a violet glove holds it.)
 ##
 ## Everything lives in the sprite's own pixel space (x forward, y down, 1 unit = 1 sprite pixel,
 ## the frame's top-left pixel at 0, 0), so the parts are drawn as crisp pixels with the sprite's
@@ -15,23 +19,31 @@ extends RefCounted
 const OUTLINE := Color(0.07, 0.04, 0.1, 1.0)
 const PixelKit := preload("res://scripts/pixel_kit.gd")
 ## the hat's tip: two short links drooping back from where the drawn hat bends
-const HAT_REST := [Vector2(-0.9, 0.4), Vector2(-0.7, 0.8)]
-const HAT_COLS := [Color("#180f34"), Color("#0a0618")]
+const HAT_REST := [Vector2(-0.8, 0.5), Vector2(-0.5, 0.8)]
+const HAT_COLS := [Color("#863665"), Color("#3c1b40")]
 ## the staff's wood, darkest to lightest
 const WOOD := [Color("#24130a"), Color("#432612"), Color("#6a3f1e"), Color("#8e5c2c"), Color("#b48048")]
-const SKIN := [Color("#b88870"), Color("#7a4e44")]
+const SKIN := [Color("#7f3462"), Color("#53253a")]     # (his gloves)
 const GOLD := Color("#e2b048")        # (a carried door's knob)
-## the staff in its own frame (u along it from the fist, v across it: 0 the middle, + the front), one pixel wide.
-## The twist is the light running up it in a four-step cycle, with a knot of bark jutting out a pixel on
-## alternating sides every four pixels (user, 28 Nov: "dither the edges and less checkerboardy on the staff
-## itself ... give the impression of a twisted wooden staff", then "its a little fat still"); at the top a small
-## cup and a prong each side hold a diamond-shaped jewel (user: "make the jewel more pronounced").
-const STAFF_U0 := -5          # its foot, below the fist
-const STAFF_U1 := 10          # the top of the shaft
-const JEWEL_U := 13.0         # the jewel's middle
-const TWIST := [2, 3, 4, 1]
-const CUP := [[11, -1, 1], [11, 0, 2], [11, 1, 3], [12, -1, 2], [12, 1, 4]]
-const JEWEL := [[12, 0, 1], [13, -1, 0], [13, 0, 2], [13, 1, 3], [14, 0, 4]]
+## the staff in its own frame (u along it from the fist, v across it: 0 the middle, + the front): the hooded
+## reference's staff as the shrinking left it (tools/art/mage10.py): a shaft of orange-brown wood, at the top a
+## crook hooked forward over the jewel; each cell its wood colour, or for the jewel a step of the gem's ramp
+## (0 darkest .. 4 the glint), so the jewel takes the chosen spell's colour
+const STAFF_U0 := -10         # its foot, below the fist
+const STAFF_U1 := 12          # the top of the crook
+const JEWEL_U := 8.5          # the jewel's middle, up the staff
+const JEWEL_V := 2.0          # and forward of the shaft
+const STAFF_SHAPE := [
+	[-10, -1, "6c371f"], [-9, -1, "984d27"], [-8, -1, "9b4e27"], [-7, -1, "9e5129"], [-6, -1, "9c5129"], [-5, -1, "9d4f28"],
+	[-5, 0, "9e5229"], [-4, 0, "994e28"], [-3, 0, "9a4f29"], [-2, 0, "994d27"], [3, 0, "9d5128"], [4, 0, "6a351e"],
+	[4, 1, "964b25"], [5, 0, "6e361d"], [5, 1, "9e5027"], [6, 0, "69321c"], [6, 1, "9c4e27"], [6, 2, "ae5a2b"],
+	[6, 3, "9f5128"], [7, 0, "9f4f29"], [7, 1, 1], [7, 2, 2], [7, 3, 1], [8, -1, "68331d"],
+	[8, 0, 1], [8, 1, 2], [8, 2, 3], [8, 3, 2], [8, 4, 0], [9, -1, "813f21"],
+	[9, 0, 0], [9, 1, 2], [9, 2, 4], [9, 3, 2], [9, 4, 0], [10, 0, "ab5731"],
+	[10, 1, 1], [10, 2, 2], [10, 3, 0], [10, 4, 0], [10, 5, "a3542a"], [11, 0, "9f5129"],
+	[11, 1, "a1532b"], [11, 2, "a2532c"], [11, 3, "a3542b"], [11, 4, "9f5128"], [11, 5, "aa572b"], [12, 3, "a2532a"],
+	[-1, 0, "9a4f29"], [1, 0, "9a4f29"], [2, 0, "9a4f29"],
+]
 var _staff_shape := {}        # Vector2i(u, v) -> [is_jewel, step]
 
 class Chain:
@@ -91,7 +103,7 @@ var _anch := {}
 ## {} = nothing; else {"kind": "solid" | "powder" | "liquid" | "torch" | "door" | "piece" | "plan",
 ## "cols": [light, mid, dark]} (overlay `_carry_of` fills it each frame from the hand).
 var carry := {}
-const SLEEVE := [Color("#10132e"), Color("#1a1f48"), Color("#2a3268"), Color("#3c4888")]
+const SLEEVE := [Color("#381a3d"), Color("#552451"), Color("#6a2a5b"), Color("#843561")]
 const CARRY_X := 15          # the held thing's left column, in front of the staff
 const CARRY_Y := 11          # its top row (one over the palm, which is at row 16)
 
@@ -107,7 +119,7 @@ func update(pose: String, vel: Vector2, aim: Vector2, wind := Vector2.ZERO, cast
 	var run := absf(vel.x)
 	hat.step(_v(_anch["hat"]) + Vector2(0.5, 0.5), acc * 0.5, air, 0.0, _t)
 	# the staff: an angular spring toward a lean that suits what he's doing
-	var target := -0.08
+	var target := 0.0
 	if aim != Vector2.ZERO:
 		target = clampf(atan2(aim.x, -aim.y), -0.35, 2.9)     # the staff follows the cursor
 	elif run > 0.2:
@@ -139,6 +151,7 @@ func front_pixels(gem: Color) -> Dictionary:
 	# the fist closes over the staff
 	var hand := _v(_anch.get("hand", [13, 13]))
 	var hi := Vector2i(floori(hand.x), floori(hand.y))
+	px[hi + Vector2i(0, -1)] = SKIN[1]
 	px[hi] = SKIN[0]
 	px[hi + Vector2i(1, 0)] = SKIN[1]
 	if not carry.is_empty():
@@ -150,27 +163,19 @@ func front_pixels(gem: Color) -> Dictionary:
 ## below the fist (it passes behind him), else only the rest.
 func _staff_pixels(px: Dictionary, gem: Color, back: bool) -> void:
 	if _staff_shape.is_empty():
-		for u in range(STAFF_U0, STAFF_U1 + 1):
-			_staff_shape[Vector2i(u, 0)] = [false, TWIST[posmod(u, 4)]]
-			if posmod(u, 8) == 3:
-				_staff_shape[Vector2i(u, 1)] = [false, 2]      # a knot on the lit side
-			elif posmod(u, 8) == 7:
-				_staff_shape[Vector2i(u, -1)] = [false, 0]     # and one on the shaded side
-		for cu in CUP:
-			_staff_shape[Vector2i(cu[0], cu[1])] = [false, cu[2]]
-		for je in JEWEL:
-			_staff_shape[Vector2i(je[0], je[1])] = [true, je[2]]
+		for e in STAFF_SHAPE:
+			_staff_shape[Vector2i(int(e[0]), int(e[1]))] = e[2]
 	var deep := Color(0.016, 0.04, 0.12)
 	var gr := [gem.lerp(deep, 0.65), gem.lerp(deep, 0.35), gem, gem.lerp(Color.WHITE, 0.45), Color(0.98, 1.0, 1.0)]
 	var o := _v(_anch.get("hand", [13, 13])) + Vector2(0.5, 0.5)
 	var d := Vector2(sin(staff_a), -cos(staff_a))
 	var n := Vector2(cos(staff_a), sin(staff_a))
 	var u_lo := STAFF_U0 if back else 0
-	var u_hi := -1 if back else 15
+	var u_hi := -1 if back else STAFF_U1
 	# the box the staff's part covers
 	var lo := Vector2(INF, INF)
 	var hi := Vector2(-INF, -INF)
-	for cn in [o + d * (u_lo - 1) + n * 2.0, o + d * (u_lo - 1) - n * 2.0, o + d * (u_hi + 1) + n * 2.0, o + d * (u_hi + 1) - n * 2.0]:
+	for cn in [o + d * (u_lo - 1) + n * 6.0, o + d * (u_lo - 1) - n * 2.0, o + d * (u_hi + 1) + n * 6.0, o + d * (u_hi + 1) - n * 2.0]:
 		lo = lo.min(cn)
 		hi = hi.max(cn)
 	for y in range(floori(lo.y), ceili(hi.y) + 1):
@@ -179,8 +184,8 @@ func _staff_pixels(px: Dictionary, gem: Color, back: bool) -> void:
 			var k := Vector2i(floori(cp.dot(d) + 0.5), floori(cp.dot(n) + 0.5))
 			if k.x < u_lo or k.x > u_hi or not _staff_shape.has(k):
 				continue
-			var e: Array = _staff_shape[k]
-			px[Vector2i(x, y)] = gr[e[1]] if e[0] else WOOD[e[1]]
+			var e = _staff_shape[k]
+			px[Vector2i(x, y)] = gr[int(e)] if e is int else Color(String(e))
 
 ## the near arm out over the beard, the palm up in front of the staff, and what's in hand over it
 func _carry_pixels(px: Dictionary) -> void:
@@ -282,7 +287,7 @@ func carry_mid() -> Vector2:
 ## the jewel's middle (for its glow and a light), in sprite space
 func crystal() -> Vector2:
 	var hand := _v(_anch.get("hand", [13, 13])) + Vector2(0.5, 0.5)
-	return hand + Vector2(sin(staff_a), -cos(staff_a)) * JEWEL_U
+	return hand + Vector2(sin(staff_a), -cos(staff_a)) * JEWEL_U + Vector2(cos(staff_a), sin(staff_a)) * JEWEL_V
 
 ## where his eyes are in this frame (sprite pixels; none while he blinks or is hurt), for their glow
 func eyes() -> Array:

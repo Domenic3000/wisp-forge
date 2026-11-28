@@ -30,7 +30,7 @@ the art. even if its alot of work i am commited to finishing this project to be 
   - **Body plans** (two-legged, four-legged, bird, serpent, toad, blob) with walk, idle, hit, death and turning
     made once; a creature is a body plan, its parts and its palette.
   - **What moves to it:** every boss, guardian and warden (Vulkhar too), the 64 wild creatures, and the six small
-    foes (slime, bat, imp, skeleton, archer, mimic). **What stays:** the mage (hand-placed pixels and his own
+    foes (slime, bat, imp, skeleton, archer, mimic). **What stays:** the mage (his frames and his own
     rig), and terrain, sky, buildings, ships, story panels and UI (their own systems).
   - **Order:** the pipeline with Brambelthorn as its first creature, coming out unchanged; then into the game with
     his moves, arena and anti-cheese; then the other bosses one at a time with the user's review; then the wild
@@ -52,7 +52,7 @@ code).
 ### Characters
 | Art | How it's made | Status |
 |---|---|---|
-| The mage (14 frames, staff, eye glow) | hand-placed pixels, tools/art/mage9.py | done 28 Nov |
+| The mage (14 frames, staff, eye glow) | the user's hooded reference shrunk to 24 tall (`art/work/mage/mage10.py`) | done 28 Nov (redone the same day from the hooded picture) |
 | Villagers | code-grown (folk_art.gd) | to do |
 | Outpost folk, pirates, aliens | code-grown | to do |
 

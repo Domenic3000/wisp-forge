@@ -1,0 +1,106 @@
+# The mage, tenth pass (28 Nov): the user's hooded reference picture shrunk straight to the game's 24 pixels tall,
+# kept as the shrinking made it (user: "can you just go as close as possible to the downsampled reference image,
+# but just with the eyes the same color", then "yes like that"). The picture (art/references/mage/1_hooded.png)
+# was cut out and shrunk by taking each block's commonest colour (art/work/mage/mage_from_ref24.png, both eyes lit
+# the same pale violet). Here: the staff is lifted out of it into the rig (mage_rig.gd turns it with his casting),
+# the body kept 16 x 24, and the poses made from it: breathing, blinking, hurt, six steps of walking, in the air,
+# casting.
+from PIL import Image
+SRC = '/home/claude/wisp-forge/art/work/mage/mage_from_ref24.png'
+im = Image.open(SRC).convert('RGBA')
+W, H = 16, 24
+px = {}
+for y in range(H):
+    for x in range(im.width):
+        c = im.getpixel((x, y))
+        if c[3]:
+            px[(x, y)] = c[:3]
+def wood(c):
+    r, g, b = c
+    return 0x60 <= r <= 0xb5 and 0x30 <= g <= 0x5a and b <= 0x32 and r > g * 1.6
+# the staff: everything right of the body, the crook and shaft over the hood's side, the shaft below the fist
+STAFF_PX = {}
+for (x, y), c in list(px.items()):
+    if x >= 16 or (x >= 14 and y <= 10) or (x == 15) or (x == 14 and y >= 15 and wood(c)):
+        STAFF_PX[(x, y)] = c
+        del px[(x, y)]
+GLOVE = {(14, 12): px.get((14, 12)), (14, 13): px.get((14, 13))}
+for k in [(14, 14)]:
+    px.pop(k, None)
+EYES = [(10, 7), (12, 7)]
+FACE = px[(11, 7)]
+# the palette: the shrinking left 188 slightly different colours; they're gathered into 48 (median cut, which
+# changes no pixel by more than a shade) so each has a character in the frames
+_q = Image.new('RGB', (len(px), 1))
+_keys = list(px)
+for i, k in enumerate(_keys): _q.putpixel((i, 0), px[k])
+_qq = _q.quantize(48, method=Image.Quantize.MEDIANCUT).convert('RGB')
+for i, k in enumerate(_keys): px[k] = _qq.getpixel((i, 0))
+cols = sorted(set(px.values()), key=lambda c: sum(c))
+CH = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-+=[]{};:,<>?/|~'
+assert len(cols) + 2 <= len(CH), len(cols)
+ch = {c: CH[i] for i, c in enumerate(cols)}
+DIM = (0x5a, 0x3a, 0x6a)
+for extra in (DIM, FACE):
+    if extra not in ch:
+        ch[extra] = CH[len(ch)]
+PAL = {v: '#%02x%02x%02x' % k for k, v in ch.items()}
+BACK_BOOT = [(6, 22), (7, 22), (6, 23), (7, 23)]
+FRONT_BOOT = [(11, 22), (12, 22), (13, 22), (11, 23), (12, 23), (13, 23)]
+def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open'):
+    p = dict(px)
+    bdx, fdx, bdy, fdy = boots
+    bb = {k: p.pop(k) for k in BACK_BOOT if k in p}
+    fb = {k: p.pop(k) for k in FRONT_BOOT if k in p}
+    for (x, y), c in bb.items(): p[(x + bdx, y + bdy)] = c
+    for (x, y), c in fb.items(): p[(x + fdx, y + fdy)] = c
+    if eyes != 'open':
+        for e in EYES: p[e] = FACE if eyes == 'shut' else DIM
+    if breathe:      # the hood, head and shoulders rise a pixel; the robe under the belt a row longer
+        q = {}
+        for (x, y), c in p.items():
+            if y <= 14: q[(x, y - 1)] = c
+            else: q[(x, y)] = c
+        for x in range(W):
+            if (x, 15) in p and (x, 14) not in q: q[(x, 14)] = p[(x, 15)]
+        p = q
+    rows = []
+    for y in range(H):
+        rows.append(''.join(ch[p[(x, y)]] if (x, y) in p else '.' for x in range(W)))
+    return rows
+STEP = {   # (back boot dx, front boot dx, back boot dy, front boot dy): the feet shuffle; the one going forward lifts
+    'mage_walk1': (-1, 1, 0, 0), 'mage_walk2': (0, 0, -1, 0), 'mage_walk3': (1, -1, -1, 0),
+    'mage_walk4': (1, -1, 0, 0), 'mage_walk5': (0, 0, 0, -1), 'mage_walk6': (-1, 1, 0, -1),
+}
+FRAMES = {
+    'mage': frame(), 'mage_idle2': frame(breathe=True), 'mage_blink': frame(eyes='shut'),
+    **{n: frame(b) for n, b in STEP.items()},
+    'mage_jump': frame((0, 0, -1, -1)), 'mage_fall': frame((-1, 1, 0, 0)), 'mage_float': frame((0, -1, -1, -1)),
+    'mage_cast': frame(), 'mage_hurt': frame(eyes='dim'),
+}
+def anchors(name):
+    up = 1 if name == 'mage_idle2' else 0
+    a = {'hat': [3, 4 - up], 'hand': [15, 13 - up], 'eyes': [[10, 7 - up], [12, 7 - up]]}
+    if name == 'mage_cast':
+        a['hand'] = [15, 11]
+    if name in ('mage_blink', 'mage_hurt'):
+        a['eyes'] = []
+    return a
+ANCHORS = {n: anchors(n) for n in FRAMES}
+# the staff for the rig, in its own frame: u up along it from the fist at (15, 13), v across it (+ forward)
+def staff_template():
+    t = []
+    for (x, y), c in STAFF_PX.items():
+        if sum(c) < 0x60:
+            continue                     # (its dark outline: the rig draws its own)
+        u, v = 13 - y, x - 15
+        if 8 <= u or (u >= 5 and v >= 1 and v <= 4 and y in (3, 4, 5, 6) and not wood(c)):
+            pass
+        t.append((u, v, c, not wood(c)))
+    return t
+if __name__ == '__main__':
+    print(len(cols), 'colours')
+    for n, r in FRAMES.items():
+        assert len(r) == 24 and all(len(x) == 16 for x in r), n
+    for u, v, c, gem in sorted(staff_template()):
+        print(u, v, '#%02x%02x%02x' % c, 'gem' if gem else '')

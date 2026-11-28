@@ -514,11 +514,11 @@ func _draw_fx() -> void:
 	_fx.draw_circle(cr, px * (4.0 + pulse * 2.0), Color(gem, 0.12))
 	_fx.draw_circle(cr, px * (2.0 + pulse), Color(gem, 0.2))
 	MageRig.draw_pixels(_fx, _rig.front_pixels(gem), _rig_origin(), px, Color(1, 1, 1), _mask)
-	# his eyes glowing out of the dark under his hat
+	# his eyes glowing out of the dark under his hood (violet, as in the user's hooded reference, 28 Nov)
 	for e in _rig.eyes():
 		var ep: Vector2 = _rig_origin() + Vector2(e[0], e[1]) * px
-		_fx.draw_circle(ep + Vector2(px, px) * 0.5, px * (1.8 + pulse * 0.3), Color(0.35, 0.9, 1.0, 0.2))
-		_fx.draw_rect(Rect2(ep, Vector2(px, px)), Color("#c8f4ff"))
+		_fx.draw_circle(ep + Vector2(px, px) * 0.5, px * (1.8 + pulse * 0.3), Color(0.85, 0.5, 1.0, 0.2))
+		_fx.draw_rect(Rect2(ep, Vector2(px, px)), Color("#f4baff"))
 	# the wisp, circling him
 	var c := _mage.position + Vector2(8, 6) * px
 	var wp := c + Vector2(cos(_t * 1.3) * 16.0, sin(_t * 2.1) * 6.0 - 4.0) * px
