@@ -196,6 +196,12 @@ func _cape_over(px: Dictionary) -> void:
 	for p in cape:
 		if not _on_body(p):
 			px[p] = cape[p]               # (what shows past him, again: so nothing outlines over it)
+	# (where cloth streams out past him, it joins his back over his outline, not cut off by it: the title screen's
+	# breeze, user, 28 Nov: "the cape still broken on the main menu")
+	for p in cape:
+		var b0 := _back_edge(p.y)
+		if b0 >= 0 and p.x == b0 - 1 and cape.has(p + Vector2i(-1, 0)) and cape.has(p + Vector2i(-2, 0)):
+			px[p] = cape[p]
 	for y in [at + 1, at + 2, at + 3]:
 		var b := _back_edge(y)
 		if b < 0 or not cape.has(Vector2i(b - 1, y)):
@@ -301,6 +307,11 @@ func front_pixels(gem: Color) -> Dictionary:
 	var sp := {}
 	_staff_pixels(sp, gem, false)
 	var hand0 := _v(_anch.get("hand", [13, 13]))
+	for p in sp.keys():
+		# (its foot is in front of him only where it hangs beside him: tilted across him, as he casts, it passes
+		# behind; user, 28 Nov, the title screen)
+		if float(p.y) > hand0.y and _opaque(p):
+			sp.erase(p)
 	for p in sp:
 		# (its foot in front of his robe gets its outline against it)
 		if float(p.y) > hand0.y:

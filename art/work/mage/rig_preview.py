@@ -53,10 +53,10 @@ class Rig:
     def __init__(s):
         s.hat = Chain([(-0.8, 0.5), (-0.5, 0.8)], 0.22, 0.03, 0.12, 0.55)
         s.cs = s.csv = s.cl = s.clv = s.cst = 0.0; s.t = 0.0; s.pv = (0.0, 0.0); s.sa = -0.1; s.sw = 0.0
-    def update(s, pose, vel, aim=(0, 0), casting=False):
+    def update(s, pose, vel, aim=(0, 0), casting=False, wind=(0.0, 0.0)):
         s.t += 1; s.pose = pose; s.an = ANCH.get(pose, ANCH['mage']); s.rows = FR.get(pose, FR['mage'])
         acc = lim((vel[0] - s.pv[0], vel[1] - s.pv[1]), 3.0); s.pv = vel
-        air = lim((-vel[0], -vel[1]), 4.0); run = abs(vel[0])
+        air = lim((-vel[0], -vel[1]), 4.0); air = (air[0] + wind[0], air[1] + wind[1]); run = abs(vel[0])
         s.hat.step((s.an['hat'][0] + 0.5, s.an['hat'][1] + 0.5), (acc[0] * 0.5, acc[1] * 0.5), air)
         ts = max(-2.0, min(6.0, -air[0] * 1.6 + acc[0] * 2.0)); tl = max(-1.5, min(3.0, vel[1] * 0.9 - acc[1] * 1.5))
         s.csv += (ts - s.cs) * 0.12 - s.csv * 0.22; s.cs += s.csv
@@ -151,6 +151,9 @@ class Rig:
         for q, c in body.items(): put(q, c)
         front = {q: c for q, c in cape.items() if not on_body(q)}
         at = s.an['cape'][1]
+        for (x, y), c in cape.items():
+            b0 = s.back_edge(y)
+            if b0 >= 0 and x == b0 - 1 and (x - 1, y) in cape and (x - 2, y) in cape: front[(x, y)] = c
         for y in (at + 1, at + 2, at + 3):
             b_ = s.back_edge(y)
             if b_ < 0 or (b_ - 1, y) not in cape: continue
@@ -159,6 +162,7 @@ class Rig:
         hp = {}; s.hatpx(hp)
         for q, c in hp.items(): front[q] = HAT_COLS[0] if (q[0] - 1, q[1]) not in hp else c
         sp_ = {}; s.staff(sp_, False)
+        sp_ = {q: c for q, c in sp_.items() if not (q[1] > s.an['hand'][1] and q in body)}
         for (x, y) in sp_:
             if y > s.an['hand'][1]:
                 for q in ((x + 1, y), (x - 1, y)):
