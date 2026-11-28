@@ -14,7 +14,26 @@ def gr(i):
     cs = [l(g, deep, 0.65), l(g, deep, 0.35), g, l(g, (1, 1, 1), 0.45), (0.98, 1, 1)]
     return tuple(int(c * 255) for c in cs[i])
 def hexc(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-def render(name, lean=0.0):
+def cape(an, front_back, t, cs, cl, cst):
+    import math as m
+    at = an['cape']; rows = {}
+    for (x, y), c in mage10.CAPE_PX.items():
+        if sum(c) < 0x40: continue
+        rows.setdefault(y - mage10.CAPE_AT[1], {})[x - mage10.CAPE_AT[0]] = c
+    deep = max(rows)
+    for r, row in rows.items():
+        w = (r + 1) / (deep + 1)
+        ripple = m.sin(t * 0.21 - r * 0.9) * (0.35 + 0.25 * min(abs(cs), 3)) * w
+        breeze = m.sin(t * 0.045) * 0.4 * w
+        shift = -(cs * w) + ripple + breeze
+        lift = -round(cl * w * w)
+        far = min(row)
+        span = round(-far * (1 + cst * w))
+        for k in range(1, span + 1):
+            src = max(far, min(-1, -round(k / (1 + cst * w))))
+            if src in row:
+                front_back[(m.floor(at[0] - k + 1 + shift), at[1] + r + lift)] = row[src]
+def render(name, lean=0.0, t=0, cs=0.0, cl=0.0, cst=0.0):
     rows = mage10.FRAMES[name]; an = mage10.ANCHORS[name]
     W, H = 30, 28; OX, OY = 6, 3
     body = {}
@@ -22,6 +41,7 @@ def render(name, lean=0.0):
         for x, c in enumerate(r):
             if c != '.': body[(x, y)] = hexc(mage10.PAL[c][1:])
     front, back = {}, {}
+    cape(an, back, t, cs, cl, cst)
     hx, hy = an['hand']; o = (hx + 0.5, hy + 0.5)
     d = (math.sin(lean), -math.cos(lean)); n = (math.cos(lean), math.sin(lean))
     for y in range(-6, 30):
@@ -64,10 +84,35 @@ if __name__ == '__main__':
     frames = []
     for k in range(18):
         n = ['mage_walk1', 'mage_walk2', 'mage_walk3', 'mage_walk4', 'mage_walk5', 'mage_walk6'][k % 6]
-        f = render(n, -0.12 - 0.05)
+        f = render(n, -0.12 - 0.05, t=k * 7, cs=3.0, cst=0.6)
         bg = Image.new('RGBA', (60, 34), (38, 33, 44, 255))
         for x in range(60):
             bg.putpixel((x, 31), (120, 92, 66, 255)); bg.putpixel((x, 32), (72, 50, 40, 255)); bg.putpixel((x, 33), (72, 50, 40, 255))
         bg.alpha_composite(f, (14, 4))
         frames.append(bg.resize((60 * 6, 34 * 6), Image.NEAREST))
-    frames[0].save('/mnt/user-data/outputs/mage_hooded_walk.gif', save_all=True, append_images=frames[1:], duration=110, loop=0)
+    # standing, then setting off and walking (the cloak swept back), then stopping (it swings forward and settles)
+    seq = []
+    cs = cv = 0.0; cst = 0.0
+    for k in range(60):
+        moving = 12 <= k < 44
+        vx = 1.6 if moving else 0.0
+        acc = vx - (1.6 if 13 <= k < 45 else 0.0) if False else 0.0
+        prev = 1.6 if 12 <= k - 1 < 44 else 0.0
+        acc = vx - prev
+        ts = max(-2, min(6, vx * 1.6 + acc * 2.0))
+        cv += (ts - cs) * 0.12 - cv * 0.22; cs += cv
+        cst += (max(0, min(1.2, max(cs, 0) * 0.22)) - cst) * 0.15
+        n = ['mage_walk1', 'mage_walk2', 'mage_walk3', 'mage_walk4', 'mage_walk5', 'mage_walk6'][(k // 2) % 6] if moving else ('mage_idle2' if (k // 12) % 2 else 'mage')
+        f = render(n, -0.15 if moving else 0.0, t=k * 2, cs=cs, cst=cst)
+        bg = Image.new('RGBA', (60, 34), (38, 33, 44, 255))
+        off = int(k * 1.6 if moving else (12 * 1.6 if k < 12 else 0)) % 6 if False else 0
+        for x in range(60):
+            g = (120, 92, 66, 255) if ((x + (int(min(max(k - 12, 0), 32) * 1.6))) % 5) else (104, 78, 56, 255)
+            bg.putpixel((x, 31), g); bg.putpixel((x, 32), (72, 50, 40, 255)); bg.putpixel((x, 33), (72, 50, 40, 255))
+        bg.alpha_composite(f, (14, 4))
+        seq.append(bg.resize((60 * 6, 34 * 6), Image.NEAREST))
+    seq[0].save('/mnt/user-data/outputs/mage_hooded_walk.gif', save_all=True, append_images=seq[1:], duration=70, loop=0)
+    strip = Image.new('RGBA', (8 * 60 * 3, 34 * 3))
+    for i, k in enumerate([0, 14, 20, 26, 32, 46, 50, 56]):
+        strip.paste(seq[k].resize((180, 102), Image.NEAREST), (i * 180, 0))
+    strip.save('/tmp/walkstrip.png')

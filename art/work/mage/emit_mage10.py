@@ -20,5 +20,14 @@ while L[b] != '}':
     b += 1
 an = ['\t"%s": %s,' % (n, json.dumps(v).replace('"hat"', '"hat"')) for n, v in mage9.ANCHORS.items()]
 L = L[:a + 1] + an + L[b:]
+# the cape's pixels (relative to its anchor) for the rig
+a = L.index('const MAGE_ANCHORS := {')
+cape = ', '.join('[%d, %d, "%02x%02x%02x"]' % (x - mage9.CAPE_AT[0], y - mage9.CAPE_AT[1], *c) for (x, y), c in sorted(mage9.CAPE_PX.items()))
+if 'const MAGE_CAPE := [' in '\n'.join(L):
+    i = [k for k, l in enumerate(L) if l.startswith('const MAGE_CAPE := [')][0]
+    L[i] = 'const MAGE_CAPE := [%s]' % cape
+else:
+    L.insert(a, '## the mage\'s cloak, lifted out of his frames so mage_rig.gd can let it flow: [dx, dy, colour] from MAGE_ANCHORS "cape"')
+    L.insert(a + 1, 'const MAGE_CAPE := [%s]' % cape)
 open(P, 'w').write('\n'.join(L))
 print('ok', len(mage9.FRAMES))

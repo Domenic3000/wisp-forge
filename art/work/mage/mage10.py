@@ -25,6 +25,11 @@ for (x, y), c in list(px.items()):
         STAFF_PX[(x, y)] = c
         del px[(x, y)]
 GLOVE = {(14, 12): px.get((14, 12)), (14, 13): px.get((14, 13))}
+# the cloak flaring out behind him, below the capelet: lifted out of the frames, so mage_rig.gd can let it flow
+# (user, 28 Nov: "if you could make his cape flow around"); at rest the rig puts it back exactly where it was
+CAPE_AT = (4, 17)             # where it hangs from: the back of the robe, just above the cape
+CAPE_PX = {k: v for k, v in px.items() if 17 <= k[1] <= 21 and k[0] <= 3}
+for k in CAPE_PX: del px[k]
 for k in [(14, 14)]:
     px.pop(k, None)
 EYES = [(10, 7), (12, 7)]
@@ -47,7 +52,7 @@ for extra in (DIM, FACE):
 PAL = {v: '#%02x%02x%02x' % k for k, v in ch.items()}
 BACK_BOOT = [(6, 22), (7, 22), (6, 23), (7, 23)]
 FRONT_BOOT = [(11, 22), (12, 22), (13, 22), (11, 23), (12, 23), (13, 23)]
-def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open'):
+def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open', bob=0):
     p = dict(px)
     bdx, fdx, bdy, fdy = boots
     bb = {k: p.pop(k) for k in BACK_BOOT if k in p}
@@ -56,6 +61,13 @@ def frame(boots=(0, 0, 0, 0), breathe=False, eyes='open'):
     for (x, y), c in fb.items(): p[(x + fdx, y + fdy)] = c
     if eyes != 'open':
         for e in EYES: p[e] = FACE if eyes == 'shut' else DIM
+    if bob:          # walking, his body rides up a pixel as a foot passes under him (the robe a row longer)
+        q = {}
+        for (x, y), c in p.items():
+            q[(x, y - 1) if y <= 17 else (x, y)] = c
+        for x in range(W):
+            if (x, 18) in p and (x, 17) not in q: q[(x, 17)] = p[(x, 18)]
+        p = q
     if breathe:      # the hood, head and shoulders rise a pixel; the robe under the belt a row longer
         q = {}
         for (x, y), c in p.items():
@@ -72,15 +84,17 @@ STEP = {   # (back boot dx, front boot dx, back boot dy, front boot dy): the fee
     'mage_walk1': (-1, 1, 0, 0), 'mage_walk2': (0, 0, -1, 0), 'mage_walk3': (1, -1, -1, 0),
     'mage_walk4': (1, -1, 0, 0), 'mage_walk5': (0, 0, 0, -1), 'mage_walk6': (-1, 1, 0, -1),
 }
+BOB = {'mage_walk1': 0, 'mage_walk2': 1, 'mage_walk3': 0, 'mage_walk4': 0, 'mage_walk5': 1, 'mage_walk6': 0}
 FRAMES = {
     'mage': frame(), 'mage_idle2': frame(breathe=True), 'mage_blink': frame(eyes='shut'),
-    **{n: frame(b) for n, b in STEP.items()},
+    **{n: frame(b, bob=BOB[n]) for n, b in STEP.items()},
     'mage_jump': frame((0, 0, -1, -1)), 'mage_fall': frame((-1, 1, 0, 0)), 'mage_float': frame((0, -1, -1, -1)),
     'mage_cast': frame(), 'mage_hurt': frame(eyes='dim'),
 }
 def anchors(name):
-    up = 1 if name == 'mage_idle2' else 0
-    a = {'hat': [3, 4 - up], 'hand': [15, 13 - up], 'eyes': [[10, 7 - up], [12, 7 - up]]}
+    up = 1 if name == 'mage_idle2' or BOB.get(name) else 0
+    cup = 1 if BOB.get(name) else 0
+    a = {'hat': [3, 4 - up], 'hand': [15, 13 - up], 'eyes': [[10, 7 - up], [12, 7 - up]], 'cape': [CAPE_AT[0], CAPE_AT[1] - cup]}
     if name == 'mage_cast':
         a['hand'] = [15, 11]
     if name in ('mage_blink', 'mage_hurt'):

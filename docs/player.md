@@ -25,6 +25,12 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the jewel steps of the gem's ramp so it takes the chosen spell's colour), and turned the way a sprite is turned
   (each pixel looks back into the staff's frame, `_staff_pixels`), so it has no gaps at a lean. Below the fist it
   is in `back_pixels` (drawn before the body), the rest in `front_pixels`; a violet glove closes over it.
+- More life (user, 28 Nov: "can you animate him a little more though he is still very stiff ... also if you could
+  make his cape flow around"): walking, his body rides up a pixel as each foot passes under him (`BOB` in
+  mage10.py, the anchors with it); his cloak is lifted out of the frames (`Defs.MAGE_CAPE`, hung from the anchors'
+  "cape") and drawn by the rig behind him (`_cape_pixels`): a damped spring sweeps it back as he runs (and forward
+  as he stops), lifts it as he falls and drops it as he rises, a ripple runs down it, a breeze sways it standing,
+  and swept back it streams out longer (each pixel of a stretched row looks back into the cloak's own row).
 - His eyes and the jewel glow (overlay `_draw_mage`, `_pixel_glow`: whole pixels, not dimmed by the dark, a slow
   pulse, a flare while casting); `rig.eyes()` and `rig.crystal()` say where. The title screen draws the eye glow too.
 - What's in your hand (Conjure held) is carried in his near arm, drawn by the rig too (`carry`, `_carry_pixels`;

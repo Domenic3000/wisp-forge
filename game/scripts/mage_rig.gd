@@ -98,6 +98,15 @@ var staff_w := 0.0
 var _prev_v := Vector2.ZERO
 var _t := 0.0
 var _anch := {}
+## the cloak (user, 28 Nov: "if you could make his cape flow around"): its pixels lifted out of the frames
+## (Defs.MAGE_CAPE), hung from MAGE_ANCHORS "cape"; a damped spring for how far it's swept back (cape_s, in
+## pixels at its hem) and how far it's lifted (cape_l), driven by the air of his moving and his inertia, and a
+## ripple running down it; swept back it also streams out longer behind him
+var cape_s := 0.0
+var cape_sv := 0.0
+var cape_l := 0.0
+var cape_lv := 0.0
+var cape_st := 0.0
 ## What he carries out in front of him (user, 26 Nov: "the main character holding blocks is just it sitting on
 ## his head"): the near arm reaches out over the beard and the thing in hand rests just over his palm, bobbing.
 ## {} = nothing; else {"kind": "solid" | "powder" | "liquid" | "torch" | "door" | "piece" | "plan",
@@ -118,6 +127,15 @@ func update(pose: String, vel: Vector2, aim: Vector2, wind := Vector2.ZERO, cast
 	var air := -vel.limit_length(4.0) + wind
 	var run := absf(vel.x)
 	hat.step(_v(_anch["hat"]) + Vector2(0.5, 0.5), acc * 0.5, air, 0.0, _t)
+	# the cloak: swept back by the air as he runs (and forward as he stops, by its own weight), lifted as he
+	# falls, dropped as he rises; it settles back slowly, with a little sway even standing (a breeze)
+	var ts := clampf(-air.x * 1.6 + acc.x * 2.0, -2.0, 6.0)
+	var tl := clampf(vel.y * 0.9 - acc.y * 1.5, -1.5, 3.0)
+	cape_sv += (ts - cape_s) * 0.12 - cape_sv * 0.22
+	cape_s += cape_sv
+	cape_lv += (tl - cape_l) * 0.12 - cape_lv * 0.25
+	cape_l += cape_lv
+	cape_st = lerpf(cape_st, clampf(maxf(cape_s, 0.0) * 0.22 + absf(vel.y) * 0.12, 0.0, 1.2), 0.15)
 	# the staff: an angular spring toward a lean that suits what he's doing
 	var target := 0.0
 	if aim != Vector2.ZERO:
@@ -139,8 +157,46 @@ func _v(a) -> Vector2:
 ## Pixels of the parts drawn behind the body (the staff below his fist): Vector2i -> Color
 func back_pixels() -> Dictionary:
 	var px := {}
+	_cape_pixels(px)
 	_staff_pixels(px, Color(0.35, 0.95, 1.0), true)
 	return px
+
+## The cloak, row by row: each row of it swept back by cape_s (more toward the hem), lifted by cape_l, rippling,
+## and stretched out behind by cape_st (every pixel of the stretched row looks back into the cloak's own row, so
+## it stays whole); its own dark edge is left to the outline
+func _cape_pixels(px: Dictionary) -> void:
+	if not _anch.has("cape"):
+		return
+	var at := _v(_anch["cape"])
+	var rows := {}
+	for e in Defs.MAGE_CAPE:
+		var c := Color(String(e[2]))
+		if c.r + c.g + c.b < 0.25:
+			continue
+		var r: int = int(e[1])
+		if not rows.has(r):
+			rows[r] = {}
+		rows[r][int(e[0])] = c
+	var deep := 0
+	for r in rows:
+		deep = maxi(deep, r)
+	for r in rows:
+		var w := float(r + 1) / float(deep + 1)
+		var ripple := sin(_t * 0.21 - float(r) * 0.9) * (0.35 + 0.25 * clampf(absf(cape_s), 0.0, 3.0)) * w
+		var breeze := sin(_t * 0.045) * 0.4 * w
+		var shift := -(cape_s * w) + ripple + breeze
+		var lift := -roundi(cape_l * w * w)
+		var row: Dictionary = rows[r]
+		var far := 0
+		for dx in row:
+			far = mini(far, int(dx))
+		var span := roundi(float(-far) * (1.0 + cape_st * w))
+		for k in range(1, span + 1):
+			var src := -roundi(float(k) / (1.0 + cape_st * w))
+			src = clampi(src, far, -1)
+			if not row.has(src):
+				continue
+			px[Vector2i(floori(at.x - float(k) + 1.0 + shift), int(at.y) + r + lift)] = row[src]
 
 ## Pixels of the parts drawn in front (the hat's tip, the staff above the fist, its jewel, the fist).
 ## gem: the jewel's colour (the selected spell's).
