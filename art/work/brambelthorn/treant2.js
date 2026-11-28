@@ -12,6 +12,7 @@
 // Lit from up and to the left, hue-shifted ramps, dither only where tones meet, a rim of light, a two-colour
 // outline. About 74 tall with the antlers, facing right.
 const P = require("/home/claude/mankidev/codixel/core/pixel.js");
+const PICHAND = JSON.parse(require("fs").readFileSync(__dirname + "/pichand.json", "utf8"));
 const C = (a) => a.map(P.col);
 const BARK = C([[34, 18, 24], [60, 36, 34], [94, 58, 46], [132, 86, 62], [172, 120, 84], [208, 158, 112]]);
 const BARK_FAR = C([[24, 12, 20], [44, 26, 28], [68, 42, 38], [96, 62, 50], [126, 86, 64], [150, 108, 80]]);
@@ -214,32 +215,40 @@ function draw(pose = {}, opt = {}) {
   D.braid(s.shB, s.elB, 3.6, 2.9, BARK_FAR, 0.9);
   D.braid(s.elB, s.haB, 2.9, 2.4, BARK_FAR, 2.1);
   D.band(s.shB, s.elB, 0.55, 3.2);
-  // the fist (user, 28 Nov: "his left hand looks bad still. can you make it have less fingers and look more like a
-  // fist"): a heavy clenched knot of wood at the end of the arm: a round fist, three knuckles bulging along its front
   // with dark seams between them, the thumb wrapped across, and three short thorn-claws jutting from the knuckles
-  // at this size a fist needs every pixel chosen, so it is placed from a template, not shaded shapes: the back of the
-  // hand lit on top, the crease of the curled fingers, the thumb's tip laid over it at the front, three knuckles
-  // along the bottom with dark seams between them, and a hooked thorn-claw from each
-  const FIST = [
-    "...23332...",
-    "..2344432..",
-    ".234454332.",
-    "23444433322",
-    "54211111122",
-    "45414541454",
-    "34313431343",
-    ".2...2...2.",
-    ".c...c...c.",
-    "p...c...p..",
-    "...p.......",
-  ];
-  const fist = add(s.haB, dir(s.aB2, 3.0));
-  D.solid([P.cap(s.haB.x, s.haB.y, fist.x, fist.y, 2.6, 3.4)], BARK, 0.55);
-  const fx = Math.round(fist.x) - 5, fy = Math.round(fist.y) - 3;
-  FIST.forEach((row, y) => [...row].forEach((ch, x) => {
-    if (ch === ".") return;
-    D.put(fx + x, fy + y, ch === "c" ? CRIM[3] : ch === "p" ? PALE : BARK[+ch]);
-  }));
+  // the hand: chosen by opts.hand while we pick one with the user (28 Nov)
+  const HANDS = {
+    // a gripping claw, half closed: three thick fingers bending down and hooking back in, claws curling inward
+    grip: [
+      "......23332..",
+      ".....2344432.",
+      "....23445443.",
+      "...234455432.",
+      "..2344444432.",
+      ".23444444332.",
+      ".34.34.34.43.",
+      ".34.34.34.32.",
+      ".23.23.23.cC.",
+      ".23.23.23..p.",
+      "..2..2..2....",
+      "..Cc.Cc.Cc...",
+      "....p..p..p..",
+    ],
+  };
+  const hk = opt.hand || "pic";
+  if (hk === "pic") {
+    D.solid([P.cap(s.haB.x, s.haB.y, add(s.haB, dir(s.aB2, 2)).x, add(s.haB, dir(s.aB2, 2)).y, 2.6, 2.6)], BARK, 0.55);
+    const o = add(s.haB, dir(s.aB2, 0.5));
+    for (const [x, y, r, g, b] of PICHAND) D.put(Math.round(o.x) + x, Math.round(o.y) + y, P.col([r, g, b]));
+  } else {
+    const T = HANDS[hk], w = add(s.haB, dir(s.aB2, 2.0));
+    D.solid([P.cap(s.haB.x, s.haB.y, w.x, w.y, 2.6, 3.0)], BARK, 0.55);
+    const fx = Math.round(w.x) - 9, fy = Math.round(w.y) - 2;
+    T.forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch === ".") return;
+      D.put(fx + x, fy + y, ch === "c" ? CRIM[3] : ch === "C" ? CRIM[1] : ch === "p" ? PALE : BARK[+ch]);
+    }));
+  }
   // --- the body: chest of strands round the heart, waist, pelvis
   const waist = add(s.hips, rot(V(0, -6), s.ta));
   D.braid(waist, s.chest, 4.4, 7.4, BARK, 0.2, 4);
@@ -312,8 +321,32 @@ function draw(pose = {}, opt = {}) {
     // barbs along the outer curve, pointing back
     return pts;
   };
-  horn(H(-2.4, -3.6), -2.6, 0.38, 7, BARK_FAR, true);
-  horn(H(0.8, -4.4), -2.2, 0.44, 7, C([[26, 10, 18], [48, 22, 28], [78, 40, 40], [112, 64, 54], [150, 96, 74], [184, 130, 96]]), false);
+  // antlers (user, 28 Nov: "make the horns look more like antlers one curving left and up and the other right and
+  // up"): a beam from each side of the skull reaching out sideways and curving up, with tines rising off it, the
+  // tips blooding to crimson
+  const antler = (root, a0, bend, n, cols) => {
+    let q = root, a = a0;
+    const pts = [q];
+    for (let i = 0; i < n; i++) { q = add(q, dir(a, 1.9)); a += bend * (i < 3 ? 0.2 : 1.35); pts.push(q); }
+    const prims = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const r0 = 1.6 * (1 - i / n) + 0.55, r1 = 1.6 * (1 - (i + 1) / n) + 0.55;
+      prims.push(P.cap(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y, r0, r1));
+    }
+    // tines rising off the beam's outer half, leaning the way the beam goes
+    const side = Math.sign(Math.cos(a0));
+    const tips = [pts[pts.length - 1]];
+    for (const [k, l] of [[2, 4.0], [4, 3.2]]) {
+      const b = pts[k], t = add(add(b, dir(-Math.PI / 2 + side * 0.5, l * 0.6)), dir(-Math.PI / 2 + side * 0.1, l * 0.4));
+      prims.push(P.cap(b.x, b.y, add(b, dir(-Math.PI / 2 + side * 0.5, l * 0.6)).x, add(b, dir(-Math.PI / 2 + side * 0.5, l * 0.6)).y, 0.95, 0.7));
+      prims.push(P.cap(b.x, b.y, t.x, t.y, 0.9, 0.5));
+      tips.push(t);
+    }
+    D.solid(prims, cols, 0.5);
+    for (const t of tips) D.put(t.x, t.y, CRIM[3]);
+  };
+  antler(H(-2.5, -3.2), Math.PI + 0.2, 0.3, 8, BARK_FAR);     // the far one, out to the left and up
+  antler(H(1.5, -4.2), -0.2, -0.3, 8, BARK);                   // the near one, out to the right and up
   // the head (user, 28 Nov: "he has a weird nose. can you make his head more like the reference"): the wooden
   // mask of the pictures, placed pixel by pixel (at this size a face needs every pixel chosen): a wide brow, two
   // slanted eyes glowing in dark sockets, a ridge down the middle, the jaw narrowing to a sharp chin; a crown of
@@ -371,7 +404,7 @@ function draw(pose = {}, opt = {}) {
 }
 module.exports = { draw, skeleton, drawer, rose, GLOW, CRIM, BARK, MOSS, P };
 if (require.main === module) {
-  const b = draw({});
+  const b = draw({}, { pad: 6 });
   P.save(b, "/home/claude/codixel-work/code_treant2.png");
   console.log(b.w, b.h);
 }
