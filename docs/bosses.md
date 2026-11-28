@@ -97,6 +97,15 @@ Notes for development sessions on this part of the game. The rules that apply ev
   light catch a rim; the outline is a deep shade of what it wraps (`outline`). More detail: a beast's haunch and
   shoulder masses and claws, a bird's feather lines and coverts, a fungus's gills, rows of scales, warts with a
   shadow, eyes with a socket and a glint. The wild creatures are grown by the same code, so they changed too.
+  Then (user, the same day: "the worm mouths look a little square for the jaw", "the birds could use some work
+  to make them look more feathery", "the dog/horse shaped things look a little chunky and if you could try to
+  give the impression of fur especially the sillouette", "the frog looks a liitle fat ... move more towards a frog
+  shape"): a serpent's skull tapers to a pointed snout over a separate curved lower jaw (open: fangs, a forked
+  tongue) under a heavy brow; a bird's wing is a row of long flight feathers over a web, with coverts along its
+  arm, its tail a fan, its body in small scallops ("feathers" skin); a beast has a deep chest and a tucked waist
+  (two blobs, not one oval) on slimmer legs, and a furred or mossy part's edge breaks into tufts (Canvas
+  `_tufts`, from `part_skin`); a frog is a wedge tipped toward its snout with its hind leg folded in a Z along its
+  side, a thin front leg and eyes bulging on top.
   Test: section "bossart" (`_test_bossart`): sheets bossart_guardians.png, bossart_hearts.png, bossart_creatures.png.
 - The new biomes' guardians (26 Nov): Basalthor (basalt, relic basaltheart), Marelle the Kelp Wyrm (kelp, swims,
   relic kelpcrown), Brinemaw (saltflats, saltglass), The Rootmother (mangrove, mangroveseed), Prismara

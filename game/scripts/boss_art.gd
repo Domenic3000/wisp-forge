@@ -32,6 +32,7 @@ class Canvas:
 	var part := PackedInt32Array()     # which part drew each pixel (0 none), in drawing order
 	var cur := 0
 	var _ramps := {}
+	var part_skin := {}                # part -> its skin ("fur", "moss", "feathers"...), for the edges' tufts
 	func _init(ww: int, hh: int, sd: int) -> void:
 		w = ww
 		h = hh
@@ -47,8 +48,10 @@ class Canvas:
 			part[y * w + x] = cur
 
 	## a new part begins (each blob, limb and polygon is one)
-	func begin() -> void:
+	func begin(kind := "") -> void:
 		cur += 1
+		if kind != "":
+			part_skin[cur] = kind
 
 	func hash01(x: int, y: int) -> float:
 		var n := (x * 374761393 + y * 668265263 + seed_ * 2147483) & 0x7fffffff
@@ -116,6 +119,13 @@ class Canvas:
 			"spots":
 				if hash01(x / 4, y / 4) < 0.22 and r < 0.85:
 					return tone(alt, s, x, y).lightened(0.1)
+			"feathers":
+				# small overlapping feathers: each a scallop, dark along its lower edge
+				var fx := posmod(x + (y / 2) * 2, 4)
+				if posmod(y, 2) == 1 and (fx == 0 or fx == 3):
+					return c.darkened(0.13)
+				if posmod(y, 2) == 0 and fx == 1 and s > 0.45:
+					return c.lightened(0.08)
 			"scales":
 				# rows of overlapping scales: each a curve, dark along its lower edge, lit along its upper
 				var sx := posmod(x + (y / 3) * 2, 4)
@@ -128,7 +138,7 @@ class Canvas:
 
 	## a shaded ellipse (turned by rot), with a skin
 	func blob(cx: float, cy: float, rx: float, ry: float, base: Color, kind := "", alt := Color(), rot := 0.0, top_only := false) -> void:
-		begin()
+		begin(kind)
 		var ext := maxf(rx, ry) + 1.0
 		var cr := cos(-rot)
 		var sr := sin(-rot)
@@ -150,7 +160,7 @@ class Canvas:
 
 	## a tapered capsule from a (radius r0) to b (radius r1), shaded across its width
 	func limb(a: Vector2, b: Vector2, r0: float, r1: float, base: Color, kind := "", alt := Color()) -> void:
-		begin()
+		begin(kind)
 		var ab := b - a
 		var l2 := maxf(ab.length_squared(), 0.0001)
 		var ext := maxf(r0, r1) + 1.0
@@ -209,11 +219,51 @@ class Canvas:
 		if ix + 1 < w and iy >= 1 and img.get_pixel(ix + 1, iy - 1).a > 0.5:
 			px(ix + 1, iy - 1, Color(1, 1, 0.95).lerp(c, 0.2))
 
+	## A furred or mossy part's edge broken into tufts (user, 28 Nov: "give the impression of fur especially
+	## the silhouette"): along its top and bottom edges every few columns a strand sticks out a pixel or two
+	## (up off the back, down off the belly and legs), and now and then one off its sides; feathers get a
+	## smaller, softer fringe
+	func _tufts() -> void:
+		if part_skin.is_empty():
+			return
+		var src: Image = img.duplicate()
+		var pa: PackedInt32Array = part.duplicate()
+		for y in h:
+			for x in w:
+				if src.get_pixel(x, y).a > 0.5:
+					continue
+				for o in [Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 0), Vector2i(-1, 0)]:
+					var q: Vector2i = Vector2i(x, y) + o
+					if q.x < 0 or q.y < 0 or q.x >= w or q.y >= h or src.get_pixel(q.x, q.y).a < 0.5:
+						continue
+					var kind: String = part_skin.get(pa[q.y * w + q.x], "")
+					if kind != "fur" and kind != "moss":
+						continue
+					var r := hash01(x, y)
+					var every := 3 if kind != "feathers" else 4
+					var ok := false
+					if o.y != 0:
+						ok = posmod(x + int(hash01(x / 3, 7) * 3.0), every) == 0 and r < 0.85
+					else:
+						ok = r < (0.25 if kind != "feathers" else 0.12)
+					if not ok:
+						continue
+					var nc: Color = src.get_pixel(q.x, q.y)
+					img.set_pixel(x, y, nc.darkened(0.12))
+					part[y * w + x] = pa[q.y * w + q.x]
+					# a longer strand now and then, off the back and the belly
+					var y2: int = y - int(o.y)
+					if o.y != 0 and kind != "feathers" and r < 0.35 and y2 >= 0 and y2 < h and src.get_pixel(x, y2).a < 0.5:
+						img.set_pixel(x, y2, nc.darkened(0.2))
+						part[y2 * w + x] = pa[q.y * w + q.x]
+					break
+
 	## The finish, then a dark outline round every drawn pixel: each part's pixels beside a part drawn later
 	## (in front of it) take a step of shade (it casts a thin shadow there, so the parts stand apart); the
 	## pixels with open air toward the light (up and to the left) catch a rim of it; then the outline, in a
 	## deep shade of whatever it wraps, mixed with c.
 	func outline(c: Color) -> void:
+		_tufts()
 		var src: Image = img.duplicate()
 		var pa: PackedInt32Array = part.duplicate()
 		for y in h:
@@ -447,9 +497,11 @@ static func _beast(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 				foot.y = hip.y + lg * 0.75
 			var knee := (hip + foot) * 0.5 + Vector2((2.5 if hi == 1 else -2.5) * (1.0 - tuck * 0.5) * ks, 0.0)
 			var lc := base.darkened(0.3) if side == 1 else base
-			c.limb(hip, knee, T * 0.26, T * 0.17, lc, skin, acc)
-			c.limb(knee, foot, T * 0.17, T * 0.12, lc, skin, acc)
-			c.blob(foot.x + ks, foot.y - 0.5, T * 0.16, maxf(0.7, 1.5 * ks), dark)
+			# (28 Nov; user: "the dog/horse shaped things look a little chunky"): slimmer legs, a thigh
+			# tapering to a thin shank
+			c.limb(hip, knee, maxf(0.7, T * 0.22), maxf(0.6, T * 0.12), lc, skin, acc)
+			c.limb(knee, foot, maxf(0.6, T * 0.12), maxf(0.5, T * 0.08), lc, "", acc)
+			c.blob(foot.x + ks, foot.y - 0.5, maxf(0.7, T * 0.12), maxf(0.7, 1.3 * ks), dark)
 	# the tail: sized to the body, curving and tapering to a point (it used to be a fixed length, so a small
 	# beast's ran off the picture's edge and was cut square)
 	var tb := Vector2(cx - L * 0.5 + 1.0, cy - T * 0.15)
@@ -462,9 +514,10 @@ static func _beast(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 		"tuft":
 			var tip := _tail(c, tb, tl, tr0 * 0.6, -0.7, 0.6, ph + float(pose.get("tail", 0.0)), bob, base, "", acc)
 			c.blob(tip.x - 0.5, tip.y + 0.5, 2.6 * ks, 2.6 * ks, acc, "fur")
-	# the body
-	c.blob(cx, cy, L * 0.5, T * 0.5, base, skin, acc)
-	c.blob(cx + 1.0, cy + T * 0.24, L * 0.36, T * 0.2, belly, skin, acc)
+	# the body: a deep chest and a lighter rump, the waist tucked up between them (it was one oval)
+	c.blob(cx - L * 0.2, cy - T * 0.04, L * 0.31, T * 0.4, base, skin, acc)
+	c.blob(cx + L * 0.15, cy + T * 0.02, L * 0.35, T * 0.48, base, skin, acc)
+	c.blob(cx + L * 0.16, cy + T * 0.27, L * 0.25, T * 0.15, belly, skin, acc)
 	# spikes of crystal along the back
 	var nsp: int = int(b.get("spikes", 0))
 	for kspk in nsp:
@@ -476,8 +529,8 @@ static func _beast(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 	# (28 Nov, more detail) the haunch and the shoulder: rounded masses over the near legs' tops, lit on top,
 	# shaded below, so the body has muscle under its hide rather than being one oval
 	if ks > 0.55 and lie < 0.5:
-		c.blob(hips[0].x + 0.5, hips[0].y - T * 0.12, T * 0.36, T * 0.4, base, skin, acc)
-		c.blob(hips[1].x - 0.5, hips[1].y - T * 0.16, T * 0.32, T * 0.38, base, skin, acc)
+		c.blob(hips[0].x + 0.5, hips[0].y - T * 0.1, T * 0.3, T * 0.34, base, skin, acc)
+		c.blob(hips[1].x - 0.5, hips[1].y - T * 0.14, T * 0.27, T * 0.34, base, skin, acc)
 	# the near legs
 	for hi2 in 2:
 		var hip2: Vector2 = hips[hi2]
@@ -488,14 +541,14 @@ static func _beast(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 		if tuck > 0.0:
 			foot2.y = hip2.y + lg * 0.75
 		var knee2 := (hip2 + foot2) * 0.5 + Vector2((2.5 if hi2 == 1 else -2.5) * (1.0 - tuck * 0.5) * ks, 0.0)
-		c.limb(hip2, knee2, T * 0.28, T * 0.18, base, skin, acc)
-		c.limb(knee2, foot2, T * 0.18, T * 0.13, base, skin, acc)
-		c.blob(foot2.x + ks, foot2.y - 0.5, T * 0.17, maxf(0.7, 1.6 * ks), dark)
+		c.limb(hip2, knee2, maxf(0.7, T * 0.23), maxf(0.6, T * 0.13), base, skin, acc)
+		c.limb(knee2, foot2, maxf(0.6, T * 0.13), maxf(0.5, T * 0.09), base, "", acc)
+		c.blob(foot2.x + ks, foot2.y - 0.5, maxf(0.7, T * 0.13), maxf(0.7, 1.4 * ks), dark)
 		if ks > 0.6 and lie < 0.5:
 			# claws: two pale points at the front of the foot
 			var cl := Color(0.9, 0.86, 0.76)
-			c.px(int(foot2.x + ks + T * 0.17), int(foot2.y - 0.5), cl)
-			c.px(int(foot2.x + ks + T * 0.17) - 2, int(foot2.y - 0.5), cl.darkened(0.2))
+			c.px(int(foot2.x + ks + T * 0.13), int(foot2.y - 0.5), cl)
+			c.px(int(foot2.x + ks + T * 0.13) - 2, int(foot2.y - 0.5), cl.darkened(0.2))
 	# neck and head (lowered to charge)
 	var nb := Vector2(cx + L * 0.36, cy - T * 0.12)
 	var hp := Vector2(cx + L * 0.5 + hd * 0.55, cy - T * 0.4 - neck)
@@ -503,7 +556,7 @@ static func _beast(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 	hp = hp.lerp(Vector2(cx + L * 0.5 + hd * 0.75, ground - hd * 0.55), graze)    # (nose to the ground)
 	if b.get("mane", false):
 		c.blob(hp.x - hd * 0.5, hp.y + hd * 0.25, hd * 1.15, hd * 1.2, acc, "fur", acc.darkened(0.3))
-	c.limb(nb, hp, T * 0.34, hd * 0.45, base, skin, acc)
+	c.limb(nb, hp, T * 0.28, hd * 0.4, base, skin, acc)
 	c.blob(hp.x, hp.y, hd * 0.72, hd * 0.56, base, skin, acc)
 	var sn := hp + Vector2(hd * 0.62, hd * 0.18)
 	c.blob(sn.x, sn.y, hd * 0.48, hd * 0.32, belly.lerp(base, 0.4), skin, acc)
@@ -571,34 +624,50 @@ static func _toad(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 	var ground := float(H) - 2.0
 	var rx := L * 0.5 * (1.0 + sq * 0.3)
 	var ry := T * 0.5 * (1.0 - sq)
+	# (28 Nov; user: "the frog looks a little fat as well. if you could move more towards a frog shape"): a
+	# frog's wedge rather than a ball: low and narrow at the snout, rising to high hips at the back, the hind leg
+	# folded in a Z along its side (a big thigh, a shin back under it, long toes forward), a thin front leg
+	# propping the chest up, eyes bulging on top of the head
+	ry *= 0.78
 	var cx := float(W) * 0.5 - 2.0
-	var cy := ground - ry - (6.0 * kt if pose.get("legs", 0.0) > 0.0 else 1.0)
-	# hind leg folded at the back, stretched when it leaps
-	if pose.get("legs", 0.0) > 0.0:
-		c.limb(Vector2(cx - rx * 0.6, cy + ry * 0.3), Vector2(cx - rx * 1.05, ground), maxf(0.8, 5.0 * kt), maxf(0.6, 2.5 * kt), cs[0].darkened(0.15), "warts")
+	var cy := ground - ry - (6.0 * kt if pose.get("legs", 0.0) > 0.0 else 2.5 * kt + 1.0)
+	var cb: Color = cs[0]
+	var leap: bool = float(pose.get("legs", 0.0)) > 0.0
+	# the hind leg: thigh, shin and foot (stretched out behind when it leaps)
+	var hip := Vector2(cx - rx * 0.5, cy + ry * 0.15)
+	if leap:
+		c.limb(hip, Vector2(cx - rx * 0.95, cy + ry * 0.9), maxf(0.8, ry * 0.55), maxf(0.6, 2.0 * kt), cb.darkened(0.08), "warts")
+		c.limb(Vector2(cx - rx * 0.95, cy + ry * 0.9), Vector2(cx - rx * 1.25, ground), maxf(0.6, 2.0 * kt), maxf(0.5, 1.2 * kt), cb.darkened(0.12))
+		c.limb(Vector2(cx - rx * 1.25, ground - 0.5), Vector2(cx - rx * 1.55, ground - 0.5), maxf(0.5, 1.2 * kt), maxf(0.4, 0.7 * kt), cs[3])
 	else:
-		c.blob(cx - rx * 0.62, ground - ry * 0.45, rx * 0.42, ry * 0.5, cs[0].darkened(0.12), "warts")
-	c.blob(cx, cy, rx, ry, cs[0], b.get("skin", ""), cs[2])
-	c.blob(cx + rx * 0.15, cy + ry * 0.45, rx * 0.7, ry * 0.4, cs[1])
+		c.blob(hip.x, hip.y + ry * 0.25, rx * 0.4, ry * 0.62, cb.darkened(0.05), "warts", cs[2], 0.35)
+		var knee := Vector2(cx - rx * 0.05, ground - 1.5 * kt - 0.5)
+		c.limb(Vector2(cx - rx * 0.78, ground - 1.0), knee, maxf(0.6, 2.2 * kt), maxf(0.5, 1.5 * kt), cb.darkened(0.1))
+		c.limb(knee, knee + Vector2(rx * 0.35, 0.8), maxf(0.5, 1.2 * kt), maxf(0.4, 0.6 * kt), cs[3])
+	# the body: a wedge tipped down toward the snout
+	c.blob(cx - rx * 0.1, cy, rx * 0.78, ry * 0.95, cb, b.get("skin", ""), cs[2], 0.22)
+	c.blob(cx + rx * 0.5, cy + ry * 0.3, rx * 0.5, ry * 0.62, cb, b.get("skin", ""), cs[2], 0.1)
+	c.blob(cx + rx * 0.2, cy + ry * 0.62, rx * 0.55, ry * 0.3, cs[1], "", Color(), 0.15)
 	# throat sac
 	var sac: float = pose.get("sac", 0.0)
 	if sac > 0.0:
-		c.blob(cx + rx * 0.55, cy + ry * 0.45, rx * 0.35, ry * 0.4, cs[1].lightened(0.15))
-	# front leg
-	c.limb(Vector2(cx + rx * 0.45, cy + ry * 0.3), Vector2(cx + rx * 0.62, ground), maxf(0.6, 3.2 * kt), maxf(0.5, 2.2 * kt), cs[0])
-	c.blob(cx + rx * 0.7, ground - 0.5, maxf(0.8, 3.0 * kt), maxf(0.6, 1.4 * kt), cs[3])
-	# eyes on top, the mouth a long dark line
+		c.blob(cx + rx * 0.68, cy + ry * 0.72, rx * 0.3, ry * 0.42, cs[1].lightened(0.15))
+	# the front leg: thin, propping the chest up, the hand splayed
+	var sh := Vector2(cx + rx * 0.5, cy + ry * 0.55)
+	c.limb(sh, Vector2(sh.x + rx * 0.08, ground - 0.5), maxf(0.6, 1.6 * kt), maxf(0.5, 1.1 * kt), cb.darkened(0.04))
+	c.limb(Vector2(sh.x + rx * 0.05, ground - 0.5), Vector2(sh.x + rx * 0.25, ground - 0.5), maxf(0.5, 0.9 * kt), maxf(0.4, 0.6 * kt), cs[3])
+	# eyes bulging on top of the head, the mouth a long line from the snout back under them
 	for k2e in 2:
-		var ex := cx + rx * (0.3 + 0.28 * k2e)
-		var ey := cy - ry * (0.78 - 0.08 * k2e)
-		c.blob(ex, ey, maxf(1.0, 3.6 * kt), maxf(0.9, 3.0 * kt), cs[0].darkened(0.1 * k2e))
+		var ex := cx + rx * (0.5 + 0.18 * k2e)
+		var ey := cy - ry * (0.62 - 0.12 * k2e)
+		c.blob(ex, ey, maxf(1.0, 2.8 * kt), maxf(0.9, 2.6 * kt), cb.darkened(0.12 * k2e))
 		if pose.get("shut", 0.0) > 0.0:
-			c.line(Vector2(ex - 2.0 * kt, ey - 0.5), Vector2(ex + kt, ey - 0.5), cs[3])
+			c.line(Vector2(ex - 1.5 * kt, ey - 0.5), Vector2(ex + kt, ey - 0.5), cs[3])
 		elif kt < 0.5:
 			c.px(int(ex), int(ey - 0.5), cs[4])          # (a small frog's eye: one bright pixel)
 		else:
 			c.eye(ex - 0.5, ey - 1.0, cs[4])
-	c.line(Vector2(cx + rx * 0.2, cy + ry * 0.12), Vector2(cx + rx * 0.98, cy - ry * 0.05), cs[3], 1.0)
+	c.line(Vector2(cx + rx * 0.28, cy + ry * 0.28), Vector2(cx + rx * 1.0, cy + ry * 0.38), cs[3], 1.0)
 	c.outline(Color(0.05, 0.05, 0.03))
 	return c.img
 
@@ -667,29 +736,42 @@ static func _bird(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 		var dirv := Vector2(cos(ang), sin(ang))
 		var back := Vector2(-1.0, 0.0)
 		var tip := root + dirv * S * (1.0 - 0.45 * swept) + back * S * 0.25
-		var pts := PackedVector2Array([root + Vector2(4.0 * kb, 0.0), tip])
-		for kw in 5:
-			var t := float(kw) / 4.0
-			var edge := tip.lerp(root + back * 10.0 * kb, t)
-			pts.append(edge + back.rotated(-0.6) * 3.0 * kb * (1.0 if kw % 2 == 0 else 0.3))
-		pts.append(root + back * 8.0 * kb)
-		c.poly(pts, cs[0].darkened(dark_by))
-		# (28 Nov, more detail) the long feathers: a dark line between each, from the wing's arm to its edge,
-		# and a row of small coverts along the arm
-		for kf2 in range(2, pts.size() - 1):
-			var fe: Vector2 = pts[kf2]
-			var fa := root.lerp(tip, 0.25 + 0.5 * float(kf2 - 2) / float(maxi(1, pts.size() - 4)))
-			c.line(fa, fa.lerp(fe, 0.85), cs[0].darkened(dark_by + 0.3))
-		c.line(root, tip, cs[1].darkened(dark_by + 0.1))
-		for kc in 4:
-			var cp2 := root.lerp(tip, 0.15 + 0.18 * float(kc)) + back.rotated(-0.6) * 1.5 * kb
-			c.px(int(cp2.x), int(cp2.y), cs[1].darkened(dark_by + 0.25))
+		# (28 Nov; user: "the birds could use some work to make them look more feathery"): the long flight
+		# feathers, each its own part, fanning from the wing's arm (short near the body, long out at the tip,
+		# swinging toward the tip's line), then the arm over their roots and a row of coverts over that
+		var arm := tip - root
+		var perp := Vector2(-arm.y, arm.x).normalized()
+		if perp.x > 0.0:
+			perp = -perp                       # (they trail behind the arm)
+		# (all laid the same way, a little toward the tip, the outer ones longest: an orderly row, not a fan)
+		var nf := 6 if kb > 0.6 else 4
+		var fd := perp.lerp(arm.normalized(), 0.35).normalized()
+		# the web under them (so there are no gaps between feathers, only their shaded edges)
+		var l0 := S * (0.22 + 0.26 * 0.25) * (1.0 - 0.3 * swept)
+		var l1 := S * 0.48 * (1.0 - 0.3 * swept)
+		c.poly(PackedVector2Array([root + arm * 0.2, tip, tip + fd.rotated(-0.12) * l1 * 0.62, root + arm * 0.25 + fd * l0 * 0.62]), cs[0].darkened(dark_by + 0.14))
+		for kf in nf:
+			var t := 0.25 + 0.75 * float(kf) / float(nf - 1)
+			var fa := root + arm * t
+			var fl := S * (0.22 + 0.26 * t) * (1.0 - 0.3 * swept)
+			c.limb(fa, fa + fd.rotated(-0.12 * t) * fl, maxf(0.6, 2.0 * kb), maxf(0.4, 0.7 * kb), cs[0].darkened(dark_by + 0.04 * float(kf % 2)))
+		c.limb(root, tip, maxf(0.8, 2.4 * kb), maxf(0.5, 0.9 * kb), cs[0].darkened(dark_by), "feathers")
+		for kc in (5 if kb > 0.6 else 2):
+			var cp2 := root + arm * (0.1 + 0.16 * float(kc)) + perp * 1.8 * kb
+			c.blob(cp2.x, cp2.y, maxf(0.8, 2.1 * kb), maxf(0.7, 1.5 * kb), cs[0].lerp(cs[1], 0.25).darkened(dark_by), "feathers")
 	var fold: float = pose.get("fold", 0.0)
 	if fold <= 0.0:
 		wing.call(0.35, 0.25)
-	c.poly(PackedVector2Array([Vector2(cx - L * 0.4, cy), Vector2(cx - L * 0.75, cy - 5.0 * kb), Vector2(cx - L * 0.8, cy + 4.0 * kb), Vector2(cx - L * 0.7, cy + 7.0 * kb)]), cs[0].darkened(0.1))
-	c.blob(cx, cy, L * 0.42, L * 0.22, cs[0], b.get("skin", ""), cs[2])
-	c.blob(cx + 2.0 * kb, cy + L * 0.08, L * 0.3, L * 0.12, cs[1], "fur")
+	# the tail: a fan of long feathers
+	for kt2 in 5:
+		var tr := Vector2(cx - L * 0.32, cy + kb)
+		var te := Vector2(cx - L * 0.84 + absf(float(kt2) - 2.0) * kb, cy + (-4.5 + 2.6 * float(kt2)) * kb)
+		c.limb(tr, te, maxf(0.6, 1.7 * kb), maxf(0.5, 1.0 * kb), cs[0].darkened(0.08 + 0.08 * float(kt2 % 2)))
+	var bskin: String = b.get("skin", "")
+	if bskin == "" or bskin == "fur":
+		bskin = "feathers"
+	c.blob(cx, cy, L * 0.42, L * 0.22, cs[0], bskin, cs[2])
+	c.blob(cx + 2.0 * kb, cy + L * 0.08, L * 0.3, L * 0.12, cs[1], "feathers")
 	# talons
 	if pose.get("talons", 0.0) > 0.0:
 		for k2 in 2:
@@ -698,7 +780,7 @@ static func _bird(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 			c.line(tp + Vector2(2.0, 7.0) * kb, tp + Vector2(5.0, 8.0) * kb, cs[3])
 	# head, crest, hooked beak
 	var hp := Vector2(cx + L * 0.45, cy - L * 0.12)
-	c.blob(hp.x, hp.y, L * 0.17, L * 0.15, cs[0], "fur", cs[2])
+	c.blob(hp.x, hp.y, L * 0.17, L * 0.15, cs[0], "feathers", cs[2])
 	for k3 in (3 if kb > 0.6 else 1):
 		c.poly(PackedVector2Array([hp + Vector2(-2.0 - k3 * 2.0, -L * 0.1) * Vector2(kb, 1.0), hp + Vector2((-6.0 - k3 * 3.0) * kb, -L * 0.25 - k3 * kb), hp + Vector2(-k3 * 2.0 * kb, -L * 0.13)]), cs[2])
 	var bk := hp + Vector2(L * 0.13, 0.0)
@@ -729,16 +811,39 @@ static func _serpent_head(b: Dictionary, sd: int, open: bool) -> Image:
 	for k in 4:
 		var a := -2.2 + k * 0.45
 		c.poly(PackedVector2Array([Vector2(cx - r * 0.3, cy), Vector2(cx - r * 0.3, cy) + Vector2(cos(a), sin(a)) * r * 1.5, Vector2(cx - r * 0.3, cy) + Vector2(cos(a + 0.3), sin(a + 0.3)) * r * 1.1]), cs[2])
+	# (28 Nov; user: "the worm mouths look a little square for the jaw"): a skull that tapers to a pointed snout,
+	# its lower jaw a separate, curved piece that hinges back under the eye; opened, the jaw drops away and two
+	# fangs hang from the upper jaw with a forked tongue between
+	var snout := Vector2(cx + r * 2.0, cy + r * 0.05)
 	if open:
-		c.poly(PackedVector2Array([Vector2(cx, cy + 1.0), Vector2(cx + r * 1.9, cy + r * 0.9), Vector2(cx + r * 1.4, cy + r * 1.4), Vector2(cx, cy + r * 0.6)]), cs[1].darkened(0.1))
-		c.poly(PackedVector2Array([Vector2(cx + r * 0.3, cy), Vector2(cx + r * 1.6, cy + r * 0.3), Vector2(cx + r * 1.4, cy + r * 0.9)]), Color(0.35, 0.05, 0.08), false)
-		if b.get("teeth", false):
-			for k2 in 4:
-				c.px(int(cx + r * (0.6 + 0.25 * k2)), int(cy + r * 0.3 + k2 * 0.4), Color(0.95, 0.93, 0.85))
-	c.blob(cx + r * 0.4, cy - r * 0.1, r * 1.35, r * 0.85, cs[0], "scales", cs[2], -0.1)
-	c.blob(cx + r * 0.6, cy + r * 0.35, r * 0.9, r * 0.3, cs[1])
-	c.eye(cx + r * 0.85, cy - r * 0.45, cs[4])
-	c.px(int(cx + r * 1.6), int(cy - r * 0.15), cs[3])
+		var jaw_tip := Vector2(cx + r * 1.65, cy + r * 1.05)
+		# the mouth's inside, then the lower jaw: thick at its hinge, thin at its tip
+		c.poly(PackedVector2Array([Vector2(cx + r * 0.1, cy + r * 0.2), snout + Vector2(-r * 0.1, r * 0.2), jaw_tip, Vector2(cx + r * 0.2, cy + r * 0.7)]), Color(0.32, 0.05, 0.08), false)
+		c.limb(Vector2(cx + r * 0.05, cy + r * 0.55), jaw_tip, maxf(0.7, r * 0.38), maxf(0.5, r * 0.14), cs[1].darkened(0.08))
+		# a forked tongue
+		var tg := Vector2(cx + r * 0.7, cy + r * 0.55)
+		c.line(tg, tg + Vector2(r * 1.2, r * 0.05), Color(0.85, 0.2, 0.3))
+		c.px(int(tg.x + r * 1.3), int(tg.y - 0.5), Color(0.85, 0.2, 0.3))
+		c.px(int(tg.x + r * 1.3), int(tg.y + 1.0), Color(0.85, 0.2, 0.3))
+	else:
+		c.limb(Vector2(cx + r * 0.05, cy + r * 0.45), snout + Vector2(-r * 0.25, r * 0.35), maxf(0.7, r * 0.36), maxf(0.5, r * 0.12), cs[1].darkened(0.05))
+	# the skull and its tapering snout
+	c.blob(cx + r * 0.2, cy - r * 0.05, r * 1.05, r * 0.82, cs[0], "scales", cs[2], -0.05)
+	c.limb(Vector2(cx + r * 0.55, cy - r * 0.05), snout, maxf(0.8, r * 0.68), maxf(0.5, r * 0.2), cs[0], "scales", cs[2])
+	# the mouth's line (closed), fangs (open)
+	if open:
+		if b.get("teeth", true):
+			for kf3 in 2:
+				var fx3 := snout.x - r * (0.3 + 0.55 * float(kf3))
+				var fy3 := snout.y + r * 0.22 - float(kf3) * r * 0.05
+				c.px(int(fx3), int(fy3), Color(0.95, 0.93, 0.85))
+				c.px(int(fx3), int(fy3 + 1.0), Color(0.85, 0.82, 0.74))
+	else:
+		c.line(Vector2(cx + r * 0.25, cy + r * 0.38), snout + Vector2(-r * 0.15, r * 0.22), cs[3])
+	# a heavy brow over the eye, the eye, a nostril
+	c.line(Vector2(cx + r * 0.45, cy - r * 0.68), Vector2(cx + r * 1.15, cy - r * 0.5), cs[0].darkened(0.4))
+	c.eye(cx + r * 0.75, cy - r * 0.45, cs[4])
+	c.px(int(snout.x - r * 0.3), int(snout.y - r * 0.2), cs[3])
 	c.outline(Color(0.04, 0.05, 0.03))
 	return c.img
 
