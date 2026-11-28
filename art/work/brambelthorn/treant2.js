@@ -13,6 +13,26 @@
 // outline. About 74 tall with the antlers, facing right.
 const P = require("/home/claude/mankidev/codixel/core/pixel.js");
 const PICHAND = JSON.parse(require("fs").readFileSync(__dirname + "/pichand.json", "utf8"));
+// the hand is a picture, so it is turned with the arm like RotSprite: blown up 8x with scale2x (which keeps its
+// edges and lines crisp instead of blurring them), turned, and sampled back down one pixel at a time
+const HAND8 = (() => {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const [x, y] of PICHAND) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  let w = x1 - x0 + 3, h = y1 - y0 + 3, g = Array.from({ length: h }, () => Array(w).fill(null));
+  for (const [x, y, r, gg, b] of PICHAND) g[y - y0 + 1][x - x0 + 1] = (r << 16) | (gg << 8) | b;
+  const at = (g, x, y) => (y < 0 || y >= g.length || x < 0 || x >= g[0].length) ? null : g[y][x];
+  for (let k = 0; k < 3; k++) {
+    const n = Array.from({ length: g.length * 2 }, () => Array(g[0].length * 2).fill(null));
+    for (let y = 0; y < g.length; y++) for (let x = 0; x < g[0].length; x++) {
+      const P0 = g[y][x], A = at(g, x, y - 1), B = at(g, x + 1, y), Cc = at(g, x - 1, y), Dd = at(g, x, y + 1);
+      let e0 = P0, e1 = P0, e2 = P0, e3 = P0;
+      if (A !== Dd && Cc !== B) { if (Cc === A) e0 = A; if (A === B) e1 = B; if (Dd === Cc) e2 = Cc; if (B === Dd) e3 = Dd; }
+      n[y * 2][x * 2] = e0; n[y * 2][x * 2 + 1] = e1; n[y * 2 + 1][x * 2] = e2; n[y * 2 + 1][x * 2 + 1] = e3;
+    }
+    g = n;
+  }
+  return { g, ox: (x0 - 1) * 8, oy: (y0 - 1) * 8 };    // (8x picture, and where its corner is from the wrist)
+})();
 const C = (a) => a.map(P.col);
 const BARK = C([[34, 18, 24], [60, 36, 34], [94, 58, 46], [132, 86, 62], [172, 120, 84], [208, 158, 112]]);
 const BARK_FAR = C([[24, 12, 20], [44, 26, 28], [68, 42, 38], [96, 62, 50], [126, 86, 64], [150, 108, 80]]);
@@ -238,8 +258,15 @@ function draw(pose = {}, opt = {}) {
   const hk = opt.hand || "pic";
   if (hk === "pic") {
     D.solid([P.cap(s.haB.x, s.haB.y, add(s.haB, dir(s.aB2, 2)).x, add(s.haB, dir(s.aB2, 2)).y, 2.6, 2.6)], BARK, 0.55);
-    const o = add(s.haB, dir(s.aB2, 0.5));
-    for (const [x, y, r, g, b] of PICHAND) D.put(Math.round(o.x) + x, Math.round(o.y) + y, P.col([r, g, b]));
+    // turned by how far the arm has turned from where it hangs at rest (at rest the hand is the picture exactly)
+    const o = add(s.haB, dir(s.aB2, 0.5)), turn = s.aB2 - REST_AB2, cs = Math.cos(-turn), sn = Math.sin(-turn);
+    const ox = Math.round(o.x), oy = Math.round(o.y);
+    for (let y = -22; y <= 22; y++) for (let x = -22; x <= 22; x++) {
+      const lx = (x + 0.5) * cs - (y + 0.5) * sn, ly = (x + 0.5) * sn + (y + 0.5) * cs;    // (back into the picture)
+      const gx = Math.floor(lx * 8 - HAND8.ox), gy = Math.floor(ly * 8 - HAND8.oy);
+      const v = HAND8.g[gy] && HAND8.g[gy][gx];
+      if (v != null) D.put(ox + x, oy + y, P.col([v >> 16, (v >> 8) & 255, v & 255]));
+    }
   } else {
     const T = HANDS[hk], w = add(s.haB, dir(s.aB2, 2.0));
     D.solid([P.cap(s.haB.x, s.haB.y, w.x, w.y, 2.6, 3.0)], BARK, 0.55);
@@ -402,6 +429,7 @@ function draw(pose = {}, opt = {}) {
   out.heart = add(hc, V(1, 1));
   return out;
 }
+const REST_AB2 = skeleton({}).aB2;
 module.exports = { draw, skeleton, drawer, rose, GLOW, CRIM, BARK, MOSS, P };
 if (require.main === module) {
   const b = draw({}, { pad: 6 });
