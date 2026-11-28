@@ -69,7 +69,8 @@ code).
 | Art | How it's made | Status |
 |---|---|---|
 | Slime | the user's six frames' look on their template's motion (`art/work/foes/slime2/wrap.py`, `build_slime.py`) | done 28 Nov |
-| Bat, imp, skeleton, archer, mimic | hand sprites | to do: the user is finding chunky pixel pictures (the skeletons' were too big at their native grid) |
+| Bat | the user's own pixel art, kept as drawn (`art/work/foes/bat2/build_bat.py`) | done 28 Nov |
+| Imp, skeleton, archer, mimic | hand sprites | to do: the user is finding chunky pixel pictures (the skeletons' were too big at their native grid) |
 | 64 wild creatures | code-grown (boss_art.gd) | shading pass done 28 Nov |
 | Void life (eels, jellies, mantas) | code-grown | to do |
 
@@ -143,4 +144,10 @@ animating them after that"). The slime that went in came from three of the user'
 - In the game (`overlay.gd` `_slime_frame`): `slime_j1..3` springing up, `j4..7` round at the top and falling,
   `slime_s1..7` squashing and wobbling back after it lands (`ground_n`, frames since landing), `s1/s2` as it winds
   up a leap, and a slow wobble at rest. The old size-squash is now only the mimic's.
+
+## The bat (28 Nov)
+The user's own pixel art at its true size ("here is a bat."): wings up (`bat1`), wings down (`bat2`) and
+hanging asleep (`bat_hang`, which was `bat1` turned upside down). Kept pixel for pixel with its own dark outline:
+its sprites carry `"own_outline": true`, so `Defs.sprite_texture` leaves off the outline it draws round other
+sprites (it would have doubled the edge and swallowed the wings' thin fingers).
 

@@ -31,10 +31,7 @@ func _ready() -> void:
 			if String(srows[sy]).replace(".", "") != "":
 				last = sy
 		_gaps[k] = float(maxi(0, srows.size() - 1 - last)) if last >= 0 else 0.0
-	# a bat asleep under a cave roof: its first frame upside down
-	var bh: Image = tex["bat1"].get_image()
-	bh.flip_y()
-	_make_tex("bat_hang", bh)
+	# (a bat asleep under a cave roof has its own frame now, bat_hang: the user's bat, 28 Nov)
 	tex["door_open_30"] = ImageTexture.create_from_image(_door_open_image(30))
 
 ## The summoned forge beside you (main `forge_at`, `forge_vis`): it rises out of the ground as it comes and

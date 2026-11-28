@@ -3230,30 +3230,60 @@ const SPRITES := {
 			"......p...........",
 		],
 		"pal": {"a": "#073219", "b": "#073a1b", "c": "#083a1d", "d": "#073c1d", "e": "#083b1d", "f": "#093a1e", "g": "#083c1d", "h": "#093d1e", "i": "#4ca710", "j": "#4da811", "k": "#4ca713", "l": "#4ea912", "m": "#52ac10", "n": "#59b30f", "o": "#72c315", "p": "#99e21c", "q": "#9be51d", "r": "#c7ed57", "s": "#fbf9f2"}},
-	"bat1": {"rows": [
-			"b....b..b....b",
-			"bB..bbbbbb..Bb",
-			"bbB.bebbeb.Bbb",
-			".bbBbbbbbbBbb.",
-			"..bbbddddbbb..",
-			".....dddd.....",
-			"..............",
-			"..............",
-			"..............",
+	"bat1": {"own_outline": true, "rows": [
+			".....aaa..............",
+			"...ahhhha.......aaa...",
+			"..ahfbddha.....adeda..",
+			".ahfffbdbha...adedeea.",
+			".hffffbfbdh..adbdddada",
+			"adaaaabfbfhaadadbaa.a.",
+			"a....abbffhaaafdag....",
+			".....adbfffhaafaaga...",
+			".....aaadffhaaafeea...",
+			".....a..ddaaeeehheaia.",
+			"........aeeeeeceeeecaa",
+			"........aceeecceeeaaja",
+			"........accccccaecjga.",
+			".........aeaeaa..aaa..",
+			".........aa.aa........",
 		],
-		"pal": {"b": "#4a3a5c", "B": "#7a6a90", "e": "#ff4a4a", "d": "#2e2238"}},
-	"bat2": {"rows": [
-			"..............",
-			".....b..b.....",
-			"....bbbbbb....",
-			"...bbebbebb...",
-			".bbbbbbbbbbbb.",
-			"bbBbbddddbbBbb",
-			"bB...dddd...Bb",
-			"b............b",
-			"..............",
+		"pal": {"a": "#21132e", "b": "#40204f", "c": "#543667", "d": "#6e2d78", "e": "#76548f", "f": "#a83b92", "g": "#d54c8e", "h": "#9e76b4", "i": "#ff75ee", "j": "#fff0ba"}},
+	"bat2": {"own_outline": true, "rows": [
+			"......................",
+			"......................",
+			".................a....",
+			"...............dag....",
+			"..............aaaga...",
+			".............aafeea...",
+			"...........aeeehheaia.",
+			"........aeeeeeceeeecaa",
+			".......eaceeecceeeaaja",
+			"....eeefaccccccaecjga.",
+			".aeefffefaeaeaadeaaaaa",
+			".edfaaefdaadaaadeadada",
+			"aeda.aeda.aaa.aadaaa.a",
+			"ada..ada..a....ada.a..",
+			"aaa..aaa........aa....",
 		],
-		"pal": {"b": "#4a3a5c", "B": "#7a6a90", "e": "#ff4a4a", "d": "#2e2238"}},
+		"pal": {"a": "#21132e", "b": "#40204f", "c": "#543667", "d": "#6e2d78", "e": "#76548f", "f": "#a83b92", "g": "#d54c8e", "h": "#9e76b4", "i": "#ff75ee", "j": "#fff0ba"}},
+	"bat_hang": {"own_outline": true, "rows": [
+			"...aa.aa..",
+			"...ea.ae..",
+			"...aaaaa..",
+			"..abccba..",
+			".ahebbeha.",
+			".aedcbdda.",
+			"ahfdcbdfha",
+			"aefdcbdfea",
+			"aefdabdfda",
+			".aedaadeaa",
+			".aaacccaaa",
+			".agceceega",
+			".agaacaaga",
+			"..aahaaaa.",
+			"....aaa...",
+		],
+		"pal": {"a": "#21132e", "b": "#40204f", "c": "#543667", "d": "#6e2d78", "e": "#76548f", "f": "#a83b92", "g": "#d54c8e", "h": "#9e76b4", "i": "#ff75ee", "j": "#fff0ba"}},
 	"imp": {"rows": [
 			"...r......r...",
 			"...rr....rr...",
@@ -4344,6 +4374,10 @@ func sprite_texture(key: String) -> ImageTexture:
 			var ch := row[x]
 			if ch != ".":
 				img.set_pixel(x + 1, y + 1, Color.html(d["pal"][ch]))
+	# (a sprite drawn with its own outline keeps it as drawn: the user's bat, 28 Nov, whose thin wing fingers
+	# are outline)
+	if d.get("own_outline", false):
+		return ImageTexture.create_from_image(img)
 	var outline := Color(0.07, 0.04, 0.1, 1.0)
 	var src: Image = img.duplicate()
 	for y in h + 2:
