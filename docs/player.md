@@ -24,7 +24,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   picture's own, copied pixel for pixel into `STAFF_SHAPE` (u up it from the fist, v across: wood colours, and for
   the jewel steps of the gem's ramp so it takes the chosen spell's colour), and turned the way a sprite is turned
   (each pixel looks back into the staff's frame, `_staff_pixels`), so it has no gaps at a lean. Below the fist it
-  is in `back_pixels` (drawn before the body), the rest in `front_pixels`; a violet glove closes over it.
+  is in `back_pixels` (drawn before the body), the rest in `front_pixels`; a violet glove closes over it. Its
+  shaft is 4 pixels longer above the fist than the picture's, so the crook stands over his hood (user: "extend his
+  staff higher just a bit since i rarely see the bottom of it which makes it look a bit stubby").
 - More life (user, 28 Nov: "can you animate him a little more though he is still very stiff ... also if you could
   make his cape flow around"): walking, his body rides up a pixel as each foot passes under him (`BOB` in
   mage10.py, the anchors with it); his cloak is lifted out of the frames (`Defs.MAGE_CAPE`, hung from the anchors'
@@ -33,7 +35,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   all the way from the shoulders (`CAPE_TOP`) to the hem (user: "his cape needs parts that fill in the empty
   space when it flows backwards since just a corner was showing in the reference"): each row's cloth reaches from
   his back (`_back_edge`, the frame's first pixel in that row) to the swept edge in `CLOAK` colours with folds
-  running down it and a lit edge, the shoulders hardly moving, the picture's corner riding on the end.
+  running down it and a lit edge, the picture's corner riding on the end; its edge runs in one line from the
+  shoulder down (user: "it doesnt look like its coming from his shoulder"), and the frame's outline ring is drawn
+  over it, so its outline joins his.
 - His eyes and the jewel glow (overlay `_draw_mage`, `_pixel_glow`: whole pixels, not dimmed by the dark, a slow
   pulse, a flare while casting); `rig.eyes()` and `rig.crystal()` say where. The title screen draws the eye glow too.
 - What's in your hand (Conjure held) is carried in his near arm, drawn by the rig too (`carry`, `_carry_pixels`;

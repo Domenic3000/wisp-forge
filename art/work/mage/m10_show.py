@@ -23,11 +23,11 @@ def cape(an, out, t, cs, cl, cst, rows_s):
         if sum(c) < 0x40: continue
         corner.setdefault(y - mage10.CAPE_AT[1], {})[x - mage10.CAPE_AT[0]] = c
     hem = max(corner)
-    y0 = 11 + bob; y1 = at[1] + hem
+    y0 = 10 + bob; y1 = at[1] + hem
     for y in range(y0, y1 + 1):
         r = rows_s[y]; back = next((x for x, ch in enumerate(r) if ch != '.'), -1)
         if back < 0: continue
-        w = max(0.0, min(1.0, (y - y0) / max(1, y1 - y0))) ** 0.8
+        w = 0.2 + 0.8 * max(0.0, min(1.0, (y - y0) / max(1, y1 - y0)))
         ripple = m.sin(t * 0.21 - y * 0.9) * (0.35 + 0.25 * min(abs(cs), 3)) * w
         breeze = m.sin(t * 0.045) * 0.4 * w
         reach = max(0.0, cs * w + max(cl, 0) * w * w * 0.8 + ripple + breeze)
@@ -49,7 +49,7 @@ def cape(an, out, t, cs, cl, cst, rows_s):
             out[(edge - 1, y)] = hexc(CLOAK[4] if y < y1 else CLOAK[3])
 def render(name, lean=0.0, t=0, cs=0.0, cl=0.0, cst=0.0):
     rows = mage10.FRAMES[name]; an = mage10.ANCHORS[name]
-    W, H = 30, 28; OX, OY = 6, 3
+    W, H = 30, 32; OX, OY = 6, 7
     body = {}
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
@@ -74,26 +74,35 @@ def render(name, lean=0.0, t=0, cs=0.0, cl=0.0, cst=0.0):
             front[(math.floor(s[0]), math.floor(s[1]))] = hexc('863665' if i == 0 else '3c1b40')
         p = q
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    def put(dct, outline):
-        if outline:
-            for (x, y) in dct:
-                for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    nb = (x + ox, y + oy)
-                    if nb not in dct and nb not in body and 0 <= nb[0] + OX < W and 0 <= nb[1] + OY < H and im.getpixel((nb[0] + OX, nb[1] + OY))[3] == 0:
-                        im.putpixel((nb[0] + OX, nb[1] + OY), (18, 10, 22, 255))
+    OUT = (18, 10, 22, 255)
+    ring = set()
+    for (x, y) in body:
+        for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + ox, y + oy) not in body: ring.add((x + ox, y + oy))
+    mask = set(body) | ring
+    def put(dct):
+        for (x, y) in dct:
+            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nb = (x + ox, y + oy)
+                if nb not in dct and nb not in mask and 0 <= nb[0] + OX < W and 0 <= nb[1] + OY < H:
+                    im.putpixel((nb[0] + OX, nb[1] + OY), OUT)
         for (x, y), c in dct.items():
             if 0 <= x + OX < W and 0 <= y + OY < H: im.putpixel((x + OX, y + OY), c + (255,))
-    put(back, True); put(body, False); put(front, True)
+    put(back)
+    for (x, y) in ring:
+        if 0 <= x + OX < W and 0 <= y + OY < H: im.putpixel((x + OX, y + OY), OUT)
+    for (x, y), c in body.items(): im.putpixel((x + OX, y + OY), c + (255,))
+    put(front)
     for e in an['eyes']:
         im.putpixel((e[0] + OX, e[1] + OY), (244, 186, 255, 255))
     return im
 if __name__ == '__main__':
     names = list(mage10.FRAMES)
     S = 6
-    sheet = Image.new('RGBA', (len(names) * 30 * S // 2, 2 * 28 * S), (38, 33, 44, 255))
+    sheet = Image.new('RGBA', (len(names) * 30 * S // 2, 2 * 32 * S), (38, 33, 44, 255))
     for i, n in enumerate(names):
         f = render(n, 0.9 if n == 'mage_cast' else 0.0)
-        sheet.alpha_composite(f.resize((30 * S, 28 * S), Image.NEAREST), ((i % 7) * 30 * S, (i // 7) * 28 * S))
+        sheet.alpha_composite(f.resize((30 * S, 32 * S), Image.NEAREST), ((i % 7) * 30 * S, (i // 7) * 32 * S))
     sheet.save('/mnt/user-data/outputs/mage_hooded_frames.png')
     frames = []
     for k in range(18):
@@ -102,7 +111,7 @@ if __name__ == '__main__':
         bg = Image.new('RGBA', (60, 34), (38, 33, 44, 255))
         for x in range(60):
             bg.putpixel((x, 31), (120, 92, 66, 255)); bg.putpixel((x, 32), (72, 50, 40, 255)); bg.putpixel((x, 33), (72, 50, 40, 255))
-        bg.alpha_composite(f, (14, 4))
+        bg.alpha_composite(f, (14, 0))
         frames.append(bg.resize((60 * 6, 34 * 6), Image.NEAREST))
     # standing, then setting off and walking (the cloak swept back), then stopping (it swings forward and settles)
     seq = []
@@ -123,7 +132,7 @@ if __name__ == '__main__':
         for x in range(60):
             g = (120, 92, 66, 255) if ((x + (int(min(max(k - 12, 0), 32) * 1.6))) % 5) else (104, 78, 56, 255)
             bg.putpixel((x, 31), g); bg.putpixel((x, 32), (72, 50, 40, 255)); bg.putpixel((x, 33), (72, 50, 40, 255))
-        bg.alpha_composite(f, (14, 4))
+        bg.alpha_composite(f, (14, 0))
         seq.append(bg.resize((60 * 6, 34 * 6), Image.NEAREST))
     seq[0].save('/mnt/user-data/outputs/mage_hooded_walk.gif', save_all=True, append_images=seq[1:], duration=70, loop=0)
     strip = Image.new('RGBA', (8 * 60 * 3, 34 * 3))

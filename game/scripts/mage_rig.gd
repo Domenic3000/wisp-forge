@@ -30,19 +30,21 @@ const GOLD := Color("#e2b048")        # (a carried door's knob)
 ## crook hooked forward over the jewel; each cell its wood colour, or for the jewel a step of the gem's ramp
 ## (0 darkest .. 4 the glint), so the jewel takes the chosen spell's colour
 const STAFF_U0 := -10         # its foot, below the fist
-const STAFF_U1 := 12          # the top of the crook
-const JEWEL_U := 8.5          # the jewel's middle, up the staff
+const STAFF_U1 := 16          # the top of the crook (4 longer than the picture's: user, 28 Nov: "extend his staff
+                              # higher just a bit since i rarely see the bottom of it which makes it look a bit stubby")
+const JEWEL_U := 12.5         # the jewel's middle, up the staff
 const JEWEL_V := 2.0          # and forward of the shaft
 const STAFF_SHAPE := [
 	[-10, -1, "6c371f"], [-9, -1, "984d27"], [-8, -1, "9b4e27"], [-7, -1, "9e5129"], [-6, -1, "9c5129"], [-5, -1, "9d4f28"],
-	[-5, 0, "9e5229"], [-4, 0, "994e28"], [-3, 0, "9a4f29"], [-2, 0, "994d27"], [3, 0, "9d5128"], [4, 0, "6a351e"],
-	[4, 1, "964b25"], [5, 0, "6e361d"], [5, 1, "9e5027"], [6, 0, "69321c"], [6, 1, "9c4e27"], [6, 2, "ae5a2b"],
-	[6, 3, "9f5128"], [7, 0, "9f4f29"], [7, 1, 1], [7, 2, 2], [7, 3, 1], [8, -1, "68331d"],
-	[8, 0, 1], [8, 1, 2], [8, 2, 3], [8, 3, 2], [8, 4, 0], [9, -1, "813f21"],
-	[9, 0, 0], [9, 1, 2], [9, 2, 4], [9, 3, 2], [9, 4, 0], [10, 0, "ab5731"],
-	[10, 1, 1], [10, 2, 2], [10, 3, 0], [10, 4, 0], [10, 5, "a3542a"], [11, 0, "9f5129"],
-	[11, 1, "a1532b"], [11, 2, "a2532c"], [11, 3, "a3542b"], [11, 4, "9f5128"], [11, 5, "aa572b"], [12, 3, "a2532a"],
-	[-1, 0, "9a4f29"], [1, 0, "9a4f29"], [2, 0, "9a4f29"],
+	[-5, 0, "9e5229"], [-4, 0, "994e28"], [-3, 0, "9a4f29"], [-2, 0, "994d27"], [-1, 0, "9a4f29"], [1, 0, "9a4f29"],
+	[2, 0, "9a4f29"], [3, 0, "9d5128"], [4, 0, "9a4f29"], [5, 0, "994e28"], [6, 0, "9e5229"], [7, 0, "9d5128"],
+	[8, 0, "6a351e"], [8, 1, "964b25"], [9, 0, "6e361d"], [9, 1, "9e5027"], [10, 0, "69321c"], [10, 1, "9c4e27"],
+	[10, 2, "ae5a2b"], [10, 3, "9f5128"], [11, 0, "9f4f29"], [11, 1, 1], [11, 2, 2], [11, 3, 1],
+	[12, -1, "68331d"], [12, 0, 1], [12, 1, 2], [12, 2, 3], [12, 3, 2], [12, 4, 0],
+	[13, -1, "813f21"], [13, 0, 0], [13, 1, 2], [13, 2, 4], [13, 3, 2], [13, 4, 0],
+	[14, 0, "ab5731"], [14, 1, 1], [14, 2, 2], [14, 3, 0], [14, 4, 0], [14, 5, "a3542a"],
+	[15, 0, "9f5129"], [15, 1, "a1532b"], [15, 2, "a2532c"], [15, 3, "a3542b"], [15, 4, "9f5128"], [15, 5, "aa572b"],
+	[16, 3, "a2532a"],
 ]
 var _staff_shape := {}        # Vector2i(u, v) -> [is_jewel, step]
 
@@ -169,7 +171,7 @@ func back_pixels() -> Dictionary:
 ## streams out behind him as whole cloth, more toward the hem (the shoulders hardly move), its folds running down
 ## it and rippling, a lit edge, a ragged hem. Each row's cloth reaches from his back (the frame's first pixel in
 ## that row) out to the swept edge; the picture's corner rides on the end of it.
-const CAPE_TOP := 11
+const CAPE_TOP := 10        # (the shoulder: the cloak hangs from here)
 const CLOAK := [Color("#24132a"), Color("#3c1b40"), Color("#562453"), Color("#682a5c"), Color("#732e61"), Color("#863665")]
 func _cape_pixels(px: Dictionary) -> void:
 	if not _anch.has("cape"):
@@ -194,8 +196,10 @@ func _cape_pixels(px: Dictionary) -> void:
 		var back := _back_edge(y)
 		if back < 0:
 			continue
-		var w := clampf(float(y - y0) / float(maxi(1, y1 - y0)), 0.0, 1.0)
-		w = pow(w, 0.8)
+		# (straight from the shoulder to the hem, the shoulder already a little out from his back, so the swept
+		# cloak's edge is one line running down from his shoulder; user: "it doesnt look like its coming from his
+		# shoulder")
+		var w := 0.2 + 0.8 * clampf(float(y - y0) / float(maxi(1, y1 - y0)), 0.0, 1.0)
 		var ripple := sin(_t * 0.21 - float(y) * 0.9) * (0.35 + 0.25 * clampf(absf(cape_s), 0.0, 3.0)) * w
 		var breeze := sin(_t * 0.045) * 0.4 * w
 		var reach := maxf(0.0, cape_s * w + maxf(cape_l, 0.0) * w * w * 0.8 + ripple + breeze)
