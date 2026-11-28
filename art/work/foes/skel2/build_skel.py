@@ -21,6 +21,7 @@ x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
 # the canvas centred on its feet (column 18.5 of a right-facing cell), not on the sword out in front: the game
 # centres a sprite on its body
 FEET = 18.5
+FEET_ROW = 31
 h = max(FEET - x0, x1 - FEET)
 x0, x1 = int(FEET - h), int(FEET + h)
 lx0, lx1 = 38 - x1, 38 - x0
@@ -41,16 +42,21 @@ cols = sorted({tuple(int(v) for v in c[:3]) for F in FR.values() for c in F.resh
 assert len(cols) <= len(CH), len(cols)
 ch = {c: CH[i] for i, c in enumerate(cols)}
 pal = ', '.join('"%s": "#%02x%02x%02x"' % (ch[c], *c) for c in cols)
-ORDER = [n for n, r, c in NAMES] + [n + '_l' for n, r, c in NAMES]
+# (only the right-facing frames go in: facing left they're mirrored, as every foe is, for consistency; user,
+# 28 Nov: "maybe we just use mirrored for consistency purposes")
+ORDER = [n for n, r, c in NAMES]
 def entry(k):
     F = FR[k]
     rows = [''.join(ch[tuple(int(v) for v in F[y, x, :3])] if F[y, x, 3] >= 128 else '.' for x in range(F.shape[1])) for y in range(F.shape[0])]
-    return '\t"%s": {"own_outline": true, "rows": [\n' % k + ''.join('\t\t\t"%s",\n' % r for r in rows) + '\t\t],\n\t\t"pal": {%s}},' % pal
+    # (every frame stands on its feet, row 31 of a cell: the sword tip hanging below them in the follow-through
+    # and the second idle frame mustn't set where it stands, or it hops up as it swings)
+    return '\t"%s": {"own_outline": true, "gap": %d, "rows": [\n' % (k, y1 - FEET_ROW) + ''.join('\t\t\t"%s",\n' % r for r in rows) + '\t\t],\n\t\t"pal": {%s}},' % pal
 if __name__ == '__main__':
     P = '/home/claude/wisp-forge/game/scripts/defs.gd'
     s = open(P).read()
     a = s.index('\t"skeleton": {"own_outline"')
-    b = s.index('}},', s.index('\t"skeleton_a3_l": {')) + 3
+    last = '\t"skeleton_a3_l": {' if '\t"skeleton_a3_l": {' in s else '\t"skeleton_a3": {'
+    b = s.index('}},', s.index(last)) + 3
     s = s[:a] + '\n'.join(entry(k) for k in ORDER) + s[b:]
     open(P, 'w').write(s)
     print('ok', R['skeleton'].shape[1::-1], len(cols), 'colours', (x0, x1, y0, y1))

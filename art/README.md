@@ -70,8 +70,10 @@ code).
 |---|---|---|
 | Slime | the user's six frames' look on their template's motion (`art/work/foes/slime2/wrap.py`, `build_slime.py`) | done 28 Nov |
 | Bat | the user's own pixel art, kept as drawn (`art/work/foes/bat2/build_bat.py`) | done 28 Nov |
-| Skeleton swordsman | the user's own pixel sheet, kept as drawn, both facings (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
-| Imp, archer, mimic | hand sprites | to do: the user is finding pixel art for them |
+| Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
+| Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
+| Imp, mimic | hand sprites | to do: the user is finding pixel art for them |
+| Chest | the user's 4-frame opening chest (`art/references/foes/chest/`) | waiting: its size (20 x 16, 23 tall open; the box is 12 x 9) |
 | 64 wild creatures | code-grown (boss_art.gd) | shading pass done 28 Nov |
 | Void life (eels, jellies, mantas) | code-grown | to do |
 
@@ -154,11 +156,20 @@ sprites (it would have doubled the edge and swallowed the wings' thin fingers).
 
 ## The skeleton swordsman (28 Nov)
 The user's own sheet ("skeleton sword guy"), 40 x 36 cells: idle (2), walk (4) and attack (3), drawn once facing
-left and once facing right. The two sides aren't mirror images (face, cape and sword hand are each on their own
-side), so both are kept: `skeleton...` faces right, `skeleton..._l` faces left, and `overlay.gd` draws a foe's
-`_l` frame unflipped when it faces left (any foe with `_l` frames gets this). Every frame's canvas is centred
-on the feet, not the sword (the game centres a sprite on its body), and the left canvas is the right one
-mirrored, so turning round doesn't make it jump. `_skeleton_frame`: sword raised in the windup, swung out in
-the strike, down for the first half of the recovery, a 4-frame walk, a slow 2-frame idle. Own outline kept, as
-the bat's.
+left and once facing right. Only the right-facing frames go in; facing left they're mirrored like every other
+foe (user: "maybe we just use mirrored for consistency purposes"). Every frame's canvas is centred on the feet,
+not the sword (the game centres a sprite on its body), and every frame says where its feet are (`"gap"`, read by
+`overlay.gd`): lined up by its lowest pixel, the follow-through, whose sword tip hangs below the feet, hopped up
+3 pixels ("a bounce at the end that im not sure we should keep"). `_skeleton_frame`: sword raised for the
+windup (16 frames), swung out for the strike (12, the only frames its blade can hurt: `FoeAI.blade_hits`, 12
+cells past its front, about where the drawn sword's tip is), down for the first 12 of its recovery, a 4-frame
+walk, a slow 2-frame idle. Own outline kept, as the bat's.
+
+## The skeleton archer and its arrow (28 Nov)
+The user's own sheet ("here is a skeleton archer just use the right facing frame, and here is an arrow"), rows of
+40 x 32 cells: idle (2), walk (4), drawing the bow with the arrow nocked (3) and just after the shot (1). The
+right-facing frames go in, mirrored to face left, centred on the feet like the swordsman's. `_archer_frame`:
+`archer_d1..3` through the 38-frame windup, `archer_shot` for 12 frames after the arrow flies, the walk and the
+idle. The arrow (14 x 3, bone shaft, red fletching, grey head) is the `arrow` sprite the projectile is drawn
+with, turned along its flight, its head at the arrow's point, with the faint spectral green wake behind it.
 

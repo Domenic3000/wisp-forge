@@ -31,6 +31,10 @@ func _ready() -> void:
 			if String(srows[sy]).replace(".", "") != "":
 				last = sy
 		_gaps[k] = float(maxi(0, srows.size() - 1 - last)) if last >= 0 else 0.0
+		# (a sprite can say where its feet are: the skeleton's sword tip hangs below them as it follows through,
+		# and lined up by that it hopped up as it swung: user, 28 Nov, "a bounce at the end")
+		if Defs.SPRITES[k].has("gap"):
+			_gaps[k] = float(Defs.SPRITES[k]["gap"])
 	# (a bat asleep under a cave roof has its own frame now, bat_hang: the user's bat, 28 Nov)
 	tex["door_open_30"] = ImageTexture.create_from_image(_door_open_image(30))
 
@@ -430,6 +434,9 @@ func _foe_frame(e) -> String:
 		"skeleton":
 			# (28 Nov, the user's skeleton swordsman, "skeleton sword guy")
 			return _skeleton_frame(e)
+		"archer":
+			# (28 Nov, the user's skeleton archer)
+			return _archer_frame(e)
 		"mimic":
 			return "mimic2" if (not e.on_ground or int(game.frame / 6) % 2 == 1) else "mimic"
 		"golem":
@@ -686,6 +693,19 @@ func _skeleton_frame(e) -> String:
 	if absf(e.vx) > 0.1 or not e.on_ground:
 		return "skeleton_w%d" % (1 + int(e.anim) % 4)
 	return "skeleton_i2" if int(e.anim) % 2 == 1 else "skeleton"
+
+## The skeleton archer's frame (28 Nov, the user's sheet): drawing its bow through the windup (archer_d1..3, a
+## third of it each), the bow loosed for a moment after the arrow flies (the shot resets act_cd to the full
+## cooldown), a 4-frame walk, a slow 2-frame idle.
+func _archer_frame(e) -> String:
+	if e.act == "windup":
+		var k := 1.0 - float(e.act_t) / maxf(float(e.act_len), 1.0)
+		return "archer_d%d" % mini(1 + int(k * 3.0), 3)
+	if e.act_cd > int(e.d["ai"]["ranged"]["cd"]) - 12:
+		return "archer_shot"
+	if absf(e.vx) > 0.1 or not e.on_ground:
+		return "archer_w%d" % (1 + int(e.anim) % 4)
+	return "archer_i2" if int(e.anim) % 2 == 1 else "archer"
 
 ## a guardian's frame for what it's doing (boss_art.gd names them)
 func _boss_frame(e) -> String:
@@ -1477,39 +1497,30 @@ func _draw_all() -> void:
 				_sprite_mid(_boss_frame(e), e.pos, e.facing < 0, e.flash > 0, tint)
 				_eco_marks(e)
 				continue
-		# (a foe drawn facing each way, the user's skeleton: facing left it shows its own left-facing frame,
-		# key + "_l", unflipped, not the right-facing one mirrored)
-		var fkey := _foe_frame(e)
-		var fflip: bool = e.facing < 0
-		if fflip and tex.has(fkey + "_l"):
-			fkey += "_l"
-			fflip = false
-		_sprite(fkey, e.pos, fflip, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e)
+		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e)
 		_eco_marks(e)
 	tq = _part("draw: foes", tq)
 	# projectiles
 	for pr in game.projs:
 		if pr["type"] == "arrow":
-			# a skeleton's arrow (user, 21 Nov: hard to see): a bone-pale shaft five cells long with red
-			# fletching and a spectral green head and wake, which stay visible in the dark
+			# a skeleton's arrow: the user's own (28 Nov, "here is an arrow"), 14 cells long, bone shaft, red
+			# fletching, grey head, turned along its flight; behind it the faint spectral green wake that keeps
+			# it visible in the dark (user, 21 Nov: hard to see)
 			var av: Vector2 = pr["vel"]
 			var ap: Vector2 = pr["pos"]
 			var dn := av.normalized()
-			var lc: Color = _lit(game.world_to_screen(ap))
-			lc = Color(maxf(lc.r, 0.6), maxf(lc.g, 0.6), maxf(lc.b, 0.6))
 			for k in 6:
-				var q: Vector2 = game.world_to_screen(ap - dn * float(5 + k * 2)).floor()
+				var q: Vector2 = game.world_to_screen(ap - dn * float(14 + k * 2)).floor()
 				draw_rect(Rect2(q, Vector2.ONE), Color(0.45, 1.0, 0.5, 0.32 * (1.0 - float(k) / 6.0)))
-			for k in 6:
-				var q2: Vector2 = game.world_to_screen(ap - dn * float(k)).floor()
-				var col2 := Color(0.93, 0.9, 0.8) * lc
-				if k == 0:
-					col2 = Color(0.55, 1.0, 0.45)
-				elif k >= 4:
-					col2 = Color(0.95, 0.3, 0.22) * lc
-				draw_rect(Rect2(q2, Vector2.ONE), col2)
-			var side: Vector2 = game.world_to_screen(ap - dn * 5.0 + dn.orthogonal() * 1.0).floor()
-			draw_rect(Rect2(side, Vector2.ONE), Color(0.95, 0.3, 0.22) * lc)
+			var asp: Vector2 = game.world_to_screen(ap)
+			var ad: Vector2 = game.world_to_screen(ap + dn) - asp
+			var lc: Color = _lit(asp)
+			lc = Color(maxf(lc.r, 0.6), maxf(lc.g, 0.6), maxf(lc.b, 0.6))
+			var at: Texture2D = tex["arrow"]
+			draw_set_transform(asp, atan2(ad.y, ad.x), Vector2.ONE / float(game.zoom))
+			# (its head at the arrow's point: the texture's last column, past a 1-pixel border)
+			draw_texture(at, Vector2(-(at.get_width() - 1.0), -at.get_height() * 0.5), lc)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			continue
 		if Defs.SPELL_FX.has(pr["type"]):
 			continue                  # (vfx.gd draws the spells, with their glow)
