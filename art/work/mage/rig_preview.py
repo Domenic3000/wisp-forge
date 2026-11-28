@@ -14,7 +14,7 @@ for m in re.finditer(r'\n\t"(mage[a-z0-9_]*)": \{"rows": \[\n(.*?)\t\t\],\n\t\t"
     PAL = dict(re.findall(r'"(.)": "(#[0-9a-f]{6})"', m.group(3)))
 ANCH = {}
 a = D.index('const MAGE_ANCHORS := {'); b = D.index('\n}', a)
-for m in re.finditer(r'"(mage[a-z0-9_]*)": (\{.*?\}),\n', D[a:b]):
+for m in re.finditer(r'"(mage[a-z0-9_]*)": (\{.*?\}),?\n', D[a:b] + '\n'):
     ANCH[m.group(1)] = eval(m.group(2))
 CAPE = eval(re.search(r'const MAGE_CAPE := (\[.*\])', D).group(1))
 sh = R[R.index('const STAFF_SHAPE := ['):]
