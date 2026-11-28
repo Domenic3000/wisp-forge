@@ -41,6 +41,14 @@ _keys = list(px)
 for i, k in enumerate(_keys): _q.putpixel((i, 0), px[k])
 _qq = _q.quantize(48, method=Image.Quantize.MEDIANCUT).convert('RGB')
 for i, k in enumerate(_keys): px[k] = _qq.getpixel((i, 0))
+# the free hand, a brown fist at his front (user, 28 Nov: "his front hand bothers me a little it looks backwards
+# like his thumb is in the back ... can you make his hand a little smaller looking"): the shrinking left it three
+# wide with a lighter pixel on its back edge, read as a thumb behind; now two by two, the light on its front
+# (the thumb toward where he faces), the column behind it the robe's shadow
+_light = px[(3, 15)]
+px[(3, 15)] = px[(4, 15)]
+px[(4, 16)] = px[(4, 15)]
+px[(6, 15)] = _light
 cols = sorted(set(px.values()), key=lambda c: sum(c))
 CH = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-+=[]{};:,<>?/|~'
 assert len(cols) + 2 <= len(CH), len(cols)

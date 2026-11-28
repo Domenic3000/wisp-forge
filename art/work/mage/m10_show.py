@@ -66,7 +66,7 @@ def render(name, lean=0.0, t=0, cs=0.0, cl=0.0, cst=0.0):
             if k in SH:
                 e = SH[k]; c = gr(e) if isinstance(e, int) else hexc(e)
                 (back if k[0] < 0 else front)[(x, y)] = c
-    front[(hx, hy - 1)] = hexc('53253a'); front[(hx, hy)] = hexc('7f3462'); front[(hx + 1, hy)] = hexc('53253a')
+    front[(hx, hy)] = hexc('53253a'); front[(hx + 1, hy)] = hexc('7f3462')
     hxa, hya = an['hat']; p = (hxa + 0.5, hya + 0.5)
     for i, (dx, dy) in enumerate([(-0.8, 0.5), (-0.5, 0.8)]):
         q = (p[0] + dx, p[1] + dy)

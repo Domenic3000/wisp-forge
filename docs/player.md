@@ -40,6 +40,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   `rig.dead_t` (he staggers, sinks to his knees, folds forward, lies in a heap of his cloak with his eyes out),
   `mage10.py`'s `fall` (everything over the hem sinks and slumps forward, cloth pooled either side); the rig lets
   the staff fall from his hand to lie on the ground, and no cloak or eye glow from the second frame on.
+- His hands (user, 28 Nov: "his front hand bothers me a little it looks backwards like his thumb is in the back
+  ... can you make his hand a little smaller looking"): the free fist two by two with its light on the front
+  (mage10.py), and the grip on the staff two pixels, the thumb lit on the shaft's front (`front_pixels`).
 - More life (user, 28 Nov: "can you animate him a little more though he is still very stiff ... also if you could
   make his cape flow around"): walking, his body rides up a pixel as each foot passes under him (`BOB` in
   mage10.py, the anchors with it); his cloak is lifted out of the frames (`Defs.MAGE_CAPE`, hung from the anchors'

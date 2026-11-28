@@ -251,9 +251,10 @@ func front_pixels(gem: Color) -> Dictionary:
 	# the fist closes over the staff
 	var hand := _v(_anch.get("hand", [13, 13]))
 	var hi := Vector2i(floori(hand.x), floori(hand.y))
-	px[hi + Vector2i(0, -1)] = SKIN[1]
-	px[hi] = SKIN[0]
-	px[hi + Vector2i(1, 0)] = SKIN[1]
+	# (a small grip: the fingers over the shaft, the thumb lit on its front; user, 28 Nov: "it looks backwards like
+	# his thumb is in the back ... make his hand a little smaller looking")
+	px[hi] = SKIN[1]
+	px[hi + Vector2i(1, 0)] = SKIN[0]
 	if not carry.is_empty():
 		_carry_pixels(px)
 	return px
