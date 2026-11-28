@@ -43,7 +43,9 @@ function frame(pose, opt = {}) {
   const b = scene(), sh = opt.shake || 0;
   const sx = sh ? Math.round((rnd() * 2 - 1) * sh) : 0, sy = sh ? Math.round((rnd() * 2 - 1) * sh * 0.6) : 0;
   if (opt.back) opt.back(b);
-  const img = T.draw(pose, { w: 84, h: 80, ground: 76, pad: PAD });
+  // facing left: drawn the other way round (rose arm near) and mirrored; turned to the right the rose arm is far
+  let img = T.draw({ ...pose, roseFar: !opt.flip && (pose.side || 0) > 0.5 }, { w: 84, h: 80, ground: 76, pad: PAD });
+  if (opt.flip) { const o = new P.Buf(img.w, img.h); for (let y = 0; y < img.h; y++) for (let x = 0; x < img.w; x++) o.px[y * img.w + (img.w - 1 - x)] = img.px[y * img.w + x]; o.rose = img.rose; o.heart = img.heart; o.mouth = img.mouth; img = o; }
   stamp(b, img, BX - PAD + sx, BY - PAD + sy - (opt.lift || 0));
   if (opt.front) opt.front(b, img, BX - PAD + sx, BY - PAD + sy - (opt.lift || 0));
   return b;
@@ -72,8 +74,12 @@ const walkPose = (p, x) => ({
 idle(2);
 for (let i = 1; i <= 5; i++) add(frame({ side: i / 5, dy: 0 }), 70);     // turning to walk
 for (let i = 0; i < 32; i++) { SCROLL = Math.round(i * 2.6); add(frame(walkPose(i / 8 * Math.PI * 2, 0), {}), 90); }
+// turning round through facing you, and walking back the other way
+for (let i = 1; i <= 5; i++) add(frame({ side: 1 - i / 5 }), 70);
+for (let i = 1; i <= 5; i++) add(frame({ side: i / 5 }, { flip: true }), 70);
+for (let i = 0; i < 24; i++) { SCROLL = Math.round(83 - i * 2.6); add(frame(walkPose(i / 8 * Math.PI * 2, 0), { flip: true }), 90); }
 SCROLL = 0;
-for (let i = 1; i <= 5; i++) add(frame({ side: 1 - i / 5 }), 70);     // turning back to face you
+for (let i = 1; i <= 5; i++) add(frame({ side: 1 - i / 5 }, { flip: true }), 70);     // turning back to face you
 idle(3);
 // a strip of one stride for checking the legs
 P.save(P.sheet(Array.from({ length: 8 }, (_, i) => ({ buf: T.draw(walkPose(i / 8 * Math.PI * 2, 0), { pad: 6 }), label: '' + i })), { cols: 8, scale: 3 }), '/home/claude/codixel-work/walk2_strip.png');
@@ -150,6 +156,6 @@ P.save(P.sheet(Array.from({ length: 8 }, (_, i) => ({ buf: T.draw(walkPose(i / 8
   idle(3);
 }
 require("fs").writeFileSync("/mnt/user-data/outputs/brambelthorn_code_moves2.gif", P.gif(frames, { delay: delays, scale: 3 }));
-const pick = [4, 10, 20, 40].filter((i) => i < frames.length);
+const pick = [12, 30, 52, 70].filter((i) => i < frames.length);
 P.save(P.sheet(pick.map((i) => ({ buf: frames[i], label: "" + i })), { cols: 2, scale: 3 }), "/home/claude/codixel-work/moves2_sheet.png");
 console.log(frames.length, "frames");

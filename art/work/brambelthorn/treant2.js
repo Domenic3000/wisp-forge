@@ -59,12 +59,13 @@ function skeleton(p = {}) {
   const u = Math.max(0, Math.min(1, g("side"))), lp = (a, b) => a + (b - a) * u, LV = (a, b) => V(lp(a.x, b.x), lp(a.y, b.y));
   const T = (v) => add(hips, rot(v, ta));
   const chest = T(V(1, -14)), neck = T(LV(V(5, -24), V(4, -24)));
-  const shB = T(LV(V(-6, -20), V(-2, -21))), shF = T(LV(V(9, -19), V(1, -19)));
+  let shB = T(LV(V(-6, -20), V(-2, -21))), shF = T(LV(V(9, -19), V(1, -19)));
+  if (p.roseFar) [shB, shF] = [shF, shB];   // (the rose arm from the far shoulder, the claw arm from the near one)
   const head = add(neck, rot(V(3, -3), g("head")));
   // arms: shoulder -> elbow -> hand, each a length at an angle
   const aB1 = lp(1.9, 1.75) + ta + g("armB"), aB2 = aB1 + 0.2 + g("handB");   // (user, 28 Nov: hanging down at his side when he stands)
   const elB = add(shB, dir(aB1, 11)), haB = add(elB, dir(aB2, 9));
-  const aF1 = lp(1.0, 1.3) + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
+  const aF1 = lp(1.0, 1.3) + (p.roseFar ? 0.3 : 0) + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
   const elF = add(shF, dir(aF1, 11)), haF = add(elF, dir(aF2, 9));
   // legs: hip -> knee -> ankle
   const hB = T(LV(V(-4, 2), V(-1, 2))), hF = T(LV(V(5, 2), V(2, 2)));
@@ -184,7 +185,7 @@ function drawer(buf) {
 }
 
 // the rose: rings of pointed petals round a hot core, the outer ring curling back with lit rims
-function rose(D, c, R, spin = 0, heat = 0) {
+function rose(D, c, R, spin = 0, heat = 0, far = 0) {   // (far: a shade darker, behind him)
   for (let y = Math.floor(c.y - R - 2); y <= c.y + R + 2; y++) for (let x = Math.floor(c.x - R - 2); x <= c.x + R + 2; x++) {
     const dx = x + 0.5 - c.x, dy = y + 0.5 - c.y, r = Math.hypot(dx, dy), th = Math.atan2(dy, dx) - spin, light = -0.24 * (dx + dy) / R;
     if (r < 1.3 + heat) { D.put(x, y, GLOW[4]); continue; }
@@ -208,7 +209,7 @@ function rose(D, c, R, spin = 0, heat = 0) {
       if (Math.abs(d) > half * 0.76) k = Math.max(0, k - 1);         // the crease against the next petal
       if (outer && t > 0.78 && d < 0) k = Math.min(5, k + 1);        // the curled-back lip, catching the light
     }
-    D.put(x, y, CRIM[Math.max(0, Math.min(5, k))]);
+    D.put(x, y, CRIM[Math.max(0, Math.min(5, k - far))]);
   }
   for (const [ox, oy] of [[-1, -1], [0, 0], [1, 1]]) D.put(c.x + ox, c.y + oy, GLOW[4]);  // a crack of light
   D.glow(c, 3.5 + heat * 2, GLOW[3], 0.5 + heat * 0.3);
@@ -231,38 +232,13 @@ function draw(pose = {}, opt = {}) {
       D.solid([P.cap(an.x, an.y, mid.x, mid.y, 2.4 * w, 1.8 * w), P.cap(mid.x, mid.y, tip.x, tip.y, 1.8 * w, 0.6)], cols, 0.5);
     }
   };
-  // --- far side: the back leg, the claw arm
-  roots(s.anB, BARK_FAR, [[-9, 0, 1], [-5, -1, 0.9], [2, 0, 0.9], [6, 1, 0.8]]);
-  D.braid(s.hB, s.knB, 4.2, 3.4, BARK_FAR, 0.4);
-  D.braid(s.knB, s.anB, 3.4, 3.3, BARK_FAR, 1.6);
-  D.band(s.hB, s.anB, 0.62, 3.6);
-  D.thorns(s.knB, s.anB, 3.4, 3.3, -1, [0.4], 4);
-  D.braid(s.shB, s.elB, 3.6, 2.9, BARK_FAR, 0.9);
-  D.braid(s.elB, s.haB, 2.9, 2.4, BARK_FAR, 2.1);
-  D.band(s.shB, s.elB, 0.55, 3.2);
-  // with dark seams between them, the thumb wrapped across, and three short thorn-claws jutting from the knuckles
-  // the hand: chosen by opts.hand while we pick one with the user (28 Nov)
-  const HANDS = {
-    // a gripping claw, half closed: three thick fingers bending down and hooking back in, claws curling inward
-    grip: [
-      "......23332..",
-      ".....2344432.",
-      "....23445443.",
-      "...234455432.",
-      "..2344444432.",
-      ".23444444332.",
-      ".34.34.34.43.",
-      ".34.34.34.32.",
-      ".23.23.23.cC.",
-      ".23.23.23..p.",
-      "..2..2..2....",
-      "..Cc.Cc.Cc...",
-      "....p..p..p..",
-    ],
-  };
-  const hk = opt.hand || "pic";
-  if (hk === "pic") {
-    D.solid([P.cap(s.haB.x, s.haB.y, add(s.haB, dir(s.aB2, 2)).x, add(s.haB, dir(s.aB2, 2)).y, 2.6, 2.6)], BARK, 0.55);
+  // the claw arm (from the far shoulder, or the near one when the rose arm is the far one)
+  const clawArm = (cols) => {
+    D.braid(s.shB, s.elB, 3.6, 2.9, cols, 0.9);
+    D.braid(s.elB, s.haB, 2.9, 2.4, cols, 2.1);
+    D.band(s.shB, s.elB, 0.55, 3.2);
+    // the clawed hand of the first picture, turned with the arm
+    D.solid([P.cap(s.haB.x, s.haB.y, add(s.haB, dir(s.aB2, 2)).x, add(s.haB, dir(s.aB2, 2)).y, 2.6, 2.6)], cols, 0.55);
     // turned by how far the arm has turned from where it hangs at rest (at rest the hand is the picture exactly)
     const o = add(s.haB, dir(s.aB2, 0.5)), turn = s.aB2 - REST_AB2, cs = Math.cos(-turn), sn = Math.sin(-turn);
     const ox = Math.round(o.x), oy = Math.round(o.y);
@@ -272,15 +248,29 @@ function draw(pose = {}, opt = {}) {
       const v = HAND8.g[gy] && HAND8.g[gy][gx];
       if (v != null) D.put(ox + x, oy + y, P.col([v >> 16, (v >> 8) & 255, v & 255]));
     }
-  } else {
-    const T = HANDS[hk], w = add(s.haB, dir(s.aB2, 2.0));
-    D.solid([P.cap(s.haB.x, s.haB.y, w.x, w.y, 2.6, 3.0)], BARK, 0.55);
-    const fx = Math.round(w.x) - 9, fy = Math.round(w.y) - 2;
-    T.forEach((row, y) => [...row].forEach((ch, x) => {
-      if (ch === ".") return;
-      D.put(fx + x, fy + y, ch === "c" ? CRIM[3] : ch === "C" ? CRIM[1] : ch === "p" ? PALE : BARK[+ch]);
-    }));
-  }
+  };
+  // the rose arm
+  let rc = V(0, 0);
+  const roseArm = (cols) => {
+    D.solid([P.ell(s.elF.x, s.elF.y, 4.0, 3.6, 0.6)], cols, 0.6);
+    D.braid(s.shF, s.elF, 4.2, 3.6, cols, 1.2);
+    D.braid(s.elF, s.haF, 3.8, 3.6, cols, 2.6);
+    D.sap(s.elF, s.haF, 0.2, 0.6, -1, 3.8);
+    D.band(s.shF, s.haF, 0.56, 4.1, 0.3);
+    D.band(s.shF, s.haF, 0.84, 4.0, 0.3);
+    D.thorns(s.elF, s.haF, 3.8, 3.6, -1, [0.35], 5);
+    rc = add(s.haF, dir(s.aF2, 5.5));
+    rose(D, rc, opt.roseR ?? 9, pose.spin || 0, heat, cols === BARK_FAR ? 1 : 0);
+  };
+  const roseFar = !!pose.roseFar;
+  if (roseFar) roseArm(BARK_FAR);
+  // --- far side: the back leg, the claw arm
+  roots(s.anB, BARK_FAR, [[-9, 0, 1], [-5, -1, 0.9], [2, 0, 0.9], [6, 1, 0.8]]);
+  D.braid(s.hB, s.knB, 4.2, 3.4, BARK_FAR, 0.4);
+  D.braid(s.knB, s.anB, 3.4, 3.3, BARK_FAR, 1.6);
+  D.band(s.hB, s.anB, 0.62, 3.6);
+  D.thorns(s.knB, s.anB, 3.4, 3.3, -1, [0.4], 4);
+  if (!roseFar) clawArm(BARK_FAR);
   // --- the body: chest of strands round the heart, waist, pelvis
   const waist = add(s.hips, rot(V(0, -6), s.ta));
   D.braid(waist, s.chest, 4.4, 7.4, BARK, 0.2, 4);
@@ -436,16 +426,10 @@ function draw(pose = {}, opt = {}) {
     const eye1 = add(mo, rot(V(3.5, 4.5), ha)), eye2 = add(mo, rot(V(9.5, 4.5), ha));
     D.glow(eye1, 3, GLOW[2], 0.45); D.glow(eye2, 3, GLOW[2], 0.45);
   }
-  // --- the rose arm, in front
-  D.solid([P.ell(s.elF.x, s.elF.y, 4.0, 3.6, 0.6)], BARK, 0.6);
-  D.braid(s.shF, s.elF, 4.2, 3.6, BARK, 1.2);
-  D.braid(s.elF, s.haF, 3.8, 3.6, BARK, 2.6);
-  D.sap(s.elF, s.haF, 0.2, 0.6, -1, 3.8);
-  D.band(s.shF, s.haF, 0.56, 4.1, 0.3);
-  D.band(s.shF, s.haF, 0.84, 4.0, 0.3);
-  D.thorns(s.elF, s.haF, 3.8, 3.6, -1, [0.35], 5);
-  const rc = add(s.haF, dir(s.aF2, 5.5));
-  rose(D, rc, opt.roseR ?? 9, pose.spin || 0, heat);
+  // --- the arm in front: the rose arm, or the claw arm when he walks to the right (user, 28 Nov: "his flower hand
+  // is going to be ion the back when he walks right and in the front when he walks left"): turned to the right
+  // the rose arm hangs from the far shoulder behind his body, darker, and the claw arm comes in front
+  if (roseFar) clawArm(BARK); else roseArm(BARK);
   // the finish: a rim of light toward it, then the outline from his own bark
   let out = P.rimLight(buf, BARK);
   out = P.rimLight(out, BARK_FAR);
