@@ -1903,3 +1903,36 @@ func _test_story() -> void:
 	_go(sy_back)
 	await _frames(20)
 	_ok("the story: the opening's panels, the keepers' verses, Vulkhar's words, skippable, kept, the Hush in the sky", sy_ok, "; ".join(sy_rows))
+
+
+## The art (28 Nov; the new look, from the user's reference pictures: a dark wizard, his eyes glowing out of the
+## dark under his hat, a twisted staff in his far hand): the mage on level ground at midday and at midnight,
+## pictures art_mage_day.png and art_mage_night.png, for a close look; his frames are all 16 x 24, the standing
+## one has two eyes to glow and the blink none, and the staff's lower end is drawn behind him
+func _test_art() -> void:
+	var ar_back: Vector2 = g.player.pos
+	var ar_st := _clear_stretch(int(fposmod(atan2(g.player.pos.y, g.player.pos.x), TAU) / TAU * Defs.NS) + 20, 60, 30, 3)
+	_go(_cell_pos(ar_st.x + 30, ar_st.y - 14))
+	var ar_t0: float = g.time
+	g.time = g.towns.time_for_hour(g.player.pos, 12.0)
+	await _frames(50)
+	_shot("art_mage_day.png")
+	g.time = g.towns.time_for_hour(g.player.pos, 0.0)
+	await _frames(30)
+	_shot("art_mage_night.png")
+	var ar_size := true
+	for ar_k in Defs.SPRITES:
+		if String(ar_k).begins_with("mage"):
+			var ar_rows: Array = Defs.SPRITES[ar_k]["rows"]
+			ar_size = ar_size and ar_rows.size() == 24 and String(ar_rows[0]).length() == 16
+	var ar_rig = MageRigT.new()
+	ar_rig.update("mage", Vector2.ZERO, Vector2.ZERO)
+	var ar_eyes: int = ar_rig.eyes().size()
+	var ar_back_px: int = ar_rig.back_pixels().size()
+	ar_rig.update("mage_blink", Vector2.ZERO, Vector2.ZERO)
+	var ar_blink: int = ar_rig.eyes().size()
+	g.time = ar_t0
+	_go(ar_back)
+	await _frames(10)
+	_ok("the art: the new mage, his glowing eyes and his twisted staff", ar_size and ar_eyes == 2 and ar_blink == 0 and ar_back_px > 0,
+		"frames 16 x 24 %s, eyes %d (blinking %d), staff pixels behind him %d; pictures art_mage_day.png, art_mage_night.png" % [ar_size, ar_eyes, ar_blink, ar_back_px])

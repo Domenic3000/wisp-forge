@@ -4,13 +4,33 @@ Notes for development sessions on this part of the game. The rules that apply ev
 `CLAUDE.md` at the top of the repo; read it first.
 
 ## The mage
-- Frames (16 x 24) come from `/home/claude/tools/art/mage3.py` via `tools/sprites.py`, which also writes
-  `Defs.MAGE_ANCHORS` (where the hat tip, beard, scarf and staff attach in each frame).
-- `scripts/mage_rig.gd` simulates the hat tip, beard end and scarf (Verlet chains: rest shape, gravity,
-  the body's inertia, air drag) and the staff (an angular spring that points where he casts). overlay.gd
-  and title_screen.gd draw them as crisp pixels in the sprite's own transform, with the sprite outline.
+- The look (28 Nov): a dark wizard. The user sent reference pictures (a hooded robed mage, a hooded figure with
+  glowing eyes, a sheet of small wizards, a dark robe falling in folds) and steered it pixel by pixel: "i dont think
+  its size thats the problem its using every pixel strategically" (so he stays 16 x 24), "he looks fat", "the bottom
+  of his robe is just a straight line" (a tattered hem), "make his eyes black and do the glow with vfx", "remove the
+  gold trim and make it look more like there is depth" (folds), "remove the beard and make under his hat more like
+  this" (only dark under the brim, two eyes), "make the tip of his hat bend backwards", the staff "twisted" and "a
+  little fat still" (one pixel wide), "he is holding it with his back hand so the part underneath his hand should go
+  behind him". A slim figure (8 across the chest), a thin violet hat bent back at the tip, under its brim only dark
+  and two pale eyes, an indigo robe with two folds fanning out from a plain belt and a ragged hem, the far arm at his
+  back, no gold anywhere.
+- Frames (16 x 24) come from `/home/claude/tools/art/mage9.py` (the robe's folds and dither are made by `_skirt`;
+  each pose is its rows below the belt and its boots in `SKIRTS`); `tools/art/emit_mage.py` writes them and
+  `Defs.MAGE_ANCHORS` (the hat's bend, the fist on the staff, the eyes; no eyes while blinking or hurt) into defs.gd.
+  Previews: `m9_glow.py` (with the eye glow), `m9_staff.py` (the staff at three leans).
+- `scripts/mage_rig.gd` simulates the hat's tip (a short Verlet chain from the bend: rest shape, gravity, the
+  body's inertia, air drag) and the staff (an angular spring that points where he casts). The staff is one pixel
+  wide in its own frame (`STAFF_U0`..`STAFF_U1`, `TWIST`: the light runs up it in a four-step cycle, a knot of bark
+  on alternating sides every four pixels; `CUP` and `JEWEL` at the top) and turned the way a sprite is turned
+  (each pixel looks back into the staff's frame, `_staff_pixels`), so it has no gaps at a lean. Below the fist it
+  is in `back_pixels` (drawn before the body, so it passes behind him), the rest in `front_pixels`.
+- His eyes and the jewel glow (overlay `_draw_mage`, `_pixel_glow`: whole pixels, not dimmed by the dark, a slow
+  pulse, a flare while casting); `rig.eyes()` and `rig.crystal()` say where. The title screen draws the eye glow too.
 - What's in your hand (Conjure held) is carried in his near arm, drawn by the rig too (`carry`, `_carry_pixels`;
   docs/building.md "The hand").
+- Test: the "art" section (`_test_art`: the frames' size, two eyes standing and none blinking, the staff behind
+  him; pictures art_mage_day.png and art_mage_night.png). (An automatic shading pass, `pixel_kit.gd` with
+  `Defs.kit_sprites`, was tried first the same day and barely changed him; it's off.)
 
 ## Power, health, spells and digging
 - A modest start (user, 21 Nov: "make the starting power of the player lower"): a new journey knows only the

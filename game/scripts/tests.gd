@@ -219,6 +219,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_gear()
+		elif only == "art":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_art()
 		elif only == "story":
 			_go(g.player.pos)
 			await _frames(60)

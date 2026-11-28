@@ -492,7 +492,7 @@ func _process(delta: float) -> void:
 	var ts := _mage.texture.get_size()
 	_mage.size = ts * _px
 	_mage.position = Vector2(floorf(mx - ts.x * 0.5) * _px, floorf(top - ts.y + 1.0) * _px)
-	# his staff raised toward the planet, a breeze off the cliff tugging at his scarf and hat
+	# his staff raised toward the planet, a breeze off the cliff tugging at his hat
 	var gust := 0.5 + 0.5 * sin(_t * 0.7) * sin(_t * 0.23 + 1.0)
 	_rig.update(_pose, Vector2.ZERO, Vector2(0.55, -1.0).normalized(), Vector2(-0.5 - gust * 1.1, -0.05))
 	_fx_back.queue_redraw()
@@ -507,13 +507,18 @@ func _draw_back() -> void:
 func _draw_fx() -> void:
 	var px := _px
 	var vs := size
-	# the staff, the hat's tip and the beard, and the crystal's glow, pulsing
+	# the staff, the hat's tip and the jewel's glow, pulsing
 	var gem := Color("#46e6f0")
 	var cr: Vector2 = _rig_origin() + _rig.crystal() * px
 	var pulse := 0.6 + 0.4 * sin(_t * 3.0)
 	_fx.draw_circle(cr, px * (4.0 + pulse * 2.0), Color(gem, 0.12))
 	_fx.draw_circle(cr, px * (2.0 + pulse), Color(gem, 0.2))
 	MageRig.draw_pixels(_fx, _rig.front_pixels(gem), _rig_origin(), px, Color(1, 1, 1), _mask)
+	# his eyes glowing out of the dark under his hat
+	for e in _rig.eyes():
+		var ep: Vector2 = _rig_origin() + Vector2(e[0], e[1]) * px
+		_fx.draw_circle(ep + Vector2(px, px) * 0.5, px * (1.8 + pulse * 0.3), Color(0.35, 0.9, 1.0, 0.2))
+		_fx.draw_rect(Rect2(ep, Vector2(px, px)), Color("#c8f4ff"))
 	# the wisp, circling him
 	var c := _mage.position + Vector2(8, 6) * px
 	var wp := c + Vector2(cos(_t * 1.3) * 16.0, sin(_t * 2.1) * 6.0 - 4.0) * px

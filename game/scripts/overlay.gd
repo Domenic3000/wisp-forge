@@ -909,6 +909,14 @@ static func _image_gap(img: Image) -> float:
 				return float(hh - 1 - yy)
 	return 0.0
 
+## a soft shadow on the ground, in the current transform's pixels: centred at `at` (the feet's middle, on the row
+## under them), `half` pixels each way on that row and a little less on the one under it, in whole pixels
+func _ground_shadow(at: Vector2, half: float, a: float) -> void:
+	var c := Color(0.03, 0.02, 0.07, 0.34 * a)
+	draw_rect(Rect2(Vector2(roundf(at.x - half), at.y), Vector2(roundf(half * 2.0), 1.0)), c)
+	c.a = 0.2 * a
+	draw_rect(Rect2(Vector2(roundf(at.x - half + 2.0), at.y + 1.0), Vector2(roundf(half * 2.0 - 4.0), 1.0)), c)
+
 ## A mage: the frame, plus the parts mage_rig.gd simulates (the scarf behind him; the hat's tip,
 ## the beard's end and the staff in front), all in the sprite's own pixels and transform.
 ## The rig keeps moving while he blinks invisible after a hit, so nothing jumps when he reappears.
@@ -948,6 +956,9 @@ func _draw_mage(m, aim_w: Vector2, gem: Color, visible_now: bool, place: Array =
 	mod = mod.lerp(Color(0.86, 0.88, 0.95), clampf(m.fog, 0.0, 1.0) * 0.55)   # misted over inside a cloud
 	var ts := t.get_size()
 	var origin := Vector2(-floorf(ts.x * 0.5) + 1.0, -ts.y + 2.0)
+	# (28 Nov, the shading kit: a soft shadow on the ground under his feet, as the reference sheets have)
+	if m.on_ground and place.is_empty() and Defs.kit_sprites:
+		_ground_shadow(Vector2(0.5, 0.0), 6.0, mod.a)
 	MageRig.draw_pixels(self, m.rig.back_pixels(), origin, 1.0, mod, _masks[key])
 	draw_texture(t, Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0), mod)
 	m.rig.carry = _carry_of(m)
@@ -959,8 +970,38 @@ func _draw_mage(m, aim_w: Vector2, gem: Color, visible_now: bool, place: Array =
 		# (two crossed rects, so it's round-cornered and brightest in the middle, not a hard square)
 		draw_rect(Rect2(origin + cm - Vector2(3, 4), Vector2(6, 8)), glow)
 		draw_rect(Rect2(origin + cm - Vector2(4, 3), Vector2(8, 6)), glow)
-	MageRig.draw_pixels(self, m.rig.front_pixels(_gem_now(m, gem)), origin, 1.0, mod, _masks[key])
+	var gem_c := _gem_now(m, gem)
+	MageRig.draw_pixels(self, m.rig.front_pixels(gem_c), origin, 1.0, mod, _masks[key])
+	# (28 Nov; user: "make his eyes black and do the glow with vfx"): his eyes and the staff's jewel glow, drawn
+	# over him in whole pixels and not dimmed by the dark round him (they're light of their own): a slow pulse, a
+	# flare as he casts; no glow while he blinks or is hurt (the frame has no eyes then)
+	var pulse := 0.85 + 0.15 * sin(float(game.frame) * 0.05 + float(m.get_instance_id() % 7))
+	var flare := 1.6 if casting else 1.0
+	for e in m.rig.eyes():
+		_pixel_glow(origin + Vector2(e[0], e[1]) + Vector2(0.5, 0.5), 2.2, EYE_GLOW, 0.34 * pulse * flare, mod.a)
+	for e in m.rig.eyes():
+		var ec := EYE_COL
+		ec.a = mod.a
+		draw_rect(Rect2(origin + Vector2(e[0], e[1]), Vector2(1, 1)), ec)
+	_pixel_glow(origin + m.rig.crystal(), 3.2, gem_c.lerp(Color.WHITE, 0.2), 0.26 * pulse * flare, mod.a)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+const EYE_GLOW := Color(0.35, 0.9, 1.0)
+const EYE_COL := Color("#c8f4ff")
+## a soft glow in whole pixels round c (in the current transform's units): each pixel within r, brightest in the
+## middle, falling off smoothly
+func _pixel_glow(c: Vector2, r: float, col: Color, a: float, alpha: float) -> void:
+	var cf := Vector2(floorf(c.x), floorf(c.y))
+	var n := ceili(r)
+	for dy in range(-n, n + 1):
+		for dx in range(-n, n + 1):
+			var p := cf + Vector2(dx, dy)
+			var dd := (p + Vector2(0.5, 0.5) - c).length() / r
+			if dd >= 1.0:
+				continue
+			var gc := col
+			gc.a = a * pow(1.0 - dd, 1.5) * alpha
+			draw_rect(Rect2(p, Vector2(1, 1)), gc)
 
 ## (user, 25 Nov: "the staff's gem shows your mana, dimming as it drains and flaring when full"): the crystal's
 ## colour dims toward dark glass as mana runs low, and flashes white for a moment as it fills up again
