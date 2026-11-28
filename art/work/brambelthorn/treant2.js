@@ -63,7 +63,8 @@ function skeleton(p = {}) {
   if (p.roseFar) [shB, shF] = [shF, shB];   // (the rose arm from the far shoulder, the claw arm from the near one)
   const head = add(neck, rot(V(3, -3), g("head")));
   // arms: shoulder -> elbow -> hand, each a length at an angle
-  const aB1 = lp(1.9, 1.75) + ta + g("armB"), aB2 = aB1 + 0.2 + g("handB");   // (user, 28 Nov: hanging down at his side when he stands)
+  // (turned with the claw arm near, it hangs a little forward of him, clear of his body)
+  const aB1 = lp(1.9, p.roseFar ? 1.3 : 1.75) + ta + g("armB"), aB2 = aB1 + 0.2 + g("handB");
   const elB = add(shB, dir(aB1, 11)), haB = add(elB, dir(aB2, 9));
   const aF1 = lp(1.0, 1.3) + (p.roseFar ? 0.3 : 0) + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
   const elF = add(shF, dir(aF1, 11)), haF = add(elF, dir(aF2, 9));
@@ -245,9 +246,15 @@ function draw(pose = {}, opt = {}) {
     const ox = Math.round(o.x), oy = Math.round(o.y);
     for (let y = -22; y <= 22; y++) for (let x = -22; x <= 22; x++) {
       let lx = (x + 0.5) * cs - (y + 0.5) * sn, ly = (x + 0.5) * sn + (y + 0.5) * cs;    // (back into the picture)
-      if (s.u > 0.5) {    // turned sideways the thumb points the way he walks ("the thumb should point right"): the picture mirrored across the arm
-        const dx = Math.cos(REST_AB2), dy = Math.sin(REST_AB2), d = lx * dx + ly * dy;
-        lx = 2 * d * dx - lx; ly = 2 * d * dy - ly;
+      // turning sideways the hand turns over about the arm with him, so its thumb ends up pointing the way he walks
+      // (user, 28 Nov: "when he walks right the thumb should point right", then "the sprite flips are a little off
+      // when he turns"): its width across the arm narrows to an edge at half turned and opens out again mirrored,
+      // never a sudden flip
+      if (s.u > 0) {
+        const dx = Math.cos(REST_AB2), dy = Math.sin(REST_AB2), along = lx * dx + ly * dy, across = -lx * dy + ly * dx;
+        const k0 = Math.cos(Math.PI * s.u), k = Math.sign(k0 || 1) * Math.max(0.22, Math.abs(k0));
+        const ac = across / k;
+        lx = along * dx - ac * dy; ly = along * dy + ac * dx;
       }
       const gx = Math.floor(lx * 8 - HAND8.ox), gy = Math.floor(ly * 8 - HAND8.oy);
       const v = HAND8.g[gy] && HAND8.g[gy][gx];

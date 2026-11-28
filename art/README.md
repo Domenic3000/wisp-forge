@@ -97,7 +97,9 @@ code).
   right and front when walking left"): his right side is the rose arm, the leg in front and the antler sweeping
   right as he faces you. Walking right (`roseFar`) his right side is drawn behind and darker, his left in front;
   walking left he is drawn the other way round and mirrored. Turned sideways the clawed hand is mirrored across the
-  arm so its thumb points the way he walks ("when he walks right the thumb should point right")
+  arm so its thumb points the way he walks ("when he walks right the thumb should point right"); while he turns
+  it turns over with him, narrowing to an edge at half turned and opening out mirrored, never a sudden flip ("the
+  sprite flips are a little off when he turns"); with the claw arm near it hangs a little forward, clear of his body
   (`brambelthorn_walk_both_ways.png`).
   (`moves2.js`, `brambelthorn_code_moves2.gif`, `brambelthorn_walk_strip.png`).
 - Previews: `art/review/brambelthorn/` (`brambelthorn_code_attacks.gif`, `brambelthorn_hand_turning.png`).
