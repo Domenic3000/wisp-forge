@@ -186,44 +186,76 @@ func advance() -> void:
 	_next()
 
 # ---------------------------------------------------------------- drawing ---
+## (28 Nov; user: "in the cutscene at the beggining the text goes off the screen at the bottom though. it should not
+## go off the screen for any resolution"): the panel's layout is worked out from the screen each frame: the caption
+## wrapped to the width first, its type made smaller until it takes at most a third of the height, then the picture
+## as big as fits in what's left (whole pixels when it's at least its own size), all of it between the margins.
 func _draw_view() -> void:
 	if not active:
 		return
 	var vs: Vector2 = view.get_viewport_rect().size
-	var u: float = float(game.ui.U) * maxf(1.0, float(game.scale_px) / 2.0)
 	var f: Font = PixelFont.make()
-	var fs := int(PixelFont.SIZE * u)
 	var s := step()
+	var u0: int = maxi(1, int(game.ui.U))
 	if s.has("panel"):
 		view.draw_rect(Rect2(Vector2.ZERO, vs), Color(0.0, 0.0, 0.0))
+		var lay := _layout(vs, f)
+		var a := clampf(float(t) / 18.0, 0.0, 1.0)
 		var tex: Texture2D = _tex.get(String(s["panel"]))
-		if tex != null:
-			# the picture as big as fits above its caption, in whole pixels; it fades in
-			var k := floorf(minf(vs.x * 0.86 / float(StoryArt.W), vs.y * 0.7 / float(StoryArt.H)))
-			k = maxf(k, 1.0)
-			var sz := Vector2(StoryArt.W, StoryArt.H) * k
-			var pos := ((vs - sz) * 0.5 - Vector2(0, vs.y * 0.06)).round()
-			var a := clampf(float(t) / 18.0, 0.0, 1.0)
-			view.draw_texture_rect(tex, Rect2(pos, sz), false, Color(1, 1, 1, a))
-			# a thin frame
-			var fr := Color(0.55, 0.6, 0.85, 0.5 * a)
-			view.draw_rect(Rect2(pos - Vector2(k, k), sz + Vector2(k, k) * 2.0), fr, false, k)
-			_caption(f, fs, String(s["text"]).substr(0, int(shown)), Vector2(vs.x * 0.5, pos.y + sz.y + 14.0 * u), vs.x * 0.72, a)
+		var pr: Rect2 = lay["pic"]
+		if tex != null and pr.size.x > 0.0:
+			view.draw_texture_rect(tex, pr, false, Color(1, 1, 1, a))
+			var fw := maxf(1.0, floorf(float(lay["k"])))
+			view.draw_rect(Rect2(pr.position - Vector2(fw, fw), pr.size + Vector2(fw, fw) * 2.0), Color(0.55, 0.6, 0.85, 0.5 * a), false, fw)
+		_caption(f, int(lay["fs"]), lay["lines"], int(shown), vs.x * 0.5, float(lay["top"]), float(lay["line_h"]), a)
 	else:
 		var bh := roundf(vs.y * 0.11 * bars)
 		view.draw_rect(Rect2(0, 0, vs.x, bh), Color(0, 0, 0))
 		view.draw_rect(Rect2(0, vs.y - bh, vs.x, bh), Color(0, 0, 0))
 	var hint := "%s: next    Esc: skip" % game.key_label("interact")
-	var hs := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-	view.draw_string(f, Vector2(vs.x - hs.x - 10.0 * u, vs.y - 8.0 * u), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.6, 0.62, 0.75, 0.7))
+	var hfs := PixelFont.SIZE * u0
+	var hs := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, hfs)
+	view.draw_string(f, Vector2(vs.x - hs.x - 10.0 * float(u0), vs.y - 8.0 * float(u0)), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, hfs, Color(0.6, 0.62, 0.75, 0.7))
 
-## a caption, centred, wrapped to `maxw`, its first line's top at `top`
-func _caption(f: Font, fs: int, text: String, top: Vector2, maxw: float, a: float) -> void:
-	var full := String(step().get("text", ""))
-	# (laid out from the whole text, so lines don't jump as it types)
+## a panel's layout on a screen of size vs: {lines, fs, line_h, top (the caption's), bottom (where it ends), pic
+## (the picture's rect, empty if there's no room), k (its scale)}
+func _layout(vs: Vector2, f: Font, text := "") -> Dictionary:
+	var full := text if text != "" else String(step().get("text", ""))
+	var u0: int = maxi(1, int(game.ui.U))
+	var maxw := vs.x * 0.8
+	# the caption's type: a size up from the HUD's where there's room, smaller until it fits
+	var cu := u0 + 1
+	var lines := _wrap(f, full, PixelFont.SIZE * cu, maxw)
+	while cu > 1 and (float(lines.size()) * float(PixelFont.SIZE * cu) * 1.5 > vs.y * 0.32 or _widest(f, lines, PixelFont.SIZE * cu) > vs.x * 0.94):
+		cu -= 1
+		lines = _wrap(f, full, PixelFont.SIZE * cu, maxw)
+	var fs := PixelFont.SIZE * cu
+	var line_h := float(fs) * 1.5
+	var cap_h := float(lines.size()) * line_h
+	var margin := maxf(6.0, vs.y * 0.035)
+	var bottom := vs.y - float(PixelFont.SIZE * u0) - margin * 1.5       # (above the hint's line)
+	var avail := bottom - cap_h - margin * 3.0
+	var pic := Rect2()
+	var k := 0.0
+	if avail > 20.0:
+		k = minf(vs.x * 0.86 / float(StoryArt.W), avail / float(StoryArt.H))
+		if k >= 1.0:
+			k = floorf(k)
+		var sz := Vector2(StoryArt.W, StoryArt.H) * k
+		pic = Rect2(Vector2(roundf((vs.x - sz.x) * 0.5), roundf(margin + maxf(0.0, (avail - sz.y) * 0.5))), sz)
+	var top := minf((pic.end.y if pic.size.x > 0.0 else margin) + margin * 1.5, bottom - cap_h - margin * 0.5)
+	top = maxf(top, margin)
+	var widest := 0.0
+	for ln in lines:
+		widest = maxf(widest, f.get_string_size(String(ln), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	return {"lines": lines, "fs": fs, "line_h": line_h, "top": top, "bottom": top + cap_h, "pic": pic, "k": k, "wide": widest,
+		"floor": vs.y - float(PixelFont.SIZE * u0) - margin * 1.5}
+
+## the words of `text` in lines no wider than `maxw` (a word too long for a line on its own gets one to itself)
+func _wrap(f: Font, text: String, fs: int, maxw: float) -> Array:
 	var lines := []
 	var cur := ""
-	for word in full.split(" "):
+	for word in text.split(" "):
 		var tryl: String = word if cur == "" else cur + " " + word
 		if f.get_string_size(tryl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > maxw and cur != "":
 			lines.append(cur)
@@ -232,13 +264,33 @@ func _caption(f: Font, fs: int, text: String, top: Vector2, maxw: float, a: floa
 			cur = tryl
 	if cur != "":
 		lines.append(cur)
-	var left := text.length()
-	var y := top.y
+	return lines
+
+func _widest(f: Font, lines: Array, fs: int) -> float:
+	var w := 0.0
 	for ln in lines:
-		var part: String = ln.substr(0, maxi(0, left))
-		left -= ln.length() + 1
-		var w := f.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var x := roundf(top.x - w * 0.5)
+		w = maxf(w, f.get_string_size(String(ln), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	return w
+
+## a caption laid out in `lines` (from the whole text, so they don't jump as it types), centred on `cx`, its first
+## line's top at `top`; only the first `n` letters shown
+func _caption(f: Font, fs: int, lines: Array, n: int, cx: float, top: float, line_h: float, a: float) -> void:
+	var left := n
+	var y := top
+	for ln in lines:
+		var line: String = ln
+		var part: String = line.substr(0, maxi(0, left))
+		left -= line.length() + 1
+		var w := f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var x := roundf(cx - w * 0.5)
 		view.draw_string(f, Vector2(x + 1, y + fs + 1), part, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, a))
 		view.draw_string(f, Vector2(x, y + fs), part, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.86, 0.9, 1.0, a))
-		y += float(fs) * 1.5
+		y += line_h
+		if left <= 0:
+			break
+
+## where the panel's caption ends on screen, and the screen's height (for the test)
+func caption_bottom() -> float:
+	if not step().has("panel"):
+		return 0.0
+	return float(_layout(view.get_viewport_rect().size, PixelFont.make())["bottom"])

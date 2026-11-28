@@ -37,7 +37,16 @@ the twist.
   (`advance`); Esc skips the scene (`key`); a step goes on by itself when its words have been up long enough
   (`_hold`). speech.gd's EMBER style (dark with an ember edge) is for the keepers and Vulkhar.
 - `scripts/story_art.gd`: the panels, grown in code at 320 x 180 from parts (banded skies, stars, the Hush, ridges,
-  pines, a campfire, the mage, the wisp's glow): "hush", "fall", "camp", "wisp".
+  pines, a campfire, the mage, the wisp's glow): "hush", "fall", "camp", "wisp". The camp (28 Nov; user: "the part
+  with the mage by the fire looks like very basic art") uses the game's own mage: his sprite "mage" and mage_rig.gd's
+  hat, beard, scarf and staff at rest, doubled and outlined, lit warm on the fire's side and blue from the wisp
+  (`_mage`); an oak with banded leaf clumps (`_oak`), near pines (`_pine`), a ring of stones, crossed logs, layered
+  flames, sparks, smoke, a bedroll and a pack; the fire's light falls on things and the ground, not the open sky.
+- A panel's layout (28 Nov; user: "the text goes off the screen at the bottom though. it should not go off the screen
+  for any resolution"): `cutscene._layout(size)` wraps the caption to the width first, shrinks its type until it takes
+  at most a third of the height, then fits the picture in what's left above it (whole pixels when it's at least its
+  own size), all above the hint's line. The test lays every panel out on nine screens from 800x600 to 4K and an
+  ultrawide.
 - The wisp's lines give reasons now: places.gd's guidance names the heart's seal and calls a dungeon a keeper's tomb
   with something of the wisp's inside; quest.gd's Vulkhar and core steps speak of the seal.
 - Test: `_test_story` ("story"; in the full run after "loop"): the opening's four panels (pictures

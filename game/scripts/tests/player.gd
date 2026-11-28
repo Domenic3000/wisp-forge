@@ -1825,6 +1825,26 @@ func _test_story() -> void:
 	sy_rows.append("%sthe opening: a scene of panels %s, the HUD hidden %s, %d of 4 panels shown, done and back to play %s, the hints after %s, the world waited %s" % [
 		"" if sy_open_ok else "(!) ", sy_scene, sy_hud, sy_panels, g.state == "play", sy_after[0], g.frame - sy_tick0 < 8])
 	sy_ok = sy_ok and sy_open_ok
+	# (28 Nov; user: "the text goes off the screen at the bottom though. it should not go off the screen for any
+	# resolution") each panel laid out on screens from 800 x 600 to 4K and an ultrawide: the caption ends above the
+	# hint's line, nothing wider than the screen, the picture above the caption and on screen
+	var sy_u0: int = g.ui.U
+	var sy_fit := true
+	var sy_worst := ""
+	var sy_font: Font = load("res://scripts/pixel_font.gd").make()
+	for sy_res in [Vector2(800, 600), Vector2(1024, 768), Vector2(1280, 720), Vector2(1366, 768), Vector2(1920, 1080), Vector2(2560, 1440), Vector2(3440, 1440), Vector2(3840, 2160), Vector2(1280, 1024)]:
+		g.ui.U = maxi(1, int(floor(sy_res.y / 540.0)))
+		for sy_st in g.story.OPENING:
+			var sy_l: Dictionary = g.cutscene._layout(sy_res, sy_font, String(sy_st["text"]))
+			var sy_pr: Rect2 = sy_l["pic"]
+			var sy_good: bool = float(sy_l["bottom"]) <= float(sy_l["floor"]) + 0.5 and float(sy_l["top"]) >= 0.0 and float(sy_l["wide"]) <= sy_res.x \
+				and sy_pr.size.x > 0.0 and sy_pr.position.y >= 0.0 and sy_pr.end.y <= float(sy_l["top"]) and sy_pr.end.x <= sy_res.x
+			if not sy_good:
+				sy_fit = false
+				sy_worst = "%dx%d: caption %.0f-%.0f (floor %.0f), picture %s" % [sy_res.x, sy_res.y, sy_l["top"], sy_l["bottom"], sy_l["floor"], str(sy_pr)]
+	g.ui.U = sy_u0
+	sy_rows.append("%sthe panels fit every screen from 800x600 to 4K %s%s" % ["" if sy_fit else "(!) ", sy_fit, "" if sy_fit else " (" + sy_worst + ")"])
+	sy_ok = sy_ok and sy_fit
 	# a second time: nothing (a journey's opening plays once)
 	g.story.opening()
 	await _frames(2)
