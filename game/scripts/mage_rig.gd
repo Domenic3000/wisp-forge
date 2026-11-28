@@ -214,9 +214,12 @@ func _cape_over(px: Dictionary) -> void:
 ## that row) out to the swept edge; the picture's corner rides on the end of it.
 const CAPE_TOP := 10        # (the shoulder: the cloak hangs from here)
 const CLOAK := [Color("#24132a"), Color("#3c1b40"), Color("#562453"), Color("#682a5c"), Color("#732e61"), Color("#863665")]
+## (the cloak is off for now: user, 28 Nov, after a day of tries that kept going wrong: "jjust remove the cloak
+## for now". CLOAK_ON brings it back.)
+const CLOAK_ON := false
 func _cape_pixels(px: Dictionary) -> void:
 	_corner_px = {}
-	if not _anch.has("cape"):
+	if not CLOAK_ON or not _anch.has("cape"):
 		return
 	# (one piece, user, 28 Nov: "it looks like its behaving as 2 seperate pieces": each row's cloth reaches out from
 	# his back as far as it's swept, and the corner, lit as the user drew it standing, rides on the cloth's end; at

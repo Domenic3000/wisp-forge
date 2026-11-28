@@ -76,6 +76,7 @@ class Rig:
         return -1
     def cape(s, px):
         s.corner_px = set()
+        if 'const CLOAK_ON := false' in R: return              # (the cloak is off for now)
         at = s.an['cape']; bob = at[1] - 17
         corner = {}
         for dx, dy, c in CAPE: corner.setdefault(dy, {})[dx] = hx(c)

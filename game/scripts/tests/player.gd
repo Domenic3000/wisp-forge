@@ -1934,8 +1934,8 @@ func _test_art() -> void:
 	g.time = ar_t0
 	_go(ar_back)
 	await _frames(10)
-	_ok("the art: the hooded mage, his glowing eyes and his crooked staff", ar_size and ar_eyes == 2 and ar_blink == 0 and ar_back_px > 0,
-		"frames 16 x 24 %s, eyes %d (blinking %d), staff pixels behind him %d; pictures art_mage_day.png, art_mage_night.png" % [ar_size, ar_eyes, ar_blink, ar_back_px])
+	_ok("the art: the hooded mage, his glowing eyes and his crooked staff", ar_size and ar_eyes == 2 and ar_blink == 0 and (ar_back_px > 0 or not MageRigT.CLOAK_ON),
+		"frames 16 x 24 %s, eyes %d (blinking %d), cloak pixels behind him %d (the cloak is off for now); pictures art_mage_day.png, art_mage_night.png" % [ar_size, ar_eyes, ar_blink, ar_back_px])
 
 
 ## The bosses' art (28 Nov; user: "fix up the boss artwork as well and make them more detailed too"): every

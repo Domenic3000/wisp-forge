@@ -205,3 +205,9 @@ behind him are dropped, so they leave no stray outline. The staff's foot hangs s
 in front of him, with its outline against his robe (also from the drawing). Three small shading touches of the
 drawing (two dark pixels beside the staff, one beside the lit cloak edge) aren't in yet.
 
+## The cloak, off for now (28 Nov)
+A day of changes to the cloak (rim light, joining it to his back, keeping it one piece) kept coming out wrong in
+the user's eyes ("nope its still all screwed up"), so it's off: `MageRig.CLOAK_ON := false` ("jjust remove the
+cloak for now"). The hat tip's rim light and the staff's foot in front of him stay. The cloak's code and its lit
+corner (`Defs.MAGE_CAPE`) are kept for when it comes back.
+
