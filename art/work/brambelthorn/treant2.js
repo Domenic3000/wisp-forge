@@ -1,0 +1,333 @@
+// Brambelthorn drawn by code, second pass (user, 28 Nov: "can we try the code version, but refining it to make it
+// look better. you may make any creative choices you need to"). A skeleton of joints posed by angles, and every
+// part drawn fresh for each pose, so he moves without any picture being turned:
+//   limbs      braided from three strands of wood that twist round each other (grooves between them), thorns
+//              jutting from their outer edge, pink sap glowing in a crack here and there
+//   body       a deep chest of strands caging a glowing heart, a narrow waist, mossy shoulder plates
+//   head       a long wooden mask thrust forward, a crest of spikes, eyes glowing from under a heavy brow,
+//              antlers branching up and back with a few red leaves caught in them
+//   rose fist  rings of pointed, curling petals round a hot core
+//   claw hand  four raking fingers ending in long crimson claws
+//   feet       roots splaying into the ground
+// Lit from up and to the left, hue-shifted ramps, dither only where tones meet, a rim of light, a two-colour
+// outline. About 74 tall with the antlers, facing right.
+const P = require("/home/claude/mankidev/codixel/core/pixel.js");
+const C = (a) => a.map(P.col);
+const BARK = C([[34, 18, 24], [60, 36, 34], [94, 58, 46], [132, 86, 62], [172, 120, 84], [208, 158, 112]]);
+const BARK_FAR = C([[24, 12, 20], [44, 26, 28], [68, 42, 38], [96, 62, 50], [126, 86, 64], [150, 108, 80]]);
+const MOSS = C([[38, 42, 22], [70, 76, 28], [106, 106, 34], [144, 138, 48], [178, 168, 70]]);
+const CRIM = C([[46, 8, 30], [84, 14, 46], [128, 22, 64], [172, 34, 82], [214, 64, 108], [240, 122, 148]]);
+const GLOW = C([[150, 18, 82], [214, 46, 132], [252, 104, 180], [255, 182, 226], [255, 238, 248]]);
+const PALE = P.col([248, 214, 196]);
+const OUTLINE = P.col([24, 12, 18]);
+const V = (x, y) => ({ x, y });
+const add = (a, b) => V(a.x + b.x, a.y + b.y), sub = (a, b) => V(a.x - b.x, a.y - b.y), mul = (a, k) => V(a.x * k, a.y * k);
+const rot = (v, a) => V(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a));
+const dir = (a, l) => V(Math.cos(a) * l, Math.sin(a) * l);
+const len = (v) => Math.hypot(v.x, v.y), norm = (v) => mul(v, 1 / (len(v) || 1));
+const perp = (v) => V(-v.y, v.x);
+
+// the joints of a pose: angles (radians) added to the rest pose; dx, dy move the whole body
+function skeleton(p = {}) {
+  const g = (k) => p[k] || 0;
+  const hips = V(36 + g("dx"), 44 + g("dy"));
+  const ta = g("torso");
+  const T = (v) => add(hips, rot(v, ta));
+  const chest = T(V(1, -14)), neck = T(V(5, -24));
+  const shB = T(V(-6, -20)), shF = T(V(9, -19));
+  const head = add(neck, rot(V(4, -5), g("head")));
+  // arms: shoulder -> elbow -> hand, each a length at an angle
+  const aB1 = 2.25 + ta + g("armB"), aB2 = aB1 + 0.35 + g("handB");
+  const elB = add(shB, dir(aB1, 11)), haB = add(elB, dir(aB2, 9));
+  const aF1 = 1.0 + ta + g("armF"), aF2 = aF1 - 0.15 + g("roseF");
+  const elF = add(shF, dir(aF1, 11)), haF = add(elF, dir(aF2, 9));
+  // legs: hip -> knee -> ankle
+  const hB = T(V(-4, 2)), hF = T(V(5, 2));
+  const lB1 = 1.95 + g("legB"), lB2 = lB1 - 0.25 + g("shinB");
+  const lF1 = 1.2 + g("legF"), lF2 = lF1 + 0.25 + g("shinF");
+  const knB = add(hB, dir(lB1, 13)), anB = add(knB, dir(lB2, 12));
+  const knF = add(hF, dir(lF1, 13)), anF = add(knF, dir(lF2, 12));
+  return { hips, chest, neck, head, shB, elB, haB, aB2, shF, elF, haF, aF2, hB, knB, anB, hF, knF, anF, ta, ha: g("head") };
+}
+
+// ------------------------------------------------------------------ drawing
+function drawer(buf) {
+  const W = buf.w, H = buf.h;
+  const has = (x, y) => x >= 0 && y >= 0 && x < W && y < H && buf.px[y * W + x] >>> 24;
+  const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H) buf.pset(x, y, c); };
+  const solid = (prims, cols, k = 0.55) => P.solid(buf, prims, cols, { k, ambient: 0.2 });
+  // a limb braided from three twisting strands
+  function braid(a, b, r0, r1, cols, phase = 0, strands = 3) {
+    const prims = [], n = Math.max(3, Math.ceil(len(sub(b, a)) / 2.5)), nrm = norm(perp(sub(b, a)));
+    for (let s = 0; s < strands; s++) {
+      let prev = null;
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, r = r0 + (r1 - r0) * t;
+        const off = mul(nrm, r * 0.48 * Math.sin(phase + t * 5.0 + s * 2.094));
+        const q = add(add(a, mul(sub(b, a), t)), off);
+        if (prev) prims.push(P.cap(prev.x, prev.y, q.x, q.y, r * 0.62, r * 0.62));
+        prev = q;
+      }
+    }
+    prims.push(P.cap(a.x, a.y, b.x, b.y, r0 * 0.7, r1 * 0.7));   // (a core, so the strands never part)
+    solid(prims, cols, 0.42);
+    // the grooves between the strands: where a strand passes in front, its trailing edge is a dark line, so the
+    // strands read as twisting round each other
+    const m = Math.ceil(len(sub(b, a)) * 2);
+    for (let st = 0; st < strands; st++) for (let i = 1; i < m; i++) {
+      const t = i / m, r = r0 + (r1 - r0) * t, ph = phase + t * 5.0 + st * 2.094;
+      if (Math.cos(ph) < 0.15) continue;                         // (behind: hidden)
+      const q = add(add(a, mul(sub(b, a), t)), mul(nrm, r * 0.48 * Math.sin(ph) - r * 0.55));
+      if (has(Math.round(q.x), Math.round(q.y)) && has(Math.round(q.x + nrm.x * 2), Math.round(q.y + nrm.y * 2))) {
+        put(q.x, q.y, cols[Math.cos(ph) > 0.7 ? 0 : 1]);
+        // and the ridge of the strand beside it, catching the light
+        const q2 = add(q, nrm);
+        if (Math.cos(ph) > 0.55 && has(Math.round(q2.x), Math.round(q2.y))) put(q2.x, q2.y, cols[4]);
+      }
+    }
+  }
+  // pink sap glowing in a crack along a limb
+  function sap(a, b, t0, t1, side, r) {
+    const nrm = norm(perp(sub(b, a)));
+    for (let t = t0; t <= t1; t += 0.06) {
+      const q = add(add(a, mul(sub(b, a), t)), mul(nrm, side * r * 0.25 * Math.sin(t * 9)));
+      if (has(Math.round(q.x), Math.round(q.y))) put(q.x, q.y, GLOW[t > (t0 + t1) / 2 - 0.08 && t < (t0 + t1) / 2 + 0.08 ? 2 : 1]);
+    }
+  }
+  // a thorn: from a point on a limb's edge outward, two pixels at the root, crimson to a pale point
+  function thorn(at, out, l = 4) {
+    // hooked: it curves a little toward its tip, two pixels thick for its first half, dark crimson at the root
+    // and lighter along it to a pale point
+    let o = norm(out), q = at;
+    const side = perp(o);
+    for (let i = 0; i <= l; i++) {
+      put(q.x, q.y, i === l ? PALE : CRIM[Math.min(5, 1 + Math.floor(i * 4 / l))]);
+      if (i < l / 2) put(q.x + side.x, q.y + side.y, CRIM[i === 0 ? 0 : 1]);
+      q = add(q, o);
+      o = norm(add(o, mul(side, 0.12)));
+    }
+  }
+  // thorns along a limb's outer edge
+  function thorns(a, b, r0, r1, side, ts, l = 4) {
+    const nrm = mul(norm(perp(sub(b, a))), side), along = norm(sub(b, a));
+    for (const t of ts) {
+      const r = r0 + (r1 - r0) * t, base = add(add(a, mul(sub(b, a), t)), mul(nrm, r - 0.5));
+      thorn(base, add(nrm, mul(along, 0.55)), l);
+    }
+  }
+  // a vine band wrapping a limb: a slanted moss stripe, lit along its upper edge, crumbly
+  function band(a, b, t, r, slant = 0.6) {
+    const d = sub(b, a), L = len(d), u = norm(d), c = add(a, mul(d, t));
+    for (let y = Math.floor(c.y - r - 4); y <= c.y + r + 4; y++) for (let x = Math.floor(c.x - r - 4); x <= c.x + r + 4; x++) {
+      if (!has(x, y)) continue;
+      const px = x + 0.5 - c.x, py = y + 0.5 - c.y, al = px * u.x + py * u.y, ac = -px * u.y + py * u.x;
+      if (Math.abs(ac) > r + 0.8) continue;
+      const off = al - ac * slant;
+      if (Math.abs(off) > 1.4 + (((x * 7 + y * 13) % 5) === 0 ? 0.6 : 0)) continue;
+      put(x, y, MOSS[off < -0.6 ? 4 : off > 0.7 ? 1 : 2 + (ac < 0 ? 1 : 0)]);
+    }
+  }
+  // a pointed leaf: dark at the root, lighter to its point, a midrib, the far half a step darker
+  function leaf(a, b, w0, cols = CRIM) {
+    const d = sub(b, a), L = len(d), u = norm(d);
+    for (let y = Math.floor(Math.min(a.y, b.y) - w0 - 1); y <= Math.max(a.y, b.y) + w0 + 1; y++)
+      for (let x = Math.floor(Math.min(a.x, b.x) - w0 - 1); x <= Math.max(a.x, b.x) + w0 + 1; x++) {
+        const px = x + 0.5 - a.x, py = y + 0.5 - a.y, t = (px * u.x + py * u.y) / L, s = -px * u.y + py * u.x;
+        if (t < 0 || t > 1) continue;
+        const hw = w0 * Math.sin(Math.PI * Math.min(1, 0.22 + t)) * Math.pow(1 - t, 0.7);
+        if (Math.abs(s) > hw) continue;
+        let k = P.band(0.3 + 0.55 * t, 5, x, y, 0.25);
+        if (s > 0.5) k = Math.max(0, k - 1);
+        if (Math.abs(s) < 0.45) k = Math.min(5, k + 1);
+        put(x, y, cols[k]);
+      }
+  }
+  // a soft glow added over what's there (light of its own)
+  function glow(c, r, col, a) {
+    const cc = P.unpack(col);
+    for (let y = Math.floor(c.y - r); y <= c.y + r; y++) for (let x = Math.floor(c.x - r); x <= c.x + r; x++) {
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const d = Math.hypot(x + 0.5 - c.x, y + 0.5 - c.y) / r;
+      if (d >= 1) continue;
+      const k = a * Math.pow(1 - d, 1.5), i = y * W + x, o = buf.px[i];
+      if (!(o >>> 24)) continue;
+      const oc = P.unpack(o);
+      buf.pset(x, y, [oc[0] + (cc[0] - oc[0]) * k, oc[1] + (cc[1] - oc[1]) * k, oc[2] + (cc[2] - oc[2]) * k]);
+    }
+  }
+  return { has, put, solid, braid, sap, thorn, thorns, band, leaf, glow };
+}
+
+// the rose: rings of pointed petals round a hot core, the outer ring curling back with lit rims
+function rose(D, c, R, spin = 0, heat = 0) {
+  for (let y = Math.floor(c.y - R - 2); y <= c.y + R + 2; y++) for (let x = Math.floor(c.x - R - 2); x <= c.x + R + 2; x++) {
+    const dx = x + 0.5 - c.x, dy = y + 0.5 - c.y, r = Math.hypot(dx, dy), th = Math.atan2(dy, dx) - spin, light = -0.24 * (dx + dy) / R;
+    if (r < 1.3 + heat) { D.put(x, y, GLOW[4]); continue; }
+    if (r < 2.5 + heat) { D.put(x, y, GLOW[3]); continue; }
+    let k;
+    if (r < R * 0.45) {
+      const sp = Math.sin(th * 2 + r * 1.8);
+      k = P.band(0.6 + 0.14 * sp + light, 6, x, y, 0.3);
+      if (sp < -0.72) k = Math.max(0, k - 2);
+    } else {
+      const rings = [[6, 0.52, 0.6, R * 0.3, R * 0.78], [7, 0.0, 0.5, R * 0.55, R + 1.4]];
+      let hit = null;
+      for (const ring of rings) {
+        const [n, ro, wd, r0, r1] = ring, kk = Math.round((th - ro) / (2 * Math.PI / n)), d = th - ro - kk * 2 * Math.PI / n;
+        const t = (r - r0) / (r1 - r0), half = wd * (1 - Math.pow(Math.max(0, t), 3.2));
+        if (t >= 0 && t <= 1 && Math.abs(d) <= half) hit = [ring, t, d, half];
+      }
+      if (!hit) continue;
+      const [ring, t, d, half] = hit, outer = ring[0] === 7;
+      k = P.band((outer ? 0.24 : 0.44) + 0.46 * t + light - 0.1 * d / half, 6, x, y, 0.3);
+      if (Math.abs(d) > half * 0.76) k = Math.max(0, k - 1);         // the crease against the next petal
+      if (outer && t > 0.78 && d < 0) k = Math.min(5, k + 1);        // the curled-back lip, catching the light
+    }
+    D.put(x, y, CRIM[Math.max(0, Math.min(5, k))]);
+  }
+  for (const [ox, oy] of [[-1, -1], [0, 0], [1, 1]]) D.put(c.x + ox, c.y + oy, GLOW[4]);  // a crack of light
+  D.glow(c, 3.5 + heat * 2, GLOW[3], 0.5 + heat * 0.3);
+}
+
+// ------------------------------------------------------------------ the whole figure
+function draw(pose = {}, opt = {}) {
+  // (pad: room round him for a raised arm or a flung claw; the skeleton moves in by it)
+  const pad = opt.pad ?? 0, Wd = (opt.w ?? 84) + pad * 2, Hd = (opt.h ?? 80) + pad, G = (opt.ground ?? 76) + pad;
+  const buf = new P.Buf(Wd, Hd);
+  const D = drawer(buf);
+  const s = skeleton({ ...pose, dx: (pose.dx || 0) + pad, dy: (pose.dy || 0) + pad });
+  const heat = pose.heat || 0;
+  // roots: from the ankle, splaying out to the ground, each a short braid
+  const roots = (an, cols, spread, ph) => {
+    D.solid([P.cap(an.x, an.y - 3, an.x, an.y + 1, 3.6, 4.0)], cols, 0.5);
+    for (const [ex, lift, w] of spread) {
+      const tip = V(an.x + ex, Math.min(G, an.y + 9) - lift), mid = V(an.x + ex * 0.45, an.y + 3);
+      D.solid([P.cap(an.x, an.y, mid.x, mid.y, 2.4 * w, 1.8 * w), P.cap(mid.x, mid.y, tip.x, tip.y, 1.8 * w, 0.6)], cols, 0.5);
+    }
+  };
+  // --- far side: the back leg, the claw arm
+  roots(s.anB, BARK_FAR, [[-9, 0, 1], [-5, -1, 0.9], [2, 0, 0.9], [6, 1, 0.8]]);
+  D.braid(s.hB, s.knB, 4.2, 3.4, BARK_FAR, 0.4);
+  D.braid(s.knB, s.anB, 3.4, 3.3, BARK_FAR, 1.6);
+  D.band(s.hB, s.anB, 0.62, 3.6);
+  D.thorns(s.knB, s.anB, 3.4, 3.3, -1, [0.4], 4);
+  D.braid(s.shB, s.elB, 3.6, 2.9, BARK_FAR, 0.9);
+  D.braid(s.elB, s.haB, 2.9, 2.4, BARK_FAR, 2.1);
+  D.band(s.shB, s.elB, 0.55, 3.2);
+  // the clawed hand: a palm, four fingers raking down and back, claws curling on
+  const palm = add(s.haB, dir(s.aB2, 1.5));
+  D.solid([P.ell(palm.x, palm.y, 3.0, 2.6, s.aB2)], BARK_FAR);
+  for (let f = 0; f < 4; f++) {
+    const a0 = s.aB2 - 0.95 + f * 0.6, k1 = add(palm, dir(a0, 3.6)), k2 = add(k1, dir(a0 + 0.45, 3.2));
+    D.solid([P.cap(palm.x, palm.y, k1.x, k1.y, 1.4, 1.1), P.cap(k1.x, k1.y, k2.x, k2.y, 1.1, 0.8)], BARK_FAR, 0.5);
+    let q = k2, a = a0 + 0.9;
+    for (let i = 0; i < 5; i++) {
+      q = add(q, dir(a, 1.0)); a += 0.32;
+      D.put(q.x, q.y, i >= 4 ? PALE : CRIM[Math.min(5, 1 + i)]);
+      if (i < 2) D.put(q.x + 1, q.y, CRIM[1]);
+    }
+  }
+  // --- the body: chest of strands round the heart, waist, pelvis
+  const waist = add(s.hips, rot(V(0, -6), s.ta));
+  D.braid(waist, s.chest, 4.4, 7.4, BARK, 0.2, 4);
+  D.solid([P.ell(s.chest.x, s.chest.y - 1, 8.2, 7.6, s.ta + 0.15), P.ell(s.hips.x, s.hips.y, 5.6, 3.8, s.ta)], BARK, 0.6);
+  D.braid(s.hips, waist, 5.0, 4.4, BARK, 1.1);
+  // a vine across the belly; mossy shoulder plates, a thorn on the near one
+  D.band(s.chest, s.hips, 0.8, 6.0, -0.5);
+  for (const sh of [s.shB, s.shF]) {
+    D.solid([P.ell(sh.x, sh.y, 4.8, 3.4, s.ta + (sh === s.shF ? 0.35 : -0.35))], BARK, 0.6);
+    for (let y = Math.floor(sh.y - 4); y <= sh.y; y++) for (let x = Math.floor(sh.x - 5); x <= sh.x + 5; x++)
+      if (D.has(x, y) && !D.has(x, y - 2) && ((x * 7 + y * 3) % 6) !== 0) D.put(x, y, MOSS[!D.has(x, y - 1) ? 4 : 2]);
+  }
+  D.thorn(add(s.shF, V(2, -3)), V(0.6, -1), 4);
+  // the heart: a hot core seen through a cage of thin strands, its glow spilling over the wood
+  const hc = add(s.chest, rot(V(1.5, 0), s.ta));
+  for (let y = Math.floor(hc.y - 7); y <= hc.y + 7; y++) for (let x = Math.floor(hc.x - 6); x <= hc.x + 6; x++) {
+    const dx = (x + 0.5 - hc.x) / 4.4, dy = (y + 0.5 - hc.y) / 5.6, q = dx * dx + dy * dy;
+    if (q > 1 || !D.has(x, y)) continue;
+    D.put(x, y, GLOW[Math.min(4, 1 + P.band(0.95 * (1 - q) + heat * 0.15, 4, x, y, 0.3))]);
+  }
+  D.glow(hc, 10 + heat * 5, GLOW[2], 0.3 + heat * 0.35);
+  for (const [a0, b0] of [[V(-5, -6), V(4, 7)], [V(5, -6), V(-3, 7)]]) {
+    const pa = add(hc, rot(a0, s.ta)), pb = add(hc, rot(b0, s.ta)), n = Math.ceil(len(sub(pb, pa)) * 2);
+    for (let i = 0; i <= n; i++) { const q = add(pa, mul(sub(pb, pa), i / n)); if (D.has(Math.round(q.x), Math.round(q.y))) D.put(q.x, q.y, BARK[1]); }
+  }
+  D.sap(add(s.chest, V(-6, -4)), add(s.hips, V(-3, -2)), 0.55, 0.95, 1, 5);
+  for (const [x0, n] of [[-3, 4], [-1, 6], [1, 3]]) for (let i = 1; i <= n; i++) {
+    const q = add(s.shB, V(x0 + (i > 3 ? 1 : 0), i));
+    if (i < n || D.has(Math.round(q.x), Math.round(q.y))) D.put(q.x, q.y, MOSS[i === n ? 1 : 2]);
+  }
+  // --- the leaves hanging from the waist, pointed, layered
+  const lw = add(s.hips, V(0, 2));
+  D.leaf(add(lw, V(-3, 0)), add(lw, V(-6, 12)), 2.6);
+  D.leaf(add(lw, V(3, 0)), add(lw, V(6, 13)), 2.6);
+  D.leaf(lw, add(lw, V(0, 16)), 3.2);
+  // --- the near leg
+  D.solid([P.ell(s.knF.x, s.knF.y, 4.4, 3.8, 0.4)], BARK, 0.6);
+  roots(s.anF, BARK, [[-8, 0, 1], [-3, -1, 0.9], [4, -1, 1], [9, 0, 0.9]]);
+  D.braid(s.hF, s.knF, 4.6, 3.8, BARK, 2.4);
+  D.braid(s.knF, s.anF, 3.8, 3.7, BARK, 0.7);
+  D.sap(s.hF, s.knF, 0.25, 0.75, 1, 4.2);
+  D.band(s.hF, s.anF, 0.3, 4.4);
+  D.band(s.hF, s.anF, 0.72, 4.0);
+  D.thorns(s.knF, s.anF, 3.8, 3.7, 1, [0.45], 5);
+  // --- the head: a long mask thrust forward, a crest, glowing eyes under the brow; antlers with red leaves
+  const hd = s.head, ha = s.ha + s.ta * 0.5;
+  const H = (x, y) => add(hd, rot(V(x * 1.2, y * 1.2), ha));
+  D.solid([P.cap(s.neck.x, s.neck.y, hd.x - 1, hd.y + 2, 2.6, 2.4)], BARK_FAR, 0.5);
+  const snout = H(6, 4);
+  D.solid([P.ell(hd.x, hd.y, 4.6, 5.2, 0.35 + ha), P.cap(H(1, 1).x, H(1, 1).y, snout.x, snout.y, 3.0, 1.0)], BARK, 0.5);
+  for (const [x, y] of [[-1, -3], [0, -3], [1, -3], [2, -2], [3, -2]]) D.put(H(x, y).x, H(x, y).y, BARK[5]);   // the brow
+  for (const [x, y] of [[0, -1], [1, -1], [3, 0], [4, 0], [0, 0]]) D.put(H(x, y).x, H(x, y).y, BARK[0]);       // the sockets
+  for (const [x, y] of [[2, 3], [3, 3], [4, 4]]) D.put(H(x, y).x, H(x, y).y, BARK[0]);                         // the mouth
+  const eye1 = H(1, -1), eye2 = H(4, 0);
+  D.put(eye1.x, eye1.y, GLOW[4]); D.put(eye2.x, eye2.y, GLOW[3]);
+  D.glow(eye1, 3, GLOW[2], 0.5); D.glow(eye2, 2.5, GLOW[2], 0.4);
+  for (const [x, y, ox, oy] of [[-3, -3, -1, -1.4], [-4, 0, -1.3, -0.4]]) D.thorn(H(x, y), rot(V(ox, oy), ha), 3);  // the crest
+  const antler = (root, a0, sweep, cols) => {
+    let q = root, a = a0;
+    const pts = [q];
+    for (let i = 0; i < 4; i++) { q = add(q, dir(a, 2.6)); a += sweep; pts.push(q); }
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i], p1 = pts[i + 1];
+      for (let t = 0; t <= 1; t += 0.2) {
+        const p = add(p0, mul(sub(p1, p0), t));
+        D.put(p.x, p.y, cols[i < 2 ? 3 : 4]);
+        if (i === 0) D.put(p.x + 1, p.y, cols[1]);
+      }
+      if (i >= 1) {   // a tine off each joint, pale at its tip
+        const tq = add(p1, dir(a - sweep * (i + 1) - 0.9 * Math.sign(sweep), 2.6));
+        for (let t = 0; t <= 1; t += 0.25) D.put(p1.x + (tq.x - p1.x) * t, p1.y + (tq.y - p1.y) * t, t >= 1 ? cols[5] : cols[3]);
+      }
+    }
+    return pts;
+  };
+  const aL = antler(H(-1, -4), -1.95, -0.22, BARK), aR = antler(H(2, -4), -1.25, 0.28, BARK);
+  D.leaf(aL[2], add(aL[2], V(-3, 2)), 1.3);
+  D.leaf(aR[3], add(aR[3], V(3, 1.5)), 1.3);
+  // --- the rose arm, in front
+  D.solid([P.ell(s.elF.x, s.elF.y, 4.0, 3.6, 0.6)], BARK, 0.6);
+  D.braid(s.shF, s.elF, 4.2, 3.6, BARK, 1.2);
+  D.braid(s.elF, s.haF, 3.8, 3.6, BARK, 2.6);
+  D.sap(s.elF, s.haF, 0.2, 0.6, -1, 3.8);
+  D.band(s.shF, s.haF, 0.56, 4.1, 0.3);
+  D.band(s.shF, s.haF, 0.84, 4.0, 0.3);
+  D.thorns(s.elF, s.haF, 3.8, 3.6, -1, [0.35], 5);
+  const rc = add(s.haF, dir(s.aF2, 5.5));
+  rose(D, rc, opt.roseR ?? 9, pose.spin || 0, heat);
+  // the finish: a rim of light toward it, then the outline from his own bark
+  let out = P.rimLight(buf, BARK);
+  out = P.rimLight(out, BARK_FAR);
+  out = P.rimLight(out, MOSS);
+  out = P.rimLight(out, CRIM);
+  out = P.selout(out, BARK[2], OUTLINE);
+  out.rose = add(rc, V(1, 1));          // (where the rose's core is, in the outlined picture)
+  out.heart = add(hc, V(1, 1));
+  return out;
+}
+module.exports = { draw, skeleton, drawer, rose, GLOW, CRIM, BARK, MOSS, P };
+if (require.main === module) {
+  const b = draw({});
+  P.save(b, "/home/claude/codixel-work/code_treant2.png");
+  console.log(b.w, b.h);
+}
