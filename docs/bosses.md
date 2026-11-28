@@ -90,6 +90,14 @@ Notes for development sessions on this part of the game. The rules that apply ev
   `lair_<biome>_bp.png` (the whole blueprint) and `lair_<biome>_mid/_a/_b.png` in the game). Test: `_test_far_biomes` ("biomes": enters Cindrel and Thalassa, `_test_guardians(["ashland"])`
   etc., the sanctum under water, the swimmers in the sea).
 
+- The shading (28 Nov; user: "fix up the boss artwork as well and make them more detailed too"): boss_art.gd's
+  Canvas gives every colour five tones that shift in hue (shadows cool, lights warm), dithered 2x2 only near where
+  one tone meets the next (`tone`, `ramp`); each blob, limb and polygon is a part (`begin`, `part`), and a part
+  drawn later just up or left of another shades it (its shadow; deeper between different stuff); edges open to the
+  light catch a rim; the outline is a deep shade of what it wraps (`outline`). More detail: a beast's haunch and
+  shoulder masses and claws, a bird's feather lines and coverts, a fungus's gills, rows of scales, warts with a
+  shadow, eyes with a socket and a glint. The wild creatures are grown by the same code, so they changed too.
+  Test: section "bossart" (`_test_bossart`): sheets bossart_guardians.png, bossart_hearts.png, bossart_creatures.png.
 - The new biomes' guardians (26 Nov): Basalthor (basalt, relic basaltheart), Marelle the Kelp Wyrm (kelp, swims,
   relic kelpcrown), Brinemaw (saltflats, saltglass), The Rootmother (mangrove, mangroveseed), Prismara
   (crystalfields, prismheart), Old Mossjaw (elder, mossjaw), Queen Bombyla (meadow, honeycomb). Each has its

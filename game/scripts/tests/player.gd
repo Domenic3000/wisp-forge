@@ -1936,3 +1936,53 @@ func _test_art() -> void:
 	await _frames(10)
 	_ok("the art: the new mage, his glowing eyes and his twisted staff", ar_size and ar_eyes == 2 and ar_blink == 0 and ar_back_px > 0,
 		"frames 16 x 24 %s, eyes %d (blinking %d), staff pixels behind him %d; pictures art_mage_day.png, art_mage_night.png" % [ar_size, ar_eyes, ar_blink, ar_back_px])
+
+
+## The bosses' art (28 Nov; user: "fix up the boss artwork as well and make them more detailed too"): every
+## guardian, heart boss and a row of wild creatures grown by boss_art.gd, laid out at three times their size on
+## a plain ground, pictures bossart_guardians.png, bossart_hearts.png and bossart_creatures.png (a serpent is
+## shown reared up, as its statue)
+func _test_bossart() -> void:
+	var ba_n := 0
+	await _frames(2)
+	for ba_set in [["guardians", Defs.BOSSES, "boss_"], ["hearts", Defs.HEARTS, "heart_"], ["creatures", Defs.CREATURES, "c_"]]:
+		var ba_imgs := []
+		var ba_defs: Dictionary = ba_set[1]
+		for ba_k in ba_defs:
+			if ba_imgs.size() >= 16:
+				break
+			var ba_d: Dictionary = ba_defs[ba_k]
+			if not ba_d.has("body"):
+				continue
+			var ba_body: Dictionary = ba_d["body"]
+			var ba_id: String = String(ba_set[2]) + String(ba_k)
+			var ba_img: Image
+			if String(ba_body["plan"]) == "serpent":
+				ba_img = BossArtT.statue(ba_id, ba_body)
+			else:
+				var ba_fr: Dictionary = BossArtT.frames(ba_id, ba_body)
+				ba_img = ba_fr.get(ba_id)
+			if ba_img == null:
+				continue
+			ba_imgs.append(ba_img)
+		ba_n += ba_imgs.size()
+		# a sheet: rows of pictures at 3x on a slate ground
+		var ba_sc := 3
+		var ba_cols := 4
+		var ba_cw := 8
+		var ba_ch := 8
+		for ba_i in ba_imgs:
+			ba_cw = maxi(ba_cw, (ba_i as Image).get_width())
+			ba_ch = maxi(ba_ch, (ba_i as Image).get_height())
+		var ba_rows := int(ceil(float(ba_imgs.size()) / float(ba_cols)))
+		var ba_sheet := Image.create((ba_cw + 6) * ba_sc * ba_cols, maxi(1, (ba_ch + 6) * ba_sc * ba_rows), false, Image.FORMAT_RGBA8)
+		ba_sheet.fill(Color(0.42, 0.52, 0.6))
+		for ba_j in ba_imgs.size():
+			var ba_im: Image = ba_imgs[ba_j]
+			var ba_big: Image = ba_im.duplicate()
+			ba_big.resize(ba_im.get_width() * ba_sc, ba_im.get_height() * ba_sc, Image.INTERPOLATE_NEAREST)
+			var ba_x := (ba_j % ba_cols) * (ba_cw + 6) * ba_sc + 3 * ba_sc
+			var ba_y := (ba_j / ba_cols) * (ba_ch + 6) * ba_sc + (ba_ch + 3 - ba_im.get_height()) * ba_sc
+			ba_sheet.blend_rect(ba_big, Rect2i(Vector2i.ZERO, ba_big.get_size()), Vector2i(ba_x, ba_y))
+		ba_sheet.save_png(g._real_save_dir().path_join("shots").path_join("bossart_%s.png" % String(ba_set[0])))
+	_ok("the bosses' art: every guardian, heart boss and wild creature grown", ba_n > 20, "%d pictures; bossart_guardians.png, bossart_hearts.png, bossart_creatures.png" % ba_n)

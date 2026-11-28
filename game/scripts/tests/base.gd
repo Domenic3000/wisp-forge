@@ -7,6 +7,7 @@ const Skiff := preload("res://scripts/skiff.gd")
 const Icons := preload("res://scripts/icons.gd")
 const BossAI := preload("res://scripts/boss_ai.gd")
 const MageRigT := preload("res://scripts/mage_rig.gd")
+const BossArtT := preload("res://scripts/boss_art.gd")
 ## Automated checks. "Run tests.bat" starts the game with --test: it builds a fresh planet in
 ## saves/test (your real saves are untouched), plays it for a while, checks that the important
 ## things still work, writes saves/test_report.txt and quits.

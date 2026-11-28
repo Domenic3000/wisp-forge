@@ -18,62 +18,117 @@
 extends RefCounted
 
 # --------------------------------------------------------------- canvas ---
+## (28 Nov, the art pass after the mage's new look; user: "fix up the boss artwork as well and make them more
+## detailed too"): five tones a colour, not four, shifting in hue as well as brightness (shadows lean cool,
+## lights warm); a 2x2 ordered dither only where one tone turns into the next, so a form's shading reads as
+## soft without a checker over everything; each part drawn over another casts a thin shade on it along its
+## edge (so a near leg stands off the body, a head off its neck); a rim of light along the edges facing the
+## light; and an outline in a deep shade of whatever it wraps rather than one black.
 class Canvas:
 	var img: Image
 	var w := 0
 	var h := 0
 	var seed_ := 0
+	var part := PackedInt32Array()     # which part drew each pixel (0 none), in drawing order
+	var cur := 0
+	var _ramps := {}
 	func _init(ww: int, hh: int, sd: int) -> void:
 		w = ww
 		h = hh
 		seed_ = sd
 		img = Image.create(w, h, false, Image.FORMAT_RGBA8)
 		img.fill(Color(0, 0, 0, 0))
+		part.resize(w * h)
+		part.fill(0)
 
 	func px(x: int, y: int, c: Color) -> void:
 		if x >= 0 and y >= 0 and x < w and y < h:
 			img.set_pixel(x, y, c)
+			part[y * w + x] = cur
+
+	## a new part begins (each blob, limb and polygon is one)
+	func begin() -> void:
+		cur += 1
 
 	func hash01(x: int, y: int) -> float:
 		var n := (x * 374761393 + y * 668265263 + seed_ * 2147483) & 0x7fffffff
 		n = ((n ^ (n >> 13)) * 1274126177) & 0x7fffffff
 		return float(n & 0xffff) / 65535.0
 
-	## four tones, light from the upper left: s 0 (shadow) .. 1 (lit)
-	func tone(base: Color, s: float) -> Color:
-		if s < 0.22:
-			return base.darkened(0.42)
-		if s < 0.48:
-			return base.darkened(0.2)
-		if s < 0.8:
-			return base
-		return base.lightened(0.17)
+	## a hue moved `amt` of the way round the shorter way toward `to`
+	static func _hue_to(hh: float, to: float, amt: float) -> float:
+		return fposmod(hh + wrapf(to - hh, -0.5, 0.5) * amt, 1.0)
+
+	## the five tones of a colour: deep shadow, shadow, the colour, light, highlight
+	func ramp(base: Color) -> Array:
+		var key := base.to_rgba32()
+		if _ramps.has(key):
+			return _ramps[key]
+		var hh := base.h
+		var ss := base.s
+		var vv := base.v
+		var r := [
+			Color.from_hsv(_hue_to(hh, 0.7, 0.14 * ss), clampf(ss * 1.12 + 0.04, 0.0, 1.0), vv * 0.5, base.a),
+			Color.from_hsv(_hue_to(hh, 0.7, 0.07 * ss), clampf(ss * 1.05 + 0.02, 0.0, 1.0), vv * 0.74, base.a),
+			base,
+			Color.from_hsv(_hue_to(hh, 0.12, 0.06 * ss), ss * 0.9, vv + (1.0 - vv) * 0.24 + 0.03, base.a),
+			Color.from_hsv(_hue_to(hh, 0.12, 0.12 * ss), ss * 0.74, vv + (1.0 - vv) * 0.48 + 0.06, base.a),
+		]
+		_ramps[key] = r
+		return r
+
+	## a tone of base for shade s (0 shadow .. 1 lit), at pixel x, y: five bands, dithered only close to where
+	## one band meets the next
+	func tone(base: Color, s: float, x := 0, y := 0) -> Color:
+		var r := ramp(base)
+		var bands := [0.16, 0.42, 0.76, 0.94]
+		var k := 0
+		while k < 4 and s >= bands[k]:
+			k += 1
+		# near a band's edge: a 2x2 ordered dither between the two tones
+		var bay: float = [0.125, 0.625, 0.875, 0.375][(y & 1) * 2 + (x & 1)]
+		for e in 4:
+			var dd: float = s - bands[e]
+			if absf(dd) < 0.035:
+				k = e + 1 if dd / 0.035 * 0.5 + 0.5 > bay else e
+				break
+		return r[k]
 
 	## a skin's pattern over a lit pixel
 	func skin(c: Color, kind: String, alt: Color, x: int, y: int, s: float) -> Color:
 		var r := hash01(x, y)
 		match kind:
 			"fur":
-				if (x + int(r * 3.0)) % 3 == 0 and r < 0.6:
-					return c.darkened(0.12)
+				# short strands slanting back and down, darker in a strand's shadow, a lit tip now and then
+				if (x + y + int(r * 2.0)) % 4 == 0 and r < 0.7:
+					return c.darkened(0.14)
+				if (x + y) % 4 == 1 and r > 0.88 and s > 0.5:
+					return c.lightened(0.1)
 			"moss":
 				if r < 0.2 + 0.25 * s:
-					return tone(alt, s)
+					return tone(alt, s, x, y)
 			"warts":
-				if r < 0.07:
+				# a wart: a lit bump with its shadow under it
+				if r < 0.06:
 					return c.lightened(0.25)
-				if r > 0.95:
-					return c.darkened(0.25)
+				if hash01(x, y - 1) < 0.06:
+					return c.darkened(0.22)
 			"spots":
 				if hash01(x / 4, y / 4) < 0.22 and r < 0.85:
-					return tone(alt, s).lightened(0.1)
+					return tone(alt, s, x, y).lightened(0.1)
 			"scales":
-				if (x + y * 2) % 4 == 0:
-					return c.darkened(0.15)
+				# rows of overlapping scales: each a curve, dark along its lower edge, lit along its upper
+				var sx := posmod(x + (y / 3) * 2, 4)
+				var sy := posmod(y, 3)
+				if sy == 2 and sx != 0:
+					return c.darkened(0.16)
+				if sy == 0 and sx == 2 and s > 0.4:
+					return c.lightened(0.1)
 		return c
 
 	## a shaded ellipse (turned by rot), with a skin
 	func blob(cx: float, cy: float, rx: float, ry: float, base: Color, kind := "", alt := Color(), rot := 0.0, top_only := false) -> void:
+		begin()
 		var ext := maxf(rx, ry) + 1.0
 		var cr := cos(-rot)
 		var sr := sin(-rot)
@@ -88,11 +143,14 @@ class Canvas:
 				var d := u * u + v * v
 				if d > 1.0 or (top_only and ly > 0.0):
 					continue
-				var s := 0.6 - 0.5 * (u * 0.5 + v * 0.75) - (0.18 if d > 0.72 else 0.0)
-				px(x, y, skin(tone(base, s), kind, alt, x, y, s))
+				# a rounded form lit from up and behind (upper left): bright toward the light, falling off to the
+				# far side, and a band of reflected dark just inside the edge away from it
+				var s := 0.62 - 0.5 * (u * 0.5 + v * 0.75) - (0.16 if d > 0.74 and (u * 0.5 + v * 0.75) > -0.1 else 0.0)
+				px(x, y, skin(tone(base, s, x, y), kind, alt, x, y, s))
 
 	## a tapered capsule from a (radius r0) to b (radius r1), shaded across its width
 	func limb(a: Vector2, b: Vector2, r0: float, r1: float, base: Color, kind := "", alt := Color()) -> void:
+		begin()
 		var ab := b - a
 		var l2 := maxf(ab.length_squared(), 0.0001)
 		var ext := maxf(r0, r1) + 1.0
@@ -108,10 +166,11 @@ class Canvas:
 				if o.length() > r:
 					continue
 				var n := o / maxf(r, 0.5)
-				var s := 0.62 - 0.5 * (n.x * 0.5 + n.y * 0.75)
-				px(x, y, skin(tone(base, s), kind, alt, x, y, s))
+				var s := 0.64 - 0.52 * (n.x * 0.5 + n.y * 0.75)
+				px(x, y, skin(tone(base, s, x, y), kind, alt, x, y, s))
 
 	func poly(pts: PackedVector2Array, c: Color, shade := true) -> void:
+		begin()
 		var lo := Vector2(1e9, 1e9)
 		var hi := Vector2(-1e9, -1e9)
 		for p in pts:
@@ -121,8 +180,8 @@ class Canvas:
 			for x in range(int(lo.x), int(hi.x) + 1):
 				var p2 := Vector2(x + 0.5, y + 0.5)
 				if Geometry2D.is_point_in_polygon(p2, pts):
-					var s := 0.65 - 0.5 * ((p2.y - lo.y) / maxf(hi.y - lo.y, 1.0) - 0.5) if shade else 0.6
-					px(x, y, tone(c, s))
+					var s := 0.68 - 0.6 * ((p2.y - lo.y) / maxf(hi.y - lo.y, 1.0) - 0.5) if shade else 0.6
+					px(x, y, tone(c, s, x, y))
 
 	func line(a: Vector2, b: Vector2, c: Color, thick := 1.0) -> void:
 		var n := int(ceil(a.distance_to(b) * 2.0)) + 1
@@ -136,24 +195,65 @@ class Canvas:
 						if Vector2(dx + 0.5, dy + 0.5).length() <= thick * 0.6:
 							px(int(p.x) + dx, int(p.y) + dy, c)
 
-	## a glowing eye: a bright pixel pair with a dark pupil edge
+	## a glowing eye: a bright pixel pair with a dark pupil edge, and a white glint (on bigger bodies a dark
+	## socket round it, so it reads against the face)
 	func eye(x: float, y: float, c: Color) -> void:
-		px(int(x), int(y), c.lightened(0.4))
-		px(int(x) + 1, int(y), c)
-		px(int(x), int(y) + 1, c.darkened(0.3))
+		var ix := int(x)
+		var iy := int(y)
+		px(ix, iy, c.lightened(0.4))
+		px(ix + 1, iy, c)
+		px(ix, iy + 1, c.darkened(0.3))
+		# (the socket and glint only where the face is: on a small body they'd stick out of it)
+		if ix + 1 < w and iy + 1 < h and img.get_pixel(ix + 1, iy + 1).a > 0.5:
+			px(ix + 1, iy + 1, c.darkened(0.5))
+		if ix + 1 < w and iy >= 1 and img.get_pixel(ix + 1, iy - 1).a > 0.5:
+			px(ix + 1, iy - 1, Color(1, 1, 0.95).lerp(c, 0.2))
 
-	## a dark outline round every drawn pixel
+	## The finish, then a dark outline round every drawn pixel: each part's pixels beside a part drawn later
+	## (in front of it) take a step of shade (it casts a thin shadow there, so the parts stand apart); the
+	## pixels with open air toward the light (up and to the left) catch a rim of it; then the outline, in a
+	## deep shade of whatever it wraps, mixed with c.
 	func outline(c: Color) -> void:
-		var src := img.duplicate()
+		var src: Image = img.duplicate()
+		var pa: PackedInt32Array = part.duplicate()
 		for y in h:
 			for x in w:
-				if src.get_pixel(x, y).a > 0.5:
+				var col: Color = src.get_pixel(x, y)
+				if col.a < 0.5:
 					continue
+				var me: int = pa[y * w + x]
+				# a part drawn later just up or to the left of this pixel (toward the light) shades it: its shadow
+				# falls down and away; deeper where the two are different stuff (a leg over a belly, a mane over a
+				# neck) than where they're the same hide
+				var front := 0.0
+				for o in [Vector2i(-1, 0), Vector2i(0, -1)]:
+					var q: Vector2i = Vector2i(x, y) + o
+					if q.x >= 0 and q.y >= 0 and src.get_pixel(q.x, q.y).a > 0.5 and pa[q.y * w + q.x] > me:
+						var qc: Color = src.get_pixel(q.x, q.y)
+						var diff := absf(qc.h - col.h) + absf(qc.v - col.v) + absf(qc.s - col.s)
+						front = maxf(front, 0.3 if diff > 0.25 else 0.14)
+				var open_l: bool = x == 0 or src.get_pixel(x - 1, y).a < 0.5
+				var open_u: bool = y == 0 or src.get_pixel(x, y - 1).a < 0.5
+				if front > 0.0:
+					img.set_pixel(x, y, Color.from_hsv(_hue_to(col.h, 0.7, 0.08), clampf(col.s * 1.06, 0.0, 1.0), col.v * (1.0 - front), col.a))
+				elif open_u or open_l:
+					var lit := Color.from_hsv(_hue_to(col.h, 0.12, 0.08), col.s * 0.85, minf(1.0, col.v + (1.0 - col.v) * (0.3 if open_u and open_l else 0.18) + 0.03), col.a)
+					img.set_pixel(x, y, lit)
+		var fin: Image = img.duplicate()
+		for y in h:
+			for x in w:
+				if fin.get_pixel(x, y).a > 0.5:
+					continue
+				var best := Color(0, 0, 0, 0)
 				for o in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 					var q: Vector2i = Vector2i(x, y) + o
-					if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h and src.get_pixel(q.x, q.y).a > 0.5:
-						img.set_pixel(x, y, c)
-						break
+					if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h:
+						var nc: Color = fin.get_pixel(q.x, q.y)
+						if nc.a > 0.5 and (best.a < 0.5 or nc.v < best.v):
+							best = nc
+				if best.a > 0.5:
+					var deep := Color.from_hsv(_hue_to(best.h, 0.7, 0.2), clampf(best.s * 0.9 + 0.1, 0.0, 1.0), best.v * 0.22 + 0.02, 1.0)
+					img.set_pixel(x, y, deep.lerp(c, 0.45))
 
 # ---------------------------------------------------------------- frames ---
 static func frames(id: String, b: Dictionary) -> Dictionary:
@@ -373,6 +473,11 @@ static func _beast(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 		var by := cy - T * 0.5 * sqrt(maxf(0.0, 1.0 - pow((bx - cx) / (L * 0.5), 2.0))) + 1.0
 		var hgt := (4.0 + 3.0 * sin(t * PI)) * ks
 		c.poly(PackedVector2Array([Vector2(bx - 2.0 * ks, by + 1.0), Vector2(bx + 0.5 * ks, by - hgt), Vector2(bx + 2.5 * ks, by + 1.0)]), acc)
+	# (28 Nov, more detail) the haunch and the shoulder: rounded masses over the near legs' tops, lit on top,
+	# shaded below, so the body has muscle under its hide rather than being one oval
+	if ks > 0.55 and lie < 0.5:
+		c.blob(hips[0].x + 0.5, hips[0].y - T * 0.12, T * 0.36, T * 0.4, base, skin, acc)
+		c.blob(hips[1].x - 0.5, hips[1].y - T * 0.16, T * 0.32, T * 0.38, base, skin, acc)
 	# the near legs
 	for hi2 in 2:
 		var hip2: Vector2 = hips[hi2]
@@ -386,6 +491,11 @@ static func _beast(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 		c.limb(hip2, knee2, T * 0.28, T * 0.18, base, skin, acc)
 		c.limb(knee2, foot2, T * 0.18, T * 0.13, base, skin, acc)
 		c.blob(foot2.x + ks, foot2.y - 0.5, T * 0.17, maxf(0.7, 1.6 * ks), dark)
+		if ks > 0.6 and lie < 0.5:
+			# claws: two pale points at the front of the foot
+			var cl := Color(0.9, 0.86, 0.76)
+			c.px(int(foot2.x + ks + T * 0.17), int(foot2.y - 0.5), cl)
+			c.px(int(foot2.x + ks + T * 0.17) - 2, int(foot2.y - 0.5), cl.darkened(0.2))
 	# neck and head (lowered to charge)
 	var nb := Vector2(cx + L * 0.36, cy - T * 0.12)
 	var hp := Vector2(cx + L * 0.5 + hd * 0.55, cy - T * 0.4 - neck)
@@ -528,6 +638,11 @@ static func _fungus(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 	# the cap: a dome, gills under it, spots on it
 	var capr := L * 0.5 * (1.0 + 0.12 * swell)
 	c.blob(cx, top.y + 2.0 * kf, capr, T * 0.32, cs[1].darkened(0.35), "", Color(), 0.0, false)
+	# (28 Nov, more detail) the gills: dark lines fanning from the stalk to the cap's rim
+	if kf > 0.6:
+		for kg in 7:
+			var gx := cx - capr * 0.9 + capr * 1.8 * float(kg) / 6.0
+			c.line(Vector2(cx + (gx - cx) * 0.25, top.y + 2.0 * kf + T * 0.12), Vector2(gx, top.y + 2.0 * kf + 0.5), cs[1].darkened(0.55))
 	c.blob(cx, top.y + kf, capr, T * 0.38 * (1.0 + 0.1 * swell), cs[0], "spots", cs[2], 0.0, true)
 	c.outline(Color(0.06, 0.03, 0.08))
 	return c.img
@@ -559,7 +674,16 @@ static func _bird(b: Dictionary, sd: int, pose: Dictionary) -> Image:
 			pts.append(edge + back.rotated(-0.6) * 3.0 * kb * (1.0 if kw % 2 == 0 else 0.3))
 		pts.append(root + back * 8.0 * kb)
 		c.poly(pts, cs[0].darkened(dark_by))
+		# (28 Nov, more detail) the long feathers: a dark line between each, from the wing's arm to its edge,
+		# and a row of small coverts along the arm
+		for kf2 in range(2, pts.size() - 1):
+			var fe: Vector2 = pts[kf2]
+			var fa := root.lerp(tip, 0.25 + 0.5 * float(kf2 - 2) / float(maxi(1, pts.size() - 4)))
+			c.line(fa, fa.lerp(fe, 0.85), cs[0].darkened(dark_by + 0.3))
 		c.line(root, tip, cs[1].darkened(dark_by + 0.1))
+		for kc in 4:
+			var cp2 := root.lerp(tip, 0.15 + 0.18 * float(kc)) + back.rotated(-0.6) * 1.5 * kb
+			c.px(int(cp2.x), int(cp2.y), cs[1].darkened(dark_by + 0.25))
 	var fold: float = pose.get("fold", 0.0)
 	if fold <= 0.0:
 		wing.call(0.35, 0.25)
