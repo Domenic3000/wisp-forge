@@ -70,7 +70,8 @@ code).
 |---|---|---|
 | Slime | the user's six frames' look on their template's motion (`art/work/foes/slime2/wrap.py`, `build_slime.py`) | done 28 Nov |
 | Bat | the user's own pixel art, kept as drawn (`art/work/foes/bat2/build_bat.py`) | done 28 Nov |
-| Imp, skeleton, archer, mimic | hand sprites | to do: the user is finding chunky pixel pictures (the skeletons' were too big at their native grid) |
+| Skeleton swordsman | the user's own pixel sheet, kept as drawn, both facings (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
+| Imp, archer, mimic | hand sprites | to do: the user is finding pixel art for them |
 | 64 wild creatures | code-grown (boss_art.gd) | shading pass done 28 Nov |
 | Void life (eels, jellies, mantas) | code-grown | to do |
 
@@ -150,4 +151,14 @@ The user's own pixel art at its true size ("here is a bat."): wings up (`bat1`),
 hanging asleep (`bat_hang`, which was `bat1` turned upside down). Kept pixel for pixel with its own dark outline:
 its sprites carry `"own_outline": true`, so `Defs.sprite_texture` leaves off the outline it draws round other
 sprites (it would have doubled the edge and swallowed the wings' thin fingers).
+
+## The skeleton swordsman (28 Nov)
+The user's own sheet ("skeleton sword guy"), 40 x 36 cells: idle (2), walk (4) and attack (3), drawn once facing
+left and once facing right. The two sides aren't mirror images (face, cape and sword hand are each on their own
+side), so both are kept: `skeleton...` faces right, `skeleton..._l` faces left, and `overlay.gd` draws a foe's
+`_l` frame unflipped when it faces left (any foe with `_l` frames gets this). Every frame's canvas is centred
+on the feet, not the sword (the game centres a sprite on its body), and the left canvas is the right one
+mirrored, so turning round doesn't make it jump. `_skeleton_frame`: sword raised in the windup, swung out in
+the strike, down for the first half of the recovery, a 4-frame walk, a slow 2-frame idle. Own outline kept, as
+the bat's.
 

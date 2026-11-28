@@ -427,6 +427,9 @@ func _foe_frame(e) -> String:
 			return _slime_frame(e)
 		"imp":
 			return "imp2" if int(e.phase * 3.0) % 2 == 1 else "imp"
+		"skeleton":
+			# (28 Nov, the user's skeleton swordsman, "skeleton sword guy")
+			return _skeleton_frame(e)
 		"mimic":
 			return "mimic2" if (not e.on_ground or int(game.frame / 6) % 2 == 1) else "mimic"
 		"golem":
@@ -668,6 +671,21 @@ func _slime_frame(e) -> String:
 	if tl > 0.0:
 		return "slime_s2" if tl > 0.6 else "slime_s1"
 	return "slime_s1" if int(e.anim * 3.0) % 2 == 1 else "slime"
+
+## The skeleton swordsman's frame (28 Nov, the user's sheet): the sword raised as it winds up, swung out as it
+## strikes, down after it for the first half of its recovery; a 4-frame walk; and a slow 2-frame idle.
+func _skeleton_frame(e) -> String:
+	match e.act:
+		"windup":
+			return "skeleton_a1"
+		"strike":
+			return "skeleton_a2"
+		"recover":
+			if e.act_t > 12:
+				return "skeleton_a3"
+	if absf(e.vx) > 0.1 or not e.on_ground:
+		return "skeleton_w%d" % (1 + int(e.anim) % 4)
+	return "skeleton_i2" if int(e.anim) % 2 == 1 else "skeleton"
 
 ## a guardian's frame for what it's doing (boss_art.gd names them)
 func _boss_frame(e) -> String:
@@ -1459,7 +1477,14 @@ func _draw_all() -> void:
 				_sprite_mid(_boss_frame(e), e.pos, e.facing < 0, e.flash > 0, tint)
 				_eco_marks(e)
 				continue
-		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e)
+		# (a foe drawn facing each way, the user's skeleton: facing left it shows its own left-facing frame,
+		# key + "_l", unflipped, not the right-facing one mirrored)
+		var fkey := _foe_frame(e)
+		var fflip: bool = e.facing < 0
+		if fflip and tex.has(fkey + "_l"):
+			fkey += "_l"
+			fflip = false
+		_sprite(fkey, e.pos, fflip, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e)
 		_eco_marks(e)
 	tq = _part("draw: foes", tq)
 	# projectiles
