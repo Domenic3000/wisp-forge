@@ -110,6 +110,7 @@ var cape_sv := 0.0
 var cape_l := 0.0
 var cape_lv := 0.0
 var cape_st := 0.0
+var _corner_px := {}                  # the cloak corner's pixels this frame (drawn over him)
 var _rows: Array = []                 # this frame's rows (for where his back is)
 var air_t := 0                        # frames in the air (overlay's _mage_frame: a landing after a real fall)
 var land_t := 0
@@ -195,26 +196,15 @@ func _cape_over(px: Dictionary) -> void:
 		return
 	var cape := {}
 	_cape_pixels(cape)
-	var at := int(_v(_anch["cape"]).y)
 	for p in cape:
 		if not _on_body(p):
 			px[p] = cape[p]               # (what shows past him, again: so nothing outlines over it)
-	# (where cloth streams out past him, it joins his back over his outline, not cut off by it: the title screen's
-	# breeze, user, 28 Nov: "the cape still broken on the main menu")
-	for p in cape:
-		# (user, 28 Nov: "the black outline sometimes goes down through the cape which looks weird. shadows are
-		# fine but not a hard black line going down into it": the cloth against him covers his outline wherever
-		# cloth runs out from there)
-		if _on_body(p) and not _opaque(p) and cape.has(p + Vector2i(-1, 0)) and not _on_body(p + Vector2i(-1, 0)):
+		elif _corner_px.has(p):
+			px[p] = cape[p]               # (the corner, over his outline and robe)
+		elif not _opaque(p) and cape.has(p + Vector2i(-1, 0)) and not _on_body(p + Vector2i(-1, 0)):
+			# (the cloth against him covers his outline where cloth runs out from there: user, "not a hard black
+			# line going down into it")
 			px[p] = cape[p]
-	for y in [at + 1, at + 2, at + 3]:
-		var b := _back_edge(y)
-		if b < 0 or not cape.has(Vector2i(b - 1, y)):
-			continue
-		if y < at + 3:
-			px[Vector2i(b - 1, y)] = CLOAK[3] if y == at + 1 else CLOAK[4]
-		if y > at + 1:
-			px[Vector2i(b, y)] = CLOAK[4] if y == at + 2 else CLOAK[3]
 
 ## The cloak, row by row (user, 28 Nov: "his cape needs parts that fill in the empty space when it flows backwards
 ## since just a corner was showing in the reference"). It hangs from his back all the way down, from the
@@ -225,81 +215,52 @@ func _cape_over(px: Dictionary) -> void:
 const CAPE_TOP := 10        # (the shoulder: the cloak hangs from here)
 const CLOAK := [Color("#24132a"), Color("#3c1b40"), Color("#562453"), Color("#682a5c"), Color("#732e61"), Color("#863665")]
 func _cape_pixels(px: Dictionary) -> void:
+	_corner_px = {}
 	if not _anch.has("cape"):
 		return
+	# (one piece, user, 28 Nov: "it looks like its behaving as 2 seperate pieces": each row's cloth reaches out from
+	# his back as far as it's swept, and the corner, lit as the user drew it standing, rides on the cloth's end; at
+	# rest the corner lies against his back, over his outline, just as drawn)
 	var at := _v(_anch["cape"])
 	var bob := int(at.y) - 17                     # (the frame's rows ride up with a bob or a breath)
-	var corner := {}                              # the picture's corner: row -> {dx: colour}
+	var corner := {}                              # the corner: row (from the anchor) -> {dx from his back: colour}
 	for e in Defs.MAGE_CAPE:
-		var c := Color(String(e[2]))
-		if c.r + c.g + c.b < 0.25:
-			continue
 		var cr: int = int(e[1])
 		if not corner.has(cr):
 			corner[cr] = {}
-		corner[cr][int(e[0])] = c
+		corner[cr][int(e[0])] = Color(String(e[2]))
 	var hem := 0
 	for ck in corner:
 		hem = maxi(hem, int(ck))
 	var y0 := CAPE_TOP + bob
 	var y1 := int(at.y) + hem
-	# where each row's cloth ends (each row on its own: drawn up his back toward his neck, a thin strip of it climbed
-	# his back to his hood; user, 28 Nov: "it doesnt need to always connect to his neck", "these frames dont look
-	# right")
-	var edges := {}
 	for y in range(y0, y1 + 1):
 		var back := _back_edge(y)
 		if back < 0:
 			continue
-		# (straight from the shoulder to the hem, the shoulder already a little out from his back, so the swept
-		# cloak's edge is one line running down from his shoulder; user: "it doesnt look like its coming from his
-		# shoulder")
+		# (straight from the shoulder to the hem, the shoulder hardly moving: user, "it doesnt look like its coming
+		# from his shoulder")
 		var w := 0.2 + 0.8 * clampf(float(y - y0) / float(maxi(1, y1 - y0)), 0.0, 1.0)
 		var ripple := sin(_t * 0.21 - float(y) * 0.9) * (0.35 + 0.25 * clampf(absf(cape_s), 0.0, 3.0)) * w
 		var breeze := sin(_t * 0.045) * 0.4 * w
-		var reach := maxf(0.0, cape_s * w + maxf(cape_l, 0.0) * w * w * 0.8 + ripple + breeze)
+		var r := roundi(maxf(0.0, cape_s * w + maxf(cape_l, 0.0) * w * w * 0.8 + ripple + breeze))
 		var row: Dictionary = corner.get(y - int(at.y), {})
-		var edge := back - roundi(reach)          # where the cloth ends before the corner
-		if not row.is_empty():
-			edge = mini(edge, int(at.x) + 1 - roundi(reach))
-		edges[y] = edge
-	for y in range(y0, y1 + 1):
-		if not edges.has(y):
-			continue
-		var back := _back_edge(y)
-		var w := 0.2 + 0.8 * clampf(float(y - y0) / float(maxi(1, y1 - y0)), 0.0, 1.0)
-		var row: Dictionary = corner.get(y - int(at.y), {})
-		var far := 0
-		for dx in row:
-			far = mini(far, int(dx))
-		# the corner's own width (stretched as it streams out), then the cloth between it and his back
-		var cw := roundi(float(-far) * (1.0 + cape_st * w))
-		var edge: int = edges[y]
-		for x in range(edge, back):
+		# the cloth, r pixels out from his back, its folds running down it
+		for x in range(back - r, back):
 			var d := back - x
 			var fold := sin(float(d) * 0.8 - float(y) * 0.55 + _t * 0.18)
 			var k := 2 + roundi(fold)
 			if d == 1:
 				k = 1                              # (in his shadow, against his back)
 			px[Vector2i(x, y)] = CLOAK[clampi(k, 0, CLOAK.size() - 1)]
-		# (the corner a column further in than the picture had it: at rest its inner column is behind his robe and
-		# only one shows past his back; user, 28 Nov, marking the column of purple behind his back foot)
-		for kk in range(1, cw + 1):
-			var src := clampi(-roundi(float(kk) / (1.0 + cape_st * w)), far, -1)
-			if row.has(src):
-				px[Vector2i(edge - kk + 1, y)] = row[src]
-		if row.is_empty() and edge < back:
-			# a lit edge where there's no corner to finish it; the hem ragged
-			px[Vector2i(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
-		# (its rim lit: the furthest-out pixel of the row, if the row has two or more out past him; user, 28 Nov)
-		var out := 999
-		var cnt := 0
-		for x in range(edge - cw - 2, back):
-			if px.has(Vector2i(x, y)):
-				out = mini(out, x)
-				cnt += 1
-		if cnt >= 2:
-			px[Vector2i(out, y)] = CLOAK[5]
+		if row.is_empty():
+			if r >= 2:
+				px[Vector2i(back - r, y)] = CLOAK[5] if y < y1 else CLOAK[4]     # (its rim lit)
+		else:
+			for dx in row:
+				var q := Vector2i(back + int(dx) - r, y)
+				px[q] = row[dx]
+				_corner_px[q] = true
 
 ## the first opaque column of this frame's row y (his back), or -1
 func _back_edge(y: int) -> int:

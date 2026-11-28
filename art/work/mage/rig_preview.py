@@ -75,44 +75,28 @@ class Rig:
             if ch != '.': return x
         return -1
     def cape(s, px):
+        s.corner_px = set()
         at = s.an['cape']; bob = at[1] - 17
         corner = {}
-        for dx, dy, c in CAPE:
-            cc = hx(c)
-            if sum(cc) / 255 < 0.25: continue
-            corner.setdefault(dy, {})[dx] = cc
+        for dx, dy, c in CAPE: corner.setdefault(dy, {})[dx] = hx(c)
         hem = max(corner); y0 = 10 + bob; y1 = at[1] + hem
-        edges = {}
         for y in range(y0, y1 + 1):
             back = s.back_edge(y)
             if back < 0: continue
             w = 0.2 + 0.8 * max(0.0, min(1.0, (y - y0) / max(1, y1 - y0)))
             ripple = math.sin(s.t * 0.21 - y * 0.9) * (0.35 + 0.25 * max(0.0, min(3.0, abs(s.cs)))) * w
             breeze = math.sin(s.t * 0.045) * 0.4 * w
-            reach = max(0.0, s.cs * w + max(s.cl, 0.0) * w * w * 0.8 + ripple + breeze)
+            r = round(max(0.0, s.cs * w + max(s.cl, 0.0) * w * w * 0.8 + ripple + breeze))
             row = corner.get(y - at[1], {})
-            edge = back - round(reach)
-            if row: edge = min(edge, at[0] + 1 - round(reach))
-            edges[y] = edge
-        for y in range(y0, y1 + 1):
-            if y not in edges: continue
-            back = s.back_edge(y)
-            w = 0.2 + 0.8 * max(0.0, min(1.0, (y - y0) / max(1, y1 - y0)))
-            row = corner.get(y - at[1], {})
-            far = min([0] + list(row))
-            cw = round(-far * (1.0 + s.cst * w))
-            edge = edges[y]
-            for x in range(edge, back):
+            for x in range(back - r, back):
                 d = back - x; fold = math.sin(d * 0.8 - y * 0.55 + s.t * 0.18); k = 2 + round(fold)
                 if d == 1: k = 1
                 px[(x, y)] = CLOAK[max(0, min(5, k))]
-            for kk in range(1, cw + 1):
-                src = max(far, min(-1, -round(kk / (1.0 + s.cst * w))))
-                if src in row: px[(edge - kk + 1, y)] = row[src]
-            if not row and edge < back:
-                px[(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
-            xs = [x for x in range(edge - cw - 2, back) if (x, y) in px]
-            if len(xs) >= 2: px[(min(xs), y)] = CLOAK[5]
+            if not row:
+                if r >= 2: px[(back - r, y)] = CLOAK[5] if y < y1 else CLOAK[4]
+            else:
+                for dx, c in row.items():
+                    q = (back + dx - r, y); px[q] = c; s.corner_px.add(q)
     def staff(s, px, back):
         deep = (0.016, 0.04, 0.12); g = GEM
         L = lambda a, b, t: tuple(int((a[i] + (b[i] - a[i]) * t) * 255) for i in range(3))
@@ -156,15 +140,11 @@ class Rig:
         back = {q: c for q, c in cape.items() if not on_body(q) or ((q[0] - 1, q[1]) in cape and not on_body((q[0] - 1, q[1])))}; pixels(back)
         for q in ring: put(q, OUT)
         for q, c in body.items(): put(q, c)
-        front = {q: c for q, c in cape.items() if not on_body(q)}
-        at = s.an['cape'][1]
-        for (x, y), c in cape.items():
-            if on_body((x, y)) and (x, y) not in body and (x - 1, y) in cape and not on_body((x - 1, y)): front[(x, y)] = c
-        for y in (at + 1, at + 2, at + 3):
-            b_ = s.back_edge(y)
-            if b_ < 0 or (b_ - 1, y) not in cape: continue
-            if y < at + 3: front[(b_ - 1, y)] = CLOAK[3] if y == at + 1 else CLOAK[4]
-            if y > at + 1: front[(b_, y)] = CLOAK[4] if y == at + 2 else CLOAK[3]
+        front = {}
+        for q, c in cape.items():
+            if not on_body(q): front[q] = c
+            elif q in s.corner_px: front[q] = c
+            elif q not in body and (q[0] - 1, q[1]) in cape and not on_body((q[0] - 1, q[1])): front[q] = c
         hp = {}; s.hatpx(hp)
         for q, c in hp.items(): front[q] = HAT_COLS[0] if (q[0] - 1, q[1]) not in hp else c
         sp_ = {}; s.staff(sp_, False)

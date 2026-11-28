@@ -4358,9 +4358,9 @@ const SPRITES := {
 }
 
 ## the mage's cloak, lifted out of his frames so mage_rig.gd can let it flow: [dx, dy, colour] from MAGE_ANCHORS "cape"
-# (the cloak's corner from the reference; its last row, one purple pixel under his back foot, taken off: user,
-# 28 Nov, "one row too many of purple pixels below his back arm/behind his back foot")
-const MAGE_CAPE := [[-4, 2, "0e0b10"], [-4, 3, "0f0b11"], [-3, 1, "0e0a11"], [-3, 2, "732e61"], [-3, 3, "100d12"], [-2, 0, "682a5c"], [-2, 1, "712c61"], [-2, 2, "662a5b"], [-2, 3, "682b5c"], [-1, 0, "562453"], [-1, 1, "371c3b"], [-1, 2, "672a5c"], [-1, 3, "692b5c"]]
+# (the cloak's corner, lit, as the user drew him standing, 28 Nov: [column from his back, row from the anchor,
+# colour]; it rides on the end of the cloth as the cloak sweeps back)
+const MAGE_CAPE := [[-1, 1, "6c2b5b"], [-2, 2, "863665"], [-1, 2, "753060"], [0, 2, "753060"], [0, 3, "682959"]]
 const MAGE_ANCHORS := {
 	"mage": {"hat": [3, 4], "hand": [15, 13], "eyes": [[10, 7], [12, 7]], "cape": [4, 17]},
 	"mage_idle2": {"hat": [3, 3], "hand": [15, 12], "eyes": [[10, 6], [12, 6]], "cape": [4, 17]},
