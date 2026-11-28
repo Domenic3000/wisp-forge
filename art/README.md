@@ -72,8 +72,9 @@ code).
 | Bat | the user's own pixel art, kept as drawn (`art/work/foes/bat2/build_bat.py`) | done 28 Nov |
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
-| Imp, mimic | hand sprites | to do: the user is finding pixel art for them |
-| Chest | the user's 4-frame opening chest (`art/references/foes/chest/`) | waiting: its size (20 x 16, 23 tall open; the box is 12 x 9) |
+| Mimic | the user's own pixel sheet, kept as drawn (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
+| Imp | hand sprite | to do: the user is finding pixel art |
+| Chest | the user's own 12 x 9 chest and its 5-frame opening (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
 | 64 wild creatures | code-grown (boss_art.gd) | shading pass done 28 Nov |
 | Void life (eels, jellies, mantas) | code-grown | to do |
 
@@ -172,4 +173,20 @@ right-facing frames go in, mirrored to face left, centred on the feet like the s
 `archer_d1..3` through the 38-frame windup, `archer_shot` for 12 frames after the arrow flies, the walk and the
 idle. The arrow (14 x 3, bone shaft, red fletching, grey head) is the `arrow` sprite the projectile is drawn
 with, turned along its flight, its head at the arrow's point, with the faint spectral green wake behind it.
+
+## The chest and the mimic (28 Nov)
+The user's own pixel art ("chest and mimic"), after a bigger chest picture (20 x 16, 23 tall open) that would
+have meant a bigger chest box and every world built again: this chest is 12 x 9, the box's own size. Its lid lifts
+over the first 16 frames after it's opened (`chest`, `chest_o1..3`, `chest_open`, on a 12 x 12 canvas so the lid
+has room). The mimic sheet's 15 x 12 cells: sat shut and now and then peeking its teeth, teeth bared through the
+lunge's windup, mouth wide and tongue out in the air, a chomp on its ordinary hops (`_mimic_frame`); its canvas
+is centred on its body with room for the tongue in front. The old squash-by-size for its windup is gone. Both keep
+their own outlines.
+
+## The mage's edge (28 Nov)
+His frames carry his reference's own near-black edge, and the outline the game draws round sprites doubled it
+("a few extra black pixels around the edge where there is more than one black pixel on the edge"):
+`Defs.sprite_texture` now draws no outline beside a pixel that's already near black (no other sprite has any).
+The cloak's corner lost its last row, a purple pixel under his back foot ("one row too many of purple pixels
+below his back arm/behind his back foot").
 

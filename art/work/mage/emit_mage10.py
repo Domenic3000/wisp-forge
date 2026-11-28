@@ -22,7 +22,7 @@ an = ['\t"%s": %s,' % (n, json.dumps(v).replace('"hat"', '"hat"')) for n, v in m
 L = L[:a + 1] + an + L[b:]
 # the cape's pixels (relative to its anchor) for the rig
 a = L.index('const MAGE_ANCHORS := {')
-cape = ', '.join('[%d, %d, "%02x%02x%02x"]' % (x - mage9.CAPE_AT[0], y - mage9.CAPE_AT[1], *c) for (x, y), c in sorted(mage9.CAPE_PX.items()))
+cape = ', '.join('[%d, %d, "%02x%02x%02x"]' % (x - mage9.CAPE_AT[0], y - mage9.CAPE_AT[1], *c) for (x, y), c in sorted(mage9.CAPE_PX.items()) if y - mage9.CAPE_AT[1] < 4)   # (its last row off: user, 28 Nov)
 if 'const MAGE_CAPE := [' in '\n'.join(L):
     i = [k for k, l in enumerate(L) if l.startswith('const MAGE_CAPE := [')][0]
     L[i] = 'const MAGE_CAPE := [%s]' % cape

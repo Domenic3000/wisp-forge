@@ -438,7 +438,8 @@ func _foe_frame(e) -> String:
 			# (28 Nov, the user's skeleton archer)
 			return _archer_frame(e)
 		"mimic":
-			return "mimic2" if (not e.on_ground or int(game.frame / 6) % 2 == 1) else "mimic"
+			# (28 Nov, the user's mimic)
+			return _mimic_frame(e)
 		"golem":
 			if not e.awake:
 				return "golem_sleep"
@@ -706,6 +707,23 @@ func _archer_frame(e) -> String:
 	if absf(e.vx) > 0.1 or not e.on_ground:
 		return "archer_w%d" % (1 + int(e.anim) % 4)
 	return "archer_i2" if int(e.anim) % 2 == 1 else "archer"
+
+## The mimic's frame (28 Nov, the user's sheet): its teeth bared as it winds up to lunge, mouth wide and tongue
+## out as it flies at you, closing as it comes down; mouth open on its ordinary hops; and sat shut on the ground,
+## now and then peeking its teeth.
+func _mimic_frame(e) -> String:
+	match e.act:
+		"windup":
+			return "mimic_w1" if e.act_t > e.act_len / 2 else "mimic_w2"
+		"air":
+			return "mimic_leap" if e.vy < 0.0 else "mimic_leap2"
+	if e.off_t > 1:
+		if e.vy < -1.0:
+			return "mimic_c2"
+		return "mimic_hop" if e.vy < 1.0 else "mimic_hop2"
+	if e.land_t > 0:
+		return "mimic_c1"
+	return "mimic_peek" if int(game.frame / 12 + e.get_instance_id()) % 5 == 4 else "mimic"
 
 ## a guardian's frame for what it's doing (boss_art.gd names them)
 func _boss_frame(e) -> String:
@@ -1406,7 +1424,11 @@ func _draw_all() -> void:
 			var ch_f := clampf(float(c.open_t - 50) / 60.0, 0.0, 1.0)   # CHEST_VANISH (110) - 50
 			ch_a = 1.0 - ch_f * ch_f
 			ch_sq = 1.0 - ch_f * 0.7
-		_sprite("chest_open" if c.opened else "chest", c.pos, false, c.open_t > 50 and (c.open_t / 4) % 2 == 0, c.h, true, ch_a, ch_sq, Color(1, 1, 1), true)
+		# (its lid lifting over its first 16 frames open: the user's chest, 28 Nov)
+		var ckey := "chest"
+		if c.opened:
+			ckey = ["chest_o1", "chest_o2", "chest_o3", "chest_open"][clampi(c.open_t / 4, 0, 3)]
+		_sprite(ckey, c.pos, false, c.open_t > 50 and (c.open_t / 4) % 2 == 0, c.h, true, ch_a, ch_sq, Color(1, 1, 1), true)
 	tq = _part("draw: chests", tq)
 	_draw_stations()
 	tq = _part("draw: workshops", tq)
@@ -1475,8 +1497,8 @@ func _draw_all() -> void:
 		if e.d.has("echo"):
 			# (a black hole's echo of a guardian: washed violet, flickering like something not quite there)
 			tint = tint * Color(0.72, 0.55, 1.15, 0.72 + 0.12 * sin(float(game.frame) * 0.21 + e.phase * 9.0))
-		# (the slime squashes in its own frames now, the mimic still by its size)
-		var sq := 1.0 - 0.22 * tl if e.type == "mimic" else 1.0
+		# (the slime and the mimic wind up in their own frames now, not by squashing the picture)
+		var sq := 1.0
 		if e.d.has("def"):
 			# a guardian or creature: its frames grown from parts (on a worker thread) the first time it's
 			# in the list; until they're ready it isn't drawn
