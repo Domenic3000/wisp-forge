@@ -426,7 +426,8 @@ func _foe_frame(e) -> String:
 				return "bat_hang"
 			return "bat1" if int(e.phase * 2.0) % 2 == 0 else "bat2"
 		"slime":
-			return "slime2" if (not e.on_ground or int(e.anim * 3.0) % 2 == 1) else "slime"
+			# (28 Nov, the user's slime moving like their template: "yes that template motion looks good")
+			return _slime_frame(e)
 		"imp":
 			return "imp2" if int(e.phase * 3.0) % 2 == 1 else "imp"
 		"mimic":
@@ -650,6 +651,26 @@ func _draw_carcasses() -> void:
 		draw_set_transform(_snap(sp), 0.0, Vector2(-1.0 if int(cc["facing"]) < 0 else 1.0, -1.0) / z)
 		draw_texture(t, Vector2(-floorf(ts.x * 0.5), -floorf(ts.y - float(cc["h"]) - 3.0)), mod)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+## The slime's frame (28 Nov, the user's slime and template): it stretches tall as it springs up (slime_j1..3),
+## settles back round at the top of its hop and as it falls (j4..7), squashes flat when it lands and wobbles
+## back up (slime_s1..7, about 3 frames each), crouches in its first squash frames as it winds up to leap,
+## and sits there with a slow little wobble.
+func _slime_frame(e) -> String:
+	if e.off_t > 1:
+		if e.vy < -2.0:
+			return "slime_j%d" % mini(1 + e.off_t / 2, 3)
+		if e.vy < -0.6:
+			return "slime_j4"
+		if e.vy < 0.8:
+			return "slime_j5"
+		return "slime_j6" if e.vy < 2.0 else "slime_j7"
+	if e.ground_n < 21:
+		return "slime_s%d" % mini(1 + e.ground_n / 3, 7)
+	var tl: float = FoeAI.tell(e)
+	if tl > 0.0:
+		return "slime_s2" if tl > 0.6 else "slime_s1"
+	return "slime_s1" if int(e.anim * 3.0) % 2 == 1 else "slime"
 
 ## a guardian's frame for what it's doing (boss_art.gd names them)
 func _boss_frame(e) -> String:
@@ -1419,7 +1440,8 @@ func _draw_all() -> void:
 		if e.d.has("echo"):
 			# (a black hole's echo of a guardian: washed violet, flickering like something not quite there)
 			tint = tint * Color(0.72, 0.55, 1.15, 0.72 + 0.12 * sin(float(game.frame) * 0.21 + e.phase * 9.0))
-		var sq := 1.0 - 0.22 * tl if (e.type == "slime" or e.type == "mimic") else 1.0
+		# (the slime squashes in its own frames now, the mimic still by its size)
+		var sq := 1.0 - 0.22 * tl if e.type == "mimic" else 1.0
 		if e.d.has("def"):
 			# a guardian or creature: its frames grown from parts (on a worker thread) the first time it's
 			# in the list; until they're ready it isn't drawn

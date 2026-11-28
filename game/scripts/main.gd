@@ -280,6 +280,7 @@ class Enemy extends Body:
 	var air_on := false        # (showing its leaping pose: a jump, or a fall of more than a few frames)
 	var air_n := 0
 	var land_t := 0            # frames since it landed (a frog's squash)
+	var ground_n := 999        # frames on the ground since its last hop or fall landed (the slime's squash)
 	var crouch_t := 0          # a frog crouching to hop, and the hop it's about to make
 	var hop_v := Vector2.ZERO
 	var tongue := 0.0          # a frog's tongue, out this far (cells) along `aim`
@@ -4605,6 +4606,9 @@ func _update_enemies() -> void:
 			if e.on_ground or (e.pose == "perch") or (e.doing == "roost" and e.vx == 0.0 and e.vy == 0.0):
 				if e.off_t > 4:
 					e.land_t = 6
+					e.ground_n = 0
+				elif e.ground_n < 999:
+					e.ground_n += 1
 				e.off_t = 0
 				# (the leaping pose, once shown, stays at least 3 frames: no one-frame flicker)
 				if e.air_on:

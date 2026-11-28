@@ -68,7 +68,8 @@ code).
 ### Foes
 | Art | How it's made | Status |
 |---|---|---|
-| Slime, bat, imp, skeleton, archer, mimic | hand sprites | to do |
+| Slime | the user's six frames' look on their template's motion (`art/work/foes/slime2/wrap.py`, `build_slime.py`) | done 28 Nov |
+| Bat, imp, skeleton, archer, mimic | hand sprites | to do: the user is finding chunky pixel pictures (the skeletons' were too big at their native grid) |
 | 64 wild creatures | code-grown (boss_art.gd) | shading pass done 28 Nov |
 | Void life (eels, jellies, mantas) | code-grown | to do |
 
@@ -126,3 +127,20 @@ code).
   flower") (`brambelthorn_walk_both_ways.png`).
   (`moves2.js`, `brambelthorn_code_moves2.gif`, `brambelthorn_walk_strip.png`).
 - Previews: `art/review/brambelthorn/` (`brambelthorn_code_attacks.gif`, `brambelthorn_hand_turning.png`).
+
+## The slime (28 Nov)
+The user's pictures didn't shrink well when they were detailed paintings ("none of them look right"), and
+frames made by pushing rows of a small sprite about tore it where they cut ("they look fine the problem is
+animating them after that"). The slime that went in came from three of the user's pictures:
+- **The motion** from a template sheet (`art/references/foes/slime/sheet.png`, "lets try recreating the slime
+  using this template"; "yes that template motion looks good"): 8 frames squashing as it lands, 8 stretching as
+  it jumps. Each frame's width and height at game size (the rest pose 18 x 10) is all that's taken from it.
+- **The look** from the user's six frames (`six_frames.png`, "can we make it look like this"), read back square
+  for square (`read6.py`). Each frame's outline is the user's frame closest in shape (the rest, tall or flat one)
+  sized to the template's frame; the rest frame's colours (dark face patch, shine, rim bubbles, drip foot) are
+  laid over it row for row; the eyes go back in at their own shape so stretching never warps them. Its own dark
+  edge is left off: the game draws the outline.
+- In the game (`overlay.gd` `_slime_frame`): `slime_j1..3` springing up, `j4..7` round at the top and falling,
+  `slime_s1..7` squashing and wobbling back after it lands (`ground_n`, frames since landing), `s1/s2` as it winds
+  up a leap, and a slow wobble at rest. The old size-squash is now only the mimic's.
+
