@@ -29,8 +29,11 @@ Notes for development sessions on this part of the game. The rules that apply ev
   make his cape flow around"): walking, his body rides up a pixel as each foot passes under him (`BOB` in
   mage10.py, the anchors with it); his cloak is lifted out of the frames (`Defs.MAGE_CAPE`, hung from the anchors'
   "cape") and drawn by the rig behind him (`_cape_pixels`): a damped spring sweeps it back as he runs (and forward
-  as he stops), lifts it as he falls and drops it as he rises, a ripple runs down it, a breeze sways it standing,
-  and swept back it streams out longer (each pixel of a stretched row looks back into the cloak's own row).
+  as he stops), billows it as he falls, a ripple runs down it, a breeze sways it standing. It hangs from his back
+  all the way from the shoulders (`CAPE_TOP`) to the hem (user: "his cape needs parts that fill in the empty
+  space when it flows backwards since just a corner was showing in the reference"): each row's cloth reaches from
+  his back (`_back_edge`, the frame's first pixel in that row) to the swept edge in `CLOAK` colours with folds
+  running down it and a lit edge, the shoulders hardly moving, the picture's corner riding on the end.
 - His eyes and the jewel glow (overlay `_draw_mage`, `_pixel_glow`: whole pixels, not dimmed by the dark, a slow
   pulse, a flare while casting); `rig.eyes()` and `rig.crystal()` say where. The title screen draws the eye glow too.
 - What's in your hand (Conjure held) is carried in his near arm, drawn by the rig too (`carry`, `_carry_pixels`;

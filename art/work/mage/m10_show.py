@@ -14,25 +14,39 @@ def gr(i):
     cs = [l(g, deep, 0.65), l(g, deep, 0.35), g, l(g, (1, 1, 1), 0.45), (0.98, 1, 1)]
     return tuple(int(c * 255) for c in cs[i])
 def hexc(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-def cape(an, front_back, t, cs, cl, cst):
+CLOAK = ['24132a', '3c1b40', '562453', '682a5c', '732e61', '863665']
+def cape(an, out, t, cs, cl, cst, rows_s):
     import math as m
-    at = an['cape']; rows = {}
+    at = an['cape']; bob = at[1] - 17
+    corner = {}
     for (x, y), c in mage10.CAPE_PX.items():
         if sum(c) < 0x40: continue
-        rows.setdefault(y - mage10.CAPE_AT[1], {})[x - mage10.CAPE_AT[0]] = c
-    deep = max(rows)
-    for r, row in rows.items():
-        w = (r + 1) / (deep + 1)
-        ripple = m.sin(t * 0.21 - r * 0.9) * (0.35 + 0.25 * min(abs(cs), 3)) * w
+        corner.setdefault(y - mage10.CAPE_AT[1], {})[x - mage10.CAPE_AT[0]] = c
+    hem = max(corner)
+    y0 = 11 + bob; y1 = at[1] + hem
+    for y in range(y0, y1 + 1):
+        r = rows_s[y]; back = next((x for x, ch in enumerate(r) if ch != '.'), -1)
+        if back < 0: continue
+        w = max(0.0, min(1.0, (y - y0) / max(1, y1 - y0))) ** 0.8
+        ripple = m.sin(t * 0.21 - y * 0.9) * (0.35 + 0.25 * min(abs(cs), 3)) * w
         breeze = m.sin(t * 0.045) * 0.4 * w
-        shift = -(cs * w) + ripple + breeze
-        lift = -round(cl * w * w)
-        far = min(row)
-        span = round(-far * (1 + cst * w))
-        for k in range(1, span + 1):
-            src = max(far, min(-1, -round(k / (1 + cst * w))))
-            if src in row:
-                front_back[(m.floor(at[0] - k + 1 + shift), at[1] + r + lift)] = row[src]
+        reach = max(0.0, cs * w + max(cl, 0) * w * w * 0.8 + ripple + breeze)
+        row = corner.get(y - at[1], {})
+        far = min(row) if row else 0
+        cw = round(-far * (1 + cst * w))
+        edge = back - round(reach)
+        if row: edge = min(edge, at[0] + 1 - round(reach))
+        for x in range(edge, back):
+            d = back - x
+            fold = m.sin(d * 0.8 - y * 0.55 + t * 0.18)
+            k = 2 + round(fold)
+            if d == 1: k = 1
+            out[(x, y)] = hexc(CLOAK[max(0, min(5, k))])
+        for kk in range(1, cw + 1):
+            src = max(far, min(-1, -round(kk / (1 + cst * w))))
+            if src in row: out[(edge - kk, y)] = row[src]
+        if not row and edge < back:
+            out[(edge - 1, y)] = hexc(CLOAK[4] if y < y1 else CLOAK[3])
 def render(name, lean=0.0, t=0, cs=0.0, cl=0.0, cst=0.0):
     rows = mage10.FRAMES[name]; an = mage10.ANCHORS[name]
     W, H = 30, 28; OX, OY = 6, 3
@@ -41,7 +55,7 @@ def render(name, lean=0.0, t=0, cs=0.0, cl=0.0, cst=0.0):
         for x, c in enumerate(r):
             if c != '.': body[(x, y)] = hexc(mage10.PAL[c][1:])
     front, back = {}, {}
-    cape(an, back, t, cs, cl, cst)
+    cape(an, back, t, cs, cl, cst, rows)
     hx, hy = an['hand']; o = (hx + 0.5, hy + 0.5)
     d = (math.sin(lean), -math.cos(lean)); n = (math.cos(lean), math.sin(lean))
     for y in range(-6, 30):

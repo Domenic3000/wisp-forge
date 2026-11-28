@@ -107,6 +107,7 @@ var cape_sv := 0.0
 var cape_l := 0.0
 var cape_lv := 0.0
 var cape_st := 0.0
+var _rows: Array = []                 # this frame's rows (for where his back is)
 ## What he carries out in front of him (user, 26 Nov: "the main character holding blocks is just it sitting on
 ## his head"): the near arm reaches out over the beard and the thing in hand rests just over his palm, bobbing.
 ## {} = nothing; else {"kind": "solid" | "powder" | "liquid" | "torch" | "door" | "piece" | "plan",
@@ -122,6 +123,7 @@ const CARRY_Y := 11          # its top row (one over the palm, which is at row 1
 func update(pose: String, vel: Vector2, aim: Vector2, wind := Vector2.ZERO, casting := false) -> void:
 	_t += 1.0
 	_anch = Defs.MAGE_ANCHORS.get(pose, Defs.MAGE_ANCHORS["mage"])
+	_rows = Defs.SPRITES.get(pose, Defs.SPRITES["mage"])["rows"]
 	var acc := (vel - _prev_v).limit_length(3.0)
 	_prev_v = vel
 	var air := -vel.limit_length(4.0) + wind
@@ -161,42 +163,75 @@ func back_pixels() -> Dictionary:
 	_staff_pixels(px, Color(0.35, 0.95, 1.0), true)
 	return px
 
-## The cloak, row by row: each row of it swept back by cape_s (more toward the hem), lifted by cape_l, rippling,
-## and stretched out behind by cape_st (every pixel of the stretched row looks back into the cloak's own row, so
-## it stays whole); its own dark edge is left to the outline
+## The cloak, row by row (user, 28 Nov: "his cape needs parts that fill in the empty space when it flows backwards
+## since just a corner was showing in the reference"). It hangs from his back all the way down, from the
+## shoulders (CAPE_TOP) to the hem: at rest only the picture's corner shows past his robe; swept back by cape_s it
+## streams out behind him as whole cloth, more toward the hem (the shoulders hardly move), its folds running down
+## it and rippling, a lit edge, a ragged hem. Each row's cloth reaches from his back (the frame's first pixel in
+## that row) out to the swept edge; the picture's corner rides on the end of it.
+const CAPE_TOP := 11
+const CLOAK := [Color("#24132a"), Color("#3c1b40"), Color("#562453"), Color("#682a5c"), Color("#732e61"), Color("#863665")]
 func _cape_pixels(px: Dictionary) -> void:
 	if not _anch.has("cape"):
 		return
 	var at := _v(_anch["cape"])
-	var rows := {}
+	var bob := int(at.y) - 17                     # (the frame's rows ride up with a bob or a breath)
+	var corner := {}                              # the picture's corner: row -> {dx: colour}
 	for e in Defs.MAGE_CAPE:
 		var c := Color(String(e[2]))
 		if c.r + c.g + c.b < 0.25:
 			continue
-		var r: int = int(e[1])
-		if not rows.has(r):
-			rows[r] = {}
-		rows[r][int(e[0])] = c
-	var deep := 0
-	for r in rows:
-		deep = maxi(deep, r)
-	for r in rows:
-		var w := float(r + 1) / float(deep + 1)
-		var ripple := sin(_t * 0.21 - float(r) * 0.9) * (0.35 + 0.25 * clampf(absf(cape_s), 0.0, 3.0)) * w
+		var cr: int = int(e[1])
+		if not corner.has(cr):
+			corner[cr] = {}
+		corner[cr][int(e[0])] = c
+	var hem := 0
+	for ck in corner:
+		hem = maxi(hem, int(ck))
+	var y0 := CAPE_TOP + bob
+	var y1 := int(at.y) + hem
+	for y in range(y0, y1 + 1):
+		var back := _back_edge(y)
+		if back < 0:
+			continue
+		var w := clampf(float(y - y0) / float(maxi(1, y1 - y0)), 0.0, 1.0)
+		w = pow(w, 0.8)
+		var ripple := sin(_t * 0.21 - float(y) * 0.9) * (0.35 + 0.25 * clampf(absf(cape_s), 0.0, 3.0)) * w
 		var breeze := sin(_t * 0.045) * 0.4 * w
-		var shift := -(cape_s * w) + ripple + breeze
-		var lift := -roundi(cape_l * w * w)
-		var row: Dictionary = rows[r]
+		var reach := maxf(0.0, cape_s * w + maxf(cape_l, 0.0) * w * w * 0.8 + ripple + breeze)
+		var row: Dictionary = corner.get(y - int(at.y), {})
 		var far := 0
 		for dx in row:
 			far = mini(far, int(dx))
-		var span := roundi(float(-far) * (1.0 + cape_st * w))
-		for k in range(1, span + 1):
-			var src := -roundi(float(k) / (1.0 + cape_st * w))
-			src = clampi(src, far, -1)
-			if not row.has(src):
-				continue
-			px[Vector2i(floori(at.x - float(k) + 1.0 + shift), int(at.y) + r + lift)] = row[src]
+		# the corner's own width (stretched as it streams out), then the cloth between it and his back
+		var cw := roundi(float(-far) * (1.0 + cape_st * w))
+		var edge := back - roundi(reach)          # where the cloth ends before the corner
+		if not row.is_empty():
+			edge = mini(edge, int(at.x) + 1 - roundi(reach))
+		for x in range(edge, back):
+			var d := back - x
+			var fold := sin(float(d) * 0.8 - float(y) * 0.55 + _t * 0.18)
+			var k := 2 + roundi(fold)
+			if d == 1:
+				k = 1                              # (in his shadow, against his back)
+			px[Vector2i(x, y)] = CLOAK[clampi(k, 0, CLOAK.size() - 1)]
+		for kk in range(1, cw + 1):
+			var src := clampi(-roundi(float(kk) / (1.0 + cape_st * w)), far, -1)
+			if row.has(src):
+				px[Vector2i(edge - kk, y)] = row[src]
+		if row.is_empty() and edge < back:
+			# a lit edge where there's no corner to finish it; the hem ragged
+			px[Vector2i(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
+
+## the first opaque column of this frame's row y (his back), or -1
+func _back_edge(y: int) -> int:
+	if y < 0 or y >= _rows.size():
+		return -1
+	var r: String = _rows[y]
+	for x in r.length():
+		if r[x] != ".":
+			return x
+	return -1
 
 ## Pixels of the parts drawn in front (the hat's tip, the staff above the fist, its jewel, the fist).
 ## gem: the jewel's colour (the selected spell's).
