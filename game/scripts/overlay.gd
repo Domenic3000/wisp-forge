@@ -812,7 +812,10 @@ func _mimic_frame(e) -> String:
 
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
 const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
-	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
+	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}     # foe type -> its picture standing (a carcass is drawn with it)
+## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
+const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
 const HAND_CHARGERS := {"c_crawler": "crawler"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
@@ -917,6 +920,31 @@ func _charger_frame(e, n: String) -> String:
 		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")
 
+## A frog's or toad's frame (29 Nov, the user's Reed Frog, Ember Frog, Bog Toad and Stone Toad; any hopper drawn the same
+## way: `<n>` idle 1, `<n>_i2`, `_k1..2` croaking, `_c` crouched, `_h1..2` the hop rising and falling, `_m` mouth open,
+## `_s` asleep): asleep, flat with its eyes shut; its tongue out (at a fly, or lashing at you), winding up a tongue or a
+## spit, or just after a spit, mouth open; winding up a slam, crouched; in the air or swimming, the hop, rising or
+## falling; crouching to hop or squashed as it lands, crouched; croaking, its throat in and out with the croak
+## (ecology.gd, 14 ticks a puff); else sitting, its throat pulsing (30 ticks a frame).
+func _hopper_frame(e, n: String) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return n + "_s"
+	var mk: String = String(e.move).rstrip("0123456789")       # (the kind of move: boss_ai `kind_of`)
+	if e.tongue > 0.5:
+		return n + "_m"
+	if e.act == "windup":
+		return n + ("_m" if mk == "tongue" or mk == "spit" else "_c")
+	if e.act == "recover" and mk == "spit" and e.act_len - e.act_t < 10:
+		return n + "_m"
+	if e.leaping or e.air_on or e.in_liquid:
+		return n + ("_h1" if e.vy < 0.0 else "_h2")
+	if e.crouch_t > 0 or e.land_t > 0:
+		return n + "_c"
+	if e.doing == "croak":
+		return n + ("_k2" if (e.doing_t / 14) % 2 == 0 else "_k1")
+	return n + ("_i2" if (t / 30) % 2 == 1 else "")
+
 ## A hand-drawn bird's frame (28 Nov, the user's Greenwing; any bird drawn the same way: `<n>` flying 1, `<n>_f2..4`,
 ## `_w1..2` wind-up, `_d1..2` dive, `_p1..2` perched, `_s1..2` asleep): asleep, breathing slowly; diving at you, the
 ## two dive frames; winding up, wings raised then tipping over (half the wind-up each); perched in a tree or standing
@@ -947,6 +975,8 @@ func _boss_frame(e) -> String:
 		return _grazer_frame(e, HAND_GRAZERS[e.type])
 	if HAND_CHARGERS.has(e.type):
 		return _charger_frame(e, HAND_CHARGERS[e.type])
+	if HAND_HOPPERS.has(e.type):
+		return _hopper_frame(e, HAND_HOPPERS[e.type])
 	if HAND_BIRDS.has(e.type):
 		return _bird_frame(e, HAND_BIRDS[e.type])
 	var plan: String = e.d["def"]["body"]["plan"]

@@ -1504,6 +1504,86 @@ func _test_imp() -> void:
 	_go(start_pos)
 
 
+## The frogs and toads (29 Nov, the user's four sheets): each sits, croaks, crouches and hops, opens its mouth for its
+## tongue and its spit, and sleeps, in the user's frames (overlay `_hopper_frame`): a while of its own life, then each
+## state set up and its frame read. Picture frogs.png. Run alone ("frogs").
+func _test_frogs() -> void:
+	g.test_god = true
+	g.test_calm = true
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 160, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var rows := []
+	var all_ok := true
+	var frogs := []
+	var kinds := ["reedfrog", "redfrog", "bogtoad", "stonetoad"]
+	for i in kinds.size():
+		var fa: float = float(st.x + 40 + i * 18) / float(Defs.NS) * TAU
+		frogs.append(g.spawn_enemy("c_" + kinds[i], Vector2(cos(fa), sin(fa)) * (g.gpu.surf_at(fa).x + 4.0)))
+	var seen := [{}, {}, {}, {}]
+	for f in 300:
+		for i in kinds.size():
+			seen[i][g.overlay._hopper_frame(frogs[i], kinds[i])] = true
+		if f == 150:
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("frogs.png"))
+		await _frames(1)
+	for i in kinds.size():
+		var fr = frogs[i]
+		var n: String = kinds[i]
+		var want := {}
+		# each state set up for a moment and its frame read (then put back as it was)
+		fr.tongue = 3.0
+		want["tongue out"] = [g.overlay._hopper_frame(fr, n), n + "_m"]
+		fr.tongue = 0.0
+		fr.act = "windup"
+		fr.move = "slam"
+		want["winding up a slam"] = [g.overlay._hopper_frame(fr, n), n + "_c"]
+		fr.move = "spit"
+		want["winding up a spit"] = [g.overlay._hopper_frame(fr, n), n + "_m"]
+		fr.act = ""
+		fr.move = ""
+		fr.air_on = true
+		fr.vy = -1.0
+		want["rising"] = [g.overlay._hopper_frame(fr, n), n + "_h1"]
+		fr.vy = 1.0
+		want["falling"] = [g.overlay._hopper_frame(fr, n), n + "_h2"]
+		fr.air_on = false
+		fr.leaping = false
+		fr.vy = 0.0
+		var was_in: bool = fr.in_liquid
+		fr.in_liquid = false
+		fr.crouch_t = 4
+		want["crouched"] = [g.overlay._hopper_frame(fr, n), n + "_c"]
+		fr.crouch_t = 0
+		fr.land_t = 0
+		fr.doing = "croak"
+		fr.doing_t = 14
+		var k1: String = g.overlay._hopper_frame(fr, n)
+		fr.doing_t = 28
+		want["croaking"] = [k1 + "/" + g.overlay._hopper_frame(fr, n), n + "_k1/" + n + "_k2"]
+		fr.doing = ""
+		fr.asleep = true
+		want["asleep"] = [g.overlay._hopper_frame(fr, n), n + "_s"]
+		fr.asleep = false
+		fr.in_liquid = was_in
+		var bad := []
+		for k in want:
+			if want[k][0] != want[k][1]:
+				bad.append("%s showed %s" % [k, want[k][0]])
+		var keys: Array = seen[i].keys()
+		keys.sort()
+		var ok: bool = bad.is_empty() and keys.size() >= 2
+		all_ok = all_ok and ok
+		rows.append("%s%s: on its own %s%s" % ["" if ok else "(!) ", n, ", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
+	_ok("the reed frog, ember frog, bog toad and stone toad sit, croak, crouch, hop, open their mouths and sleep, in the user's frames",
+		all_ok, "; ".join(rows) + "; picture frogs.png")
+	g.test_calm = false
+	g.enemies.clear()
+	_go(start_pos)
+
+
 ## The Cave Crawler (29 Nov, the user's sheet): it walks to you, winds up, charges and recovers, in the user's frames;
 ## asleep it lies with its eyes dimmed (overlay `_charger_frame`). Picture crawler.png. Run alone ("crawler").
 func _test_crawler() -> void:
