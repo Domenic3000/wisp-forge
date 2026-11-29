@@ -659,7 +659,9 @@ func keeper_texture(kp = null) -> ImageTexture:
 	if kp == null:
 		kp = trader()
 	if kp.tex == null:
-		var apron := {"outpost": "shop", "shipwright": "smithy", "cantina": "tavern", "cartographer": "inn"}
+		# (the user's villagers, 28 Nov: an outpost's keeper and its cartographer are outpost folk, its shipwright a smith,
+		# its cantina keeper the trader)
+		var apron := {"outpost": "outpost", "shipwright": "smithy", "cantina": "tavern", "cartographer": "outpost"}
 		var fr: Dictionary = load("res://scripts/folk_art.gd").frames(kp.fseed, String(apron.get(kp.role, "shop")))
 		kp.tex = ImageTexture.create_from_image(fr["stand"])
 	return kp.tex

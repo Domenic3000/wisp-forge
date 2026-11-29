@@ -48,8 +48,70 @@ const POSES := {
 ## mail, and a spear held upright (thrust out level in "jab")
 const TABARD := ["#8a2a2a", "#2a4a8a", "#2a6a3a", "#7a5a1a", "#5a2a6a"]
 
+## The user's own villagers (28 Nov: six roles drawn with palette slots, folk_sprites.gd): which of them a person of
+## this role is. Ordinary folk are townsfolk, a third of them farmers (by their seed); keepers by their trade; the folk
+## of outposts and stations ("" or "outpost") the outpost folk. A guard keeps the grown look below (no guard drawn yet).
+const SPRITES := preload("res://scripts/folk_sprites.gd")
+const ROLE_ART := {"folk": "townsfolk", "shop": "shopkeeper", "inn": "shopkeeper", "smithy": "smith", "tavern": "trader",
+	"outpost": "outpost", "": "outpost"}
+static func art_role(fseed: int, role: String) -> String:
+	if not ROLE_ART.has(role):
+		return ""
+	if role == "folk" and posmod(fseed, 3) == 0:
+		return "farmer"
+	return ROLE_ART[role]
+
+## a person's colours from their seed, as the user's palette schema chooses them (xorshift32: for each group in order,
+## one of its families; outline, eyes, mouth and metal fixed): slot index (0 = slot 1) -> Color
+static func palette_for(fseed: int) -> Array:
+	var x: int = fseed & 0xFFFFFFFF
+	if x == 0:
+		x = 1831565813
+	var cols := {}
+	for k in SPRITES.FIXED:
+		cols[k] = Color.html(String(SPRITES.FIXED[k]))
+	for grp in SPRITES.GROUP_ORDER:
+		x ^= (x << 13) & 0xFFFFFFFF
+		x ^= x >> 17
+		x ^= (x << 5) & 0xFFFFFFFF
+		x &= 0xFFFFFFFF
+		var fam: Array = SPRITES.FAMILIES[grp]
+		var ch: Array = fam[x % fam.size()]
+		cols[grp + "_shadow"] = Color.html(String(ch[0]))
+		cols[grp] = Color.html(String(ch[1]))
+		cols[grp + "_light"] = Color.html(String(ch[2]))
+	var out := []
+	for sl in SPRITES.SLOTS:
+		out.append(cols.get(sl, Color.MAGENTA))
+	return out
+
+## does this person's sleeping picture already lie down (the user's art) rather than stand with its eyes shut?
+static func sleeps_flat(fseed: int, role: String) -> bool:
+	return art_role(fseed, role) != ""
+
+## a person's frames from the user's drawn role, in their colours (the poses named as the game's: "walk0".."walk3" ...)
+static func _drawn_frames(fseed: int, ar: String) -> Dictionary:
+	var pal := palette_for(fseed)
+	var poses: Dictionary = SPRITES.ROLES[ar]
+	var out := {}
+	for pk in poses:
+		var rows: Array = poses[pk]
+		var img := Image.create(W, H, false, Image.FORMAT_RGBA8)
+		img.fill(Color(0, 0, 0, 0))
+		for y in rows.size():
+			var line: String = rows[y]
+			for xx in line.length():
+				var c := line.unicode_at(xx)
+				if c != 46:                       # (".")
+					img.set_pixel(xx, y, pal[c - 97])
+		out[pk] = img
+	return out
+
 ## the frames for a villager of this seed (and trade: a keeper wears an apron)
 static func frames(fseed: int, role: String) -> Dictionary:
+	var ar := art_role(fseed, role)
+	if ar != "":
+		return _drawn_frames(fseed, ar)
 	var r := RandomNumberGenerator.new()
 	r.seed = fseed
 	var skin := Color.html(SKIN[r.randi_range(0, SKIN.size() - 1)])

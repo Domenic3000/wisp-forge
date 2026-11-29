@@ -53,7 +53,7 @@ code).
 | Art | How it's made | Status |
 |---|---|---|
 | The mage (14 frames, staff, eye glow) | the user's hooded reference shrunk to 24 tall (`art/work/mage/mage10.py`) | done 28 Nov (redone the same day from the hooded picture) |
-| Villagers | code-grown (folk_art.gd) | to do |
+| Villagers | the user's own family (townsfolk, farmer, shopkeeper, smith, trader, outpost folk; 19 poses each), coloured per person from the user's palette families (`art/work/villagers/build_villagers.py`, `folk_sprites.gd`) | done 28 Nov; guards still code-grown |
 | Outpost folk, pirates, aliens | code-grown | to do |
 
 ### Bosses
@@ -256,4 +256,16 @@ wind-up 260 and release 180, the punch 220, the summons 320/250, the crumbling 1
 Greenwing flying 100 a frame, the wind-up 220/160 as shares of the game's, the dive 100, perched 800, asleep 1100.
 Walking stays tied to how fast he moves (his steps keep to the ground); the throw and the leap keep the game's own
 timing, their wind-ups only show them coming.
+
+## The villagers (28 Nov)
+The user's own family (`art/references/villagers/`: six roles, 19 x 21 frames, the same 19 poses each, palette-ID
+atlases and a palette schema). `build_villagers.py` writes `game/scripts/folk_sprites.gd` (each pose as rows of
+palette slots) and the palette families; folk_art.gd `frames` draws a person in their own colours from their seed
+(`palette_for`: the user's xorshift32 choice, checked against their six samples), so everyone keeps their look.
+Which role's art: ordinary folk townsfolk (a third of them farmers, by seed), keepers by trade (shop and inn the
+shopkeeper, smithy the smith, tavern the trader), outposts' and stations' folk the outpost folk (`ROLE_ART`); guards
+keep the grown look (no guard drawn yet). The sleeping frame lies down already: overlay `_lying(..., flat)` lays it on
+the blanket as drawn, turned the way the head lies. Times from the user's spec: talking 180/220 ms, waving 220,
+a blink 100, standing twice then breathing, 650 ms each; walking and fleeing keep to their steps, the smith's
+hammer to the sparks.
 

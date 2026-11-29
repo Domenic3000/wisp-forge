@@ -115,3 +115,7 @@ Notes for development sessions on this part of the game. The rules that apply ev
   `planet_state["grown"]` (village seed -> houses grown) is planned again on loading (`replay_growth`, from main
   `_spawn_guardians`), in order, so the houses come out where they were. Test `_test_guards`: grown, built (~2300
   ticks), furnished, moved into, widened, and planned again the same.
+- Their pictures are the user's own (28 Nov: "villagers", a family of six roles with a palette schema): folk_art.gd
+  `art_role` / `palette_for` / `_drawn_frames` from folk_sprites.gd, coloured per person by their seed; guards keep
+  the grown look. See art/README.md "The villagers".
+

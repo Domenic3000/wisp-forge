@@ -1897,7 +1897,9 @@ func _folk_mark(v) -> void:
 
 ## a villager asleep: the figure turned a quarter (still whole pixels) with its head toward the pillow, on
 ## a bedroll if there's no bed for them, the blanket pulled up to the chin
-func _lying(v, t: Texture2D) -> void:
+## (`flat`: the user's villagers are drawn lying down already, their head to the right: laid on the blanket as they are,
+## turned to face the way their head lies, and their own blanket kept; 28 Nov)
+func _lying(v, t: Texture2D, flat := false) -> void:
 	var c: Vector2 = _snap(game.world_to_screen(v.pos))
 	var hs: Vector2 = game.world_to_screen(v.lie_head)
 	var head_right: bool = hs.x > c.x
@@ -1918,6 +1920,12 @@ func _lying(v, t: Texture2D) -> void:
 		# (its underside on the floor: they lie 4.5 cells over the floor's top, towns.gd `_settle_sleeper`)
 		draw_rect(Rect2(-ts.y * 0.5 - 1.0, 1.5, ts.y + 2.0, 3.0), bc)
 		draw_rect(Rect2(-ts.y * 0.5 - 1.0, 3.5, ts.y + 2.0, 1.0), bc.darkened(0.35))
+	if flat:
+		# (the figure lies along the picture's bottom rows: its underside 4.5 cells under where they lie, on the blanket)
+		draw_set_transform(c, wr, Vector2(1.0 if head_right else -1.0, 1.0) / z)
+		draw_texture(t, Vector2(-floorf(ts.x * 0.5), 4.5 - ts.y), mod)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	draw_set_transform(c, wr + (PI * 0.5 if head_right else -PI * 0.5), Vector2.ONE / z)
 	draw_texture(t, -(ts * 0.5).floor(), mod)
 	# a quilt over the body from the shoulders down (just the body's width), its own colour, edged and
@@ -1946,7 +1954,7 @@ func _draw_folk() -> void:
 			for fn in fr:
 				_make_tex(fk + "_" + fn, fr[fn])
 		if v.lying:
-			_lying(v, tex[fk + "_sleep"])
+			_lying(v, tex[fk + "_sleep"], FolkArt.sleeps_flat(v.fseed, v.role))
 			continue
 		# (turned with the world under them, like the open doors: upright on screen they leaned with your up as
 		# you moved; user, 26 Nov: "villagers rotate with the player up and down direction instead of the world")
@@ -1968,20 +1976,22 @@ func _folk_frame(v) -> String:
 	if near and not v.near_you and v.keeper:
 		v.greet_t = 70
 	v.near_you = near
+	# (the talk, the wave, the blink and the breath at the user's times, art/references/villagers/animation_spec.json:
+	# talking 180 then 220 ms, waving 220 each, a blink 100, standing twice and breathing once, 650 ms each)
 	if v.say_t > 0 or v.talk_t > 0:
-		return "talk%d" % ((ph / 12) % 2)
+		return "talk0" if ph % 24 < 11 else "talk1"
 	if v.greet_t > 0:
 		v.greet_t -= 1
-		return "wave%d" % ((v.greet_t / 9) % 2)
+		return "wave%d" % ((v.greet_t / 13) % 2)
 	if v.keeper and v.role == "smithy" and v.pos.distance_to(game.player.pos) < 320.0:
 		var hk: float = game.towns.hour_at(v.pos)
 		if hk > 8.0 and hk < 18.0:
 			# (towns.gd throws the sparks when game.frame % 45 == fseed % 45: the hammer comes down then)
 			var k := posmod(game.frame - v.fseed % 45, 45)
 			return "work1" if k < 10 else ("work0" if k > 24 else "stand")
-	if ph % 230 < 7:
+	if ph % 230 < 6:
 		return "blink"
-	return "breathe" if (ph / 50) % 2 == 1 else "stand"
+	return "breathe" if (ph / 39) % 3 == 2 else "stand"
 
 ## The workshop stations (workshops.gd): the body, lit by the world; a lit one's fire over it, unlit and
 ## flickering (two frames), as bright as it is hot; a Still's jar coloured by what it's steeping.
