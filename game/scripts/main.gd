@@ -166,6 +166,7 @@ class Enemy extends Body:
 	var leaping := false
 	var boss := false
 	var guard_id := -1     # which structure guard this is (-1 = a wandering foe)
+	var far_t := 0         # how long it's been out past FAR_LET_GO from you (let go after FAR_LET_GO_T: main `_update_enemies`)
 	var home := Vector2.ZERO   # where it was spawned (a boss goes back there to recover)
 	var leash_t := 0           # frames with nobody fighting it
 	var summoned := ""         # a guardian called at an altar: its biome (summoning.gd)
@@ -2684,11 +2685,11 @@ func _wild_pick(where: String, most: int, foes_only := false) -> String:
 	if ids.is_empty() or test_no_wild:
 		return ""
 	var wild := 0
-	var prey := 0
+	var calm := 0
 	for e in enemies:
-		if e.d.get("creature", false):
-			if Ecology.temper(e) == "prey":
-				prey += 1
+		if e.d.get("creature", false) and not e.dead:
+			if _is_calm(e):
+				calm += 1
 			else:
 				wild += 1
 	var a := atan2(player.pos.y, player.pos.x)
@@ -2696,11 +2697,9 @@ func _wild_pick(where: String, most: int, foes_only := false) -> String:
 	var tot := 0.0
 	for id in ids:
 		var w := Ecology.spawn_weight(self, id, a, player.pos)
-		if Defs.CREATURES[id].get("temper", "") == "prey":
-			if prey >= PREY_MOST or foes_only:
-				w = 0.0
-		elif foes_only and Defs.CREATURES[id].get("temper", "") == "neutral":
-			w = 0.0                           # (wanted: one that'll come for you, not one that keeps to itself)
+		if _calm_temper(String(Defs.CREATURES[id].get("temper", ""))):
+			if calm >= _calm_most() or foes_only:
+				w = 0.0                       # (calm ones by their own room; wanted a foe: not one that keeps to itself)
 		elif wild >= most:
 			w = 0.0
 		ws.append(w)
@@ -4018,7 +4017,7 @@ func _kill_enemy(e: Enemy) -> void:
 	audio.play("foe_die", e.pos)
 	if not e.boss:
 		# (29 Nov; user: foes shouldn't come back the moment you kill one) the next try waits KILL_PAUSE intervals
-		if not (e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey"):
+		if not _is_calm(e):
 			spawn_timer = maxi(spawn_timer, int(float(_spawn_interval()) * KILL_PAUSE))
 		_check_cleared()
 	towns.on_kill(e.type)                # (a villager's hunt may want it)
@@ -4410,6 +4409,16 @@ func _update_enemies() -> void:
 				_guards_alive.erase(e.guard_id)
 			enemies.remove_at(k)
 			continue
+		# (29 Nov; user: creatures while digging, from all round): one left out past FAR_LET_GO for FAR_LET_GO_T is let
+		# go, so its place in the cap goes to one ahead of you (out there it's frozen, waiting, and never reaches you)
+		if not e.boss and e.guard_id < 0:
+			if dist > FAR_LET_GO:
+				e.far_t += 1
+				if e.far_t > FAR_LET_GO_T:
+					enemies.remove_at(k)
+					continue
+			else:
+				e.far_t = 0
 		if not in_grid(e.pos, 12.0):
 			continue   # outside the simulated neighbourhood: frozen
 		if e.flash > 0:
@@ -4804,18 +4813,19 @@ func spawn_cap(night: bool) -> int:
 	if sky_ev == "bloodmoon":
 		return 12
 	# (27 Nov; user: "i also feel a lack of enemies digging underground ... creatures living there as well"): the
-	# caves keep more of their own (night and day are the same down there)
+	# caves keep more of their own (night and day are the same down there); (29 Nov, coming in from all four sides now,
+	# user: "I want to make sure the player encounters creatures while digging around") 8 and 10 down there
 	var under: bool = player != null and gpu != null and player.pos.length() < gpu.surf_at(atan2(player.pos.y, player.pos.x)).x - 14.0
 	if int(planet.get("index", 0)) == 0:
-		return 6 if under else (5 if night else 3)
-	return 8 if under else (7 if night else 5)
+		return 8 if under else (5 if night else 3)
+	return 10 if under else (7 if night else 5)
 
 ## every foe near you is gone (prey and sleepers aren't foes): the area falls quiet for a while
 func _check_cleared() -> void:
 	for e in enemies:
 		if e.dead or e.boss or e.asleep:
 			continue
-		if e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey":
+		if _is_calm(e):
 			continue
 		if e.pos.distance_to(player.pos) < 320.0:
 			return
@@ -4836,7 +4846,7 @@ func _try_spawn() -> void:
 	if frame < quiet_until and player.pos.distance_to(quiet_at) < QUIET_R and sky_ev != "bloodmoon":
 		return
 	var night := _local_daylight(player.pos) < 0.3
-	if _spawn_room() <= 0:
+	if _spawn_room() <= 0 and _calm_room() <= 0:
 		return
 	# (29 Nov; user: "I want enemies to always be threatening the player"): with no foe at all round you, this try
 	# always brings one, and one that'll fight (not prey); otherwise the odds below as before
@@ -4893,7 +4903,7 @@ func _try_spawn() -> void:
 		type = "imp" if randf() < 0.4 else _wild_pick("cave3", 4, lonely)
 	if type == "" and lonely and r <= sa.x - 14.0:
 		type = "bat"                          # (nothing of the layer's own came up: the caves' commonest)
-	if type == "":
+	if type == "" or _room_for(type) <= 0:
 		return
 	var d: Dictionary = Defs.enemy_def(type)
 	var pack: int = int(d["def"].get("pack", 1)) if d.has("def") else 1
@@ -4923,7 +4933,7 @@ func _try_spawn() -> void:
 				Ecology.on_spawn(self, first)
 			# (a pack or a herd comes together, a few strides apart, following the first: as many as the
 			# cap leaves room for)
-			for pk in mini(pack - 1, _prey_room() if _is_prey_type(type) else _spawn_room()):
+			for pk in mini(pack - 1, _room_for(type)):
 				var pa := ga + side * float(pk + 1) * (float(d["w"]) + 6.0) / maxf(gs.x, 1.0)
 				var mate := spawn_enemy(type, Vector2(cos(pa), sin(pa)) * (gpu.surf_at(pa).x + float(d["h"]) * 0.5 + 1.0))
 				mate.leader = first
@@ -4986,26 +4996,45 @@ func _spawn_ask() -> void:
 func _spawn_room() -> int:
 	return spawn_cap(_local_daylight(player.pos) < 0.3) - _foe_count()
 
-## (29 Nov; user: animals shouldn't take foes' places) the foes round you: everything but bosses and prey (hares, deer
-## ...). Prey has its own room (`PREY_MOST`, `_prey_room`), so a field of hares never keeps the foes away.
-const PREY_MOST := 3
+## (29 Nov; user: animals shouldn't take foes' places; "Sometimes multiple creatures at a time especially non hostile
+## ones") the foes round you: everything but bosses and the calm ones. Calm is prey (hares, deer ...) and neutral
+## creatures (glowcap moths, glow worms, ember frogs ...) not yet provoked: they have their own room (`CALM_MOST` on the
+## surface, `CALM_MOST_UG` in the caves; `_calm_room`), so they never keep the foes away, nor foes them.
+const CALM_MOST := 3
+const CALM_MOST_UG := 5
 const KILL_PAUSE := 2.0      # (after a kill, the next spawn try waits this many spawn intervals)
+const FAR_LET_GO := 300.0    # (one out past this from you for FAR_LET_GO_T ticks is let go: `_update_enemies`)
+const FAR_LET_GO_T := 1200
+func _calm_temper(t: String) -> bool:
+	return t == "prey" or t == "neutral"
+
+func _is_calm(e) -> bool:
+	return e.d.has("def") and _calm_temper(String(e.d["def"].get("temper", ""))) and not e.provoked
+
 func _foe_count() -> int:
 	var count := 0
 	for e in enemies:
-		if not e.boss and not e.dead and not (e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey"):
+		if not e.boss and not e.dead and not _is_calm(e):
 			count += 1
 	return count
 
-func _prey_room() -> int:
+func _calm_most() -> int:
+	var under: bool = player != null and player.pos.length() < gpu.surf_at(atan2(player.pos.y, player.pos.x)).x - 14.0
+	return CALM_MOST_UG if under else CALM_MOST
+
+func _calm_room() -> int:
 	var count := 0
 	for e in enemies:
-		if not e.dead and e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey":
+		if not e.dead and not e.boss and _is_calm(e):
 			count += 1
-	return PREY_MOST - count
+	return _calm_most() - count
 
-func _is_prey_type(type: String) -> bool:
-	return type.begins_with("c_") and String(Defs.CREATURES.get(type.substr(2), {}).get("temper", "")) == "prey"
+func _is_calm_type(type: String) -> bool:
+	return type.begins_with("c_") and _calm_temper(String(Defs.CREATURES.get(type.substr(2), {}).get("temper", "")))
+
+## room for one more of this kind: the calm ones' room or the foes'
+func _room_for(type: String) -> int:
+	return _calm_room() if _is_calm_type(type) else _spawn_room()
 
 ## How long between spawn tries (SPAWN_EVERY over the planet's wildness and any sky event; FIRST_CALM on the first
 ## planet; underground 0.55 of it: the caves are lived in).
@@ -5075,14 +5104,45 @@ func _spawn_finish() -> void:
 				continue                  # (a look above you reached the open air: a cave's creature stays in the caves)
 			if sp.distance_to(player.pos) < SPAWN_MIN_DIST - 2.0:
 				continue                  # (you came this way while it was read)
-			if (_prey_room() if _is_prey_type(type) else _spawn_room()) <= 0:
+			if _room_for(type) <= 0:
 				_spawn_req = {}               # (the cap filled up while this was read back)
 				return
 			var cfirst := spawn_enemy(type, sp)
 			if d.has("def"):
 				Ecology.on_spawn(self, cfirst)
-			if type == "bat" and randf() < 0.5 and _spawn_room() > 0:
-				spawn_enemy(type, sp + basis_r(atan2(sp.y, sp.x)) * 6.0 - basis_d(atan2(sp.y, sp.x)) * 4.0)
+			# (29 Nov; user: "Sometimes multiple creatures at a time especially non hostile ones") in the caves now and
+			# then a few together: the calm ones often (two in three times one or two more), a foe sometimes (one in five,
+			# one more; bats one in two), each on the same floor a stride or two along, where it fits
+			var calm_k: bool = _is_calm_type(type)
+			var mates := 0
+			if calm_k:
+				mates = 0 if randi() % 3 == 0 else 1 + randi() % 2
+			elif randf() < (0.5 if type == "bat" else 0.2):
+				mates = 1
+			var placed := 0
+			for step in [1, -1, 2, -2, 3, -3]:
+				if placed >= mates or _room_for(type) <= 0:
+					break
+				var icm: int = ic + int(step) * (bw + 2)
+				if icm - bw / 2 < 0 or icm + bw / 2 >= RW:
+					continue
+				if walker:
+					var ftm: int = Defs.KIND[fgs[jb * RW + icm] & 255]
+					if ftm != Defs.K_SOLID and ftm != Defs.K_POWDER:
+						continue
+				var fits_m := true
+				for xm in range(icm - bw / 2, icm + bw / 2 + 1):
+					if _spawn_col_run(runs, fgs, RW, RH, xm, swim)[jb - 1] < bh:
+						fits_m = false
+						break
+				if not fits_m:
+					continue
+				var mate := spawn_enemy(type, Build.cell_pos(c0 + icm, int(_spawn_req["r0"]) + jb - bh / 2))
+				mate.leader = cfirst
+				if d.has("def"):
+					Ecology.on_spawn(self, mate)
+				mate.asleep = cfirst.asleep
+				placed += 1
 			_spawn_req = {}
 			return
 	if int(_spawn_req["tries"]) < int(_spawn_req.get("max", 3)):

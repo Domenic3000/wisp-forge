@@ -41,7 +41,7 @@ Notes for development sessions on this part of the game. The rules that apply ev
   ignores it), toast "The area falls quiet". Test: `_test_spawns` ("spawns").
 - Always a threat, never an instant replacement (user, 29 Nov: "I want enemies to always be threatening the player,
   but not [respawn] instantly if they kill them with a short break if they kill them all"):
-  - the cap counts foes only (`_foe_count`: not bosses, not prey). Prey has its own room, `PREY_MOST` (3, `_prey_room`;
+  - the cap counts foes only (`_foe_count`: not bosses, not the calm ones). The calm ones have their own room (below;
     a herd's mates by it too), so hares and deer never keep the foes away (until 29 Nov they filled the cap: three
     hares on the first planet by day and nothing else could come).
   - with no foe round you (`lonely` in `_try_spawn`), a try always brings one, and one that'll come for you:
@@ -58,6 +58,19 @@ Notes for development sessions on this part of the game. The rules that apply ev
   top or bottom edge, `reach_y`, and never nearer than `SPAWN_MIN_DIST`). A spot a look above you finds in the open air
   is skipped: a cave's creature stays in the caves. On the surface it's still left or right. Test: "spawns" counts
   which way they came from (150 down: beside and below; above is the open sky there).
+- More of them while digging, some together (user, 29 Nov: "I want to make sure the player encounters creatures while
+  digging around. Sometimes multiple creatures at a time especially non hostile ones"):
+  - the underground cap is 8 on the first planet, 10 elsewhere (was 6 / 8): two or three each way.
+  - one out past `FAR_LET_GO` (300 cells) for `FAR_LET_GO_T` (20 s) is let go (`_update_enemies`, `far_t`): out
+    there it's frozen and never reaches you, and its place goes to one ahead of you.
+  - the calm ones are prey and unprovoked neutral creatures (`_is_calm`): their own room, `CALM_MOST` 3 on the surface
+    and `CALM_MOST_UG` 5 in the caves (`_calm_room`, `_room_for`); a try still comes when the foes are full if there's
+    calm room.
+  - in the caves (`_spawn_finish`) a calm one often comes with one or two more (two times in three), a foe now and
+    then with one more (one in five; a bat one in two), each on the same floor a stride or two along where it fits,
+    following the first (`leader`).
+  Test "spawns" (one foe kept about, as in play: alone, only a foe comes): under the forest the glowcap moths come,
+  some together.
 - A beast asleep ("_sleep": lie, graze 0.9) rests its head low in front, long ears laid back along its body and
   antlers tilted back (user, 22 Nov: held up over a body flat on the ground they read as legs in the air, and
   deer and hares looked upside down until they woke). `_test_ecology` saves `eco_prey_sleep.png` / `_woke.png`.

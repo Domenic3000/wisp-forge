@@ -1385,8 +1385,8 @@ func _test_spawns() -> void:
 		for e in g.enemies:
 			if e.boss:
 				continue
-			if e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey":
-				cnt_prey += 1                     # (29 Nov: prey has its own room, apart from the foes' cap)
+			if g._is_calm(e):
+				cnt_prey += 1                     # (29 Nov: the calm ones have their own room, apart from the foes' cap)
 				most_prey = maxi(most_prey, cnt_prey)
 			else:
 				cnt += 1
@@ -1459,6 +1459,13 @@ func _test_spawns() -> void:
 	g._kill_enemy(slm)
 	var paused: int = g.spawn_timer
 	var pause_ok: bool = paused >= int(float(g._spawn_interval()) * g.KILL_PAUSE) - 1
+	# one left out far off is let go after a while, so its place goes to one ahead of you
+	g.enemies.erase(slm)
+	var far_a2: float = atan2(g.player.pos.y, g.player.pos.x) + 360.0 / maxf(g.player.pos.length(), 1.0)
+	var lone = g.spawn_enemy("slime", Vector2(cos(far_a2), sin(far_a2)) * (g.gpu.surf_at(far_a2).x + 4.0))
+	lone.far_t = g.FAR_LET_GO_T
+	await _frames(3)
+	var let_go_ok: bool = not g.enemies.has(lone)
 	for e8 in g.enemies.duplicate():
 		if not e8.boss:
 			g.enemies.erase(e8)
@@ -1469,10 +1476,11 @@ func _test_spawns() -> void:
 	await _frames(20)
 	_ok("foes come in fewer and farther: out of view, never near, and a cleared area stays quiet", made >= 2 and most <= cap and near == 0 and seen == 0 and quiet and after == 0,
 		"%d came in (at most %d foes at once, the cap %d; at most %d prey besides), %d nearer than %d, %d in view; cleared: quiet %s, %d came after" % [made, most, cap, most_prey, near, int(g.SPAWN_MIN_DIST), seen, quiet, after])
-	_ok("animals don't take foes' places, with nothing round you a foe comes, and a kill isn't replaced at once",
-		room_ok and picks_ok and lonely_ok >= 6 and pause_ok and most_prey <= g.PREY_MOST,
+	_ok("calm animals don't take foes' places, with nothing round you a foe comes, a kill isn't replaced at once, far ones are let go",
+		room_ok and picks_ok and lonely_ok >= 6 and pause_ok and most_prey <= g.CALM_MOST and let_go_ok,
 		"three hares about: room for %s foes still%s; the always-a-foe pick %s; alone, a foe came %d of 10 tries; after a kill the next try waits %d ticks (%.0f s)" % [
-		"all the" if room_ok else "(!) fewer", "" if most_prey <= g.PREY_MOST else " (!) more prey than %d" % g.PREY_MOST,
+		"all the" if room_ok else "(!) fewer", ("" if most_prey <= g.CALM_MOST else " (!) more calm ones than %d" % g.CALM_MOST) +
+		("; one left far off a while is let go" if let_go_ok else "; (!) one left far off wasn't let go"),
 		"never gave prey or a neutral one" if picks_ok else "(!) gave prey or a neutral one", lonely_ok, paused, float(paused) / 60.0])
 	# ---- (28 Nov; user: "i am digging down into the planet and i still dont see any creatures down there in the cave
 	# systems") underground, what comes in comes into the caves round you: below the ground, in open space, standing on
@@ -1497,15 +1505,29 @@ func _test_spawns() -> void:
 	var ug_open := 0
 	var ug_kinds := {}
 	var ug_ways := {}
+	var ug_grouped := 0
+	var ug_cap: int = g.spawn_cap(false)
+	var ug_calm := 0
+	var ug_calm_grouped := 0
+	# (one foe kept about, as in play, so you're not alone: alone, only one that'll fight comes)
+	var ug_keep = g.spawn_enemy("slime", g.player.pos + g.basis_r(atan2(g.player.pos.y, g.player.pos.x)) * 380.0)
+	ug_known[ug_keep.get_instance_id()] = true
 	for uk in 240:
 		g.spawn_timer = 0
 		g._try_spawn()
 		await _frames(1)
+		ug_keep.far_t = 0
 		for ue in g.enemies:
 			if ue.boss or ug_known.has(ue.get_instance_id()):
 				continue
+			if g._is_calm(ue):
+				ug_calm += 1
+				if ue.leader != null:
+					ug_calm_grouped += 1
 			ug_known[ue.get_instance_id()] = true
 			ug_made += 1
+			if ue.leader != null:
+				ug_grouped += 1                   # (29 Nov: now and then a few together)
 			ug_kinds[ue.type] = int(ug_kinds.get(ue.type, 0)) + 1
 			var ua: float = atan2(ue.pos.y, ue.pos.x)
 			if ue.pos.length() < g.gpu.surf_at(ua).x - 14.0:
@@ -1524,14 +1546,19 @@ func _test_spawns() -> void:
 				ug_open += 1
 		# (keep room under the cap: those found are let go)
 		for ue2 in g.enemies.duplicate():
-			if not ue2.boss:
+			if not ue2.boss and ue2 != ug_keep:
 				g.enemies.erase(ue2)
+		if not g.enemies.has(ug_keep):
+			g.enemies.append(ug_keep)
+	for ue3 in g.enemies.duplicate():
+		if not ue3.boss:
+			g.enemies.erase(ue3)
 	g.test_no_wild = true
 	_go(sw_back)
 	await _frames(20)
 	var ways_ok: bool = int(ug_ways.get("beside", 0)) > 0 and int(ug_ways.get("above", 0)) + int(ug_ways.get("below", 0)) > 0
-	_ok("underground, creatures come into the caves all round you", ug_made >= 3 and ug_in_ground == ug_made and ug_open == ug_made and ways_ok,
-		"%d came in 4 s of spawning 150 down (%s): %d under the ground, %d in open space; from %s" % [ug_made, str(ug_kinds), ug_in_ground, ug_open, str(ug_ways)])
+	_ok("underground, creatures come into the caves all round you, some together", ug_made >= 3 and ug_in_ground == ug_made and ug_open == ug_made and ways_ok and ug_grouped >= 1 and ug_cap == 8 and ug_calm >= 1,
+		"%d came in 4 s of spawning 150 down (%s): %d under the ground, %d in open space; from %s; %d came with others; %d calm ones (%d with others); the cap down there %d" % [ug_made, str(ug_kinds), ug_in_ground, ug_open, str(ug_ways), ug_grouped, ug_calm, ug_calm_grouped, ug_cap])
 
 
 ## The imp's own frames (28 Nov, the user's imp): one set some way off flaps, winds up and throws fire at you, and
