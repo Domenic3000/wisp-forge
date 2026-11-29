@@ -1496,6 +1496,7 @@ func _test_spawns() -> void:
 	var ug_in_ground := 0
 	var ug_open := 0
 	var ug_kinds := {}
+	var ug_ways := {}
 	for uk in 240:
 		g.spawn_timer = 0
 		g._try_spawn()
@@ -1509,6 +1510,13 @@ func _test_spawns() -> void:
 			var ua: float = atan2(ue.pos.y, ue.pos.x)
 			if ue.pos.length() < g.gpu.surf_at(ua).x - 14.0:
 				ug_in_ground += 1
+			# (29 Nov: all round you) which way from you it came: above, below, or to a side
+			var u_off: Vector2 = ue.pos - g.player.pos
+			var u_pa: float = atan2(g.player.pos.y, g.player.pos.x)
+			var u_dn: float = u_off.dot(g.basis_d(u_pa))
+			var u_rt: float = u_off.dot(g.basis_r(u_pa))
+			var u_way: String = ("below" if u_dn > 0.0 else "above") if absf(u_dn) > absf(u_rt) else "beside"
+			ug_ways[u_way] = int(ug_ways.get(u_way, 0)) + 1
 			var ucell: Vector2i = Build.cell_of(ue.pos)
 			var urr: Dictionary = g.gpu.read_rect(ucell.x, ucell.y, 1, 1)
 			var ukd: int = Defs.KIND[int(urr["fg"][0]) & 255]
@@ -1521,8 +1529,9 @@ func _test_spawns() -> void:
 	g.test_no_wild = true
 	_go(sw_back)
 	await _frames(20)
-	_ok("underground, creatures come into the caves round you", ug_made >= 3 and ug_in_ground == ug_made and ug_open == ug_made,
-		"%d came in 4 s of spawning 150 down (%s): %d under the ground, %d in open space" % [ug_made, str(ug_kinds), ug_in_ground, ug_open])
+	var ways_ok: bool = int(ug_ways.get("beside", 0)) > 0 and int(ug_ways.get("above", 0)) + int(ug_ways.get("below", 0)) > 0
+	_ok("underground, creatures come into the caves all round you", ug_made >= 3 and ug_in_ground == ug_made and ug_open == ug_made and ways_ok,
+		"%d came in 4 s of spawning 150 down (%s): %d under the ground, %d in open space; from %s" % [ug_made, str(ug_kinds), ug_in_ground, ug_open, str(ug_ways)])
 
 
 ## The imp's own frames (28 Nov, the user's imp): one set some way off flaps, winds up and throws fire at you, and

@@ -52,6 +52,12 @@ Notes for development sessions on this part of the game. The rules that apply ev
     for `QUIET_TICKS`.
   The cap is round you, not the planet's: a foe farther than 420 cells is let go (`_update_enemies`) and new ones come
   in near you as you go.
+- All round you underground (user, 29 Nov: "it should spawn all around the player so if they are digging down they
+  will still see enemies"): each underground look (`_spawn_ask`, `way`) is to one of the four sides: left or right as
+  before (120 x 200, past the view's side edge), or above or below (the block on its side, 200 x 120, past the view's
+  top or bottom edge, `reach_y`, and never nearer than `SPAWN_MIN_DIST`). A spot a look above you finds in the open air
+  is skipped: a cave's creature stays in the caves. On the surface it's still left or right. Test: "spawns" counts
+  which way they came from (150 down: beside and below; above is the open sky there).
 - A beast asleep ("_sleep": lie, graze 0.9) rests its head low in front, long ears laid back along its body and
   antlers tilted back (user, 22 Nov: held up over a body flat on the ground they read as legs in the air, and
   deer and hares looked upside down until they woke). `_test_ecology` saves `eco_prey_sleep.png` / `_woke.png`.

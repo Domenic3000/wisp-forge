@@ -4941,20 +4941,41 @@ func _try_spawn() -> void:
 	# a small one beside a shaft you dug was nearly always solid rock, so nothing ever came; now the caves round you
 	# are found wherever they wind)
 	var ug: bool = r <= sa.x - 14.0
-	_spawn_req = {"type": type, "reach": reach_x, "surf_flier": r > sa.x - 14.0 and not swim, "tries": 0,
-		"rw": SPAWN_UG_W if ug else SPAWN_RW, "rh": SPAWN_UG_H if ug else SPAWN_RH, "max": SPAWN_UG_TRIES if ug else 3}
+	# (29 Nov; user: "it should spawn all around the player so if they are digging down they will still see enemies"):
+	# underground each look is to one of the four sides, above and below too, past the view's edge that way
+	var reach_y := VH * 0.5 * zoom * maxf(1.0, ustep * r) + float(d["h"]) + 10.0
+	_spawn_req = {"type": type, "reach": reach_x, "reach_y": reach_y, "surf_flier": r > sa.x - 14.0 and not swim,
+		"tries": 0, "ug": ug, "max": SPAWN_UG_TRIES if ug else 3}
 	_spawn_ask()
 
 ## a waiting spawn's next look: a rectangle off to one side of you
 func _spawn_ask() -> void:
 	var pc := Build.cell_of(player.pos)
-	var side := -1 if randf() < 0.5 else 1
-	var rw: int = int(_spawn_req.get("rw", SPAWN_RW))
-	var rh: int = int(_spawn_req.get("rh", SPAWN_RH))
-	var dc := side * int(maxf(float(_spawn_req["reach"]), SPAWN_MIN_DIST) + randf_range(10.0, 70.0) + float(rw) * 0.5)
-	var c0 := pc.x + dc - rw / 2
-	var r0 := pc.y - (70 if bool(_spawn_req["surf_flier"]) else rh / 2)
+	var ug: bool = bool(_spawn_req.get("ug", false))
+	# which way: on the surface left or right; underground any of the four (0 left, 1 right, 2 above, 3 below)
+	var way := randi() % 4 if ug else randi() % 2
+	var rw: int
+	var rh: int
+	var c0: int
+	var r0: int
+	if way < 2:
+		rw = SPAWN_UG_W if ug else SPAWN_RW
+		rh = SPAWN_UG_H if ug else SPAWN_RH
+		var side := -1 if way == 0 else 1
+		var dc := side * int(maxf(float(_spawn_req["reach"]), SPAWN_MIN_DIST) + randf_range(10.0, 70.0) + float(rw) * 0.5)
+		c0 = pc.x + dc - rw / 2
+		r0 = pc.y - (70 if bool(_spawn_req["surf_flier"]) else rh / 2)
+	else:
+		# (above or below: the block on its side, wide and shallow, past the view's top or bottom edge)
+		rw = SPAWN_UG_H
+		rh = SPAWN_UG_W
+		var dr := int(maxf(float(_spawn_req.get("reach_y", SPAWN_MIN_DIST)), SPAWN_MIN_DIST) + randf_range(10.0, 70.0))
+		c0 = pc.x - rw / 2
+		r0 = pc.y + dr if way == 3 else pc.y - dr - rh
 	r0 = clampi(r0, 0, maxi(0, Defs.ROWS - rh - 1))
+	_spawn_req["rw"] = rw
+	_spawn_req["rh"] = rh
+	_spawn_req["way"] = way
 	_spawn_req["c0"] = c0
 	_spawn_req["r0"] = r0
 	_spawn_req["id"] = gpu.request_rect(posmod(c0, Defs.NS), r0, rw, rh)
@@ -5050,6 +5071,8 @@ func _spawn_finish() -> void:
 			var sp := Build.cell_pos(c0 + ic, int(_spawn_req["r0"]) + jb - bh / 2)
 			if surf_flier and sp.length() < gpu.surf_at(atan2(sp.y, sp.x)).x + 4.0:
 				continue                  # (a bird of the surface comes in through the air, not a cave)
+			if bool(_spawn_req.get("ug", false)) and sp.length() > gpu.surf_at(atan2(sp.y, sp.x)).x - 8.0:
+				continue                  # (a look above you reached the open air: a cave's creature stays in the caves)
 			if sp.distance_to(player.pos) < SPAWN_MIN_DIST - 2.0:
 				continue                  # (you came this way while it was read)
 			if (_prey_room() if _is_prey_type(type) else _spawn_room()) <= 0:
