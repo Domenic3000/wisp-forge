@@ -72,7 +72,7 @@ code).
 | Bat | the user's own pixel art, kept as drawn (`art/work/foes/bat2/build_bat.py`) | done 28 Nov |
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
-| Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
 | Mimic | the user's own pixel sheet, kept as drawn (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
 | Imp | the user's own: flap 4, cast 6 (+ wings folded), blink out 3, kept as drawn (`art/work/foes/imp/build_imp.py`) | done 28 Nov |
 | Chest | the user's own 12 x 9 chest and its 5-frame opening (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
@@ -216,7 +216,7 @@ native strip (`art/references/foes/boar_strip.png`; the labelled sheet beside it
 hand frames instead of the frames grown for it (overlay `HAND_DRAWN`, `_boar_frame`; boss_art.gd still grows them,
 the beast tests use them): braced (`boar_c1`) through its charge's wind-up, driving and gathering (`boar_c2..5`, 4
 game frames each) while it runs at you, settling (`boar_c6`) for 16 frames after; the 4-frame walk; breathing
-(`boar`, `boar_breathe`) standing, grazing, sniffing and asleep, which have no frames of their own yet. Its body box
+(`boar`, `boar_breathe`) standing and sniffing. The user's second sheet (`boar_strip2.png`, the same frames plus two rows) added lying asleep, breathing (`boar_s1`, `s2`: asleep, resting or sheltering) and rooting with its head down (`boar_g1..4`, 8 game frames each: grazing or drinking); growling at you it braces (`boar_c1`). Its body box
 stays 13 x 9; the picture hangs from its feet like every sprite.
 
 ## The imp (28 Nov)

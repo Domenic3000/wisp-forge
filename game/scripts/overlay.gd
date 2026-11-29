@@ -770,8 +770,12 @@ const HAND_DRAWN := {"c_boar": "boar"}     # foe type -> its picture standing (a
 
 ## The Thornback Boar's frame (28 Nov, the user's sheet: "here is the thornback boar"): braced through the wind-up,
 ## driving and gathering (boar_c2..5) as it charges, settling for the first moments after; a 4-frame walk (a
-## passing frame in the air); and breathing slowly the rest of the time, grazing and asleep too.
+## passing frame in the air); asleep or resting it lies down breathing (boar_s1, s2: the user's second sheet), grazing
+## or drinking it roots with its head down (boar_g1..4), growling at you it braces; else it breathes slowly standing.
 func _boar_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return "boar_s%d" % (1 + (t / 50) % 2)
 	if e.act == "windup":
 		return "boar_c1"
 	if e.act == "go":
@@ -780,9 +784,12 @@ func _boar_frame(e) -> String:
 		return "boar_c6"
 	if e.leaping or e.air_on:
 		return "boar_walk2"
-	if absf(e.vx) > 0.1 and not e.asleep:
+	if e.act == "" and e.pose == "graze" and absf(e.vx) < 0.3:
+		return "boar_g%d" % (1 + (t / 8) % 4)
+	if e.act == "" and e.pose == "wind":
+		return "boar_c1"
+	if absf(e.vx) > 0.1:
 		return "boar_walk%d" % (1 + int(e.anim * 0.6) % 4)
-	var t: int = game.frame + int(e.phase * 977.0)
 	return "boar_breathe" if (t / 45) % 2 == 1 else "boar"
 
 ## a guardian's frame for what it's doing (boss_art.gd names them)
