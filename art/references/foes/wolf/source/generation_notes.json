@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "working_reference": "frost_wolf_concept.png",
+  "packaged_reference": "concept.png",
+  "prompt": "Use case: stylized-concept. Asset type: tiny pixel-art game creature design reference. Draw ONE Frost Wolf for Wisp Forge, a fierce but natural-looking tundra wolf, strict right-facing side profile, right-side up, all four legs present. Design it to be readable at a native 29-pixel-wide by16-pixel-tall scale, shown enlarged as very chunky crisp square pixels. Long horizontal canine body, thick chest and pointed muzzle, two small triangular ears, a long bushy tail connected at the rump and trailing down toward the left. Real canine hindleg hock bends, slimmer straight forelegs, visible distinction between near legs and darker far legs. Pale frost-grey fur #c8d4de, white underside #eef4f8, restrained icy blue highlights #8fe8ff, slate outline #4a5a6a, one glowing cyan eye #5cf0ff. Use a small flat palette, simple continuous fur clusters, two-pixel-like solid paws; no separate floating ice crystals or snow particles. Wolf must be athletic and predatory, not a cute fox, cat, polar bear, robot, reptile, or humanoid. Neutral standing pose with head alert and tail lowered, no accessories, no scenery, no captions, no glow halo, no antialiasing, no gradients. Entire animal and tail fit fully inside the image. Transparent background. This is one pose as a design reference, not an animation sheet.",
+  "workflow": "Generated concept reference, followed by native geometry and animation authored directly at29x16 using a fixed eight-color palette. Native frames are not downscaled from the concept.",
+  "native_frame_size": [
+    29,
+    16
+  ],
+  "orientation": "right-facing",
+  "art_decisions": [
+    "Four legs with diagonal trot pairing and separate gallop poses.",
+    "Near and far limbs use distinct shading and explicit depth.",
+    "Full bushy tail connected to the rump; sleep wraps the tail over the nose."
+  ]
+}

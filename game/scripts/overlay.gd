@@ -814,11 +814,11 @@ func _mimic_frame(e) -> String:
 const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
 	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
-	"c_rootcrawler": "rootcrawler"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
-const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker"}
+const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer"}

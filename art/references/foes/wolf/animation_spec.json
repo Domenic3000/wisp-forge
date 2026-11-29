@@ -1,0 +1,762 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Frost Wolf",
+  "description": "Right-facing native wolf with a trot cycle and galloping charge.",
+  "facing": "right",
+  "unique_pose_count": 13,
+  "animation_count": 6,
+  "variant_count": 1,
+  "native_frame_file_count": 13,
+  "frame_size": [
+    29,
+    16
+  ],
+  "origin": [
+    14,
+    16
+  ],
+  "origin_units": "Pixel-edge coordinates from top-left; bottom anchor at the central pixel column 14, not the geometric half-width of 14.5.",
+  "ground_pixel_row_y": 15,
+  "ground_edge_y": 16,
+  "body_reference_anchor": {
+    "position": [
+      15,
+      8
+    ],
+    "coordinate_units": "pixel-center indices from top-left",
+    "status": "renderer_defined",
+    "role": "Logical body registration reference."
+  },
+  "atlas": {
+    "image": "frost_wolf_sheet_116x96.png",
+    "size": [
+      116,
+      96
+    ],
+    "columns": 4,
+    "rows": 6,
+    "margin": 0,
+    "spacing": 0
+  },
+  "row_order": [
+    "idle",
+    "walk",
+    "wind_up",
+    "charge",
+    "recover",
+    "sleep"
+  ],
+  "unused_cells": [
+    {
+      "row": 0,
+      "column": 2
+    },
+    {
+      "row": 0,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 1
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 4,
+      "column": 1
+    },
+    {
+      "row": 4,
+      "column": 2
+    },
+    {
+      "row": 4,
+      "column": 3
+    },
+    {
+      "row": 5,
+      "column": 1
+    },
+    {
+      "row": 5,
+      "column": 2
+    },
+    {
+      "row": 5,
+      "column": 3
+    }
+  ],
+  "asset_patterns": {
+    "frame": "frames/{pose}.png",
+    "strip": "strips/{animation}.png",
+    "atlas": "frost_wolf_sheet_116x96.png",
+    "indexed_atlas": "indexed/frost_wolf_palette_ids_116x96.png",
+    "palette": "palette.json",
+    "native_idle": "frost_wolf_idle_29x16.png",
+    "viewer": "frost_wolf_interactive_preview.html"
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 8
+  },
+  "palette": {
+    "outline": "#4a5a6a",
+    "fur": "#c8d4de",
+    "belly": "#eef4f8",
+    "ice": "#8fe8ff",
+    "eye": "#5cf0ff",
+    "shadow": "#8b9eaf",
+    "deep": "#2d4354",
+    "mid": "#adbcc9"
+  },
+  "palette_slots": [
+    "outline",
+    "fur",
+    "belly",
+    "ice",
+    "eye",
+    "shadow",
+    "deep",
+    "mid"
+  ],
+  "palette_status": "renderer_defined",
+  "indexed_source": {
+    "image": "indexed/frost_wolf_palette_ids_116x96.png",
+    "image_mode": "L",
+    "bit_depth": 8,
+    "indices": {
+      "transparent": 0,
+      "outline": 1,
+      "fur": 2,
+      "belly": 3,
+      "ice": 4,
+      "eye": 5,
+      "shadow": 6,
+      "deep": 7,
+      "mid": 8
+    },
+    "transparent_index": 0,
+    "decode": "Index 0 becomes RGBA(0,0,0,0). Indices 1..8 select the corresponding semantic palette color with alpha 255.",
+    "sampling": "Read exact integer grayscale IDs without filtering, rescaling or color conversion."
+  },
+  "timebase": {
+    "simulation_ticks_per_second": 60,
+    "authoritative_unit_for_timed_states": "simulation_tick",
+    "milliseconds_formula": "ticks * 1000 / 60",
+    "timing_provenance": "The user specified the Cave Crawler state layout, not Frost Wolf frame times. Idle, charge and recovery use retained Cave Crawler adjustable defaults. The walk inspection pace is retained but does not bind native locomotion.",
+    "duration_null_by_playback_type": {
+      "movement_phase": "Select a frame from externally controlled normalized movement phase; there is no mandatory elapsed frame duration.",
+      "state_hold": "Keep the pose until the external state or event says to leave it."
+    },
+    "gif_rounding": "If reviewing charge at the default four ticks per pose, three four-frame cycles span 48 ticks, exactly 800 ms; cumulative 10 ms GIF rounding preserves that average."
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frame_count": 2,
+      "display_name": "Idle",
+      "sequence": [
+        "idle_01",
+        "idle_02"
+      ],
+      "phase_names": [
+        "Idle A",
+        "Idle B"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        30,
+        30
+      ],
+      "durations_ms": [
+        500.0,
+        500.0
+      ],
+      "loop": true,
+      "strip": "strips/idle.png",
+      "strip_size": [
+        58,
+        16
+      ],
+      "timing_source": "retained_cave_crawler_adjustable_default",
+      "adjustable_default": true,
+      "timing_note": "Retained for the shared layout; the user did not specify Frost Wolf frame times.",
+      "exit_on": "external_gameplay_state_change"
+    },
+    "walk": {
+      "row": 1,
+      "frame_count": 4,
+      "display_name": "Trot",
+      "sequence": [
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04"
+      ],
+      "phase_names": [
+        "Trot A",
+        "Trot B",
+        "Trot C",
+        "Trot D"
+      ],
+      "playback_type": "movement_phase",
+      "durations_ticks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "durations_ms": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "loop": true,
+      "strip": "strips/walk.png",
+      "strip_size": [
+        116,
+        16
+      ],
+      "timing_source": "external_speed_driven_locomotion_phase",
+      "phase_source": "normalized cyclic locomotion phase controlled by movement speed",
+      "phase_mapping": [
+        {
+          "frame": "walk_01",
+          "progress_start": 0.0,
+          "progress_end": 0.25
+        },
+        {
+          "frame": "walk_02",
+          "progress_start": 0.25,
+          "progress_end": 0.5
+        },
+        {
+          "frame": "walk_03",
+          "progress_start": 0.5,
+          "progress_end": 0.75
+        },
+        {
+          "frame": "walk_04",
+          "progress_start": 0.75,
+          "progress_end": 1.0
+        }
+      ],
+      "phase_mapping_source": "chosen_adjustable_equal_phase_mapping",
+      "preview_profiles": {
+        "default": {
+          "durations_ms": [
+            140,
+            140,
+            140,
+            140
+          ],
+          "loop": true,
+          "timing_source": "retained_cave_crawler_adjustable_review_default",
+          "runtime_binding": false
+        }
+      },
+      "exit_on": "external_gameplay_state_change",
+      "notes": "The walk key contains the trot cycle. Native timing is speed-driven; the 140 ms per pose inspection pace is review-only."
+    },
+    "wind_up": {
+      "row": 2,
+      "frame_count": 1,
+      "display_name": "Wind-up",
+      "sequence": [
+        "wind_up_01"
+      ],
+      "phase_names": [
+        "Brace"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/wind_up.png",
+      "strip_size": [
+        29,
+        16
+      ],
+      "timing_source": "external_tell_duration",
+      "exit_on": "external_tell_complete_or_gameplay_state_change",
+      "notes": "Hold during the external tell. Game code chooses its duration and the next state."
+    },
+    "charge": {
+      "row": 3,
+      "frame_count": 4,
+      "display_name": "Gallop",
+      "sequence": [
+        "charge_01",
+        "charge_02",
+        "charge_03",
+        "charge_04"
+      ],
+      "phase_names": [
+        "Gallop A",
+        "Gallop B",
+        "Gallop C",
+        "Gallop D"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "durations_ms": [
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667
+      ],
+      "loop": true,
+      "strip": "strips/charge.png",
+      "strip_size": [
+        116,
+        16
+      ],
+      "timing_source": "retained_cave_crawler_adjustable_default",
+      "adjustable_default": true,
+      "timing_note": "Retained for the shared layout; the user did not specify Frost Wolf frame times.",
+      "exit_on": "external_gameplay_state_change"
+    },
+    "recover": {
+      "row": 4,
+      "frame_count": 1,
+      "display_name": "Recover",
+      "sequence": [
+        "recover_01"
+      ],
+      "phase_names": [
+        "Recover"
+      ],
+      "playback_type": "tick_once",
+      "durations_ticks": [
+        15
+      ],
+      "durations_ms": [
+        250.0
+      ],
+      "loop": false,
+      "strip": "strips/recover.png",
+      "strip_size": [
+        29,
+        16
+      ],
+      "timing_source": "retained_cave_crawler_adjustable_default",
+      "adjustable_default": true,
+      "timing_note": "Retained for the shared layout; the user did not specify Frost Wolf frame times.",
+      "on_complete": "external_gameplay_state_choice"
+    },
+    "sleep": {
+      "row": 5,
+      "frame_count": 1,
+      "display_name": "Sleep",
+      "sequence": [
+        "sleep_01"
+      ],
+      "phase_names": [
+        "Sleep"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/sleep.png",
+      "strip_size": [
+        29,
+        16
+      ],
+      "timing_source": "external_sleep_state",
+      "exit_on": "external_wake_or_gameplay_state_change",
+      "notes": "Held closed-eye pose. Eye index 5 is absent; ice highlights may remain."
+    }
+  },
+  "frames": [
+    {
+      "name": "idle_01",
+      "pose_index": 0,
+      "animation": "idle",
+      "phase": "Idle A",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 30,
+      "duration_ms": 500.0,
+      "file": "frames/idle_01.png",
+      "ground_contact": true
+    },
+    {
+      "name": "idle_02",
+      "pose_index": 1,
+      "animation": "idle",
+      "phase": "Idle B",
+      "rect": {
+        "x": 29,
+        "y": 0,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 30,
+      "duration_ms": 500.0,
+      "file": "frames/idle_02.png",
+      "ground_contact": true
+    },
+    {
+      "name": "walk_01",
+      "pose_index": 2,
+      "animation": "walk",
+      "phase": "Trot A",
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_01.png",
+      "ground_contact": true
+    },
+    {
+      "name": "walk_02",
+      "pose_index": 3,
+      "animation": "walk",
+      "phase": "Trot B",
+      "rect": {
+        "x": 29,
+        "y": 16,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_02.png",
+      "ground_contact": true
+    },
+    {
+      "name": "walk_03",
+      "pose_index": 4,
+      "animation": "walk",
+      "phase": "Trot C",
+      "rect": {
+        "x": 58,
+        "y": 16,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_03.png",
+      "ground_contact": true
+    },
+    {
+      "name": "walk_04",
+      "pose_index": 5,
+      "animation": "walk",
+      "phase": "Trot D",
+      "rect": {
+        "x": 87,
+        "y": 16,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_04.png",
+      "ground_contact": true
+    },
+    {
+      "name": "wind_up_01",
+      "pose_index": 6,
+      "animation": "wind_up",
+      "phase": "Brace",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/wind_up_01.png",
+      "ground_contact": true
+    },
+    {
+      "name": "charge_01",
+      "pose_index": 7,
+      "animation": "charge",
+      "phase": "Gallop A",
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_01.png",
+      "ground_contact": true
+    },
+    {
+      "name": "charge_02",
+      "pose_index": 8,
+      "animation": "charge",
+      "phase": "Gallop B",
+      "rect": {
+        "x": 29,
+        "y": 48,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_02.png",
+      "ground_contact": true
+    },
+    {
+      "name": "charge_03",
+      "pose_index": 9,
+      "animation": "charge",
+      "phase": "Gallop C",
+      "rect": {
+        "x": 58,
+        "y": 48,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_03.png",
+      "ground_contact": false,
+      "lowest_paw_row_y": 12
+    },
+    {
+      "name": "charge_04",
+      "pose_index": 10,
+      "animation": "charge",
+      "phase": "Gallop D",
+      "rect": {
+        "x": 87,
+        "y": 48,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_04.png",
+      "ground_contact": true
+    },
+    {
+      "name": "recover_01",
+      "pose_index": 11,
+      "animation": "recover",
+      "phase": "Recover",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "tick_once",
+      "duration_ticks": 15,
+      "duration_ms": 250.0,
+      "file": "frames/recover_01.png",
+      "ground_contact": true
+    },
+    {
+      "name": "sleep_01",
+      "pose_index": 12,
+      "animation": "sleep",
+      "phase": "Sleep",
+      "rect": {
+        "x": 0,
+        "y": 80,
+        "w": 29,
+        "h": 16
+      },
+      "origin": [
+        14,
+        16
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/sleep_01.png",
+      "ground_contact": true
+    }
+  ],
+  "compatibility": {
+    "reference_asset": "Cave Crawler",
+    "preserved": [
+      "animation keys",
+      "row order",
+      "frame counts",
+      "frame IDs",
+      "four-column atlas layout"
+    ],
+    "scope": "State and atlas layout compatibility only. Native dimensions, artwork and registration belong to this Frost Wolf asset."
+  },
+  "gameplay_scope": "Artwork and playback metadata only. Game code supplies world movement, tell duration, AI, collisions and next-state selection.",
+  "preview_notes": {
+    "viewer": "Open frost_wolf_interactive_preview.html locally to inspect animation states and individual frames.",
+    "walk": "The trot inspection profile uses 140 ms per pose. Actual locomotion is speed-driven.",
+    "held_states": "Wind-up and sleep do not have mandatory elapsed durations.",
+    "recovery": "Native metadata leaves the post-recovery state to the game; an inspector may hold the final pose for viewing.",
+    "attack_review": {
+      "file": "previews/frost_wolf_attack_review.gif",
+      "segments": [
+        {
+          "frames": [
+            "wind_up_01"
+          ],
+          "durations_ms": [
+            600
+          ],
+          "timing_source": "chosen_review_only"
+        },
+        {
+          "frames": [
+            "charge_01",
+            "charge_02",
+            "charge_03",
+            "charge_04"
+          ],
+          "repeat": 3,
+          "durations_ticks": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "timing_source": "retained_adjustable_default",
+          "repeat_count_source": "review_only"
+        },
+        {
+          "frames": [
+            "recover_01"
+          ],
+          "durations_ticks": [
+            15
+          ],
+          "timing_source": "retained_adjustable_default"
+        },
+        {
+          "frames": [
+            "idle_01"
+          ],
+          "durations_ticks": [
+            30
+          ],
+          "timing_source": "retained_adjustable_default"
+        }
+      ],
+      "total_duration_ms": 2150,
+      "runtime_binding": false,
+      "note": "The 600 ms tell display and three charge cycles are review-only; the looping montage does not prescribe a gameplay sequence or a fixed tell duration."
+    }
+  },
+  "grounded_states": [
+    "idle",
+    "walk",
+    "wind_up",
+    "recover",
+    "sleep"
+  ],
+  "airborne_frames": [
+    "charge_03"
+  ],
+  "art_notes": {
+    "sleep_eye": "The cyan eye slot is absent in sleep; outline and deep provide the closed-eye mark.",
+    "sleep_forbidden_slots": [
+      "eye"
+    ],
+    "sleep_forbidden_indices": [
+      5
+    ],
+    "sleep_ice": "Ice highlights may remain in sleep; sleep dimming was not requested.",
+    "charge_airborne": "charge_03 is fully airborne, with the lowest paws at native row 12.",
+    "grounding": "All remaining poses contact ground pixel row 15; individual feet may lift during trot and gallop."
+  }
+}

@@ -1844,7 +1844,7 @@ func _test_crawler() -> void:
 	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
 	var rows := []
 	var all_ok := true
-	for n in ["crawler", "mosslurker"]:
+	for n in ["crawler", "mosslurker", "frostwolf"]:
 		_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
 		var cr_a: float = float(st.x + 70) / float(Defs.NS) * TAU
 		var cr = g.spawn_enemy("c_" + n, Vector2(cos(cr_a), sin(cr_a)) * (g.gpu.surf_at(cr_a).x + 4.0))
@@ -1883,8 +1883,8 @@ func _test_crawler() -> void:
 		rows.append("%s%s: %s%s%s" % ["" if ok else "(!) ", n, ", ".join(keys), "" if sleep_ok else " (!) not asleep",
 			"" if leap_ok else " (!) no leap in its slam"])
 		g.enemies.erase(cr)
-	_ok("the cave crawler and the moss lurker walk, wind up, charge or leap, recover and sleep, in the user's frames", all_ok,
-		"; ".join(rows) + "; pictures crawler.png, mosslurker.png")
+	_ok("the cave crawler, the moss lurker and the frost wolf walk, wind up, charge or leap, recover and sleep, in the user's frames", all_ok,
+		"; ".join(rows) + "; pictures crawler.png, mosslurker.png, frostwolf.png")
 	g.enemies.clear()
 	_go(start_pos)
 
