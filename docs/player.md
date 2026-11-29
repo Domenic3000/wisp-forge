@@ -54,12 +54,10 @@ Notes for development sessions on this part of the game. The rules that apply ev
   running down it and a lit edge, the picture's corner riding on the end; its edge runs in one line from the
   shoulder down (user: "it doesnt look like its coming from his shoulder"), and the frame's outline ring is drawn
   over it, so its outline joins his.
-- The cloak is off for now (user, 28 Nov: "jjust remove the cloak for now"; `MageRig.CLOAK_ON`), and his frames
-  are the user's own redraw of him with no staff and no cloak (user, 28 Nov: "like this with no staff and no
-  cloack", drawn over the standing frame in Aseprite): the bit of cloak behind his back legs and the dark gap by
-  his staff hand are gone. Their edit was carried row by row into every frame that has the same rows (the walk's
-  bob shifts them, so a row is matched wherever it sits); the fallen death frames keep their cloak on the ground.
-  `art/aseprite/mage_sprites.aseprite` has all 24 frames as the game draws them.
+- Back as he was (user, 28 Nov, with a picture of him from the first Aseprite export: "ok can we go back to the
+  mage looking like this please"): after a cloak with rim light, then no cloak and the user's redraw without it,
+  his frames, `Defs.MAGE_CAPE` and mage_rig.gd are as they were at commit cb122bb (the cloak's corner in the
+  picture's colours, flowing; the staff beside him; no rim light on the hat tip).
 - His eyes and the jewel glow (overlay `_draw_mage`, `_pixel_glow`: whole pixels, not dimmed by the dark, a slow
   pulse, a flare while casting); `rig.eyes()` and `rig.crystal()` say where. The title screen draws the eye glow too.
 - What's in your hand (Conjure held) is carried in his near arm, drawn by the rig too (`carry`, `_carry_pixels`;

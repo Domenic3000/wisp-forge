@@ -206,12 +206,10 @@ behind him are dropped, so they leave no stray outline. The staff's foot hangs s
 in front of him, with its outline against his robe (also from the drawing). Three small shading touches of the
 drawing (two dark pixels beside the staff, one beside the lit cloak edge) aren't in yet.
 
-## The cloak, off for now (28 Nov)
-A day of changes to the cloak (rim light, joining it to his back, keeping it one piece) kept coming out wrong in
-the user's eyes ("nope its still all screwed up"), so it's off: `MageRig.CLOAK_ON := false` ("jjust remove the
-cloak for now"). The hat tip's rim light and the staff's foot in front of him stay. The cloak's code and its lit
-corner (`Defs.MAGE_CAPE`) are kept for when it comes back.
-
+## The mage back as he was (28 Nov)
+The cloak's rim light, then no cloak and the user's redraw of him without it, came out wrong in play; the user, with
+a picture of him from the first Aseprite export: "ok can we go back to the mage looking like this please". His
+frames, his cloak's corner and mage_rig.gd are as at commit cb122bb; the Aseprite files are made again from that.
 ## The Thornback Boar (28 Nov)
 The user's own sheet ("here is the thornback boar"): 22 x 17 frames, right-facing, its own outline, read from the
 native strip (`art/references/foes/boar_strip.png`; the labelled sheet beside it). The first creature drawn from
