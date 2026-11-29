@@ -73,7 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
-| Crag Hawk | the user's own 20 x 15 sheet (the Greenwing's rows; fly 1 a broad soaring glide it holds while circling or soaring, one wingbeat every 3 s), kept as drawn (`art/work/foes/hawk/build_hawk.py`) | done 29 Nov |
+| Crag Hawk | the user's own 20 x 15 sheet (the Greenwing's rows, and two glide frames it soars on while circling, one wingbeat every 3 s), kept as drawn (`art/work/foes/hawk/build_hawk.py`) | done 29 Nov |
 | Snow Owl | the user's own 20 x 15 sheet (the Greenwing's rows: fly 4, wind-up 2, dive 2, perched 2, asleep 2), kept as drawn (`art/work/foes/owl/build_owl.py`) | done 29 Nov |
 | Frost Wolf | the user's own 29 x 16 sheet (the Cave Crawler's rows: idle 2, trot 4, wind-up, gallop 4, recover, sleep), kept as drawn (`art/work/foes/wolf/build_wolf.py`) | done 29 Nov |
 | Rootcrawler | the user's own 22 x 8 sheet (idle 2, crawl 4, wind-up, drop, bite, recover, sleep), kept as drawn, flipped on a roof (`art/work/foes/rootcrawler/build_rootcrawler.py`) | done 29 Nov |
@@ -272,8 +272,9 @@ timing, their wind-ups only show them coming.
 The user's own package (`art/references/foes/hawk`, from "crag_hawk_20x15_assets.zip"): 20 x 15, the Greenwing's
 five rows, its own timings (fly 6 ticks, dive 4, perched 40, asleep 50; the second wind-up frame from halfway). Its
 first flying frame is drawn as a broad soaring glide, so while it circles or soars (`doing` "circle"/"soar") overlay
-`_bird_frame` holds that frame and gives one wingbeat every 180 ticks (`BIRD_TICKS` "glide"). The user is drawing two
-glide frames of their own to take its place. The birds test runs it with the others (picture birds.png).
+`_bird_frame` shows the user's two glide frames (crag_hawk_glide_40x15.png, sent the same day: `craghawk_g1`/`_g2`,
+taking turns every 30 ticks) and gives one wingbeat every 180 ticks (`BIRD_TICKS` "glide", "g"). The birds test runs
+it with the others and checks both glide frames show (picture birds.png).
 
 ## The Snow Owl (29 Nov)
 The user's package (`art/references/foes/owl/`, 80 x 75: 20 x 15 frames, right-facing, its own outline; the second

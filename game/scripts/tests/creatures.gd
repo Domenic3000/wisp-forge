@@ -1711,8 +1711,12 @@ func _test_birds() -> void:
 				bw.pose = ""
 				bw.doing = "circle"
 				bw.doing_t = 60
+			if kinds[i] == "craghawk":
+				# (the hawk soars while it circles: its glide frames, a wingbeat now and then)
+				bw.doing = "circle"
+				bw.doing_t = 60
 			var bk: String = g.overlay._bird_frame(bw, kinds[i])
-			if bk == kinds[i] or bk.begins_with(kinds[i] + "_f"):
+			if bk == kinds[i] or bk.begins_with(kinds[i] + "_f") or bk.begins_with(kinds[i] + "_g"):
 				seen[i][bk] = true
 		if f == 120:
 			await _frames(1)
@@ -1752,6 +1756,8 @@ func _test_birds() -> void:
 		var keys: Array = seen[i].keys()
 		keys.sort()
 		var ok: bool = bad.is_empty() and keys.size() >= 4
+		if n == "craghawk":
+			ok = ok and keys.has("craghawk_g1") and keys.has("craghawk_g2")
 		all_ok = all_ok and ok
 		rows.append("%s%s: flying %s%s" % ["" if ok else "(!) ", n, ", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
 	_ok("the greenwing, the glowcap moth, the snow owl and the crag hawk fly through their wingbeats, wind up, dive, perch and sleep, in the user's frames",

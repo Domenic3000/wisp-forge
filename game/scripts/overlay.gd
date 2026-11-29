@@ -831,10 +831,10 @@ const BIRD_TICKS := {
 	"greenwing": {"s": 66, "p": 48, "f": 6.25, "d": 6, "w": 0.42},      # (the Greenwing's spec: 1100, 800, 100, 100 ms)
 	"glowmoth": {"s": 50, "p": 30, "f": 5.0, "d": 6, "w": 0.5},        # (29 Nov, the moth's spec: 50, 30, 5, 6 ticks)
 	"snowowl": {"s": 50, "p": 40, "f": 6.0, "d": 6, "w": 0.5},         # (29 Nov, the owl's spec: 50, 40, 6, 6 ticks)
-	"craghawk": {"s": 50, "p": 40, "f": 6.0, "d": 4, "w": 0.5, "glide": 180},   # (29 Nov, the hawk's spec: 50, 40, 6, 4)
+	"craghawk": {"s": 50, "p": 40, "f": 6.0, "d": 4, "w": 0.5, "glide": 180, "g": 30},   # (29 Nov, the hawk's spec: 50, 40, 6, 4)
 }
-## (a "glide" bird holds its first flying frame, drawn as a broad soaring glide, while it circles or soars, and gives one
-## wingbeat every `glide` ticks: the Crag Hawk's sheet, art/references/foes/hawk)
+## (a "glide" bird soars while it circles or soars: its glide frames (_g1, _g2, the user's, 29 Nov) taking turns every
+## `g` ticks, and one wingbeat every `glide` ticks: the Crag Hawk, art/references/foes/hawk)
 
 ## The Thornback Boar's frame (28 Nov, the user's sheet: "here is the thornback boar"): braced through the wind-up,
 ## driving and gathering (boar_c2..5) as it charges, settling for the first moments after; a 4-frame walk (a
@@ -1004,7 +1004,9 @@ func _bird_frame(e, n: String) -> String:
 	if bt.has("glide") and (e.doing == "circle" or e.doing == "soar"):
 		var cyc: int = t % int(bt["glide"])
 		var beat := int(float(cyc) / float(bt["f"]))
-		return n if beat == 0 or beat >= 4 else n + "_f%d" % (beat + 1)
+		if beat < 4:
+			return n if beat == 0 else n + "_f%d" % (beat + 1)
+		return n + "_g%d" % (1 + (t / int(bt["g"])) % 2) if bt.has("g") else n
 	var fl := int(float(game.frame) / float(bt["f"]) + e.phase) % 4
 	return n if fl == 0 else n + "_f%d" % (fl + 1)
 
