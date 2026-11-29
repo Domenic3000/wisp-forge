@@ -1584,38 +1584,58 @@ func _test_frogs() -> void:
 	_go(start_pos)
 
 
-## The Cave Crawler (29 Nov, the user's sheet): it walks to you, winds up, charges and recovers, in the user's frames;
-## asleep it lies with its eyes dimmed (overlay `_charger_frame`). Picture crawler.png. Run alone ("crawler").
+## The Cave Crawler and the Moss Lurker (29 Nov, the user's sheets): each walks to you, winds up, charges (or, the
+## lurker, leaps to slam) and recovers, in the user's frames; asleep it lies still (overlay `_charger_frame`). Pictures
+## crawler.png, mosslurker.png. Run alone ("crawler").
 func _test_crawler() -> void:
 	g.test_god = true
 	g.test_calm = false
 	g.enemies.clear()
 	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 140, 40, 3)
 	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
-	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
-	var cr_a: float = float(st.x + 80) / float(Defs.NS) * TAU
-	var cr = g.spawn_enemy("c_crawler", Vector2(cos(cr_a), sin(cr_a)) * (g.gpu.surf_at(cr_a).x + 4.0))
-	cr.awake = true
-	var seen := {}
-	var shot := false
-	for f in 720:
-		var key: String = g.overlay._charger_frame(cr, "crawler")
-		seen[key] = true
-		if key.begins_with("crawler_c") and not shot:
-			shot = true
+	var rows := []
+	var all_ok := true
+	for n in ["crawler", "mosslurker"]:
+		_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+		var cr_a: float = float(st.x + 70) / float(Defs.NS) * TAU
+		var cr = g.spawn_enemy("c_" + n, Vector2(cos(cr_a), sin(cr_a)) * (g.gpu.surf_at(cr_a).x + 4.0))
+		cr.awake = true
+		cr.provoked = true                    # (the lurker only fights when you've stayed in its ground)
+		var seen := {}
+		var shot := false
+		for f in 900:
+			var key: String = g.overlay._charger_frame(cr, n)
+			seen[key] = true
+			if (key.begins_with(n + "_c") or key == n + "_l") and not shot:
+				shot = true
+				await _frames(1)
+				g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join(n + ".png"))
+			g.player.hp = g.player.max_hp
+			cr.provoked = true
 			await _frames(1)
-			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("crawler.png"))
-		g.player.hp = g.player.max_hp
-		await _frames(1)
-	var keys := seen.keys()
-	keys.sort()
-	var walk_ok: bool = keys.filter(func(k): return String(k).begins_with("crawler_w") and k != "crawler_wu").size() >= 3
-	var charge_ok: bool = seen.has("crawler_wu") and keys.filter(func(k): return String(k).begins_with("crawler_c")).size() >= 3
-	var rec_ok: bool = seen.has("crawler_r")
-	cr.asleep = true
-	var sleep_ok: bool = g.overlay._charger_frame(cr, "crawler") == "crawler_s"
-	_ok("the cave crawler walks, winds up, charges, recovers and sleeps, in the user's frames", walk_ok and charge_ok and rec_ok and sleep_ok,
-		"frames shown: %s%s; picture crawler.png" % [", ".join(keys), "" if sleep_ok else " (!) not asleep"])
+		var keys := seen.keys()
+		keys.sort()
+		var walk_ok: bool = keys.filter(func(k): return String(k).begins_with(n + "_w") and k != n + "_wu").size() >= 3
+		var strike_ok: bool = seen.has(n + "_wu") and (keys.filter(func(k): return String(k).begins_with(n + "_c")).size() >= 3 or seen.has(n + "_l"))
+		var rec_ok: bool = seen.has(n + "_r")
+		cr.asleep = true
+		var sleep_ok: bool = g.overlay._charger_frame(cr, n) == n + "_s"
+		cr.asleep = false
+		var leap_ok := true
+		if n == "mosslurker":
+			# its slam: up in the air, the leap
+			cr.act = "go"
+			cr.move = "slam"
+			leap_ok = g.overlay._charger_frame(cr, n) == n + "_l"
+			cr.act = ""
+			cr.move = ""
+		var ok: bool = walk_ok and strike_ok and rec_ok and sleep_ok and leap_ok
+		all_ok = all_ok and ok
+		rows.append("%s%s: %s%s%s" % ["" if ok else "(!) ", n, ", ".join(keys), "" if sleep_ok else " (!) not asleep",
+			"" if leap_ok else " (!) no leap in its slam"])
+		g.enemies.erase(cr)
+	_ok("the cave crawler and the moss lurker walk, wind up, charge or leap, recover and sleep, in the user's frames", all_ok,
+		"; ".join(rows) + "; pictures crawler.png, mosslurker.png")
 	g.enemies.clear()
 	_go(start_pos)
 

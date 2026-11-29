@@ -813,11 +813,11 @@ func _mimic_frame(e) -> String:
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
 const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
-	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
-const HAND_CHARGERS := {"c_crawler": "crawler"}
+const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer"}
@@ -900,22 +900,24 @@ func _grazer_frame(e, n: String) -> String:
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")
 
 ## A charging walker's frame (29 Nov, the user's Cave Crawler; any walker drawn the same way: `<n>` idle 1, `<n>_i2`,
-## `_w1..4` walking, `_wu` the wind-up, `_c1..4` the charge, `_r` recovering, `_s` asleep; timings from the crawler's
-## spec in ticks): asleep or resting, its sleep; through the wind-up (and growling at you), coiled; charging, four
-## frames 4 ticks each; for 15 ticks after, the recovery; walking, four by how far it's gone; still, the two idle
-## frames, 30 ticks each.
+## `_w1..4` walking, `_wu` the wind-up, `_c1..4` the charge, `_r` recovering, `_s` asleep, and `_l` a leap if it has one
+## (the Moss Lurker's, for its slam); timings from the crawler's spec in ticks): asleep or resting, its sleep; through
+## the wind-up (and growling at you), coiled; charging, four frames 4 ticks each; leaping (its slam, or any time it's
+## off the ground), the leap; for 15 ticks after an attack, the recovery; walking, four by how far it's gone; still,
+## the two idle frames, 30 ticks each.
 func _charger_frame(e, n: String) -> String:
 	var t: int = game.frame + int(e.phase * 977.0)
 	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
 		return n + "_s"
 	if e.act == "windup" or (e.act == "" and e.pose == "wind"):
 		return n + "_wu"
-	if e.act == "go":
+	var mk: String = String(e.move).rstrip("0123456789")       # (the kind of move: boss_ai `kind_of`)
+	if e.act == "go" and mk == "charge":
 		return n + "_c%d" % (1 + (t / 4) % 4)
+	if e.act == "go" or e.leaping or e.air_on:
+		return n + ("_l" if tex.has(n + "_l") else "_w2")
 	if e.act == "recover" and e.act_len - e.act_t < 15:
 		return n + "_r"
-	if e.leaping or e.air_on:
-		return n + "_w2"
 	if absf(e.vx) > 0.1:
 		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")

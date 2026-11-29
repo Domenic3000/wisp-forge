@@ -1,0 +1,824 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Moss Lurker",
+  "description": "Moss-covered creature with three back spikes and a short tail",
+  "facing": "right",
+  "unique_pose_count": 14,
+  "animation_count": 7,
+  "variant_count": 1,
+  "native_frame_file_count": 14,
+  "frame_size": [
+    25,
+    14
+  ],
+  "origin": [
+    12,
+    14
+  ],
+  "origin_units": "integer sprite coordinates from the top-left; bottom anchor at central pixel column 12 and bottom edge y=14",
+  "ground_pixel_row_y": 13,
+  "ground_edge_y": 14,
+  "atlas": {
+    "image": "moss_lurker_sheet_100x98.png",
+    "size": [
+      100,
+      98
+    ],
+    "columns": 4,
+    "rows": 7,
+    "margin": 0,
+    "spacing": 0
+  },
+  "row_order": [
+    "idle",
+    "walk",
+    "wind_up",
+    "charge",
+    "recover",
+    "sleep",
+    "leap"
+  ],
+  "unused_cells": [
+    {
+      "row": 0,
+      "column": 2
+    },
+    {
+      "row": 0,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 1
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 4,
+      "column": 1
+    },
+    {
+      "row": 4,
+      "column": 2
+    },
+    {
+      "row": 4,
+      "column": 3
+    },
+    {
+      "row": 5,
+      "column": 1
+    },
+    {
+      "row": 5,
+      "column": 2
+    },
+    {
+      "row": 5,
+      "column": 3
+    },
+    {
+      "row": 6,
+      "column": 1
+    },
+    {
+      "row": 6,
+      "column": 2
+    },
+    {
+      "row": 6,
+      "column": 3
+    }
+  ],
+  "asset_patterns": {
+    "frame": "frames/{pose}.png",
+    "strip": "strips/{animation}.png",
+    "atlas": "moss_lurker_sheet_100x98.png",
+    "indexed_atlas": "indexed/moss_lurker_palette_ids_100x98.png",
+    "palette": "palette.json",
+    "native_idle": "moss_lurker_idle_25x14.png",
+    "viewer": "moss_lurker_interactive_preview.html"
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 7
+  },
+  "palette": {
+    "outline": "#182116",
+    "shadow": "#2b361f",
+    "body": "#3e4a2a",
+    "belly": "#87945a",
+    "moss": "#7ad84a",
+    "eye": "#d8ed72",
+    "spike": "#9aa26a"
+  },
+  "palette_slots": [
+    "outline",
+    "shadow",
+    "body",
+    "belly",
+    "moss",
+    "eye",
+    "spike"
+  ],
+  "indexed_source": {
+    "image": "indexed/moss_lurker_palette_ids_100x98.png",
+    "image_mode": "L",
+    "bit_depth": 8,
+    "indices": {
+      "transparent": 0,
+      "outline": 1,
+      "shadow": 2,
+      "body": 3,
+      "belly": 4,
+      "moss": 5,
+      "eye": 6,
+      "spike": 7
+    },
+    "transparent_index": 0,
+    "decode": "Index 0 becomes RGBA(0,0,0,0). Indices 1..7 select the corresponding semantic slot color with alpha 255.",
+    "sampling": "Read exact integer grayscale values without filtering, rescaling or color conversion."
+  },
+  "timebase": {
+    "simulation_ticks_per_second": 60,
+    "authoritative_unit_for_timed_states": "simulation_tick",
+    "milliseconds_formula": "ticks * 1000 / 60",
+    "duration_null_by_playback_type": {
+      "state_hold": "Hold until the specified external event or gameplay state change.",
+      "movement_phase": "No mandatory elapsed duration; select the walk pose from externally controlled normalized locomotion phase."
+    },
+    "preview_milliseconds": "Derived for timed states. The walk preview profile is review-only and does not prescribe game movement timing.",
+    "charge_gif_note": "Three four-frame cycles span 48 simulation ticks, exactly 800 ms. Cumulative rounding to GIF timing increments preserves this total."
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frame_count": 2,
+      "sequence": [
+        "idle_01",
+        "idle_02"
+      ],
+      "phase_names": [
+        "Idle A",
+        "Idle B"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        30,
+        30
+      ],
+      "durations_ms": [
+        500.0,
+        500.0
+      ],
+      "loop": true,
+      "strip": "strips/idle.png",
+      "strip_size": [
+        50,
+        14
+      ],
+      "timing_source": "user_specified_simulation_ticks",
+      "exit_on": "external_gameplay_state_change"
+    },
+    "walk": {
+      "row": 1,
+      "frame_count": 4,
+      "sequence": [
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04"
+      ],
+      "phase_names": [
+        "Walk A",
+        "Walk B",
+        "Walk C",
+        "Walk D"
+      ],
+      "playback_type": "movement_phase",
+      "durations_ticks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "durations_ms": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "loop": true,
+      "strip": "strips/walk.png",
+      "strip_size": [
+        100,
+        14
+      ],
+      "timing_source": "external_locomotion_phase",
+      "phase_domain": [
+        0,
+        1
+      ],
+      "phase_ranges": [
+        [
+          0,
+          0.25
+        ],
+        [
+          0.25,
+          0.5
+        ],
+        [
+          0.5,
+          0.75
+        ],
+        [
+          0.75,
+          1
+        ]
+      ],
+      "phase_mapping_source": "chosen_equal_quarters; the game may adjust boundaries to match its gait",
+      "phase_interval_rule": "Start inclusive, end exclusive; wrap phase 1 to phase 0 at the next cycle.",
+      "runtime_note": "The game supplies normalized walk phase and speed. Null durations do not mean held walk frames, and preview timing is not a mandatory movement clock.",
+      "default_preview_profile": "default",
+      "preview_profiles": {
+        "default": {
+          "durations_ms": [
+            180,
+            180,
+            180,
+            180
+          ],
+          "loop": true,
+          "timing_source": "chosen_review_only",
+          "runtime_binding": false
+        }
+      }
+    },
+    "wind_up": {
+      "row": 2,
+      "frame_count": 1,
+      "sequence": [
+        "wind_up_01"
+      ],
+      "phase_names": [
+        "Brace"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/wind_up.png",
+      "strip_size": [
+        25,
+        14
+      ],
+      "timing_source": "external_state_hold",
+      "hold_last": true,
+      "on_complete": null,
+      "final_hold_until": "external_charge_or_leap_choice_or_gameplay_state_change",
+      "tell_note": "The game owns any tell duration and warning overlay. The held pose imposes no tell time and does not choose an attack.",
+      "allowed_next_states": [
+        "charge",
+        "leap"
+      ],
+      "next_state_source": "external_game_choice",
+      "branch_note": "The game chooses whether the held wind-up leads to charge or leap. This metadata has no unconditional wind-up-to-charge transition."
+    },
+    "charge": {
+      "row": 3,
+      "frame_count": 4,
+      "sequence": [
+        "charge_01",
+        "charge_02",
+        "charge_03",
+        "charge_04"
+      ],
+      "phase_names": [
+        "Charge A",
+        "Charge B",
+        "Charge C",
+        "Charge D"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "durations_ms": [
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667
+      ],
+      "loop": true,
+      "strip": "strips/charge.png",
+      "strip_size": [
+        100,
+        14
+      ],
+      "timing_source": "user_specified_simulation_ticks",
+      "exit_on": "external_gameplay_state_change"
+    },
+    "recover": {
+      "row": 4,
+      "frame_count": 1,
+      "sequence": [
+        "recover_01"
+      ],
+      "phase_names": [
+        "Recover"
+      ],
+      "playback_type": "tick_once",
+      "durations_ticks": [
+        15
+      ],
+      "durations_ms": [
+        250.0
+      ],
+      "loop": false,
+      "strip": "strips/recover.png",
+      "strip_size": [
+        25,
+        14
+      ],
+      "timing_source": "user_specified_simulation_ticks",
+      "on_complete": "idle"
+    },
+    "sleep": {
+      "row": 5,
+      "frame_count": 1,
+      "sequence": [
+        "sleep_01"
+      ],
+      "phase_names": [
+        "Sleep"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/sleep.png",
+      "strip_size": [
+        25,
+        14
+      ],
+      "timing_source": "external_state_hold",
+      "hold_last": true,
+      "on_complete": null,
+      "final_hold_until": "external_gameplay_state_change"
+    },
+    "leap": {
+      "row": 6,
+      "frame_count": 1,
+      "sequence": [
+        "leap_01"
+      ],
+      "phase_names": [
+        "Airborne"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/leap.png",
+      "strip_size": [
+        25,
+        14
+      ],
+      "timing_source": "external_airborne_state",
+      "hold_last": true,
+      "on_complete": null,
+      "final_hold_until": "external_landing_event_or_gameplay_state_change",
+      "exit_transitions": [
+        {
+          "event": "landed",
+          "to": "recover"
+        }
+      ],
+      "held_frames": {
+        "leap_01": {
+          "until_event": "landed",
+          "next_state": "recover",
+          "clock_behavior": "Hold the airborne drawing while the game controls the leap trajectory."
+        }
+      },
+      "airborne_note": "No flight duration, leap height, world displacement or landing time is imposed."
+    }
+  },
+  "frames": [
+    {
+      "name": "idle_01",
+      "pose_index": 0,
+      "animation": "idle",
+      "phase": "Idle A",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 30,
+      "duration_ms": 500.0,
+      "file": "frames/idle_01.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "idle_02",
+      "pose_index": 1,
+      "animation": "idle",
+      "phase": "Idle B",
+      "rect": {
+        "x": 25,
+        "y": 0,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 30,
+      "duration_ms": 500.0,
+      "file": "frames/idle_02.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "walk_01",
+      "pose_index": 2,
+      "animation": "walk",
+      "phase": "Walk A",
+      "rect": {
+        "x": 0,
+        "y": 14,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_01.png",
+      "normalized_step_phase_range": [
+        0,
+        0.25
+      ],
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "walk_02",
+      "pose_index": 3,
+      "animation": "walk",
+      "phase": "Walk B",
+      "rect": {
+        "x": 25,
+        "y": 14,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_02.png",
+      "normalized_step_phase_range": [
+        0.25,
+        0.5
+      ],
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "walk_03",
+      "pose_index": 4,
+      "animation": "walk",
+      "phase": "Walk C",
+      "rect": {
+        "x": 50,
+        "y": 14,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_03.png",
+      "normalized_step_phase_range": [
+        0.5,
+        0.75
+      ],
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "walk_04",
+      "pose_index": 5,
+      "animation": "walk",
+      "phase": "Walk D",
+      "rect": {
+        "x": 75,
+        "y": 14,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/walk_04.png",
+      "normalized_step_phase_range": [
+        0.75,
+        1
+      ],
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "wind_up_01",
+      "pose_index": 6,
+      "animation": "wind_up",
+      "phase": "Brace",
+      "rect": {
+        "x": 0,
+        "y": 28,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/wind_up_01.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "charge_01",
+      "pose_index": 7,
+      "animation": "charge",
+      "phase": "Charge A",
+      "rect": {
+        "x": 0,
+        "y": 42,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_01.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "charge_02",
+      "pose_index": 8,
+      "animation": "charge",
+      "phase": "Charge B",
+      "rect": {
+        "x": 25,
+        "y": 42,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_02.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "charge_03",
+      "pose_index": 9,
+      "animation": "charge",
+      "phase": "Charge C",
+      "rect": {
+        "x": 50,
+        "y": 42,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_03.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "charge_04",
+      "pose_index": 10,
+      "animation": "charge",
+      "phase": "Charge D",
+      "rect": {
+        "x": 75,
+        "y": 42,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/charge_04.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "recover_01",
+      "pose_index": 11,
+      "animation": "recover",
+      "phase": "Recover",
+      "rect": {
+        "x": 0,
+        "y": 56,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "tick_once",
+      "duration_ticks": 15,
+      "duration_ms": 250.0,
+      "file": "frames/recover_01.png",
+      "eye_state": "open",
+      "grounded": true
+    },
+    {
+      "name": "sleep_01",
+      "pose_index": 12,
+      "animation": "sleep",
+      "phase": "Sleep",
+      "rect": {
+        "x": 0,
+        "y": 70,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/sleep_01.png",
+      "eye_state": "closed",
+      "grounded": true
+    },
+    {
+      "name": "leap_01",
+      "pose_index": 13,
+      "animation": "leap",
+      "phase": "Airborne",
+      "rect": {
+        "x": 0,
+        "y": 84,
+        "w": 25,
+        "h": 14
+      },
+      "origin": [
+        12,
+        14
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "eye_state": "open",
+      "grounded": false,
+      "file": "frames/leap_01.png"
+    }
+  ],
+  "movement": {
+    "frames_animate_in_place": true,
+    "walk_phase_source": "external_locomotion_system",
+    "walk_speed_link": "The game advances normalized walk phase according to its locomotion speed; no mandatory walk cycle time or world velocity is supplied.",
+    "charge_world_motion": "external_game_control; the four-tick frame clock animates the pose cycle, not displacement or damage",
+    "leap_world_motion": "external_game_physics; the sprite remains held until a game-provided landing event selects recover"
+  },
+  "external_effects": {
+    "wind_up_red_tell": "Game-controlled overlay or effect; not baked into the character PNGs."
+  },
+  "scope": {
+    "included_animations": [
+      "idle",
+      "walk",
+      "wind_up",
+      "charge",
+      "recover",
+      "sleep",
+      "leap"
+    ],
+    "excluded_animations": [
+      "hit",
+      "death"
+    ],
+    "red_tell_baked_into_art": false,
+    "state_selection": "external_game_control",
+    "ai_implemented": false,
+    "integration_note": "Native art and animation metadata only. The Crawler-compatible state/row layout does not integrate a game repository or implement AI, world motion, physics, collision, tell timing or damage."
+  },
+  "origin_note": "The chosen integer horizontal anchor is 12, not the exact geometric half-width of 12.5.",
+  "palette_status": "renderer_defined",
+  "layout_compatibility": {
+    "reference_asset": "Cave Crawler",
+    "preserved_first_six_rows": [
+      "idle",
+      "walk",
+      "wind_up",
+      "charge",
+      "recover",
+      "sleep"
+    ],
+    "scope": "State names, frame counts/order and four-column atlas row layout for the first six rows.",
+    "appended_state": {
+      "name": "leap",
+      "row": 6
+    },
+    "native_geometry_note": "Frame rectangles are recomputed for 25x14 cells; the shared state layout does not imply identical pixel rectangles or palette IDs.",
+    "game_repository_integration": false
+  },
+  "ground_contact": {
+    "grounded_animations": [
+      "idle",
+      "walk",
+      "wind_up",
+      "charge",
+      "recover",
+      "sleep"
+    ],
+    "grounded_frames_touch_pixel_row": 13,
+    "leap_may_leave_bottom_margin": true
+  },
+  "art_notes": {
+    "back_spike_count": 3,
+    "tail": "short",
+    "sleep": "closed eyes"
+  }
+}
