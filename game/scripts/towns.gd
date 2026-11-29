@@ -35,6 +35,7 @@ const GUARD_SIGHT := 170.0
 const GUARD_ROAM := 90
 const GUARD_REACH := 12.0
 const GUARD_TURN := 3.0          # (how far to one side a foe must be before a guard turns to it)
+const FLEE_TURN := 6.0           # (how far to one side a foe must be before a fleeing villager turns from it)
 const GUARD_HIGH := 30.0         # (a foe further above or below than this is out of a guard's reach: ignored)
 const GUARD_HIT := 9.0
 const GUARD_EVERY := 34
@@ -467,8 +468,24 @@ func _walk(v) -> void:
 		var hr := hour_at(p)
 		var place := want_place(v, hr)
 		var foe = _foe_near(p, 70.0) if v.inside.is_empty() else null
-		if foe != null:
-			want = -signf((foe.pos - p).dot(game.basis_r(a))) * 1.25
+		if foe == null:
+			v.flee_s = 0.0
+		if foe == null and not v.inside.is_empty() and not (is_night(hr) and v.inside == v.house) and _foe_near(p, 90.0) != null:
+			pass                                              # (indoors with a foe outside: they stay in)
+		elif foe != null:
+			# (away from it; with it nearly over or under them, the way they were already going: it flickered side to
+			# side and they shook on the spot)
+			var f_along: float = (foe.pos - p).dot(game.basis_r(a))
+			if absf(f_along) > FLEE_TURN or v.flee_s == 0.0:
+				v.flee_s = -signf(f_along) if f_along != 0.0 else float(v.facing)
+			want = v.flee_s * 1.25
+			# (backed against a house: in through its side, out of harm's way)
+			if v.hit_wall and v.on_ground:
+				var hb_f := _house_at(v.town, float(_col(p)) - v.flee_s * 8.0)
+				if not hb_f.is_empty():
+					_step(v, _spot_in(hb_f), hb_f)
+					stats["hid"] = int(stats.get("hid", 0)) + 1
+					return
 			if v.say_t <= 0 and randf() < 0.01:
 				_say(v, ["Help!", "Run!", "Get away from me!"][randi() % 3], 90)
 			stats["fled"] = int(stats.get("fled", 0)) + 1
@@ -632,15 +649,12 @@ func _guard_target(v):
 	for e in game.enemies:
 		if e.dead or e.boss or e.under:
 			continue
-		if e.type.begins_with("c_") and e.d.has("def"):
-			var tmp := String(e.d["def"].get("temper", "predator"))
-			if (tmp == "prey" or tmp == "neutral") and not e.provoked:
-				continue
 		var dd: float = (e.pos as Vector2).distance_to(v.pos)
 		if dd >= bd:
 			continue
-		# (only what they could get at: not a foe in a cave under the street or up in the sky)
-		if absf((e.pos as Vector2).length() - (v.pos as Vector2).length()) > GUARD_HIGH + e.h * 0.5:
+		# (only what they could get at: not a calm creature left alone, not one asleep, not a foe in a cave under the
+		# street or up in the sky: `_threat_to_town`)
+		if not _threat_to_town(e, v.pos, true):
 			continue
 		var off := fposmod(float(_col(e.pos)) - float(int(t["x0"])) + float(GUARD_ROAM), float(Defs.NS))
 		if off > float(int(t["w"]) + 2 * GUARD_ROAM):
@@ -780,9 +794,28 @@ func _blocked(v, dir: float) -> bool:
 
 func _foe_near(p: Vector2, r: float):
 	for e in game.enemies:
-		if not e.dead and not e.under and (e.pos as Vector2).distance_to(p) < r and not game.calm_foe(e, game.player):
+		if not e.dead and not e.under and (e.pos as Vector2).distance_to(p) < r and not game.calm_foe(e, game.player) \
+				and _threat_to_town(e, p):
 			return e
 	return null
+
+## (29 Nov; user: villagers "rapidly glitching left and right facing back and forth", and "it looked like the gaurds
+## werent killing this boar") whether a foe is one the village should run from or fight: not one in a cave under the
+## street (it can't get at them, and with it right below them the way to run flipped every frame: they shook on the
+## spot, and a guard stood over it out of reach while a boar wandered the street), not a calm creature (a hare, a moth)
+## left alone, not one far above or below them, and (for the villagers, not a guard) not one asleep.
+func _threat_to_town(e, p: Vector2, guard := false) -> bool:
+	if e.asleep and not guard:
+		return false                          # (a guard still sees off one asleep in the village)
+	if e.type.begins_with("c_") and e.d.has("def"):
+		var tmp := String(e.d["def"].get("temper", "predator"))
+		if (tmp == "prey" or tmp == "neutral") and not e.provoked:
+			return false
+	var ep: Vector2 = e.pos
+	var sa: float = game.gpu.surf_at(atan2(ep.y, ep.x)).x
+	if ep.length() < sa - 10.0 - float(e.h) and ep.length() < (p as Vector2).length() - 10.0:
+		return false                          # (down in a cave under the ground)
+	return absf(ep.length() - (p as Vector2).length()) <= GUARD_HIGH + float(e.h) * 0.5
 
 func _say(v, text: String, ticks := 300) -> void:
 	v.say = text

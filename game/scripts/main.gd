@@ -141,6 +141,7 @@ class Villager extends Body:
 	var greet_t := 0             # (a keeper waving as you come up: overlay `_folk_frame`)
 	var strike_t := 0            # (a guard: ticks till the spear can strike again; towns.gd `_guard`)
 	var swing_t := 0             # (a guard: ticks into a swing, 0 when not swinging; towns.gd `_guard`)
+	var flee_s := 0.0            # (which way they're running from a foe, kept while it's right over or under them; towns.gd)
 	var near_you := false
 
 func new_chest():

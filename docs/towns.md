@@ -122,3 +122,18 @@ Notes for development sessions on this part of the game. The rules that apply ev
   `art_role` / `palette_for` / `_drawn_frames` from folk_sprites.gd, coloured per person by their seed; guards keep
   the grown look. See art/README.md "The villagers".
 
+## What the village runs from and fights (29 Nov)
+(user, 29 Nov: villagers "were getting stuck in this spot like the gaurd were doing rapidly glitching laft and right
+facing back and forth, and it looked like the gaurds werent killing this boar") A creature in a cave just under the
+street: the villagers ran from it (`_foe_near` looked only at distance), and right below them the way to run flipped
+every frame, so they shook on the spot; a guard went for it (anything within `GUARD_HIGH` above or below) and stood
+over it out of reach while a boar walked the street. Now towns.gd `_threat_to_town(e, p, guard)` decides for both:
+not one down in a cave under the ground, not a calm creature left alone (prey, unprovoked neutral), not one far above
+or below, and for villagers (not guards) not one asleep: a guard still sees off a boar asleep in the street.
+- A fleeing villager keeps the way they're running (`flee_s` on main's Villager) while the foe is within `FLEE_TURN`
+  (6) of straight over or under them.
+- Backed against a house while fleeing, they go in through its side (stats "hid"), and indoors they stay in while a
+  foe is within 90 of them (but go to bed at night as before).
+Test: "guards" (a crawler in a cave under the street and a boar asleep in it: the guard goes for the boar, the
+villagers run from nothing).
+

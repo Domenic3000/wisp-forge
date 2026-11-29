@@ -644,6 +644,30 @@ func _test_guards() -> void:
 		var ok3: bool = art_ok and g.towns.SWING_HIT < g.towns.SWING_END
 		gd_rows.append("%sguards drawn as the user's (%s), the attack wider than standing" % ["" if ok3 else "(!) ", ", ".join(kinds.keys())])
 		gd_ok = gd_ok and ok3
+	# (29 Nov; user: villagers "rapidly glitching left and right facing back and forth", "it looked like the gaurds
+	# werent killing this boar") a creature in a cave just under the street: the guards don't go for it (they'd stand
+	# over it out of reach) and the villagers don't run from it (right below them, the way to run flipped every
+	# frame); a boar asleep in the street: a guard goes for it, the villagers aren't frightened of it
+	if not guards.is_empty():
+		var gq0 = guards[0]
+		var gp0: Vector2 = gq0.pos
+		var ga0: float = atan2(gp0.y, gp0.x)
+		for e9 in g.enemies.duplicate():
+			if not e9.boss and e9.guard_id < 0:
+				g.enemies.erase(e9)
+		var below = g.spawn_enemy("c_crawler", Vector2(cos(ga0), sin(ga0)) * (g.gpu.surf_at(ga0).x - 26.0))
+		below.awake = true
+		var sleeper = g.spawn_enemy("c_boar", gp0 + g.basis_r(ga0) * 30.0)
+		sleeper.asleep = true
+		var tgt0 = g.towns._guard_target(gq0)
+		var scared = g.towns._foe_near(gp0, 70.0)
+		var ok4: bool = tgt0 == sleeper and scared == null
+		gd_rows.append("%sa crawler in a cave under the street and a boar asleep in it: the guard goes for %s, the villagers run from %s" % [
+			"" if ok4 else "(!) ", "the boar" if tgt0 == sleeper else ("the crawler under them" if tgt0 == below else str(tgt0)),
+			"nothing" if scared == null else ("the crawler under them" if scared == below else "the boar")])
+		gd_ok = gd_ok and ok4
+		g.enemies.erase(below)
+		g.enemies.erase(sleeper)
 	# (26 Nov, user: "the town gaurds get stuck rapidly flipping left and right when im near them") a foe right
 	# under a guard, in a cave below the street, is out of reach: not taken as a target, and the guard doesn't
 	# spin on the spot over it
