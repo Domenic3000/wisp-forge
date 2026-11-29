@@ -213,3 +213,18 @@ walkers), idle wander / coil / rest, and two moves, boss_ai "lunge" (a low leap 
 other small snakes and worms (Mire Leech, Glow Worm, Rootcrawler, Cinder Slug) still slither as serpents until their art
 comes. art/README.md "The Vine Viper" has its frames and timings.
 
+## Ceiling crawlers (29 Nov)
+(user, 29 Nov, the Rootcrawler's art: "a glowing cave centipede that crawls along cave ceilings and drops onto you")
+A creature with `"cling": true` in its definition (the Rootcrawler: `go` "walk") lives upside down on cave roofs:
+- met (`_cling_life`, its first tick in the grid), it's put up on the roof over it if one is within `CLING_REACH` (48);
+- on the roof (`e.cling`) main `_cling_move` moves it by `vx` along the roof, its back kept to it (up two steps where
+  the roof rises, down two under an overhang), stopping where the roof ends (`hit_wall`); with the roof dug away from
+  over it, it falls. Gravity is set aside and it counts as on the ground. The nav graph only knows floors, so on the
+  roof boss_ai `_roof_walk` steers it straight for you (hunting) or along to its spot (`_wander`);
+- over you (within 12 to the side, 8 to 110 below, seeing you) its move "drop" (boss_ai): a 30-tick wind-up, it lets
+  go, falls drifting your way, bites as it lands on or by you (1.5 times its damage; `bite_f`), and recovers 21 ticks;
+  "lunge" never from a roof;
+- on the floor it hunts you as a walker; left alone a while (not seeing you, every 4 s or so) it climbs back straight
+  up to a roof within reach (`_climb_move`, a cell a tick) and clings again.
+Test: "rootcrawler" (a room built in the sky: it clings, crawls along the roof to over you, drops, bites, climbs back).
+

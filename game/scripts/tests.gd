@@ -255,6 +255,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_birds()
+		elif only == "rootcrawler":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_rootcrawler()
 		elif only == "story":
 			_go(g.player.pos)
 			await _frames(60)

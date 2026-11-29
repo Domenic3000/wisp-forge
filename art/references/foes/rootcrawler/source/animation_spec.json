@@ -1,0 +1,698 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Rootcrawler",
+  "description": "Glowing cave centipede, authored right-facing with its legs down.",
+  "facing": "right",
+  "native_orientation": "legs_down",
+  "unique_pose_count": 11,
+  "animation_count": 7,
+  "variant_count": 1,
+  "native_frame_file_count": 11,
+  "frame_size": [
+    22,
+    8
+  ],
+  "origin": [
+    11,
+    8
+  ],
+  "origin_units": "Pixel-edge coordinates from the top-left; bottom-center of the 22x8 cell.",
+  "ground_pixel_row_y": 7,
+  "ground_edge_y": 8,
+  "body_reference_anchor": {
+    "position": [
+      11,
+      4
+    ],
+    "coordinate_units": "pixel-center indices from top-left",
+    "status": "renderer_defined",
+    "role": "Logical body registration reference."
+  },
+  "atlas": {
+    "image": "rootcrawler_sheet_88x56.png",
+    "size": [
+      88,
+      56
+    ],
+    "columns": 4,
+    "rows": 7,
+    "margin": 0,
+    "spacing": 0
+  },
+  "row_order": [
+    "idle",
+    "crawl",
+    "wind_up",
+    "drop",
+    "bite",
+    "recover",
+    "sleep"
+  ],
+  "unused_cells": [
+    {
+      "row": 0,
+      "column": 2
+    },
+    {
+      "row": 0,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 1
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 3,
+      "column": 1
+    },
+    {
+      "row": 3,
+      "column": 2
+    },
+    {
+      "row": 3,
+      "column": 3
+    },
+    {
+      "row": 4,
+      "column": 1
+    },
+    {
+      "row": 4,
+      "column": 2
+    },
+    {
+      "row": 4,
+      "column": 3
+    },
+    {
+      "row": 5,
+      "column": 1
+    },
+    {
+      "row": 5,
+      "column": 2
+    },
+    {
+      "row": 5,
+      "column": 3
+    },
+    {
+      "row": 6,
+      "column": 1
+    },
+    {
+      "row": 6,
+      "column": 2
+    },
+    {
+      "row": 6,
+      "column": 3
+    }
+  ],
+  "asset_patterns": {
+    "frame": "frames/{pose}.png",
+    "strip": "strips/{animation}.png",
+    "atlas": "rootcrawler_sheet_88x56.png",
+    "indexed_atlas": "indexed/rootcrawler_palette_ids_88x56.png",
+    "palette": "palette.json",
+    "native_idle": "rootcrawler_idle_22x8.png",
+    "viewer": "rootcrawler_interactive_preview.html"
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 8
+  },
+  "palette": {
+    "outline": "#261b16",
+    "body": "#5a3e24",
+    "belly": "#c8a070",
+    "mint": "#7affc0",
+    "plate": "#855d36",
+    "shadow": "#3d2b1d",
+    "fang": "#eed9b0",
+    "dim_mint": "#426d50"
+  },
+  "palette_slots": [
+    "outline",
+    "body",
+    "belly",
+    "mint",
+    "plate",
+    "shadow",
+    "fang",
+    "dim_mint"
+  ],
+  "palette_status": "renderer_defined",
+  "indexed_source": {
+    "image": "indexed/rootcrawler_palette_ids_88x56.png",
+    "image_mode": "L",
+    "bit_depth": 8,
+    "indices": {
+      "transparent": 0,
+      "outline": 1,
+      "body": 2,
+      "belly": 3,
+      "mint": 4,
+      "plate": 5,
+      "shadow": 6,
+      "fang": 7,
+      "dim_mint": 8
+    },
+    "transparent_index": 0,
+    "decode": "Index 0 becomes RGBA(0,0,0,0). Indices 1..8 select the corresponding semantic palette color with alpha 255.",
+    "sampling": "Read exact integer grayscale IDs without filtering, color conversion or rescaling."
+  },
+  "timebase": {
+    "simulation_ticks_per_second": 60,
+    "authoritative_unit_for_timed_states": "simulation_tick",
+    "milliseconds_formula": "ticks * 1000 / 60",
+    "duration_null_by_playback_type": {
+      "movement_phase": "Select the pose from externally controlled normalized movement phase; no mandatory elapsed frame duration.",
+      "state_hold": "Keep the pose until the external state or event says to leave it."
+    },
+    "timing_sources": {
+      "idle_recover": "User-specified simulation ticks.",
+      "bite": "Chosen adjustable six-tick default.",
+      "crawl_preview": "Chosen eight-tick inspection pace only; native crawl remains speed-driven."
+    },
+    "gif_rounding": "For the crawl review, cumulative 10 ms rounding across three cycles preserves the eight-tick inspection average: 96 ticks / 1600 ms total."
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frame_count": 2,
+      "sequence": [
+        "idle_01",
+        "idle_02"
+      ],
+      "phase_names": [
+        "Rest",
+        "Breathe"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        30,
+        30
+      ],
+      "durations_ms": [
+        500.0,
+        500.0
+      ],
+      "loop": true,
+      "strip": "strips/idle.png",
+      "strip_size": [
+        44,
+        8
+      ],
+      "timing_source": "user_specified_simulation_ticks",
+      "exit_on": "external_gameplay_state_change"
+    },
+    "crawl": {
+      "row": 1,
+      "frame_count": 4,
+      "sequence": [
+        "crawl_01",
+        "crawl_02",
+        "crawl_03",
+        "crawl_04"
+      ],
+      "phase_names": [
+        "Crawl A",
+        "Crawl B",
+        "Crawl C",
+        "Crawl D"
+      ],
+      "playback_type": "movement_phase",
+      "durations_ticks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "durations_ms": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "loop": true,
+      "strip": "strips/crawl.png",
+      "strip_size": [
+        88,
+        8
+      ],
+      "timing_source": "external_speed_driven_locomotion_phase",
+      "phase_source": "normalized cyclic locomotion phase controlled by movement speed",
+      "phase_mapping": [
+        {
+          "frame": "crawl_01",
+          "progress_start": 0.0,
+          "progress_end": 0.25
+        },
+        {
+          "frame": "crawl_02",
+          "progress_start": 0.25,
+          "progress_end": 0.5
+        },
+        {
+          "frame": "crawl_03",
+          "progress_start": 0.5,
+          "progress_end": 0.75
+        },
+        {
+          "frame": "crawl_04",
+          "progress_start": 0.75,
+          "progress_end": 1.0
+        }
+      ],
+      "phase_mapping_source": "chosen_adjustable_equal_phase_mapping",
+      "preview_profiles": {
+        "default": {
+          "durations_ticks": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "durations_ms": [
+            133.33333333333334,
+            133.33333333333334,
+            133.33333333333334,
+            133.33333333333334
+          ],
+          "loop": true,
+          "timing_source": "chosen_review_only",
+          "runtime_binding": false
+        }
+      },
+      "exit_on": "external_gameplay_state_change",
+      "notes": "Advance the normalized crawl cycle with movement speed. The eight-tick inspection pace is not a mandatory runtime frame duration."
+    },
+    "wind_up": {
+      "row": 2,
+      "frame_count": 1,
+      "sequence": [
+        "wind_up_01"
+      ],
+      "phase_names": [
+        "Tell"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/wind_up.png",
+      "strip_size": [
+        22,
+        8
+      ],
+      "timing_source": "external_tell_duration",
+      "exit_on": "external_tell_complete_or_gameplay_state_change",
+      "notes": "Hold this pose through the external tell. The game selects the next state; no fixed tell timer or unconditional transition is prescribed."
+    },
+    "drop": {
+      "row": 3,
+      "frame_count": 1,
+      "sequence": [
+        "drop_01"
+      ],
+      "phase_names": [
+        "Falling"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/drop.png",
+      "strip_size": [
+        22,
+        8
+      ],
+      "timing_source": "external_falling_state",
+      "exit_on": "external_fall_complete_or_gameplay_state_change",
+      "notes": "Hold while the game reports falling. World position, gravity and contact handling are external."
+    },
+    "bite": {
+      "row": 4,
+      "frame_count": 1,
+      "sequence": [
+        "bite_01"
+      ],
+      "phase_names": [
+        "Bite"
+      ],
+      "playback_type": "tick_once",
+      "durations_ticks": [
+        6
+      ],
+      "durations_ms": [
+        100.0
+      ],
+      "loop": false,
+      "strip": "strips/bite.png",
+      "strip_size": [
+        22,
+        8
+      ],
+      "timing_source": "chosen_adjustable_default",
+      "adjustable_default": true,
+      "on_complete": "external_gameplay_state_choice",
+      "notes": "Six ticks / 100 ms is a suggested brief bite exposure. The game chooses the following state."
+    },
+    "recover": {
+      "row": 5,
+      "frame_count": 1,
+      "sequence": [
+        "recover_01"
+      ],
+      "phase_names": [
+        "Recover"
+      ],
+      "playback_type": "tick_once",
+      "durations_ticks": [
+        15
+      ],
+      "durations_ms": [
+        250.0
+      ],
+      "loop": false,
+      "strip": "strips/recover.png",
+      "strip_size": [
+        22,
+        8
+      ],
+      "timing_source": "user_specified_simulation_ticks",
+      "on_complete": "external_gameplay_state_choice",
+      "notes": "Show for 15 ticks, then let game code select the next state."
+    },
+    "sleep": {
+      "row": 6,
+      "frame_count": 1,
+      "sequence": [
+        "sleep_01"
+      ],
+      "phase_names": [
+        "Sleep"
+      ],
+      "playback_type": "state_hold",
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "strip": "strips/sleep.png",
+      "strip_size": [
+        22,
+        8
+      ],
+      "timing_source": "external_sleep_state",
+      "exit_on": "external_wake_or_gameplay_state_change"
+    }
+  },
+  "frames": [
+    {
+      "name": "idle_01",
+      "pose_index": 0,
+      "animation": "idle",
+      "phase": "Rest",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 30,
+      "duration_ms": 500.0,
+      "file": "frames/idle_01.png"
+    },
+    {
+      "name": "idle_02",
+      "pose_index": 1,
+      "animation": "idle",
+      "phase": "Breathe",
+      "rect": {
+        "x": 22,
+        "y": 0,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 30,
+      "duration_ms": 500.0,
+      "file": "frames/idle_02.png"
+    },
+    {
+      "name": "crawl_01",
+      "pose_index": 2,
+      "animation": "crawl",
+      "phase": "Crawl A",
+      "rect": {
+        "x": 0,
+        "y": 8,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/crawl_01.png"
+    },
+    {
+      "name": "crawl_02",
+      "pose_index": 3,
+      "animation": "crawl",
+      "phase": "Crawl B",
+      "rect": {
+        "x": 22,
+        "y": 8,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/crawl_02.png"
+    },
+    {
+      "name": "crawl_03",
+      "pose_index": 4,
+      "animation": "crawl",
+      "phase": "Crawl C",
+      "rect": {
+        "x": 44,
+        "y": 8,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/crawl_03.png"
+    },
+    {
+      "name": "crawl_04",
+      "pose_index": 5,
+      "animation": "crawl",
+      "phase": "Crawl D",
+      "rect": {
+        "x": 66,
+        "y": 8,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "movement_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/crawl_04.png"
+    },
+    {
+      "name": "wind_up_01",
+      "pose_index": 6,
+      "animation": "wind_up",
+      "phase": "Tell",
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/wind_up_01.png"
+    },
+    {
+      "name": "drop_01",
+      "pose_index": 7,
+      "animation": "drop",
+      "phase": "Falling",
+      "rect": {
+        "x": 0,
+        "y": 24,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/drop_01.png"
+    },
+    {
+      "name": "bite_01",
+      "pose_index": 8,
+      "animation": "bite",
+      "phase": "Bite",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "tick_once",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/bite_01.png"
+    },
+    {
+      "name": "recover_01",
+      "pose_index": 9,
+      "animation": "recover",
+      "phase": "Recover",
+      "rect": {
+        "x": 0,
+        "y": 40,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "tick_once",
+      "duration_ticks": 15,
+      "duration_ms": 250.0,
+      "file": "frames/recover_01.png"
+    },
+    {
+      "name": "sleep_01",
+      "pose_index": 10,
+      "animation": "sleep",
+      "phase": "Sleep",
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 22,
+        "h": 8
+      },
+      "origin": [
+        11,
+        8
+      ],
+      "duration_mode": "state_hold",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/sleep_01.png"
+    }
+  ],
+  "rendering_notes": {
+    "ceiling_use": "All source sprites have their legs down. The game may vertically flip them for ceiling use; no separate ceiling poses are included.",
+    "registration": "Use the shared origin across frames. Any ceiling transform and its registration are controlled by the game.",
+    "grounding": "The resting ground reference is native pixel row 7."
+  },
+  "gameplay_scope": "Artwork and playback metadata only. World movement, AI, collisions, tell duration and state selection remain in game code.",
+  "preview_notes": {
+    "viewer": "Open rootcrawler_interactive_preview.html locally. Held states remain available for inspection; native state completion hints are metadata for game use.",
+    "crawl": "The review-only default is eight ticks per pose; this does not bind the runtime crawl speed.",
+    "attack_review": {
+      "file": "previews/rootcrawler_attack_review.gif",
+      "sequence": [
+        "wind_up_01",
+        "drop_01",
+        "bite_01",
+        "recover_01"
+      ],
+      "durations_ms": [
+        400,
+        500,
+        100,
+        250
+      ],
+      "total_duration_ms": 1250,
+      "runtime_binding": false,
+      "note": "The 400 ms tell and 500 ms drop are review display holds, and the sequence loops for inspection. Actual tell, falling duration and state transitions remain externally controlled."
+    }
+  },
+  "art_notes": {
+    "sleep_glow": "Sleep replaces bright mint with dim_mint.",
+    "sleep_eyes": "Closed eyes use shadow.",
+    "sleep_fangs": "Fangs are tucked; the fang slot is absent in sleep.",
+    "sleep_forbidden_slots": [
+      "mint",
+      "fang"
+    ],
+    "sleep_forbidden_indices": [
+      4,
+      7
+    ],
+    "sleep_dim_glow_slot": "dim_mint"
+  }
+}

@@ -1594,6 +1594,99 @@ func _test_imp() -> void:
 	_go(start_pos)
 
 
+## The Rootcrawler (29 Nov, the user's sheet; a cave centipede on the roof): in a room built up in the sky (a roof, a
+## floor, walls), one met on the floor is put up on the roof; it crawls along the roof upside down to over you, winds
+## up, drops, bites and recovers on the floor; left to climb, it goes back up and clings again; the user's frames all
+## the while (overlay `_rootcrawler_frame`, drawn flipped while it clings). Picture rootcrawler.png. Run alone
+## ("rootcrawler").
+func _test_rootcrawler() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var rc_a := atan2(g.player.pos.y, g.player.pos.x) + 0.12
+	var rc_up := Vector2(cos(rc_a), sin(rc_a))
+	var rc_c: Vector2i = Build.cell_of(rc_up * (g.gpu.surf_at(rc_a).x + 200.0))
+	var RW := 160
+	var RH := 50
+	var rc_d := PackedInt32Array()
+	rc_d.resize(RW * RH)
+	rc_d.fill(0xFFFF)
+	var rc_clear := PackedInt32Array()
+	rc_clear.resize(RW * RH)
+	rc_clear.fill(0xFFFF)
+	for rj in RH:
+		for ri in RW:
+			if rj < 4 or rj >= RH - 4 or ri < 3 or ri >= RW - 3:
+				rc_d[rj * RW + ri] = Defs.STONE | 0xFF00 | 0x20000
+				rc_clear[rj * RW + ri] = Defs.AIR | 0xFF00
+			else:
+				rc_d[rj * RW + ri] = Defs.AIR | 0xFF00
+	g.stamps.append({"x0": rc_c.x, "y0": rc_c.y, "w": RW, "h": RH, "data": rc_d, "ax": rc_c.x, "aw": RW})
+	await _frames(4)
+	var rc_at := func(ci: int, cj: int) -> Vector2:
+		return _cell_pos(rc_c.x + ci, rc_c.y + cj, rc_c.x, RW)
+	_go(rc_at.call(30, RH - 8))
+	await _frames(30)
+	var rc = g.spawn_enemy("c_rootcrawler", rc_at.call(120, RH - 7))
+	rc.awake = true
+	var seen := {}
+	var clung_at := -1
+	var crawled_up := 0
+	var x0 := 0.0
+	var shot := false
+	var dropped := false
+	var landed_near := false
+	for f in 900:
+		var key: String = g.overlay._rootcrawler_frame(rc)
+		seen[key] = true
+		if rc.cling and clung_at < 0:
+			clung_at = f
+			x0 = (rc.pos - g.player.pos).length()
+		if rc.cling and absf(rc.vx) > 0.1:
+			crawled_up += 1
+		if rc.cling and not shot and f > 20:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("rootcrawler.png"))
+		if rc.act == "go" and rc.move.begins_with("drop"):
+			dropped = true
+		if dropped and rc.on_ground and rc.pos.distance_to(g.player.pos) < 40.0:
+			landed_near = true
+		g.player.hp = g.player.max_hp
+		await _frames(1)
+	# left alone on the floor, it climbs back to the roof
+	rc.act = ""
+	rc.move = ""
+	rc.see = false
+	rc.alert_t = 0
+	var climbed := false
+	if not rc.cling:
+		rc.climb = g._roof_above(rc) + 4
+		for f2 in 90:
+			seen[g.overlay._rootcrawler_frame(rc)] = true
+			if rc.cling:
+				climbed = true
+				break
+			await _frames(1)
+	else:
+		climbed = true
+	rc.asleep = true
+	var sleep_ok: bool = g.overlay._rootcrawler_frame(rc) == "rootcrawler_s"
+	rc.asleep = false
+	var keys := seen.keys()
+	keys.sort()
+	var crawl_n: int = keys.filter(func(k): return String(k).begins_with("rootcrawler_c")).size()
+	var ok: bool = clung_at >= 0 and crawled_up > 10 and dropped and landed_near and climbed and sleep_ok and crawl_n >= 3 \
+		and seen.has("rootcrawler_wu") and seen.has("rootcrawler_d") and seen.has("rootcrawler_r")
+	_ok("the rootcrawler clings to the roof, crawls along it to over you, drops and bites, and climbs back up, in the user's frames", ok,
+		"on the roof from frame %d, crawled along it %d frames, dropped %s and landed by you %s, climbed back %s; frames %s%s; picture rootcrawler.png" % [
+		clung_at, crawled_up, dropped, landed_near, climbed, ", ".join(keys), "" if sleep_ok else " (!) not asleep"])
+	g.enemies.clear()
+	g.stamps.append({"x0": rc_c.x, "y0": rc_c.y, "w": RW, "h": RH, "data": rc_clear, "ax": rc_c.x, "aw": RW})
+	await _frames(4)
+	_go(start_pos)
+
+
 ## The fliers drawn by the user (the Greenwing, 28 Nov; the Glowcap Moth, 29 Nov: the same rows, each its own timings):
 ## each flies through its wingbeat, winds up and dives, perches and sleeps in the user's frames (overlay `_bird_frame`):
 ## a while of its own life, then each state set up and its frame read. Picture birds.png. Run alone ("birds").

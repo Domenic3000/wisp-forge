@@ -168,6 +168,10 @@ class Enemy extends Body:
 	var boss := false
 	var guard_id := -1     # which structure guard this is (-1 = a wandering foe)
 	var far_t := 0         # how long it's been out past FAR_LET_GO from you (let go after FAR_LET_GO_T: main `_update_enemies`)
+	var cling := false     # (a ceiling crawler, def "cling": upside down along a cave's roof: `_cling_move`)
+	var climb := 0         # (one climbing back up to the roof: ticks left of its climb, `_cling_life`)
+	var cling_tried := false
+	var bite_f := -100     # (the frame it last bit, dropping on you: the bite frame)
 	var home := Vector2.ZERO   # where it was spawned (a boss goes back there to recover)
 	var leash_t := 0           # frames with nobody fighting it
 	var summoned := ""         # a guardian called at an altar: its biome (summoning.gd)
@@ -4659,7 +4663,14 @@ func _update_enemies() -> void:
 			e.vy = 0.0
 		else:
 			Ecology.guard_lava(self, e)
-			move_body(e)
+			if e.cling:
+				_cling_move(e)
+			elif e.climb > 0:
+				_climb_move(e)
+			else:
+				move_body(e)
+			if e.d.has("def") and e.d["def"].get("cling", false):
+				_cling_life(e)
 			# (frames off the ground: a pose reads this, so a frog sitting on a curved slope doesn't
 			# flicker into its leap)
 			if e.on_ground or (e.pose == "perch") or (e.doing == "roost" and e.vx == 0.0 and e.vy == 0.0):
@@ -4835,6 +4846,105 @@ func _check_cleared() -> void:
 	quiet_at = player.pos
 	if not was_quiet:
 		ui.toast("The area falls quiet", Color(0.7, 0.9, 1.0), 2.5)
+
+# ------------------------------------------------------------------ ceiling crawlers ---
+## (29 Nov, the user's Rootcrawler: "a glowing cave centipede that crawls along cave ceilings and drops onto you")
+## A creature with def "cling" goes upside down along a cave's roof (`cling`): its life and hunt move it along as a
+## walker (it's "on the ground" against the roof, gravity set aside), following the roof up and down a step and
+## stopping where it ends; over you, it winds up and drops (boss_ai "drop"), bites as it lands, and hunts you on the
+## ground; left alone a while, it climbs back up (`_climb_move`). The overlay draws it flipped while it clings.
+const CLING_REACH := 48          # (how far above it a roof can be for it to climb (or, met, be put) there)
+
+## along the roof: `vx` moves it, its back kept to the roof (up to two steps up where the roof rises, down under an
+## overhang); where the roof ends it stops (`hit_wall`); with the roof gone above it (dug away) it lets go
+func _cling_move(e: Enemy) -> void:
+	var l := to_grid(e.pos)
+	var x := l.x - e.w * 0.5
+	var y := l.y - e.h * 0.5
+	e.hit_wall = false
+	var dx := e.vx
+	while absf(dx) > 0.000001:
+		var st := 0.5 * signf(dx) if absf(dx) > 0.5 else dx
+		var moved := false
+		if not box_solid(x + st, y, e.w, e.h):
+			if box_solid(x + st, y - 1.0, e.w, e.h):
+				x += st
+				moved = true
+			else:
+				for up in [1.0, 2.0]:
+					if box_solid(x + st, y - up - 1.0, e.w, e.h) and not box_solid(x + st, y - up, e.w, e.h):
+						x += st
+						y -= up
+						moved = true
+						break
+		else:
+			for dn in [1.0, 2.0]:
+				if not box_solid(x + st, y + dn, e.w, e.h) and box_solid(x + st, y + dn - 1.0, e.w, e.h):
+					x += st
+					y += dn
+					moved = true
+					break
+		if not moved:
+			e.vx = 0.0
+			e.hit_wall = true
+			break
+		dx -= st
+	e.vy = 0.0
+	if not box_solid(x, y - 1.0, e.w, e.h):
+		e.cling = false                          # (the roof gone from over it: it falls)
+		e.on_ground = false
+	else:
+		e.on_ground = true
+	e.pos = from_grid(Vector2(x + e.w * 0.5, y + e.h * 0.5))
+
+## climbing back up to the roof, straight up a cell a tick; there, it clings
+func _climb_move(e: Enemy) -> void:
+	var l := to_grid(e.pos)
+	var x := l.x - e.w * 0.5
+	var y := l.y - e.h * 0.5
+	e.vx = 0.0
+	e.vy = 0.0
+	e.climb -= 1
+	if box_solid(x, y - 1.0, e.w, e.h):
+		e.climb = 0
+		e.cling = true
+		e.on_ground = true
+	elif e.climb <= 0:
+		e.on_ground = false                      # (too far: it gives up and drops back)
+	else:
+		y -= 1.0
+		e.on_ground = false
+	e.pos = from_grid(Vector2(x + e.w * 0.5, y + e.h * 0.5))
+
+## open straight up from it to a roof within CLING_REACH: how far up that roof is (0: none)
+func _roof_above(e: Enemy) -> int:
+	var l := to_grid(e.pos)
+	var x := l.x - e.w * 0.5
+	var y := l.y - e.h * 0.5
+	for k in range(1, CLING_REACH + 1):
+		if box_solid(x, y - float(k), e.w, e.h):
+			return k
+	return 0
+
+## a ceiling crawler's own life: met, it's put up on the roof over it (if there's one near); on the ground and
+## left alone (not hunting, not fighting) a few seconds, it climbs back up
+func _cling_life(e: Enemy) -> void:
+	if e.cling or e.climb > 0 or not in_grid(e.pos, 12.0):
+		return
+	if not e.cling_tried:
+		e.cling_tried = true
+		var up0 := _roof_above(e)
+		if up0 > 1:
+			e.pos -= basis_d(atan2(e.pos.y, e.pos.x)) * float(up0 - 1)
+			e.cling = true
+			e.on_ground = true
+			e.vx = 0.0
+			e.vy = 0.0
+		return
+	if e.act == "" and e.on_ground and not e.see and e.alert_t <= 0 and not e.asleep and (frame + int(e.phase * 97.0)) % 240 == 0:
+		var up1 := _roof_above(e)
+		if up1 > 1:
+			e.climb = up1 + 4
 
 func _try_spawn() -> void:
 	if not _spawn_req.is_empty():

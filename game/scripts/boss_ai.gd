@@ -141,6 +141,14 @@ static func wake(g, e) -> void:
 	g.audio.play("roar", e.pos, 1.2)
 	g.shake = maxf(g.shake, 10.0)
 
+## (29 Nov, the Rootcrawler) along a cave's roof, upside down: the nav graph knows only floors, so it steers straight
+## for `dx` (main `_cling_move` keeps it to the roof and stops it where the roof ends), still within 4
+static func _roof_walk(e, dx: float, spd: float) -> void:
+	var want := 0.0 if absf(dx) < 4.0 else signf(dx) * spd
+	if absf(dx) >= 1.0:
+		e.facing = -1 if dx < 0 else 1
+	e.vx += (want - e.vx) * 0.14
+
 ## A swimmer ("swim" in its definition) keeps to the water: out of it, it can't rise and falls back in.
 static func _swim_hold(g, e, bd: Dictionary, gacc: float) -> void:
 	if not bd.get("swim", false) or e.under:
@@ -157,6 +165,13 @@ static func _wander(g, e, gacc: float, go: String, spd: float) -> void:
 		e.pace_t = 90 + randi() % 140
 		e.pace = randf_range(-40.0, 40.0) if randf() < 0.7 else _off(g, e, e.pos)
 	var d: float = e.pace - _off(g, e, e.pos)
+	if e.cling:
+		# (on a roof: ambling along it to its spot, back the other way at its end)
+		if e.hit_wall:
+			e.pace = _off(g, e, e.pos) - signf(d) * randf_range(20.0, 40.0)
+			d = e.pace - _off(g, e, e.pos)
+		_roof_walk(e, d, spd * 0.5)
+		return
 	var footed: bool = e.on_ground or absf(e.vy) < 0.25
 	match go:
 		"walk":
@@ -271,6 +286,9 @@ static func _in_lair(e, off: float) -> float:
 
 static func _get_around(g, e, tgt, dx: float, dy: float, dist: float, gacc: float, spd: float, go: String) -> void:
 	e.t += 1.0
+	if e.cling:
+		_roof_walk(e, dx, spd)
+		return
 	# walkers and hoppers find their way by the nav graph (the old ways below until it's built)
 	if (go == "walk" or go == "hop") and _nav_around(g, e, tgt, dx, gacc, spd, go):
 		return
@@ -505,7 +523,7 @@ static func _begin(g, e, tgt, dx: float, dy: float, dist: float) -> void:
 			e.move = mv
 			e.moves_done += 1
 			var wt := {"charge": 40, "slam": 30, "spit": 26, "rain": 45, "erupt": 45, "roar": 32, "summon": 30,
-				"cloud": 30, "dive": 30, "gust": 30, "breach": 50, "tongue": 14, "lunge": 30}
+				"cloud": 30, "dive": 30, "gust": 30, "breach": 50, "tongue": 14, "lunge": 30, "drop": 30}
 			FoeAI.start(e, "windup", int(float(wt.get(kind_of(mv), 30)) * (0.75 if e.raged else 1.0)))
 			e.hit_done = false
 			e.spot = tgt.pos
@@ -534,8 +552,11 @@ static func _suits(e, k: String, dx: float, dy: float, dist: float) -> bool:
 		"tongue":
 			return dist < 34.0 and absf(dy) < 18.0
 		"lunge":
-			# (a snake's strike: a low leap at you from close by, on its own level)
-			return e.on_ground and absf(dy) < 14.0 and absf(dx) > 6.0 and absf(dx) < 64.0 and e.unreach_t <= 60
+			# (a snake's strike: a low leap at you from close by, on its own level; never from a roof)
+			return e.on_ground and not e.cling and absf(dy) < 14.0 and absf(dx) > 6.0 and absf(dx) < 64.0 and e.unreach_t <= 60
+		"drop":
+			# (29 Nov, the Rootcrawler: on the roof right over you, and you below in the open: it lets go)
+			return e.cling and absf(dx) < 12.0 and dy > 8.0 and dy < 110.0 and e.see
 		"summon":
 			return true
 	return dist < 230.0
@@ -627,6 +648,14 @@ static func _strike(g, e, tgt, dx: float, dy: float, dist: float, k: String, pr:
 			e.facing = -1 if dx < 0 else 1
 			e.leaping = true
 			FoeAI.start(e, "go", 60)
+		"drop":
+			# (it lets go of the roof and falls on you, drifting a little your way)
+			e.cling = false
+			e.on_ground = false
+			e.vy = 0.4
+			e.vx = clampf(dx * 0.04, -0.8, 0.8)
+			e.leaping = true
+			FoeAI.start(e, "go", 150)
 		"spit":
 			var n: int = int(pr.get("n", 3)) + (1 if e.raged else 0)
 			FoeAI.shoot(g, e, tgt, String(pr.get("proj", "efire")), n, float(pr.get("spread", 0.2)), 0.8)
@@ -777,6 +806,18 @@ static func _going(g, e, tgt, dx: float, dy: float, k: String, pr: Dictionary, s
 				e.leaping = false
 				e.vx *= 0.3
 				FoeAI.start(e, "recover", 10)
+		"drop":
+			# falling: it bites as it lands on (or by) you, then recovers on the ground
+			if not e.hit_done and _touching(g, e, tgt, 3.0):
+				e.hit_done = true
+				e.bite_f = g.frame
+				g.hurt(tgt, float(e.d["dmg"]) * 1.5, Vector2(signf(tgt.pos.x - e.pos.x) * 2.0, -1.5), true)
+			if (e.on_ground and e.act_t < 146) or e.act_t <= 0:
+				e.leaping = false
+				e.vx = 0.0
+				if e.bite_f < g.frame - 2:
+					e.bite_f = g.frame                 # (a snap at the ground as it lands, even missing)
+				FoeAI.start(e, "recover", 21)
 		"rain":
 			if e.act_t % 4 == 0:
 				var up: Vector2 = tgt.pos.normalized()

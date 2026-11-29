@@ -813,7 +813,8 @@ func _mimic_frame(e) -> String:
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
 const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
-	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
+	"c_rootcrawler": "rootcrawler"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
@@ -953,6 +954,31 @@ func _hopper_frame(e, n: String) -> String:
 		return n + ("_k2" if (e.doing_t / 14) % 2 == 0 else "_k1")
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")
 
+## The Rootcrawler's frame (29 Nov, the user's sheet, 22 x 8, legs down; drawn flipped while it clings to a roof:
+## `_draw_foes`; timings from its spec in ticks): asleep or resting, flat with its glow dimmed; winding up (over you,
+## about to let go), curled with its fangs open; falling, curled in a C; for 6 ticks from a bite, the bite; for the
+## 15 after, uncurling; climbing back up or crawling, the four-frame crawl (climbing by time, crawling by distance);
+## still, the two idle frames, 30 ticks each.
+func _rootcrawler_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on and e.climb <= 0):
+		return "rootcrawler_s"
+	if e.act == "windup":
+		return "rootcrawler_wu"
+	if game.frame - e.bite_f < 6:
+		return "rootcrawler_b"
+	if e.act == "go" and e.move.begins_with("drop"):
+		return "rootcrawler_d"
+	if e.act == "recover" and e.act_len - e.act_t < 21:
+		return "rootcrawler_r"
+	if e.climb > 0:
+		return "rootcrawler_c%d" % (1 + (t / 6) % 4)
+	if (e.leaping or e.air_on) and not e.cling:
+		return "rootcrawler_d"
+	if absf(e.vx) > 0.1:
+		return "rootcrawler_c%d" % (1 + int(e.anim * 0.5) % 4)
+	return "rootcrawler" + ("_i2" if (t / 30) % 2 == 1 else "")
+
 ## A hand-drawn bird's frame (28 Nov, the user's Greenwing; any bird drawn the same way: `<n>` flying 1, `<n>_f2..4`,
 ## `_w1..2` wind-up, `_d1..2` dive, `_p1..2` perched, `_s1..2` asleep): asleep, breathing slowly; diving at you, the
 ## two dive frames; winding up, wings raised then tipping over (half the wind-up each); perched in a tree or standing
@@ -980,6 +1006,8 @@ func _boss_frame(e) -> String:
 		return _boar_frame(e)
 	if e.type == "c_viper":
 		return _viper_frame(e)
+	if e.type == "c_rootcrawler":
+		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):
 		return _grazer_frame(e, HAND_GRAZERS[e.type])
 	if HAND_CHARGERS.has(e.type):
@@ -1237,9 +1265,12 @@ func _snap(p: Vector2) -> Vector2:
 	var k := float(game.scale_px)
 	return (p * k).round() / k
 
-func _sprite(key: String, wpos: Vector2, flip: bool, white: bool, body_h: float, grounded := false, alpha := 1.0, squash := 1.0, tint := Color(1, 1, 1), turn := false, body_w := 0.0, glow := false, who: Object = null) -> void:
+func _sprite(key: String, wpos: Vector2, flip: bool, white: bool, body_h: float, grounded := false, alpha := 1.0, squash := 1.0, tint := Color(1, 1, 1), turn := false, body_w := 0.0, glow := false, who: Object = null, vflip := false) -> void:
 	var t: Texture2D = tex[key]
 	var sp: Vector2 = _feet(wpos, body_h, grounded, body_w, who)[0]
+	if vflip:
+		# (29 Nov: upside down on a cave's roof, a Rootcrawler: its feet to the top of its body, against the roof)
+		sp = game.world_to_screen(wpos + _up_of(wpos) * (body_h * 0.5 - 1.0))
 	# upright in the close view (crisp pixels: turned a few degrees they'd go jagged); turned with the
 	# planet's curve in the round map view. `turn`: always turned with the world under it (an open door
 	# stands with its house, which leans with the curve: upright it seemed to turn as you walked)
@@ -1247,7 +1278,7 @@ func _sprite(key: String, wpos: Vector2, flip: bool, white: bool, body_h: float,
 	if turn and game.close_view() and not game.unrolled() and not game.pocket.active:
 		rot = wrapf(game.view_angle() - atan2(wpos.y, wpos.x), -PI, PI)
 	var z: float = game.zoom
-	var sc := Vector2((-1.0 if flip else 1.0) * (2.0 - squash), squash) / z
+	var sc := Vector2((-1.0 if flip else 1.0) * (2.0 - squash), squash * (-1.0 if vflip else 1.0)) / z
 	draw_set_transform(sp, rot, sc)
 	var lc: Color = Color(1, 1, 1) if glow else _lit(game.world_to_screen(wpos))
 	var mod := Color(4, 4, 4) if white else (tint if glow else lc * tint)
@@ -1262,7 +1293,10 @@ func _sprite(key: String, wpos: Vector2, flip: bool, white: bool, body_h: float,
 	draw_texture(t, tl, mod)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if who != null:
-		_note_hit(who, key, wpos - _up_of(wpos) * (body_h * 0.5), tl, flip)
+		if vflip:
+			_note_hit(who, key, wpos + _up_of(wpos) * (body_h * 0.5 - 1.0), tl, flip, true)
+		else:
+			_note_hit(who, key, wpos - _up_of(wpos) * (body_h * 0.5), tl, flip)
 
 ## how many empty rows a frame has under its lowest opaque row (its feet's outline), cached by key: worked
 ## out from the Image as each texture is made (`_make_tex`). (Read back from a texture as it was first
@@ -1326,7 +1360,7 @@ func _up_of(wpos: Vector2) -> Vector2:
 
 ## keep on `who` where picture `key` is drawn this frame: `top_left` is where the texture's corner is drawn, in
 ## cells across (along its right, before a flip) and down from `anchor` (a world point)
-func _note_hit(who: Object, key: String, anchor: Vector2, top_left: Vector2, flip: bool) -> void:
+func _note_hit(who: Object, key: String, anchor: Vector2, top_left: Vector2, flip: bool, vflip := false) -> void:
 	if who == null or not _bounds.has(key) or not ("hit_f" in who):
 		return
 	var b: Rect2 = _bounds[key]
@@ -1337,6 +1371,8 @@ func _note_hit(who: Object, key: String, anchor: Vector2, top_left: Vector2, fli
 	var mid := top_left + b.position + b.size * 0.5
 	if flip:
 		mid.x = -mid.x
+	if vflip:
+		mid.y = -mid.y                    # (drawn upside down, hanging from a roof)
 	var c := anchor + right * mid.x - up * mid.y
 	who.hit_off = c - who.pos
 	who.hit_up = up
@@ -1859,7 +1895,7 @@ func _draw_all() -> void:
 				_sprite_mid(_boss_frame(e), e.pos, e.facing < 0, e.flash > 0, tint, e)
 				_eco_marks(e)
 				continue
-		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e)
+		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e, e.cling)
 		if e.type == "imp":
 			_imp_blink_out(e, tint)
 		_eco_marks(e)

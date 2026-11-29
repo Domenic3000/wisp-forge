@@ -1,0 +1,11 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "reference_file": "rootcrawler_concept.png",
+  "prompt": "Use case: stylized-concept. Asset type: low-resolution pixel game creature reference. Create ONE Glowroot Rootcrawler, a bioluminescent cave CENTIPEDE, strict side view facing right, right-side up with legs below the body. Extremely small sprite design intended for a native 22-pixel-wide by 8-pixel-tall grid, shown enlarged as clean square pixels. Long low flattened segmented brown arthropod, about six readable overlapping armor plates and a small rounded insect head at the right, many short insect legs under the length of the body, short tapered rear, two connected antennae, tiny paired curved biting fangs at the front. The head must read as an arthropod, not a lizard or snake. Brown body #5a3e24, tan underside #c8a070, glowing mint markings and eye #7affc0, dark brown outer outline, lighter brown plate surfaces. Connected continuous underside with color shading between body segments, never thick black cuts separating segments. Large simple clusters readable at tiny game scale, leg tips colored and attached, no detached pixels. Native-pixel style, limited flat palette, no soft gradients, no blurred glow, no scene, no text, no labels, no dust or particles, no ground shadow. Transparent background. This is a neutral crawling silhouette reference, not a full animation sheet; the game will flip this same right-side-up character when it is on a ceiling.",
+  "workflow": "A generated concept informed the design. Game frames are authored directly at 22x8 with exact palette slots; native frames are not downscaled from the concept.",
+  "native_frame_size": [
+    22,
+    8
+  ],
+  "orientation": "Right facing, legs down; game may flip for ceiling travel."
+}
