@@ -1965,8 +1965,10 @@ func _draw_folk() -> void:
 ## the chest); a keeper waving as you come up; the smith hammering at the anvil by day, the blow landing with
 ## towns.gd's sparks; otherwise standing, breathing slowly and blinking now and then.
 func _folk_frame(v) -> String:
-	if v.role == "guard" and v.strike_t > 24:
-		return "jab"                      # (a guard's spear thrust out: towns.gd `_guard`)
+	if v.role == "guard" and v.swing_t > 0:
+		# (the user's attack, 28 Nov: drawn back, thrust or cut as the blow lands, held, recovering; towns.gd `_guard`)
+		var st: int = v.swing_t
+		return "attack0" if st < 10 else ("attack1" if st < 15 else ("attack2" if st < 20 else "attack3"))
 	var ph: int = game.frame + v.fseed % 97
 	var spd := absf(v.vx)
 	if spd > 0.08:

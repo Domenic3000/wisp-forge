@@ -94,7 +94,10 @@ Notes for development sessions on this part of the game. The rules that apply ev
   a house in the way as residents do, carrying a light after dark; `_guard_target` (the nearest foe within
   `GUARD_SIGHT` inside the village or `GUARD_ROAM` past its ends: never a boss, nor prey or the neutral unless
   provoked) draws them to it, and in reach the spear strikes for `GUARD_HIT` every `GUARD_EVERY` ticks
-  (`strike_t` on main's Villager; overlay shows "jab"). They can't be hurt. `line_for` gives a guard's lines
+  (`strike_t` on main's Villager). (28 Nov, the user's guard art, art/README.md "The guard": a guard carries a spear
+  or a sword by its seed; a strike is a swing, `swing_t` counting up from 1 to `SWING_END` 29 with the blow landing
+  at `SWING_HIT` 10 if the foe is still in reach, the guard standing and facing the same way through it; overlay
+  shows "attack0".."attack3".) They can't be hurt. `line_for` gives a guard's lines
   (`GUARD_LINES`). Test: `_test_guards` (tests/towns.gd, section "guards"; after `_test_towns`).
 - (26 Nov, user: "the town gaurds get stuck rapidly flipping left and right when im near them") a guard ignores a
   foe more than `GUARD_HIGH` (30) above or below it (in a cave under the street, up in the sky: it can't get at

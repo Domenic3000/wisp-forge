@@ -53,7 +53,7 @@ code).
 | Art | How it's made | Status |
 |---|---|---|
 | The mage (14 frames, staff, eye glow) | the user's hooded reference shrunk to 24 tall (`art/work/mage/mage10.py`) | done 28 Nov (redone the same day from the hooded picture) |
-| Villagers | the user's own family (townsfolk, farmer, shopkeeper, smith, trader, outpost folk; 19 poses each), coloured per person from the user's palette families (`art/work/villagers/build_villagers.py`, `folk_sprites.gd`) | done 28 Nov; guards still code-grown |
+| Villagers | the user's own family (townsfolk, farmer, shopkeeper, smith, trader, outpost folk; 19 poses each), coloured per person from the user's palette families (`art/work/villagers/build_villagers.py`, `folk_sprites.gd`) | done 28 Nov, guards too (spear or sword) |
 | Outpost folk, pirates, aliens | code-grown | to do |
 
 ### Bosses
@@ -264,8 +264,31 @@ palette slots) and the palette families; folk_art.gd `frames` draws a person in 
 (`palette_for`: the user's xorshift32 choice, checked against their six samples), so everyone keeps their look.
 Which role's art: ordinary folk townsfolk (a third of them farmers, by seed), keepers by trade (shop and inn the
 shopkeeper, smithy the smith, tavern the trader), outposts' and stations' folk the outpost folk (`ROLE_ART`); guards
-keep the grown look (no guard drawn yet). The sleeping frame lies down already: overlay `_lying(..., flat)` lays it on
+the user's guard (below). The sleeping frame lies down already: overlay `_lying(..., flat)` lays it on
 the blanket as drawn, turned the way the head lies. Times from the user's spec: talking 180/220 ms, waving 220,
 a blink 100, standing twice then breathing, 650 ms each; walking and fleeing keep to their steps, the smith's
 hammer to the sparks.
+
+**Drawn, not read (28 Nov).** The user's packages were made by their own drawing scripts (`art/references/villagers`,
+`art/references/guards/source`). `art/work/villagers/folk_draw.py` is a port of that drawing (read, not run: their
+scripts weren't executed), and `build_villagers.py --check` confirms it draws every frame of the user's atlases
+exactly with its fixes off. `build_villagers.py` now writes `folk_sprites.gd` from the drawing with two fixes on:
+- (user, 28 Nov: "on all the villagers their torso looks backwards. it looks like ther front arm is on the right when
+  they are walking to the right") the near arm hung from the front edge of the tunic with the tunic lit on its back,
+  so the body read as turned away. Now the near shoulder is in the middle of the tunic (side-on), its sleeve a shade
+  darker than the tunic and not outlined over it (`side_arm`), the far arm behind the body, the tunic lit on the
+  chest; walking and fleeing, the arms swing against the legs (`_side_arms`). Aprons and bibs stay where they were.
+- (user, 28 Nov: "the gaurd attacks need improvement. he looks like he swings the wrong end of the spear") the old
+  thrust swung the spear round a hand held behind the body, so the shaft swept out behind him. Now: a step back with
+  the spear drawn back level (tip first), a lunge driving it straight out through the hand, held, then back upright;
+  the sword is raised behind the head, cut down in front, followed through low and brought back up. Attack frames
+  are 27 wide (`WIDE` 4 spare columns each side, the feet where they were) so the weapon reaches out of the 19.
+`preview.py out.png villagers|guards` draws before/after sheets in a person's colours.
+
+## The guard (28 Nov)
+The user's guard (`art/references/guards/`: the villager family with a metal cap, two loadouts, spear and shield or
+sword and shield, the 19 everyday poses plus a four-frame attack). folk_sprites.gd "guard_spear" and "guard_sword";
+folk_art `art_role` gives a guard one by its seed (`(fseed >> 3) % 2`), coloured from the seed like anyone else. The
+attack's times (160/90/90/150 ms) are towns.gd `SWING_HIT` 10 and `SWING_END` 29 ticks: the swing starts in reach,
+the blow lands on the thrust (frame 2), and overlay `_folk_frame` shows "attack0".."attack3" by `swing_t`.
 

@@ -50,15 +50,18 @@ const TABARD := ["#8a2a2a", "#2a4a8a", "#2a6a3a", "#7a5a1a", "#5a2a6a"]
 
 ## The user's own villagers (28 Nov: six roles drawn with palette slots, folk_sprites.gd): which of them a person of
 ## this role is. Ordinary folk are townsfolk, a third of them farmers (by their seed); keepers by their trade; the folk
-## of outposts and stations ("" or "outpost") the outpost folk. A guard keeps the grown look below (no guard drawn yet).
+## of outposts and stations ("" or "outpost") the outpost folk. A guard (28 Nov, the user's guard: the same person with
+## a spear and shield or a sword and shield, by their seed) has a four-frame attack (overlay `_folk_frame`).
 const SPRITES := preload("res://scripts/folk_sprites.gd")
 const ROLE_ART := {"folk": "townsfolk", "shop": "shopkeeper", "inn": "shopkeeper", "smithy": "smith", "tavern": "trader",
-	"outpost": "outpost", "": "outpost"}
+	"outpost": "outpost", "": "outpost", "guard": "guard_spear"}
 static func art_role(fseed: int, role: String) -> String:
 	if not ROLE_ART.has(role):
 		return ""
 	if role == "folk" and posmod(fseed, 3) == 0:
 		return "farmer"
+	if role == "guard" and posmod(fseed >> 3, 2) == 1:
+		return "guard_sword"
 	return ROLE_ART[role]
 
 ## a person's colours from their seed, as the user's palette schema chooses them (xorshift32: for each group in order,
@@ -96,7 +99,8 @@ static func _drawn_frames(fseed: int, ar: String) -> Dictionary:
 	var out := {}
 	for pk in poses:
 		var rows: Array = poses[pk]
-		var img := Image.create(W, H, false, Image.FORMAT_RGBA8)
+		# (a guard's attack frames are wider than the rest, the feet in the same place: centred the same)
+		var img := Image.create(String(rows[0]).length(), H, false, Image.FORMAT_RGBA8)
 		img.fill(Color(0, 0, 0, 0))
 		for y in rows.size():
 			var line: String = rows[y]

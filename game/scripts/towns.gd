@@ -28,7 +28,7 @@ const STREET := {}           # (the place "out in the street")
 ## (with a lantern after dark), and go for any foe that comes within GUARD_SIGHT of them inside the village (or
 ## GUARD_ROAM past its ends): never a guardian or other boss, nor wild things that leave folk alone (prey and the
 ## neutral, unless they've been roused). Their spear strikes for GUARD_HIT every GUARD_EVERY ticks. They can't be
-## killed. `guard_count`, `_guard`, `_guard_target`; folk_art.gd's "guard" look; overlay's "jab".
+## killed. `guard_count`, `_guard`, `_guard_target`; their pictures are the user's (folk_art.gd), the swing overlay's "attack".
 const GUARDS_MIN := 1
 const GUARDS_MAX := 4
 const GUARD_SIGHT := 170.0
@@ -38,6 +38,10 @@ const GUARD_TURN := 3.0          # (how far to one side a foe must be before a g
 const GUARD_HIGH := 30.0         # (a foe further above or below than this is out of a guard's reach: ignored)
 const GUARD_HIT := 9.0
 const GUARD_EVERY := 34
+## a guard's swing (the user's attack: wind-up 160 ms, the thrust or cut 90, follow-through 90, recovering 150), in ticks
+## from its start: the blow lands at SWING_HIT, on the thrust; overlay `_folk_frame` shows the frames
+const SWING_HIT := 10
+const SWING_END := 29
 ## A village grows as you help it (26 Nov): at GROW_AT requests done there (`town_rep`), its folk build a new house
 ## at one end (buildings.gd `grow_house`, laid by rebuild.gd a course at a time, furniture and all); a family moves
 ## in and another guard walks it. `planet_state["grown"]`: village seed -> houses grown, planned again on loading
@@ -546,6 +550,10 @@ func _walk(v) -> void:
 func _guard(v) -> void:
 	if v.strike_t > 0:
 		v.strike_t -= 1
+	if v.swing_t > 0:
+		v.swing_t += 1
+		if v.swing_t >= SWING_END:
+			v.swing_t = 0
 	if not game.in_grid(v.pos, 12.0):
 		return
 	var p: Vector2 = v.pos
@@ -562,17 +570,23 @@ func _guard(v) -> void:
 		var along := d.dot(game.basis_r(a))
 		# (a dead zone: with the foe right over or under them its side flickered, and they spun on the spot;
 		# user, 26 Nov: "the town gaurds get stuck rapidly flipping left and right when im near them")
-		if absf(along) > GUARD_TURN:
+		if absf(along) > GUARD_TURN and v.swing_t == 0:
 			v.facing = 1 if along > 0.0 else -1
 		var reach_up: bool = absf(d.dot(up)) < 16.0 + foe.h * 0.5
-		if absf(along) < GUARD_REACH + foe.w * 0.5 and reach_up:
-			if v.strike_t <= 0:
-				v.strike_t = GUARD_EVERY
-				game._hurt_enemy(foe, GUARD_HIT, float(v.facing) * 1.6, -0.5)
-				game.audio.play("hit", foe.pos, 0.6, 1.1)
-				for k in 5:
-					game._particle(foe.pos - game.basis_r(a) * float(v.facing) * foe.w * 0.4, game.basis_r(a) * float(v.facing) * randf_range(0.3, 1.2) + up * randf_range(-0.4, 0.6), 10 + randi() % 8, Color(1.0, 0.95, 0.8), true, 0.05)
-				stats["guard_hits"] = int(stats.get("guard_hits", 0)) + 1
+		var in_reach: bool = absf(along) < GUARD_REACH + foe.w * 0.5 and reach_up
+		# (28 Nov, the user's guard art: the swing starts with the weapon drawn back and the blow lands as it's thrust
+		# out, SWING_HIT ticks in; a foe that's got out of reach by then is missed)
+		if in_reach and v.strike_t <= 0 and v.swing_t == 0:
+			v.swing_t = 1
+		if v.swing_t == SWING_HIT and in_reach:
+			v.strike_t = GUARD_EVERY - SWING_HIT
+			game._hurt_enemy(foe, GUARD_HIT, float(v.facing) * 1.6, -0.5)
+			game.audio.play("hit", foe.pos, 0.6, 1.1)
+			for k in 5:
+				game._particle(foe.pos - game.basis_r(a) * float(v.facing) * foe.w * 0.4, game.basis_r(a) * float(v.facing) * randf_range(0.3, 1.2) + up * randf_range(-0.4, 0.6), 10 + randi() % 8, Color(1.0, 0.95, 0.8), true, 0.05)
+			stats["guard_hits"] = int(stats.get("guard_hits", 0)) + 1
+		elif in_reach or v.swing_t > 0:
+			pass
 		elif absf(along) > GUARD_REACH * 0.5:
 			want = signf(along) * 1.25
 			if v.hit_wall and v.on_ground:

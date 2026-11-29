@@ -1,0 +1,42 @@
+VILLAGE GUARD — EQUIPMENT AND NATIVE ANIMATION PROVENANCE
+
+User request: "village gaurd same as villager but with weapons and an attack"
+
+The native guard was derived from the editable villager renderer already made
+for this conversation, preserving its body proportions, palette slots, seeded
+colour selection, face, boots, leg cycles and 15x21 body region in a19x21 cell.
+The two equipment sets are spear and shield, and sword and shield.
+
+Equipment design reference was generated using the built-in image_gen tool,
+with the existing villager role lineup as the sole reference image. CLI/API
+fallback was not used. The generated equipment reference is included as
+source/concept.png. The generated bitmap was used as a design reference;
+native19x21 frames are constructed deterministically by draw_guard.py.
+
+The prompt requested two fully right-facing, extremely low-resolution village
+guards with the reference villager proportions, simple metal cap, bare face,
+blue tunic, light metal protection, brown belt and boots. The same person holds
+a spear in the near/right hand and shield on the far/left arm in one version,
+and a straight sword in the same weapon hand in the other. It required whole
+weapons, transparent background, large crisp pixel clusters, no labels, no
+scenery, no glow and no antialiasing. Final animations were requested separately.
+
+Native construction preserves fixed grip-to-tip and grip-to-butt geometry:
+spear9+9px, sword8+2px, before integer-grid rounding. All native drawing is
+inspected on an oversized temporary canvas to detect clipping. Near/right
+weapon ownership and far/left shield ownership remain consistent. The weapon
+is stowed for waving, both items are stowed for patrol-ledger work, and the
+same items rest beside the sleeping guard. The retained jab is a shield jab;
+attack is a separate four-frame spear thrust or sword cut. No VFX or damage
+areas are baked into the native character frames.
+
+Every PNG has binary transparency. Previews use integer nearest-neighbour
+enlargement. Palette choices are made once per actor seed and applied to every
+pose and equipment set. Both supplied equipment examples use seed7731.
+
+Source dependencies: draw_guard.py, villager_base.py, generate_guard.py,
+package_guard.py, animation_spec.json, README_draft.txt and Pillow.
+
+EXACT BUILT-IN IMAGE GENERATION PROMPT
+
+Use case: stylized-concept. Native pixel game character equipment reference. Use the supplied villager role lineup ONLY as the style, human body proportions, one-eye right-facing side profile, palette and pixel-cluster reference. Create a clean two-character equipment design sheet: LEFT a simple village guard holding a short spear in his near/right hand and a small shield on his far/left forearm; RIGHT the SAME guard holding a short straight sword in his near/right hand and the same shield on his far/left forearm. Both guards face fully RIGHT in a genuine side view. Keep exactly the reference's very low resolution look: each character designed with only about a 15x21 pixel body, on a 19x21 logical grid including equipment, then displayed as large crisp squares. Simple grey metal cap replacing the top hair pixels, bare visible face and hair at the back, a blue tunic, modest shoulder/chest metal protection, brown belt and boots. Use very few large solid pixel clusters. Humble town guard, not elaborate knight. Spear and sword have an obvious grip in the hand; shield is visibly attached to the opposite forearm. Entire figure and weapons visible, no cropped tips. Same person, height and proportions between the two designs, a small gap between them. Transparent background, no checkerboard baked into image, no labels, no text, no scenery, no shadows outside sprite, no glow, no smooth shading or antialiasing. This is only an equipment reference; final native animations will be created separately.

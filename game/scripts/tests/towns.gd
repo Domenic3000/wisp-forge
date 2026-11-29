@@ -629,6 +629,21 @@ func _test_guards() -> void:
 	var ok2: bool = hits >= 1 and dealt > 0.0
 	gd_rows.append("%sa skeleton in the village: struck %d times by the guards, %.0f health taken" % ["" if ok2 else "(!) ", hits, dealt])
 	gd_ok = gd_ok and ok2
+	# (28 Nov) the guards are the user's drawn guard, a spear or a sword by their seed, with the four-frame attack (its
+	# frames wider, the weapon reaching out) and the blow landing on the thrust
+	if not guards.is_empty():
+		var fa = load("res://scripts/folk_art.gd")
+		var kinds := {}
+		var art_ok := true
+		for gq in guards:
+			var ar: String = fa.art_role(gq.fseed, "guard")
+			kinds[ar] = true
+			var fr: Dictionary = fa.frames(gq.fseed, "guard")
+			art_ok = art_ok and ar.begins_with("guard_") and fr.has("attack3") and fr.has("walk3")
+			art_ok = art_ok and (fr["attack1"] as Image).get_width() > (fr["stand"] as Image).get_width()
+		var ok3: bool = art_ok and g.towns.SWING_HIT < g.towns.SWING_END
+		gd_rows.append("%sguards drawn as the user's (%s), the attack wider than standing" % ["" if ok3 else "(!) ", ", ".join(kinds.keys())])
+		gd_ok = gd_ok and ok3
 	# (26 Nov, user: "the town gaurds get stuck rapidly flipping left and right when im near them") a foe right
 	# under a guard, in a cave below the street, is out of reach: not taken as a target, and the guard doesn't
 	# spin on the spot over it
