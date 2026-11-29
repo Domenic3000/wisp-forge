@@ -1,4 +1,4 @@
-	# the Meadow Hare, the user's own (29 Nov: 16 x 12; overlay `_hare_frame`)
+	# the Meadow Hare, the user's own (29 Nov: 16 x 12; overlay `_grazer_frame`)
 	"hare": {"own_outline": true, "gap": 0, "rows": [
 			"................",
 			".......a...a....",
@@ -164,7 +164,7 @@
 			"....aaaaaaaaaa..",
 		],
 		"pal": {"a": "#2a2018", "b": "#6a5038", "c": "#9a7a58", "d": "#e8dcc8", "e": "#11100e"}},
-	# the Snow Hare, the user's own (29 Nov: 16 x 12, the Meadow Hare's frames in its colours; overlay `_hare_frame`)
+	# the Snow Hare, the user's own (29 Nov: 16 x 12, the Meadow Hare's frames in its colours; overlay `_grazer_frame`)
 	"snowhare": {"own_outline": true, "gap": 0, "rows": [
 			"................",
 			".......a...a....",

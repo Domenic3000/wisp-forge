@@ -73,6 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Glade Deer | the user's own 24 x 29 sheet (idle 2, walk 4, run 4, graze 2, alert, rest 2), kept as drawn (`art/work/foes/deer/build_deer.py`) | done 29 Nov |
 | Meadow Hare, Snow Hare | the user's own 16 x 12 sheet (idle 2, hop 4, graze 2, alert, rest 2); the Snow Hare is the same frames in its colours (`art/work/foes/hare/build_hare.py`) | done 29 Nov |
 | Vine Viper | the user's own 24 x 16 sheet (idle 2, crawl 4, wind-up 2, lunge, spit, sleep, recover, swallow), kept as drawn (`art/work/foes/viper/build_viper.py`) | done 28 Nov |
 | Greenwing | the user's own 18 x 13 sheet (fly 4, wind-up 2, dive 2, perched 2, asleep 2), kept as drawn (`art/work/foes/greenwing/build_greenwing.py`) | done 28 Nov |
@@ -259,11 +260,17 @@ Greenwing flying 100 a frame, the wind-up 220/160 as shares of the game's, the d
 Walking stays tied to how fast he moves (his steps keep to the ground); the throw and the leap keep the game's own
 timing, their wind-ups only show them coming.
 
+## The Glade Deer (29 Nov)
+The user's sheet (`art/references/foes/deer/`, 96 x 174: 24 x 29 frames, right-facing, its own outline), every frame
+"gap": 0 (the third run frame is drawn in the air). It goes through overlay `_grazer_frame` with the hares; having a
+walk (`deer_w1..4`), it walks when it ambles and runs (`deer_h1..4`) when it flees or goes faster than its speed.
+Test: "hare" (with the hares; a deer is shy, so the check keeps it calm while it looks at the grazing and the walk).
+
 ## The Meadow Hare and the Snow Hare (29 Nov)
 The user's sheet (`art/references/foes/hare/`, 64 x 60: 16 x 12 frames, right-facing, its own outline; five colours).
 `build_hare.py` names the five colours by what they are (outline, markings, fur, belly, eye) so the Snow Hare is the same
 frames in defs.gd's snowhare colours. Every frame is "gap": 0 (the cell's bottom row is the ground; the third hop frame
-is drawn in the air). overlay `_hare_frame`: resting or asleep, tucked in, 50 ticks a frame; startled and not yet up to
+is drawn in the air). overlay `_grazer_frame`: resting or asleep, tucked in, 50 ticks a frame; startled and not yet up to
 speed, or sniffing round, the alert frame (up on its haunches); moving, the four-frame bound by distance (quicker as it
 flees); grazing, nibbling, 12; else sitting, its nose twitching, 30. Test: "hare" (tests/creatures.gd `_test_hare`).
 

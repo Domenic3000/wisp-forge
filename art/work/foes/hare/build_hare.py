@@ -2,7 +2,7 @@
 # art/references/foes/hare): rows idle 2, hop 4, graze 2, alert 1, rest 2. Emitted as Defs.SPRITES entries hare (idle 1),
 # hare_i2, hare_h1..4, hare_g1..2, hare_a, hare_r1..2, every frame "gap": 0 (the cell's bottom row is the ground: the
 # third hop frame is drawn in the air). The Snow Hare is the same frames in its own colours (snowhare_*), its fur, belly,
-# markings and outline swapped for defs.gd's snowhare body colours (overlay `_hare_frame`).
+# markings and outline swapped for defs.gd's snowhare body colours (overlay `_grazer_frame`).
 from PIL import Image
 im = Image.open('/home/claude/wisp-forge/art/references/foes/hare/hare_sheet_64x60.png').convert('RGBA')
 ROWS = [(['', '_i2'], 0), (['_h1', '_h2', '_h3', '_h4'], 1), (['_g1', '_g2'], 2), (['_a'], 3), (['_r1', '_r2'], 4)]
@@ -13,7 +13,7 @@ PALS = {'hare': {'a': '#2a2018', 'b': '#6a5038', 'c': '#9a7a58', 'd': '#e8dcc8',
 txt = ''
 for n, pal in PALS.items():
     ps = ', '.join('"%s": "%s"' % kv for kv in sorted(pal.items()))
-    txt += '\t# the %s, the user\'s own (29 Nov: 16 x 12%s; overlay `_hare_frame`)\n' % (
+    txt += '\t# the %s, the user\'s own (29 Nov: 16 x 12%s; overlay `_grazer_frame`)\n' % (
         'Meadow Hare' if n == 'hare' else 'Snow Hare', '' if n == 'hare' else ', the Meadow Hare\'s frames in its colours')
     for sufs, r in ROWS:
         for c, suf in enumerate(sufs):

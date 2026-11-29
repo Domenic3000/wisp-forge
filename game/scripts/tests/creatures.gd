@@ -1504,9 +1504,9 @@ func _test_imp() -> void:
 	_go(start_pos)
 
 
-## The Meadow Hare and the Snow Hare (29 Nov, the user's sheet; the Snow Hare its frames recoloured): a hare left alone
-## sits, grazes and rests in the user's frames; startled, it sits up and bounds away (overlay `_hare_frame`). Picture
-## hare.png. Run alone ("hare").
+## The Meadow Hare, the Snow Hare and the Glade Deer (29 Nov, the user's sheets; the Snow Hare the hare recoloured):
+## left alone they stand, graze and rest, the deer walks, in the user's frames; startled, they start up and run off
+## (overlay `_grazer_frame`). Picture hare.png. Run alone ("hare").
 func _test_hare() -> void:
 	g.test_god = true
 	g.test_calm = false
@@ -1516,22 +1516,33 @@ func _test_hare() -> void:
 	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
 	var rows := []
 	var all_ok := true
-	for kind in ["hare", "snowhare"]:
+	for kind in ["hare", "snowhare", "deer"]:
 		var ha_a: float = float(st.x + 90) / float(Defs.NS) * TAU
 		var hr = g.spawn_enemy("c_" + kind, Vector2(cos(ha_a), sin(ha_a)) * (g.gpu.surf_at(ha_a).x + 4.0))
 		var seen := {}
-		# left alone: its own life (grazing made sure of for a while)
+		# left alone: its own life (grazing made sure of for a while; the deer then ambling along)
 		hr.doing = "graze"
 		hr.doing_t = 90
 		for f in 150:
-			seen[g.overlay._hare_frame(hr, kind)] = true
+			if f < 90:
+				hr.fear_t = 0                      # (shy ones see you from here: kept grazing for the check)
+				hr.doing = "graze"
+				hr.pose = "graze"
+				hr.vx = 0.0
+			seen[g.overlay._grazer_frame(hr, kind)] = true
 			await _frames(1)
+		if kind == "deer":
+			for f in 120:
+				hr.fear_t = 0                      # (a deer is shy: it has seen you from here and would run)
+				hr.vx = (-0.8 if hr.facing < 0 else 0.8)
+				seen[g.overlay._grazer_frame(hr, kind)] = true
+				await _frames(1)
 		# startled by you: up on its haunches, then away in bounds
 		Ecology.scare_one(hr, g.player.pos, 200)
 		hr.vx = 0.0
 		var shot := false
 		for f in 120:
-			var key: String = g.overlay._hare_frame(hr, kind)
+			var key: String = g.overlay._grazer_frame(hr, kind)
 			seen[key] = true
 			if key == kind + "_h3" and not shot and kind == "hare":
 				shot = true
@@ -1540,15 +1551,17 @@ func _test_hare() -> void:
 			await _frames(1)
 		hr.fear_t = 0
 		hr.asleep = true
-		var rest_ok: bool = g.overlay._hare_frame(hr, kind).begins_with(kind + "_r")
+		var rest_ok: bool = g.overlay._grazer_frame(hr, kind).begins_with(kind + "_r")
 		var keys := seen.keys()
 		keys.sort()
 		var hops := keys.filter(func(k): return String(k).begins_with(kind + "_h")).size()
-		var ok: bool = hops >= 3 and seen.has(kind + "_a") and (seen.has(kind + "_g1") or seen.has(kind + "_g2")) and rest_ok
+		var walks := keys.filter(func(k): return String(k).begins_with(kind + "_w")).size()
+		var ok: bool = hops >= 3 and seen.has(kind + "_a") and (seen.has(kind + "_g1") or seen.has(kind + "_g2")) and rest_ok \
+			and (kind != "deer" or walks >= 3)
 		all_ok = all_ok and ok
 		rows.append("%s%s: %s%s" % ["" if ok else "(!) ", kind, ", ".join(keys), "" if rest_ok else " (!) not resting"])
 		g.enemies.erase(hr)
-	_ok("the meadow hare and the snow hare graze, sit up startled and bound away, and rest, in the user's frames", all_ok,
+	_ok("the meadow hare, the snow hare and the glade deer graze, start up and run off, the deer walks, and they rest, in the user's frames", all_ok,
 		"; ".join(rows) + "; picture hare.png")
 	g.enemies.clear()
 	_go(start_pos)
