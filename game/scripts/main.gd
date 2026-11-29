@@ -188,6 +188,8 @@ class Enemy extends Body:
 	var hit_done := false      # this cut already landed
 	var aim := Vector2.ZERO    # a bat's dive heading
 	var blink_cd := 0
+	var blink_f := -1000        # the frame it last blinked (overlay `_imp_frame`: it fades out there and in here)
+	var blink_from := Vector2.ZERO
 	var door_t := 0            # frames waiting for a door it opened to swing out of the way
 	var shove_f := -100        # the frame it last kicked loose powder out of its way (_shove_powder)
 	# a biome guardian (scripts/boss_ai.gd)

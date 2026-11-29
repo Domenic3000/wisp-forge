@@ -74,7 +74,7 @@ code).
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
 | Mimic | the user's own pixel sheet, kept as drawn (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
-| Imp | hand sprite | to do: the user is finding pixel art |
+| Imp | the user's own: flap 4, cast 6 (+ wings folded), blink out 3, kept as drawn (`art/work/foes/imp/build_imp.py`) | done 28 Nov |
 | Chest | the user's own 12 x 9 chest and its 5-frame opening (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
 | 64 wild creatures | code-grown (boss_art.gd) | shading pass done 28 Nov |
 | Void life (eels, jellies, mantas) | code-grown | to do |
@@ -218,4 +218,13 @@ the beast tests use them): braced (`boar_c1`) through its charge's wind-up, driv
 game frames each) while it runs at you, settling (`boar_c6`) for 16 frames after; the 4-frame walk; breathing
 (`boar`, `boar_breathe`) standing, grazing, sniffing and asleep, which have no frames of their own yet. Its body box
 stays 13 x 9; the picture hangs from its feet like every sprite.
+
+## The imp (28 Nov)
+The user's own three GIFs (imp_flap, imp_cast, imp_blink_out in `art/references/foes/imp/`, 16 screen pixels a
+pixel), cropped together to 16 x 15 so every frame keeps its place, its own outline, `"gap": 0` so they line up as
+drawn. overlay `_imp_frame`: the flap, 5 game frames a picture; the cast through the 26-frame wind-up (imp_c1..4, a
+quarter each), thrown for 5 frames after the shot and following through for 10 (c5, c6); a blink plays its blink-out
+where it was (flash, fireball, ember, 4 frames each: `_imp_blink_out`, from `Enemy.blink_from` / `blink_f` set in
+foe_ai `blink`) and the same backwards where it appears. The wings-folded frame (`imp_rest`) is in but unused. Test:
+the "imp" section (`_test_imp`, picture imp.png).
 

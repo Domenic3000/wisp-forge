@@ -1469,3 +1469,36 @@ func _test_spawns() -> void:
 	await _frames(20)
 	_ok("underground, creatures come into the caves round you", ug_made >= 3 and ug_in_ground == ug_made and ug_open == ug_made,
 		"%d came in 4 s of spawning 150 down (%s): %d under the ground, %d in open space" % [ug_made, str(ug_kinds), ug_in_ground, ug_open])
+
+
+## The imp's own frames (28 Nov, the user's imp): one set some way off flaps, winds up and throws fire at you, and
+## when you close in blinks away, showing each of its frames (overlay `_imp_frame`); a picture of it mid-cast,
+## saves/shots/imp.png. Run alone ("imp").
+func _test_imp() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var ip_a: float = atan2(g.player.pos.y, g.player.pos.x) + 40.0 / Defs.RS0
+	var ip: Vector2 = Vector2(cos(ip_a), sin(ip_a)) * (g.gpu.surf_at(ip_a).x + 22.0)
+	var imp = g.spawn_enemy("imp", ip)
+	var seen := {}
+	var shot_saved := false
+	for fr in 600:
+		var key: String = g.overlay._imp_frame(imp)
+		seen[key] = true
+		if key == "imp_c3" and not shot_saved:
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("imp.png"))
+			shot_saved = true
+		if fr == 360:
+			_go(imp.pos - imp.pos.normalized() * 8.0)      # (you close in: it blinks away)
+		await _frames(1)
+	var keys := seen.keys().filter(func(k): return String(k).begins_with("imp"))
+	keys.sort()
+	var cast_ok: bool = seen.has("imp_c1") and seen.has("imp_c4") and (seen.has("imp_c5") or seen.has("imp_c6"))
+	var flap_ok: bool = seen.has("imp") and seen.has("imp_f2")
+	var blink_ok: bool = seen.has("imp_b3") or seen.has("imp_b1")
+	_ok("the imp flaps, gathers and throws its fire, and blinks away, in the user's frames", cast_ok and flap_ok and blink_ok,
+		"frames shown: %s; picture imp.png" % ", ".join(keys))
+	g.enemies.clear()
+	_go(start_pos)

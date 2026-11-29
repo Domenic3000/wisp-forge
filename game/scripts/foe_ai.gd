@@ -276,6 +276,8 @@ static func blink(g, e, tgt, dist: float) -> void:
 		if g.box_solid(l.x - e.w * 0.5 - 2.0, l.y - e.h * 0.5 - 2.0, e.w + 4.0, e.h + 4.0):
 			continue
 		puff(g, e.pos, Color(0.9, 0.3, 0.1))
+		e.blink_from = e.pos
+		e.blink_f = g.frame
 		e.pos = p
 		e.vx = 0.0
 		e.vy = 0.0

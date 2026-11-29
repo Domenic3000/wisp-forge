@@ -227,6 +227,10 @@ func run() -> void:
 			await _test_bossart()
 		elif only == "artlist":
 			await _test_artlist()
+		elif only == "imp":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_imp()
 		elif only == "story":
 			_go(g.player.pos)
 			await _frames(60)

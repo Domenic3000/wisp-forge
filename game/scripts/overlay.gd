@@ -443,7 +443,8 @@ func _foe_frame(e) -> String:
 			# (28 Nov, the user's slime moving like their template: "yes that template motion looks good")
 			return _slime_frame(e)
 		"imp":
-			return "imp2" if int(e.phase * 3.0) % 2 == 1 else "imp"
+			# (28 Nov, the user's imp)
+			return _imp_frame(e)
 		"skeleton":
 			# (28 Nov, the user's skeleton swordsman, "skeleton sword guy")
 			return _skeleton_frame(e)
@@ -707,6 +708,32 @@ func _skeleton_frame(e) -> String:
 	if absf(e.vx) > 0.1 or not e.on_ground:
 		return "skeleton_w%d" % (1 + int(e.anim) % 4)
 	return "skeleton_i2" if int(e.anim) % 2 == 1 else "skeleton"
+
+## The imp's frame (28 Nov, the user's own: its flap, its cast and its blink): flapping (4 frames, 5 game frames
+## each); through the wind-up the flame gathers in its hands and is raised high (imp_c1..4, a quarter each); thrown
+## for 5 frames after the shot, following through for 10 (c5, c6); and for 12 frames after a blink it comes back as
+## the blink-out played backwards: an ember, a fireball, a flash (b3, b2, b1), while the blink-out plays where it was
+## (`_imp_blink_out`).
+const IMP_BLINK := 12
+func _imp_frame(e) -> String:
+	var bt: int = game.frame - e.blink_f
+	if bt >= 0 and bt < IMP_BLINK:
+		return "imp_b%d" % (3 - bt / 4)
+	if e.act == "windup":
+		var k := 1.0 - float(e.act_t) / maxf(float(e.act_len), 1.0)
+		return "imp_c%d" % mini(1 + int(k * 4.0), 4)
+	var since: int = int(e.d["ai"]["ranged"]["cd"]) - e.act_cd
+	if since >= 0 and since < 15:
+		return "imp_c5" if since < 5 else "imp_c6"
+	var fl := int((game.frame + e.get_instance_id() % 20) / 5) % 4
+	return "imp" if fl == 0 else "imp_f%d" % fl
+
+## where an imp has just blinked from: its blink-out (a flash, a fireball, an ember), 4 frames each
+func _imp_blink_out(e, tint: Color) -> void:
+	var bt: int = game.frame - e.blink_f
+	if bt < 0 or bt >= IMP_BLINK:
+		return
+	_sprite("imp_b%d" % (1 + bt / 4), e.blink_from, e.facing < 0, false, e.h, false, 1.0, 1.0, tint, false, e.w, false, null)
 
 ## The skeleton archer's frame (28 Nov, the user's sheet): drawing its bow through the windup (archer_d1..3, a
 ## third of it each), the bow loosed for a moment after the arrow flies (the shot resets act_cd to the full
@@ -1635,6 +1662,8 @@ func _draw_all() -> void:
 				_eco_marks(e)
 				continue
 		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e)
+		if e.type == "imp":
+			_imp_blink_out(e, tint)
 		_eco_marks(e)
 	tq = _part("draw: foes", tq)
 	# projectiles
