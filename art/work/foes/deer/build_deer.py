@@ -5,6 +5,16 @@
 from PIL import Image
 im = Image.open('/home/claude/wisp-forge/art/references/foes/deer/deer_sheet_96x174.png').convert('RGBA')
 ROWS = [(['', '_i2'], 0), (['_w1', '_w2', '_w3', '_w4'], 1), (['_h1', '_h2', '_h3', '_h4'], 2), (['_g1', '_g2'], 3), (['_a'], 4), (['_r1', '_r2'], 5)]
+# (29 Nov, user: "theres one fram when the tail goes up where the tail is a litte mesed up") the second idle frame's
+# raised tail floated apart from the rump, with a stray outline pixel behind it and the rump's back edge ragged: its
+# rump (rows 14-18, columns 0-6) is the first frame's, the tail tip pointing back taken off, and the raised tail stands
+# straight up out of the top of the rump. Kept as deer_sheet_96x174_fixed.png too.
+FIX_I2 = {14: '..ObO..', 15: '..OOOOO', 16: '..Obbmw', 17: '..Obbbb', 18: '..OOmbb'}
+KEY = {'O': (58, 36, 20), 'b': (160, 104, 58), 'w': (232, 208, 168), 'm': (122, 90, 58)}
+for y, row in FIX_I2.items():
+    for x, ch_ in enumerate(row):
+        im.putpixel((24 + x, y), (0, 0, 0, 0) if ch_ == '.' else KEY[ch_] + (255,))
+im.save('/home/claude/wisp-forge/art/references/foes/deer/deer_sheet_96x174_fixed.png')
 cols = sorted({im.getpixel((x, y))[:3] for x in range(im.width) for y in range(im.height) if im.getpixel((x, y))[3] > 0}, key=sum)
 ch = {c: 'abcdefghijklmnopqrstuvwxyz'[i] for i, c in enumerate(cols)}
 pal = ', '.join('"%s": "#%02x%02x%02x"' % (ch[c], *c) for c in cols)

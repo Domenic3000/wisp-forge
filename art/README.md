@@ -265,6 +265,9 @@ The user's sheet (`art/references/foes/deer/`, 96 x 174: 24 x 29 frames, right-f
 "gap": 0 (the third run frame is drawn in the air). It goes through overlay `_grazer_frame` with the hares; having a
 walk (`deer_w1..4`), it walks when it ambles and runs (`deer_h1..4`) when it flees or goes faster than its speed.
 Test: "hare" (with the hares; a deer is shy, so the check keeps it calm while it looks at the grazing and the walk).
+(29 Nov, user: "theres one fram when the tail goes up where the tail is a litte mesed up") the second idle frame's raised
+tail floated apart from the rump with a stray pixel behind it; `build_deer.py` gives it the first frame's rump with the
+tail standing straight up out of it (`FIX_I2`; the fixed sheet is `deer_sheet_96x174_fixed.png`).
 
 ## The Meadow Hare and the Snow Hare (29 Nov)
 The user's sheet (`art/references/foes/hare/`, 64 x 60: 16 x 12 frames, right-facing, its own outline; five colours).
