@@ -1,0 +1,665 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Snow Owl",
+  "description": "Right-facing owl with flight, external tell, dive, perched head turn and fluffed sleep poses.",
+  "facing": "right",
+  "unique_pose_count": 12,
+  "animation_count": 5,
+  "variant_count": 1,
+  "native_frame_file_count": 12,
+  "frame_size": [
+    20,
+    15
+  ],
+  "origin": [
+    10,
+    15
+  ],
+  "origin_units": "Pixel-edge coordinates from top-left; bottom-center of the 20x15 frame.",
+  "ground_pixel_row_y": 14,
+  "ground_edge_y": 15,
+  "grounded_states": [
+    "perched",
+    "sleep"
+  ],
+  "body_reference_anchor": {
+    "position": [
+      12,
+      8
+    ],
+    "coordinate_units": "pixel-center indices from top-left",
+    "status": "renderer_defined",
+    "role": "Logical body registration reference."
+  },
+  "atlas": {
+    "image": "snow_owl_sheet_80x75.png",
+    "size": [
+      80,
+      75
+    ],
+    "columns": 4,
+    "rows": 5,
+    "margin": 0,
+    "spacing": 0
+  },
+  "row_order": [
+    "fly",
+    "wind_up",
+    "dive",
+    "perched",
+    "sleep"
+  ],
+  "unused_cells": [
+    {
+      "row": 1,
+      "column": 2
+    },
+    {
+      "row": 1,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 3,
+      "column": 2
+    },
+    {
+      "row": 3,
+      "column": 3
+    },
+    {
+      "row": 4,
+      "column": 2
+    },
+    {
+      "row": 4,
+      "column": 3
+    }
+  ],
+  "asset_patterns": {
+    "frame": "frames/{pose}.png",
+    "strip": "strips/{animation}.png",
+    "atlas": "snow_owl_sheet_80x75.png",
+    "indexed_atlas": "indexed/snow_owl_palette_ids_80x75.png",
+    "palette": "palette.json",
+    "native_perched": "snow_owl_perched_20x15.png",
+    "viewer": "snow_owl_interactive_preview.html"
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 8
+  },
+  "palette": {
+    "outline": "#6a7a8a",
+    "plumage": "#e8eef4",
+    "belly": "#ffffff",
+    "gold": "#e8b03a",
+    "eye": "#ffd23a",
+    "shadow": "#b4c2ce",
+    "deep": "#354754",
+    "gold_shadow": "#ad812d"
+  },
+  "palette_slots": [
+    "outline",
+    "plumage",
+    "belly",
+    "gold",
+    "eye",
+    "shadow",
+    "deep",
+    "gold_shadow"
+  ],
+  "palette_status": "renderer_defined",
+  "indexed_source": {
+    "image": "indexed/snow_owl_palette_ids_80x75.png",
+    "image_mode": "L",
+    "bit_depth": 8,
+    "indices": {
+      "transparent": 0,
+      "outline": 1,
+      "plumage": 2,
+      "belly": 3,
+      "gold": 4,
+      "eye": 5,
+      "shadow": 6,
+      "deep": 7,
+      "gold_shadow": 8
+    },
+    "transparent_index": 0,
+    "decode": "Index 0 becomes RGBA(0,0,0,0). Indices 1..8 select the corresponding semantic palette color with alpha 255.",
+    "sampling": "Read exact integer grayscale IDs without filtering, rescaling or color conversion."
+  },
+  "timebase": {
+    "simulation_ticks_per_second": 60,
+    "authoritative_unit_for_timed_states": "simulation_tick",
+    "milliseconds_formula": "ticks * 1000 / 60",
+    "timing_sources": {
+      "fly_perched_sleep": "User-specified simulation ticks.",
+      "dive": "Inherited six-tick / 100 ms adjustable default from the shared Greenwig / Glowcap Moth layout; the user left dive timing unspecified.",
+      "wind_up": "External tell progress; the 200 ms per pose inspection profile is review-only."
+    },
+    "duration_null_by_playback_type": {
+      "external_tell_phase": "Select one of the two ordered poses from externally supplied tell progress; no mandatory elapsed duration."
+    },
+    "gif_rounding": "Cumulative 10 ms GIF rounding preserves the exact timed-loop averages: one fly cycle is 400 ms, three perched cycles 4000 ms, and three asleep cycles 5000 ms."
+  },
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frame_count": 4,
+      "display_name": "Fly",
+      "sequence": [
+        "fly_01",
+        "fly_02",
+        "fly_03",
+        "fly_04"
+      ],
+      "phase_names": [
+        "Wings up",
+        "Power stroke",
+        "Wings down",
+        "Recovery"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "durations_ms": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "loop": true,
+      "strip": "strips/fly.png",
+      "strip_size": [
+        80,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "user_specified_simulation_ticks"
+    },
+    "wind_up": {
+      "row": 1,
+      "frame_count": 2,
+      "display_name": "Wind-up",
+      "sequence": [
+        "wind_up_01",
+        "wind_up_02"
+      ],
+      "phase_names": [
+        "Brake",
+        "Draw back"
+      ],
+      "playback_type": "external_tell_phase",
+      "durations_ticks": [
+        null,
+        null
+      ],
+      "durations_ms": [
+        null,
+        null
+      ],
+      "loop": false,
+      "strip": "strips/wind_up.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "external_tell_progress",
+      "progress_source": "externally supplied normalized tell progress in [0,1]",
+      "phase_mapping": [
+        {
+          "frame": "wind_up_01",
+          "progress_start": 0.0,
+          "progress_end": 0.5,
+          "end_inclusive": false
+        },
+        {
+          "frame": "wind_up_02",
+          "progress_start": 0.5,
+          "progress_end": 1.0,
+          "end_inclusive": true
+        }
+      ],
+      "phase_mapping_source": "chosen_adjustable_visual_mapping",
+      "exit_transitions": [
+        {
+          "event": "tell_complete",
+          "to": "dive"
+        }
+      ],
+      "events": [
+        {
+          "name": "start_dive",
+          "when": "external_event",
+          "trigger": "tell_complete",
+          "kind": "gameplay_hint",
+          "note": "External tell completion may enter dive once; an inspection timer does not trigger gameplay."
+        }
+      ],
+      "preview_profiles": {
+        "default": {
+          "durations_ms": [
+            200,
+            200
+          ],
+          "loop": false,
+          "on_complete": "hold_last",
+          "timing_source": "chosen_review_only",
+          "runtime_binding": false
+        }
+      },
+      "notes": "No fixed tell duration. The game can interrupt the tell; the half-progress pose split is adjustable."
+    },
+    "dive": {
+      "row": 2,
+      "frame_count": 2,
+      "display_name": "Dive",
+      "sequence": [
+        "dive_01",
+        "dive_02"
+      ],
+      "phase_names": [
+        "Dive A",
+        "Dive B"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        6,
+        6
+      ],
+      "durations_ms": [
+        100.0,
+        100.0
+      ],
+      "loop": true,
+      "strip": "strips/dive.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "inherited_adjustable_default",
+      "timing_reference": "Greenwig / Glowcap Moth",
+      "adjustable_default": true,
+      "notes": "The user did not specify dive frame times. Six ticks / 100 ms per pose is an inherited adjustable default; world motion remains external."
+    },
+    "perched": {
+      "row": 3,
+      "frame_count": 2,
+      "display_name": "Perched",
+      "sequence": [
+        "perched_01",
+        "perched_02"
+      ],
+      "phase_names": [
+        "Perched",
+        "Head turn"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        40,
+        40
+      ],
+      "durations_ms": [
+        666.6666666666666,
+        666.6666666666666
+      ],
+      "loop": true,
+      "strip": "strips/perched.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "user_specified_simulation_ticks",
+      "notes": "The second pose turns the head toward the camera, showing two eyes and a centered beak while the right-facing body stays fixed."
+    },
+    "sleep": {
+      "row": 4,
+      "frame_count": 2,
+      "display_name": "Asleep",
+      "sequence": [
+        "sleep_01",
+        "sleep_02"
+      ],
+      "phase_names": [
+        "Fluffed rest",
+        "Sleep breath"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        50,
+        50
+      ],
+      "durations_ms": [
+        833.3333333333334,
+        833.3333333333334
+      ],
+      "loop": true,
+      "strip": "strips/sleep.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "user_specified_simulation_ticks",
+      "notes": "Display as Asleep, retaining the sleep key for layout compatibility. Both poses have fluffed feathers and closed eyes."
+    }
+  },
+  "frames": [
+    {
+      "name": "fly_01",
+      "pose_index": 0,
+      "animation": "fly",
+      "phase": "Wings up",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_01.png"
+    },
+    {
+      "name": "fly_02",
+      "pose_index": 1,
+      "animation": "fly",
+      "phase": "Power stroke",
+      "rect": {
+        "x": 20,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_02.png"
+    },
+    {
+      "name": "fly_03",
+      "pose_index": 2,
+      "animation": "fly",
+      "phase": "Wings down",
+      "rect": {
+        "x": 40,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_03.png"
+    },
+    {
+      "name": "fly_04",
+      "pose_index": 3,
+      "animation": "fly",
+      "phase": "Recovery",
+      "rect": {
+        "x": 60,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_04.png"
+    },
+    {
+      "name": "wind_up_01",
+      "pose_index": 4,
+      "animation": "wind_up",
+      "phase": "Brake",
+      "rect": {
+        "x": 0,
+        "y": 15,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "external_tell_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/wind_up_01.png"
+    },
+    {
+      "name": "wind_up_02",
+      "pose_index": 5,
+      "animation": "wind_up",
+      "phase": "Draw back",
+      "rect": {
+        "x": 20,
+        "y": 15,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "external_tell_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/wind_up_02.png"
+    },
+    {
+      "name": "dive_01",
+      "pose_index": 6,
+      "animation": "dive",
+      "phase": "Dive A",
+      "rect": {
+        "x": 0,
+        "y": 30,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/dive_01.png"
+    },
+    {
+      "name": "dive_02",
+      "pose_index": 7,
+      "animation": "dive",
+      "phase": "Dive B",
+      "rect": {
+        "x": 20,
+        "y": 30,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/dive_02.png"
+    },
+    {
+      "name": "perched_01",
+      "pose_index": 8,
+      "animation": "perched",
+      "phase": "Perched",
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 40,
+      "duration_ms": 666.6666666666666,
+      "file": "frames/perched_01.png"
+    },
+    {
+      "name": "perched_02",
+      "pose_index": 9,
+      "animation": "perched",
+      "phase": "Head turn",
+      "rect": {
+        "x": 20,
+        "y": 45,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 40,
+      "duration_ms": 666.6666666666666,
+      "file": "frames/perched_02.png",
+      "head_direction": "toward_camera",
+      "body_direction": "right",
+      "visible_eyes": 2
+    },
+    {
+      "name": "sleep_01",
+      "pose_index": 10,
+      "animation": "sleep",
+      "phase": "Fluffed rest",
+      "rect": {
+        "x": 0,
+        "y": 60,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 50,
+      "duration_ms": 833.3333333333334,
+      "file": "frames/sleep_01.png"
+    },
+    {
+      "name": "sleep_02",
+      "pose_index": 11,
+      "animation": "sleep",
+      "phase": "Sleep breath",
+      "rect": {
+        "x": 20,
+        "y": 60,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 50,
+      "duration_ms": 833.3333333333334,
+      "file": "frames/sleep_02.png"
+    }
+  ],
+  "compatibility": {
+    "reference_assets": [
+      "Greenwig",
+      "Glowcap Moth"
+    ],
+    "preserved": [
+      "animation keys",
+      "row order",
+      "frame counts",
+      "frame IDs",
+      "four-column atlas layout"
+    ],
+    "scope": "State and atlas layout compatibility only; no game code integration is included."
+  },
+  "art_notes": {
+    "perched_head_turn": "perched_02 turns the head toward the camera with two visible eyes and a centered beak. The body remains right-facing and fixed relative to perched_01.",
+    "sleep": "Both asleep poses have fluffed feathers and closed eyes. Eye slot 5 is absent; gold plumage markings remain.",
+    "grounding": "Perched and asleep poses contact ground pixel row 14. Flight and dive may leave bottom margin.",
+    "sleep_forbidden_slots": [
+      "eye"
+    ],
+    "sleep_forbidden_indices": [
+      5
+    ],
+    "sleep_retained_markings": "Gold plumage markings are retained in sleep."
+  },
+  "gameplay_scope": "The sprites animate in place. Game code supplies world movement, tell duration, AI, collisions and state selection.",
+  "preview_notes": {
+    "viewer": "Open snow_owl_interactive_preview.html locally. Native loops use their exact tick timing; wind-up uses the labelled 200 ms inspection pace and then holds its final pose.",
+    "wind_up": "Inspection timing and GIF repetition do not make the actual tell a fixed-duration loop.",
+    "attack_review": {
+      "file": "previews/snow_owl_wind_up_dive_review.gif",
+      "sequence": [
+        "wind_up_01",
+        "wind_up_02",
+        "dive_01",
+        "dive_02",
+        "dive_01",
+        "dive_02",
+        "fly_01"
+      ],
+      "durations_ms": [
+        200,
+        200,
+        100,
+        100,
+        100,
+        100,
+        400
+      ],
+      "total_duration_ms": 1200,
+      "runtime_binding": false,
+      "note": "The tell poses and final 400 ms fly_01 reset hold are review-only; the montage does not prescribe actual tell duration, movement or gameplay transitions."
+    }
+  }
+}

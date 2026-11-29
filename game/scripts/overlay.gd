@@ -814,7 +814,7 @@ func _mimic_frame(e) -> String:
 const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
 	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
-	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf", "c_snowowl": "snowowl"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
@@ -823,12 +823,13 @@ const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer"}
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
-const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth"}
+const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth", "c_snowowl": "snowowl"}
 ## each hand-drawn flier's timings in ticks, from its spec: asleep, perched and flying a frame, the dive a frame, and
 ## where in the wind-up (the share of it still to go) the second wind-up frame comes in
 const BIRD_TICKS := {
 	"greenwing": {"s": 66, "p": 48, "f": 6.25, "d": 6, "w": 0.42},      # (the Greenwing's spec: 1100, 800, 100, 100 ms)
 	"glowmoth": {"s": 50, "p": 30, "f": 5.0, "d": 6, "w": 0.5},        # (29 Nov, the moth's spec: 50, 30, 5, 6 ticks)
+	"snowowl": {"s": 50, "p": 40, "f": 6.0, "d": 6, "w": 0.5},         # (29 Nov, the owl's spec: 50, 40, 6, 6 ticks)
 }
 
 ## The Thornback Boar's frame (28 Nov, the user's sheet: "here is the thornback boar"): braced through the wind-up,

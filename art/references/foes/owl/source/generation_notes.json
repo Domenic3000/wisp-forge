@@ -1,0 +1,11 @@
+{
+  "asset": "Snow Owl",
+  "prompt": "Use case: stylized-concept. Asset type: tiny pixel-art game creature design reference. Draw ONE Snow Owl for Wisp Forge, strict right-facing side view, a magical snowy owl night hunter. Designed for a native 20-pixel-wide by15-pixel-tall game sprite, enlarged as chunky sharp square pixels. Compact rounded white owl body, round head with a clear pale facial disc and one bright yellow eye in a dark blue-grey socket, short hooked beak on the right. Broad rounded feathered wings, small tail, strong short feet with clear hooked talons. Show one wing partially raised on the camera-near side OVERLAPPING the front of the body, with the darker farther wing behind the body; do not place the body on top of both wings. White fur-like plumage #e8eef4, pure white belly #ffffff, restrained gold wing/forehead feather markings #e8b03a, grey-blue outline #6a7a8a, yellow eye #ffd23a. Use a small flat palette, minimal clean connected pixel clusters. The owl must look like a snowy owl, NOT a bat, moth, eagle, songbird, penguin or cat; no ear tufts or antennae. No floating snow or magic particles, no external glow, no soft gradients or antialiasing, no labels, no scene, no branch, no ground shadow. Transparent background. Keep the entire owl and wings inside the image. One design pose reference, not an animation sheet.",
+  "working_reference": "snow_owl_concept.png",
+  "packaged_reference": "concept.png",
+  "workflow": "A generated concept establishes the snowy-owl silhouette, feather palette and facial disc. Each animation pose is then authored at its exact native 20x15 pixel resolution using indexed geometry; native assets are not resized or downsampled from the concept.",
+  "native_frame_size": [
+    20,
+    15
+  ]
+}
