@@ -73,6 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Greenwing | the user's own 18 x 13 sheet (fly 4, wind-up 2, dive 2, perched 2, asleep 2), kept as drawn (`art/work/foes/greenwing/build_greenwing.py`) | done 28 Nov |
 | Mimic | the user's own pixel sheet, kept as drawn (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
 | Imp | the user's own: flap 4, cast 6 (+ wings folded), blink out 3, kept as drawn (`art/work/foes/imp/build_imp.py`) | done 28 Nov |
 | Chest | the user's own 12 x 9 chest and its 5-frame opening (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
@@ -239,4 +240,10 @@ throw keeps its old time, the wind-up only shows it coming); crouched for the la
 air, landing hard for 14 (`slam_f`); walking, standing. Beaten, he crumbles where he fell in the normal sheet's death
 frames, the cracks cooling, and the heap lies there 15 s then fades (main `golem_fall`, `_draw_golem_fall`). Test:
 the "vulkhar" section (`_test_vulkhar`, pictures vulkhar_wake.png, vulkhar.png, vulkhar_fall.png).
+
+## The Greenwing, and hand-drawn birds (28 Nov)
+The user's own sheet (`art/references/foes/greenwing/`): 18 x 13 frames, its own outline. Any bird drawn the same way
+goes in with one line (overlay `HAND_BIRDS`, `HAND_DRAWN`): `_bird_frame` shows asleep (2, slow), diving at you (2),
+the wind-up (wings raised, then tipping over, half each), perched in a tree or standing on the ground (2, slow), else
+the four wingbeats (as fast as the grown birds flapped).
 

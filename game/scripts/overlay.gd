@@ -810,7 +810,9 @@ func _mimic_frame(e) -> String:
 	return "mimic_peek" if int(game.frame / 12 + e.get_instance_id()) % 5 == 4 else "mimic"
 
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
-const HAND_DRAWN := {"c_boar": "boar"}     # foe type -> its picture standing (a carcass is drawn with it)
+const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing"}     # foe type -> its picture standing (a carcass is drawn with it)
+## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
+const HAND_BIRDS := {"c_greenwing": "greenwing"}
 
 ## The Thornback Boar's frame (28 Nov, the user's sheet: "here is the thornback boar"): braced through the wind-up,
 ## driving and gathering (boar_c2..5) as it charges, settling for the first moments after; a 4-frame walk (a
@@ -836,11 +838,30 @@ func _boar_frame(e) -> String:
 		return "boar_walk%d" % (1 + int(e.anim * 0.6) % 4)
 	return "boar_breathe" if (t / 45) % 2 == 1 else "boar"
 
+## A hand-drawn bird's frame (28 Nov, the user's Greenwing; any bird drawn the same way: `<n>` flying 1, `<n>_f2..4`,
+## `_w1..2` wind-up, `_d1..2` dive, `_p1..2` perched, `_s1..2` asleep): asleep, breathing slowly; diving at you, the
+## two dive frames; winding up, wings raised then tipping over (half the wind-up each); perched in a tree or standing
+## on the ground, its two perched frames; else flying, four wingbeats.
+func _bird_frame(e, n: String) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep:
+		return n + "_s%d" % (1 + (t / 50) % 2)
+	if e.move.begins_with("dive") and e.act == "go":
+		return n + "_d%d" % (1 + (t / 4) % 2)
+	if e.act == "windup":
+		return n + ("_w1" if e.act_t > e.act_len / 2 else "_w2")
+	if e.pose == "perch" or (e.on_ground and absf(e.vx) < 0.2):
+		return n + "_p%d" % (1 + (t / 40) % 2)
+	var fl := int(float(game.frame) * 0.16 + e.phase) % 4
+	return n if fl == 0 else n + "_f%d" % (fl + 1)
+
 ## a guardian's frame for what it's doing (boss_art.gd names them)
 func _boss_frame(e) -> String:
 	var id: String = e.type
 	if e.type == "c_boar":
 		return _boar_frame(e)
+	if HAND_BIRDS.has(e.type):
+		return _bird_frame(e, HAND_BIRDS[e.type])
 	var plan: String = e.d["def"]["body"]["plan"]
 	if e.asleep and plan != "serpent":
 		# (asleep, it shows its sleep, never a move it was in the middle of: user, 22 Nov, birds frozen in
