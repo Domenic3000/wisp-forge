@@ -811,7 +811,10 @@ func _mimic_frame(e) -> String:
 	return "mimic_peek" if int(game.frame / 12 + e.get_instance_id()) % 5 == 4 else "mimic"
 
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
-const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper"}     # foe type -> its picture standing (a carcass is drawn with it)
+const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
+	"c_snowhare": "snowhare"}     # foe type -> its picture standing (a carcass is drawn with it)
+## the hand-drawn hares: foe type -> the name its frames go by (`_hare_frame`; the Snow Hare is the Meadow Hare recoloured)
+const HAND_HARES := {"c_hare": "hare", "c_snowhare": "snowhare"}
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
 const HAND_BIRDS := {"c_greenwing": "greenwing"}
 
@@ -866,6 +869,26 @@ func _viper_frame(e) -> String:
 		return "viper_c%d" % (1 + int(e.anim * 0.6) % 4)
 	return "viper_i2" if (t / 20) % 2 == 1 else "viper"
 
+## A hare's frame (29 Nov, the user's Meadow Hare sheet, 16 x 12; the Snow Hare the same in its colours): resting or
+## asleep, tucked in breathing slowly (50 ticks a frame); grazing, nibbling (12); just startled and not yet away, or
+## sniffing round, up on its haunches with its ears up; moving, the four-frame bound by how far it's gone (faster as it
+## flees, so the bounds come quicker); else sitting, its nose twitching (30).
+func _hare_frame(e, n: String) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return n + "_r%d" % (1 + (t / 50) % 2)
+	if e.fear_t > 0 and absf(e.vx) < 0.5 and e.on_ground:
+		return n + "_a"
+	if e.leaping or e.air_on:
+		return n + "_h3"
+	if absf(e.vx) > 0.15:
+		return n + "_h%d" % (1 + int(e.anim * 0.7) % 4)
+	if e.pose == "graze":
+		return n + "_g%d" % (1 + (t / 12) % 2)
+	if e.doing == "sniff":
+		return n + "_a"
+	return n + ("_i2" if (t / 30) % 2 == 1 else "")
+
 ## A hand-drawn bird's frame (28 Nov, the user's Greenwing; any bird drawn the same way: `<n>` flying 1, `<n>_f2..4`,
 ## `_w1..2` wind-up, `_d1..2` dive, `_p1..2` perched, `_s1..2` asleep): asleep, breathing slowly; diving at you, the
 ## two dive frames; winding up, wings raised then tipping over (half the wind-up each); perched in a tree or standing
@@ -892,6 +915,8 @@ func _boss_frame(e) -> String:
 		return _boar_frame(e)
 	if e.type == "c_viper":
 		return _viper_frame(e)
+	if HAND_HARES.has(e.type):
+		return _hare_frame(e, HAND_HARES[e.type])
 	if HAND_BIRDS.has(e.type):
 		return _bird_frame(e, HAND_BIRDS[e.type])
 	var plan: String = e.d["def"]["body"]["plan"]

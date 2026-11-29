@@ -1504,6 +1504,56 @@ func _test_imp() -> void:
 	_go(start_pos)
 
 
+## The Meadow Hare and the Snow Hare (29 Nov, the user's sheet; the Snow Hare its frames recoloured): a hare left alone
+## sits, grazes and rests in the user's frames; startled, it sits up and bounds away (overlay `_hare_frame`). Picture
+## hare.png. Run alone ("hare").
+func _test_hare() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 160, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var rows := []
+	var all_ok := true
+	for kind in ["hare", "snowhare"]:
+		var ha_a: float = float(st.x + 90) / float(Defs.NS) * TAU
+		var hr = g.spawn_enemy("c_" + kind, Vector2(cos(ha_a), sin(ha_a)) * (g.gpu.surf_at(ha_a).x + 4.0))
+		var seen := {}
+		# left alone: its own life (grazing made sure of for a while)
+		hr.doing = "graze"
+		hr.doing_t = 90
+		for f in 150:
+			seen[g.overlay._hare_frame(hr, kind)] = true
+			await _frames(1)
+		# startled by you: up on its haunches, then away in bounds
+		Ecology.scare_one(hr, g.player.pos, 200)
+		hr.vx = 0.0
+		var shot := false
+		for f in 120:
+			var key: String = g.overlay._hare_frame(hr, kind)
+			seen[key] = true
+			if key == kind + "_h3" and not shot and kind == "hare":
+				shot = true
+				await _frames(1)
+				g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("hare.png"))
+			await _frames(1)
+		hr.fear_t = 0
+		hr.asleep = true
+		var rest_ok: bool = g.overlay._hare_frame(hr, kind).begins_with(kind + "_r")
+		var keys := seen.keys()
+		keys.sort()
+		var hops := keys.filter(func(k): return String(k).begins_with(kind + "_h")).size()
+		var ok: bool = hops >= 3 and seen.has(kind + "_a") and (seen.has(kind + "_g1") or seen.has(kind + "_g2")) and rest_ok
+		all_ok = all_ok and ok
+		rows.append("%s%s: %s%s" % ["" if ok else "(!) ", kind, ", ".join(keys), "" if rest_ok else " (!) not resting"])
+		g.enemies.erase(hr)
+	_ok("the meadow hare and the snow hare graze, sit up startled and bound away, and rest, in the user's frames", all_ok,
+		"; ".join(rows) + "; picture hare.png")
+	g.enemies.clear()
+	_go(start_pos)
+
+
 ## The Vine Viper (28 Nov, the user's sheet: a ground crawler now, not a serpent in the air): it crawls along the
 ## ground to you, winds up, lunges in a low leap or spits, and recovers, in the user's frames; asleep it coils, and with
 ## a frog just caught it shows the bulge (overlay `_viper_frame`, boss_ai "lunge"). Picture viper.png. Run alone ("viper").

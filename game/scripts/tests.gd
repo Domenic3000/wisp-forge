@@ -239,6 +239,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_viper()
+		elif only == "hare":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_hare()
 		elif only == "story":
 			_go(g.player.pos)
 			await _frames(60)
