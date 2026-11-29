@@ -67,6 +67,10 @@ Notes for development sessions on this part of the game. The rules that apply ev
   `cloth`, a chain of points for its trailing edge hung inside his back at the shoulder (`CLOTH_REST` flares to the
   hem so its corner shows standing), held behind his back; `_cape_pixels` fills the shape between the edge and his
   back as one polygon behind him and keeps only cloth joined to him. Its rows can't come apart any more.
+- A few pixels more (user, 28 Nov: "right here in the front theres a 2 pixel bulge, and one black pixel in the back
+  needs to shift right by one"): the right side of their redraw too (the two grey pixels under his casting arm,
+  rows 16-20) in every frame with the same rows; and the cloak keeps no lone pixel poking out one past the rows
+  above and below it (`_cape_pixels`), which standing took the corner's tip and the black outline beside it in.
 - His eyes and the jewel glow (overlay `_draw_mage`, `_pixel_glow`: whole pixels, not dimmed by the dark, a slow
   pulse, a flare while casting); `rig.eyes()` and `rig.crystal()` say where. The title screen draws the eye glow too.
 - What's in your hand (Conjure held) is carried in his near arm, drawn by the rig too (`carry`, `_carry_pixels`;

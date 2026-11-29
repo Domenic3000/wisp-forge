@@ -264,6 +264,20 @@ func _cape_pixels(px: Dictionary) -> void:
 			var nq: Vector2i = sq + o
 			if cl.has(nq) and not keep.has(nq):
 				stack.append(nq)
+	# no lone pixel poking out past the rows above and below it (user, 28 Nov, of the corner standing: "one black
+	# pixel in the back needs to shift right by one"): a row's outermost pixel one further out than both its
+	# neighbours (his back where they have no cloth) is taken off
+	var lefts := {}
+	for kq in keep:
+		lefts[kq.y] = mini(int(lefts.get(kq.y, 1 << 20)), kq.x)
+	for ly in lefts.keys():
+		var up := int(lefts[ly - 1]) if lefts.has(ly - 1) else _back_edge(ly - 1)
+		var dn := int(lefts[ly + 1]) if lefts.has(ly + 1) else _back_edge(ly + 1)
+		if up < 0 or dn < 0:
+			continue
+		var lx: int = lefts[ly]
+		if lx == mini(up, dn) - 1 and keep.has(Vector2i(lx + 1, ly)):
+			keep.erase(Vector2i(lx, ly))
 	for kq in keep:
 		var d := 0
 		while keep.has(Vector2i(kq.x + d + 1, kq.y)):
