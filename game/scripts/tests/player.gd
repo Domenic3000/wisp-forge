@@ -1462,6 +1462,35 @@ func _test_audio() -> void:
 	rows.append("buses %s; here: %s (biome %s, open %s, village %s, sea %.2f); wind %.3f; music list '%s'" % [buses_ok, place,
 		au.here["biome"], au.here["open"], au.here["village"], float(au.here["sea"]), wind_v, au._list])
 	_ok("the audio pass: every sound there, none clipping or too quiet, ambience loops, buses, where you are", ok, "; ".join(rows))
+	# the Sound Lab's second set of parts (29 Nov): each test sound made here must come out as tools/soundlab/engine.js
+	# makes it (length, the sum of every sample's size, two samples), so what the user shapes there plays the same here
+	var lab := [
+		["env", au._env(au._sweep(1.2, 300.0, 500.0, "triangle", 0.0, 0.4), 0.3, 0.2, 0.4), 19845, 2131.514060, -0.00400624, -0.21088429],
+		["pulse", au._sweep(0.4, 440.0, 220.0, "square", 3.0, 0.2, 0.125), 8820, 1021.715445, -0.17455903, 0.10976233],
+		["wob_v", au._wobble(au._sweep(0.8, 200.0, 200.0, "saw", 1.0, 0.3), "volume", 22.0, 0.8), 17640, 1084.910328, -0.24118097, -0.14287473],
+		["wob_p", au._wobble(au._sweep(0.8, 660.0, 660.0, "sine", 1.0, 0.3), "pitch", 6.0, 1.5), 17640, 2312.460913, 0.23993446, 0.17231023],
+		["filt_lo", au._filter(au._sweep(0.6, 110.0, 110.0, "saw", 2.0, 0.4), "low", 200.0, 4000.0, 0.8), 13230, 781.931796, 0.09228874, 0.06995762],
+		["filt_hi", au._filter(au._sweep(0.4, 220.0, 220.0, "square", 4.0, 0.3), "high", 3000.0, 300.0, 0.3), 8820, 260.626035, -0.00001780, 0.15126190],
+		["filt_bd", au._filter(au._sweep(0.5, 150.0, 150.0, "saw", 3.0, 0.5), "band", 500.0, 2500.0, 0.6), 11025, 195.903285, -0.00291784, 0.00999571],
+		["vowel", au._vowel(0.9, 300.0, 420.0, "o", "u", 1.6, 1.5, 0.3, 0.04), 19845, 1401.892678, -0.05042833, 0.01692125],
+		["vowel2", au._vowel(0.4, 900.0, 1200.0, "i", "e", 0.6, 4.0, 0.25), 8820, 138.478679, -0.01750629, -0.01016493],
+		["chip_m", au._chipnoise(0.5, 4000.0, 800.0, "metal", 5.0, 0.25), 11025, 1008.551768, -0.19927853, 0.07163432],
+		["chip_h", au._chipnoise(0.6, 12000.0, 2000.0, "hiss", 4.0, 0.3), 13230, 1499.582747, -0.25022903, -0.09035826],
+	]
+	var lab_rows := []
+	var lab_ok := true
+	for lr in lab:
+		var arr: PackedFloat32Array = lr[1]
+		var sa := 0.0
+		for x in arr:
+			sa += absf(x)
+		var i1 := mini(1000, arr.size() - 1)
+		var i2 := int(arr.size() / 2.0)
+		var good: bool = arr.size() == int(lr[2]) and absf(sa - float(lr[3])) <= 0.001 * maxf(1.0, float(lr[3])) \
+			and absf(arr[i1] - float(lr[4])) < 0.0001 and absf(arr[i2] - float(lr[5])) < 0.0001
+		lab_ok = lab_ok and good
+		lab_rows.append("%s %s (%d, %.4f vs %.4f)" % [lr[0], "ok" if good else "DIFFERS", arr.size(), sa, float(lr[3])])
+	_ok("the Sound Lab's parts (shape, wobble, filter, vowel, chip noise, pulse and triangle) match the Lab", lab_ok, "; ".join(lab_rows))
 
 ## Not in the full run: "mixrec" records what the game sends out (the Master bus, after its limiter) to
 ## saves/mix.wav, 20 s on the title (its music and wind) then 12 s in play with effects going off, to hunt

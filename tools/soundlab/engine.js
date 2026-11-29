@@ -42,15 +42,16 @@ const SL = (() => {
     }
     return a;
   };
-  P.sweep = (sec, f0, f1, shape, decay, gain) => {
+  P.sweep = (sec, f0, f1, shape, decay, gain, duty = 0.5) => {
     const a = buf(sec); let ph = 0;
     for (let i = 0; i < a.length; i++) {
       const t = i / RATE;
       const f = f0 + (f1 - f0) * (t / sec);
       ph += f / RATE;
       let x = Math.sin(ph * TAU);
-      if (shape === "square") x = fmod1(ph) < 0.5 ? 1 : -1;
+      if (shape === "square") x = fmod1(ph) < duty ? 1 : -1;
       else if (shape === "saw") x = fmod1(ph) * 2 - 1;
+      else if (shape === "triangle") { const u = fmod1(ph); x = u < 0.5 ? 4 * u - 1 : 3 - 4 * u; }
       a[i] = x * Math.exp(-t * decay) * gain * Math.min(1, t * 400);
     }
     return a;
@@ -166,6 +167,76 @@ const SL = (() => {
     return out;
   };
   P.mixn = (parts) => { let out = parts[0]; for (let k = 1; k < parts.length; k++) out = P.mix(out, parts[k]); return out; };
+
+  // ---- the second set of parts (29 Nov) ----
+  P.env = (a, attack, hold, release) => {
+    const n = Math.max(0, Math.min(a.length, Math.trunc((attack + hold + release) * RATE)));
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / RATE; let e = 1;
+      if (t < attack) { const x = t / attack; e = x * x * (3 - 2 * x); }
+      else if (t >= attack + hold) { if (release <= 0) e = 0; else { const y = 1 - (t - attack - hold) / release; e = y > 0 ? y * y : 0; } }
+      out[i] = a[i] * e;
+    }
+    return out;
+  };
+  P.wobble = (a, kind, rate, depth) => {
+    const out = new Float32Array(a.length);
+    const d = (Math.pow(2, depth / 12) - 1) / (Math.PI * Math.max(rate, 0.01)) * RATE;
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE, w = 0.5 - 0.5 * Math.cos(TAU * rate * t);
+      if (kind === "pitch") {
+        const p = i - d * w, i0 = Math.floor(p), fr = p - i0;
+        const s0 = i0 >= 0 && i0 < a.length ? a[i0] : 0, s1 = i0 + 1 >= 0 && i0 + 1 < a.length ? a[i0 + 1] : 0;
+        out[i] = s0 * (1 - fr) + s1 * fr;
+      } else out[i] = a[i] * (1 - Math.min(depth, 1) * w);
+    }
+    return out;
+  };
+  P.filter = (a, kind, f0, f1, res) => {
+    const out = new Float32Array(a.length);
+    const q = 0.5 * Math.pow(40, clamp(res, 0, 1)), k = 1 / q, comp = 1 / Math.sqrt(Math.max(1, q));
+    let ic1 = 0, ic2 = 0; const n = Math.max(1, a.length - 1), lo = Math.max(f0, 1), hi = Math.max(f1, 1);
+    for (let i = 0; i < a.length; i++) {
+      const fc = clamp(lo * Math.pow(hi / lo, i / n), 20, RATE * 0.45);
+      const g = Math.tan(Math.PI * fc / RATE), a1 = 1 / (1 + g * (g + k)), a2 = g * a1, a3 = g * a2;
+      const v0 = a[i], v3 = v0 - ic2, v1 = a1 * ic1 + a2 * v3, v2 = ic2 + a2 * ic1 + a3 * v3;
+      ic1 = 2 * v1 - ic1; ic2 = 2 * v2 - ic2;
+      out[i] = kind === "high" ? (v0 - k * v1 - v2) * comp : kind === "band" ? k * v1 : v2 * comp;
+    }
+    return out;
+  };
+  const VAMP = [1, 0.5, 0.25], VQ = [6, 8, 10];
+  const VOWELS = {a:[730,1090,2440], e:[530,1840,2480], i:[270,2290,3010], o:[570,840,2410], u:[300,870,2240]};
+  P.vowel = (sec, f0, f1, v0, v1, size, decay, gain, vib = 0.0, breath = 0.0) => {
+    const a = buf(sec), fa = VOWELS[v0] || VOWELS.a, fb = VOWELS[v1] || VOWELS.a, sz = 1 / Math.max(size, 0.1);
+    let ph = 0; const s1 = [0, 0], s2 = [0, 0], s3 = [0, 0];
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      const f = (f0 + (f1 - f0) * (t / sec)) * (1 + vib * Math.sin(t * 34));
+      ph += f / RATE;
+      const x = t / sec, m = x * x * (3 - 2 * x);
+      let src = fmod1(ph) * 2 - 1;
+      if (breath > 0) src = src * (1 - breath) + (rnd() * 2 - 1) * breath;
+      let y = 0; const ss = [s1, s2, s3];
+      for (let k = 0; k < 3; k++) {
+        const ff = Math.min((fa[k] + (fb[k] - fa[k]) * m) * sz, RATE * 0.45);
+        y += VAMP[k] * reso(src, ff, VQ[k], ss[k]) * 2 * Math.sin(TAU * ff / RATE);
+      }
+      a[i] = y * 2.2 * Math.exp(-t * decay) * gain * Math.min(1, t * 120) * Math.min(1, (sec - t) * 30);
+    }
+    return a;
+  };
+  P.chipnoise = (sec, f0, f1, mode, decay, gain) => {
+    const a = buf(sec); let reg = 1, acc = 0; const tap = mode === "metal" ? 6 : 1, lo = Math.max(f0, 1), hi = Math.max(f1, 1);
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      acc += lo * Math.pow(hi / lo, t / sec) / RATE;
+      while (acc >= 1) { acc -= 1; const fb = (reg & 1) ^ ((reg >> tap) & 1); reg = (reg >> 1) | (fb << 14); }
+      a[i] = ((reg & 1) === 0 ? 1 : -1) * Math.exp(-t * decay) * gain * Math.min(1, t * 800);
+    }
+    return a;
+  };
 
   // what _wav does before the game plays it: soft peaks and a faded tail, as 16-bit samples
   function finish(a, tail = true) {

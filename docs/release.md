@@ -69,6 +69,19 @@ you create retro sound effects", then "alright lets build the soundlab")
   explosion, laser, whoosh, UI blip, footstep). "Copy for the game" gives `sfx["name"] = _wav(...)` lines to paste
   into chat: replace the line of the same name in `_build_sfx`; a new name also needs its `play("name")` call where
   it should sound (ask the user where). Edits stay in the user's browser (localStorage).
+- The second set of parts (29 Nov, user: "are there any sound design features we can add that will make sound
+  design richer and more capable?", then "alright sounds good" to envelopes, vowels, wobble, a filter and new
+  waves), in audio.gd after `_bubbles` and in engine.js: `_env(a, attack, hold, release)` (swell, hold, die away;
+  cuts the sound at the end), `_wobble(a, "volume"|"pitch", rate, depth)` (tremolo, depth capped at 1; vibrato
+  through a moving delay, depth in semitones), `_filter(a, "low"|"high"|"band", f0, f1, res)` (a state-variable
+  filter whose corner slides f0 to f1; low and high brought down by 1/sqrt(Q) so resonance doesn't blow up),
+  `_vowel(sec, f0, f1, v0, v1, size, decay, gain, vib, breath)` (three formants from `VOWELS` gliding v0 to v1, each
+  scaled by 2 sin(w) and `VOWEL_GAIN` so a big beast is as loud as a small one; `size` scales the mouth; `breath`
+  mixes in noise), `_chipnoise(sec, f0, f1, "metal"|"hiss", decay, gain)` (a 15-bit shift register, the NES noise
+  channel's short and long loops), and `_sweep` gained "triangle" and a `duty` (pulse width) for "square", default
+  0.5 so the old sounds are unchanged. `_test_audio` builds eleven test sounds from these and checks length, sum
+  and two samples against engine.js (all equal on the laptop, 29 Nov). The Lab's presets use them: howl, growl,
+  hoot, purr, squeal, grunt, wing flutter, retro coin, charge-up, portal, retro blast, steam, engine hum.
 - Rebuild after changing audio.gd's recipes or parts: `python3 tools/soundlab/build.py` (extract.py reads
   `_build_sfx` into recipes.json; template.html + engine.js + recipes -> index.html), check with
   `node tools/soundlab/rt.js` (every game sound through the editor and back: all must render the same; code may differ

@@ -920,8 +920,9 @@ func _band(sec: float, lo_k: float, hi_k: float, decay: float, gain: float, atta
 		a[i] = (l1 - l2) * exp(-t * decay) * gain * minf(1.0, t * attack)
 	return a
 
-## a tone that slides from f0 to f1 (sine, square or saw)
-func _sweep(sec: float, f0: float, f1: float, shape: String, decay: float, gain: float) -> PackedFloat32Array:
+## a tone that slides from f0 to f1 (sine, square, saw or triangle); `duty` is how much of each wave a square
+## spends high (0.5 even; 0.125 and 0.25 are the thin, nasal pulses of old consoles)
+func _sweep(sec: float, f0: float, f1: float, shape: String, decay: float, gain: float, duty := 0.5) -> PackedFloat32Array:
 	var a := _buf(sec)
 	var ph := 0.0
 	for i in a.size():
@@ -930,9 +931,12 @@ func _sweep(sec: float, f0: float, f1: float, shape: String, decay: float, gain:
 		ph += f / RATE
 		var x := sin(ph * TAU)
 		if shape == "square":
-			x = 1.0 if fmod(ph, 1.0) < 0.5 else -1.0
+			x = 1.0 if fmod(ph, 1.0) < duty else -1.0
 		elif shape == "saw":
 			x = fmod(ph, 1.0) * 2.0 - 1.0
+		elif shape == "triangle":
+			var u := fmod(ph, 1.0)
+			x = 4.0 * u - 1.0 if u < 0.5 else 3.0 - 4.0 * u
 		var att := minf(1.0, t * 400.0)
 		a[i] = x * exp(-t * decay) * gain * att
 	return a
@@ -1180,4 +1184,139 @@ func _bubbles(sec: float, count: int, gain: float) -> PackedFloat32Array:
 			var tt := float(j) / RATE
 			ph += f0 * (1.0 + tt * 25.0) / RATE
 			a[s0 + j] += sin(ph * TAU) * exp(-tt * 70.0) * gain * randf_range(0.6, 1.0)
+	return a
+
+# ---- the Sound Lab's second set of parts (29 Nov, user: "are there any sound design features we can add that will
+# make sound design richer"). tools/soundlab/engine.js does the same sums; _test_audio checks they agree. ----
+
+## a loudness shape for what's inside: rises over `attack`, holds, then dies away over `release` (the sound is cut
+## where the release ends): swells, sustained calls, charging spells
+func _env(a: PackedFloat32Array, attack: float, hold: float, release: float) -> PackedFloat32Array:
+	var n := mini(a.size(), int((attack + hold + release) * RATE))
+	var out := PackedFloat32Array()
+	out.resize(maxi(n, 0))
+	for i in out.size():
+		var t := float(i) / RATE
+		var e := 1.0
+		if t < attack:
+			var x := t / attack
+			e = x * x * (3.0 - 2.0 * x)
+		elif t >= attack + hold:
+			if release <= 0.0:
+				e = 0.0
+			else:
+				var y := 1.0 - (t - attack - hold) / release
+				e = y * y if y > 0.0 else 0.0
+		out[i] = a[i] * e
+	return out
+
+## a wobble on what's inside, `rate` times a second: "volume" (tremolo: purrs, wingbeats, engines; depth 0-1) or
+## "pitch" (vibrato through a moving delay; depth in semitones)
+func _wobble(a: PackedFloat32Array, kind: String, rate: float, depth: float) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize(a.size())
+	var d := (pow(2.0, depth / 12.0) - 1.0) / (PI * maxf(rate, 0.01)) * RATE
+	for i in a.size():
+		var t := float(i) / RATE
+		var w := 0.5 - 0.5 * cos(TAU * rate * t)
+		if kind == "pitch":
+			var p := float(i) - d * w
+			var i0 := int(floor(p))
+			var fr := p - float(i0)
+			var s0: float = a[i0] if i0 >= 0 and i0 < a.size() else 0.0
+			var s1: float = a[i0 + 1] if i0 + 1 >= 0 and i0 + 1 < a.size() else 0.0
+			out[i] = s0 * (1.0 - fr) + s1 * fr
+		else:
+			out[i] = a[i] * (1.0 - minf(depth, 1.0) * w)
+	return out
+
+## a resonant filter (a state-variable filter) on what's inside, its corner sliding from f0 to f1 over the sound:
+## "low" keeps the lows, "high" the highs, "band" a ring around the corner; `res` 0-1 from soft to whistling
+func _filter(a: PackedFloat32Array, kind: String, f0: float, f1: float, res: float) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize(a.size())
+	var q := 0.5 * pow(40.0, clampf(res, 0.0, 1.0))
+	var k := 1.0 / q
+	var comp := 1.0 / sqrt(maxf(1.0, q))     # (a sharp resonance rings loud: low and high are brought back down)
+	var ic1 := 0.0
+	var ic2 := 0.0
+	var n := maxi(1, a.size() - 1)
+	var lo := maxf(f0, 1.0)
+	var hi := maxf(f1, 1.0)
+	for i in a.size():
+		var fc := clampf(lo * pow(hi / lo, float(i) / float(n)), 20.0, RATE * 0.45)
+		var g := tan(PI * fc / RATE)
+		var a1 := 1.0 / (1.0 + g * (g + k))
+		var a2 := g * a1
+		var a3 := g * a2
+		var v0: float = a[i]
+		var v3 := v0 - ic2
+		var v1 := a1 * ic1 + a2 * v3
+		var v2 := ic2 + a2 * ic1 + a3 * v3
+		ic1 = 2.0 * v1 - ic1
+		ic2 = 2.0 * v2 - ic2
+		if kind == "high":
+			out[i] = (v0 - k * v1 - v2) * comp
+		elif kind == "band":
+			out[i] = k * v1
+		else:
+			out[i] = v2 * comp
+	return out
+
+const VOWEL_AMP := [1.0, 0.5, 0.25]
+const VOWEL_Q := [6.0, 8.0, 10.0]
+const VOWEL_GAIN := 2.2
+const VOWELS := {"a": [730.0, 1090.0, 2440.0], "e": [530.0, 1840.0, 2480.0], "i": [270.0, 2290.0, 3010.0],
+	"o": [570.0, 840.0, 2410.0], "u": [300.0, 870.0, 2240.0]}
+## a voice that speaks a vowel, gliding from v0 to v1 ("a", "e", "i", "o", "u"): three formants over a buzzing
+## throat whose pitch slides f0 to f1; `size` is the creature's (2 is a big beast, 0.5 a small one); `breath` mixes
+## in air (0 a clean voice, 1 a whisper or hiss)
+func _vowel(sec: float, f0: float, f1: float, v0: String, v1: String, size: float, decay: float, gain: float, vib := 0.0, breath := 0.0) -> PackedFloat32Array:
+	var a := _buf(sec)
+	var fa: Array = VOWELS.get(v0, VOWELS["a"])
+	var fb: Array = VOWELS.get(v1, VOWELS["a"])
+	var sz := 1.0 / maxf(size, 0.1)
+	var ph := 0.0
+	var s1 := [0.0, 0.0]
+	var s2 := [0.0, 0.0]
+	var s3 := [0.0, 0.0]
+	var ss := [s1, s2, s3]
+	for i in a.size():
+		var t := float(i) / RATE
+		var f := lerpf(f0, f1, t / sec) * (1.0 + vib * sin(t * 34.0))
+		ph += f / RATE
+		var x := t / sec
+		var m := x * x * (3.0 - 2.0 * x)
+		var src := fmod(ph, 1.0) * 2.0 - 1.0
+		if breath > 0.0:
+			src = src * (1.0 - breath) + (randf() * 2.0 - 1.0) * breath
+		# each formant scaled by 2 sin(w): a resonance rings louder the lower it sits, so this keeps a big beast's
+		# vowel as loud as a small one's
+		var y := 0.0
+		for k in 3:
+			var ff := minf(lerpf(float(fa[k]), float(fb[k]), m) * sz, RATE * 0.45)
+			var amp: float = VOWEL_AMP[k]
+			var q: float = VOWEL_Q[k]
+			y += amp * _reso(src, ff, q, float(RATE), ss[k]) * 2.0 * sin(TAU * ff / RATE)
+		a[i] = y * VOWEL_GAIN * exp(-t * decay) * gain * minf(1.0, t * 120.0) * minf(1.0, (sec - t) * 30.0)
+	return a
+
+## an old console's noise channel: a 15-step shift register clocked at a pitch sliding f0 to f1; "metal" is its
+## short loop (a buzzing, metallic rasp), "hiss" its long one (crunchy retro noise for blasts and steam)
+func _chipnoise(sec: float, f0: float, f1: float, mode: String, decay: float, gain: float) -> PackedFloat32Array:
+	var a := _buf(sec)
+	var reg := 1
+	var acc := 0.0
+	var tap := 6 if mode == "metal" else 1
+	var lo := maxf(f0, 1.0)
+	var hi := maxf(f1, 1.0)
+	for i in a.size():
+		var t := float(i) / RATE
+		acc += lo * pow(hi / lo, t / sec) / RATE
+		while acc >= 1.0:
+			acc -= 1.0
+			var fbit := (reg & 1) ^ ((reg >> tap) & 1)
+			reg = (reg >> 1) | (fbit << 14)
+		var x := 1.0 if (reg & 1) == 0 else -1.0
+		a[i] = x * exp(-t * decay) * gain * minf(1.0, t * 800.0)
 	return a

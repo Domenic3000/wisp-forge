@@ -27,13 +27,15 @@ def band(sec, lo, hi, decay, gain, attack=250.0):
         t = i / RATE; x = rnd() * 2 - 1; l1 += (x - l1) * hi; l2 += (x - l2) * lo
         a[i] = (l1 - l2) * math.exp(-t * decay) * gain * min(1.0, t * attack)
     return a
-def sweep(sec, f0, f1, shape, decay, gain):
+def sweep(sec, f0, f1, shape, decay, gain, duty=0.5):
     a = buf(sec); ph = 0.0
     for i in range(len(a)):
         t = i / RATE; f = f0 + (f1 - f0) * (t / sec); ph += f / RATE
         x = math.sin(ph * TAU)
-        if shape == "square": x = 1.0 if math.fmod(ph, 1.0) < 0.5 else -1.0
+        if shape == "square": x = 1.0 if math.fmod(ph, 1.0) < duty else -1.0
         elif shape == "saw": x = math.fmod(ph, 1.0) * 2 - 1
+        elif shape == "triangle":
+            u = math.fmod(ph, 1.0); x = 4.0 * u - 1.0 if u < 0.5 else 3.0 - 4.0 * u
         a[i] = x * math.exp(-t * decay) * gain * min(1.0, t * 400.0)
     return a
 def drop(sec, f0, f1, speed, decay, gain):
@@ -110,6 +112,61 @@ def mixn(parts):
     out = parts[0]
     for p in parts[1:]: out = mix(out, p)
     return out
+def env(a, attack, hold, release):
+    n = max(0, min(len(a), int((attack + hold + release) * RATE))); out = array('f', [0.0]) * n
+    for i in range(n):
+        t = i / RATE; e = 1.0
+        if t < attack:
+            x = t / attack; e = x * x * (3.0 - 2.0 * x)
+        elif t >= attack + hold:
+            if release <= 0: e = 0.0
+            else:
+                y = 1.0 - (t - attack - hold) / release; e = y * y if y > 0 else 0.0
+        out[i] = a[i] * e
+    return out
+def wobble(a, kind, rate, depth):
+    out = array('f', [0.0]) * len(a); d = (2.0 ** (depth / 12.0) - 1.0) / (math.pi * max(rate, 0.01)) * RATE
+    for i in range(len(a)):
+        t = i / RATE; w = 0.5 - 0.5 * math.cos(math.tau * rate * t)
+        if kind == "pitch":
+            p = i - d * w; i0 = math.floor(p); fr = p - i0
+            s0 = a[i0] if 0 <= i0 < len(a) else 0.0; s1 = a[i0 + 1] if 0 <= i0 + 1 < len(a) else 0.0
+            out[i] = s0 * (1.0 - fr) + s1 * fr
+        else: out[i] = a[i] * (1.0 - min(depth, 1.0) * w)
+    return out
+def filter_(a, kind, f0, f1, res):
+    out = array('f', [0.0]) * len(a); q = 0.5 * 40.0 ** min(1.0, max(0.0, res)); k = 1.0 / q; comp = 1.0 / math.sqrt(max(1.0, q))
+    ic1 = ic2 = 0.0; n = max(1, len(a) - 1); lo = max(f0, 1.0); hi = max(f1, 1.0)
+    for i in range(len(a)):
+        fc = min(RATE * 0.45, max(20.0, lo * (hi / lo) ** (i / n)))
+        g = math.tan(math.pi * fc / RATE); a1 = 1.0 / (1.0 + g * (g + k)); a2 = g * a1; a3 = g * a2
+        v0 = a[i]; v3 = v0 - ic2; v1 = a1 * ic1 + a2 * v3; v2 = ic2 + a2 * ic1 + a3 * v3
+        ic1 = 2.0 * v1 - ic1; ic2 = 2.0 * v2 - ic2
+        out[i] = (v0 - k * v1 - v2) * comp if kind == "high" else k * v1 if kind == "band" else v2 * comp
+    return out
+VOWELS = {"a": [730.0, 1090.0, 2440.0], "e": [530.0, 1840.0, 2480.0], "i": [270.0, 2290.0, 3010.0], "o": [570.0, 840.0, 2410.0], "u": [300.0, 870.0, 2240.0]}
+def vowel(sec, f0, f1, v0, v1, size, decay, gain, vib=0.0, breath=0.0):
+    a = buf(sec); fa = VOWELS.get(v0, VOWELS["a"]); fb = VOWELS.get(v1, VOWELS["a"]); sz = 1.0 / max(size, 0.1)
+    ph = 0.0; s1 = [0.0, 0.0]; s2 = [0.0, 0.0]; s3 = [0.0, 0.0]
+    for i in range(len(a)):
+        t = i / RATE; f = (f0 + (f1 - f0) * (t / sec)) * (1.0 + vib * math.sin(t * 34.0)); ph += f / RATE
+        x = t / sec; m = x * x * (3.0 - 2.0 * x)
+        src = math.fmod(ph, 1.0) * 2 - 1
+        if breath > 0: src = src * (1.0 - breath) + (rnd() * 2 - 1) * breath
+        y = 0.0
+        for k, ss in enumerate((s1, s2, s3)):
+            ff = min((fa[k] + (fb[k] - fa[k]) * m) * sz, RATE * 0.45)
+            y += (1.0, 0.5, 0.25)[k] * reso(src, ff, (6.0, 8.0, 10.0)[k], ss) * 2.0 * math.sin(math.tau * ff / RATE)
+        a[i] = y * 2.2 * math.exp(-t * decay) * gain * min(1.0, t * 120.0) * min(1.0, (sec - t) * 30.0)
+    return a
+def chipnoise(sec, f0, f1, mode, decay, gain):
+    a = buf(sec); reg = 1; acc = 0.0; tap = 6 if mode == "metal" else 1; lo = max(f0, 1.0); hi = max(f1, 1.0)
+    for i in range(len(a)):
+        t = i / RATE; acc += lo * (hi / lo) ** (t / sec) / RATE
+        while acc >= 1.0:
+            acc -= 1.0; fb = (reg & 1) ^ ((reg >> tap) & 1); reg = (reg >> 1) | (fb << 14)
+        a[i] = (1.0 if (reg & 1) == 0 else -1.0) * math.exp(-t * decay) * gain * min(1.0, t * 800.0)
+    return a
 def finish(a):
     n = len(a); fade = int(0.004 * RATE); out = []
     for i in range(n):
@@ -119,7 +176,7 @@ def finish(a):
         out.append(int(x * 32000.0) / 32768)
     return out
 F = dict(noise=noise, band=band, sweep=sweep, drop=drop, fm=fm, voice=voice, grains=grains, chime=chime, creak=creak,
-         bubbles=bubbles, lowpass=lowpass, echo=echo, late=late, mix=mix, mixn=mixn)
+         bubbles=bubbles, env=env, wobble=wobble, filter=filter_, vowel=vowel, chipnoise=chipnoise, lowpass=lowpass, echo=echo, late=late, mix=mix, mixn=mixn)
 def ev(n):
     if "n" in n: return n["n"]
     if "s" in n: return n["s"]

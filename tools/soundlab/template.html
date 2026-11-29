@@ -141,7 +141,7 @@ pre{margin:8px 0;background:#07061299;border:1px solid var(--trim2);border-radiu
     </section>
     <section class="frame" style="padding:6px 16px 14px" aria-label="Parts">
       <h3 class="px" style="margin:10px 0 0;font-size:18px">Parts</h3>
-      <p class="hint" style="margin:2px 0 4px">Each part makes a layer; the layers play together. ▶ plays one part alone. Muted parts are left out of the copy.</p>
+      <p class="hint" style="margin:2px 0 4px">Each part makes a layer; the layers play together. ▶ plays one part alone. "Wrap in…" puts a part inside a Shape (swell and fade), Filter, Wobble, Soften, Echo or delay. Muted parts are left out of the copy.</p>
       <div id="parts"></div>
     </section>
     <section class="frame copy" aria-label="Copy for the game">
@@ -174,7 +174,9 @@ const SPEC = {
   drop:{name:"Thump",what:"a tone whose pitch falls fast: knocks, drums, bodies",p:[SEC,P_("Start pitch (Hz)",HZ),P_("End pitch (Hz)",HZ),P_("Pitch fall speed",{min:0.5,max:200,scale:"log"}),FADE,GAIN]},
   band:{name:"Noise burst",what:"filtered noise: hits, rustles, breath, hiss",p:[SEC,P_("Low edge",{min:0.001,max:1,scale:"log"}),P_("High edge",{min:0.001,max:1,scale:"log"}),FADE,GAIN,P_("Attack (higher is snappier)",{min:1,max:5000,scale:"log",def:250})]},
   noise:{name:"Soft noise",what:"smoothed noise: earth, rumble, wind",p:[SEC,P_("Brightness",{min:0.001,max:1,scale:"log"}),FADE,GAIN]},
-  sweep:{name:"Tone slide",what:"a tone sliding from one pitch to another",p:[SEC,P_("Start pitch (Hz)",HZ),P_("End pitch (Hz)",HZ),P_("Wave",{kind:"shape"}),FADE,GAIN]},
+  sweep:{name:"Tone slide",what:"a tone sliding from one pitch to another",p:[SEC,P_("Start pitch (Hz)",HZ),P_("End pitch (Hz)",HZ),P_("Wave",{kind:"choice",opts:["sine","triangle","square","saw"]}),FADE,GAIN,P_("Pulse width (square only)",{min:0.05,max:0.95,scale:"lin",def:0.5})]},
+  vowel:{name:"Vowel voice",what:"a creature's voice saying one vowel and gliding to another",p:[SEC,P_("Start pitch (Hz)",{scale:"log",min:30,max:2000}),P_("End pitch (Hz)",{scale:"log",min:30,max:2000}),P_("From vowel",{kind:"choice",opts:["a","e","i","o","u"]}),P_("To vowel",{kind:"choice",opts:["a","e","i","o","u"]}),P_("Creature size",{min:0.3,max:3,scale:"log"}),FADE,GAIN,P_("Tremor",{min:0,max:0.5,scale:"lin",def:0}),P_("Breath",{min:0,max:1,scale:"lin",def:0})]},
+  chipnoise:{name:"Chip noise",what:"an old console's noise: metallic buzz or crunchy hiss",p:[SEC,P_("Start rate (Hz)",{scale:"log",min:50,max:40000}),P_("End rate (Hz)",{scale:"log",min:50,max:40000}),P_("Kind",{kind:"choice",opts:["metal","hiss"]}),FADE,GAIN]},
   fm:{name:"Bell / metal",what:"FM tone: bells, metal, glass, glints",p:[SEC,P_("Pitch (Hz)",HZ),P_("Metal ratio",{min:0.25,max:8,scale:"log"}),P_("Ring brightness",{min:0,max:10,scale:"lin"}),FADE,GAIN,P_("Brightness fade",{min:0,max:60,scale:"sq",def:6})]},
   voice:{name:"Voice",what:"a throat: grunts, calls, groans, roars",p:[SEC,P_("Start pitch (Hz)",{scale:"log",min:30,max:2000}),P_("End pitch (Hz)",{scale:"log",min:30,max:2000}),P_("Mouth, low (Hz)",{scale:"log",min:100,max:5000}),P_("Mouth, high (Hz)",{scale:"log",min:100,max:6000}),FADE,GAIN,P_("Tremor",{min:0,max:0.5,scale:"lin",def:0})]},
   grains:{name:"Crackle",what:"many tiny bursts: crunch, crackle, grit",p:[SEC,P_("How many",{min:1,max:200,scale:"lin",kind:"int"}),P_("Grain length (s)",{min:0.001,max:0.05,scale:"log"}),P_("Brightness",{min:0.01,max:1,scale:"log"}),GAIN,FADE]},
@@ -184,26 +186,37 @@ const SPEC = {
   lowpass:{name:"Soften",what:"takes the edge off what's inside",wrap:true,p:[P_("Brightness",{min:0.01,max:1,scale:"log"})]},
   echo:{name:"Echo",what:"repeats what's inside",wrap:true,p:[P_("Echo gap (s)",{min:0.01,max:1,scale:"log"}),P_("Each echo as loud",{min:0,max:0.95,scale:"lin"}),P_("Echoes",{min:1,max:8,scale:"lin",kind:"int"})]},
   late:{name:"Start later",what:"delays what's inside",wrap:true,p:[P_("Delay (s)",{min:0,max:2,scale:"lin"})]},
+  env:{name:"Shape",what:"swells in, holds, then dies away",wrap:true,p:[P_("Swell in (s)",{min:0,max:3,scale:"sq"}),P_("Hold (s)",{min:0,max:3,scale:"sq"}),P_("Die away (s)",{min:0,max:4,scale:"sq"})]},
+  wobble:{name:"Wobble",what:"wobbles the volume (purr, wings) or the pitch (vibrato)",wrap:true,p:[P_("What wobbles",{kind:"choice",opts:["volume","pitch"]}),P_("Speed (per second)",{min:0.5,max:40,scale:"log"}),P_("Depth (volume 0-1, pitch in semitones)",{min:0,max:3,scale:"sq"})]},
+  filter:{name:"Filter",what:"keeps the lows, the highs or a ringing band, its corner sliding",wrap:true,p:[P_("Keeps",{kind:"choice",opts:["low","high","band"]}),P_("Corner from (Hz)",{scale:"log",min:20,max:10000}),P_("Corner to (Hz)",{scale:"log",min:20,max:10000}),P_("Resonance",{min:0,max:1,scale:"lin"})]},
 };
-const GENS = ["drop","band","noise","sweep","fm","voice","grains","chime","creak","bubbles"];
-const NEWPART = {drop:[0.15,200,80,30,25,0.4],band:[0.2,0.05,0.5,15,0.3],noise:[0.4,0.1,6,0.4],sweep:[0.3,600,300,"sine",8,0.15],fm:[0.4,880,2,2,8,0.1],voice:[0.4,220,160,600,1300,5,0.3],grains:[0.3,20,0.006,0.5,0.2,6],chime:[[784,1046.5],0.06,0.5,0.12],creak:[0.4,120,0.12],bubbles:[0.4,12,0.1]};
+const GENS = ["vowel","drop","band","noise","sweep","chipnoise","fm","voice","grains","chime","creak","bubbles"];
+const NEWPART = {drop:[0.15,200,80,30,25,0.4],band:[0.2,0.05,0.5,15,0.3],noise:[0.4,0.1,6,0.4],sweep:[0.3,600,300,"sine",8,0.15],fm:[0.4,880,2,2,8,0.1],voice:[0.4,220,160,600,1300,5,0.3],grains:[0.3,20,0.006,0.5,0.2,6],chime:[[784,1046.5],0.06,0.5,0.12],creak:[0.4,120,0.12],bubbles:[0.4,12,0.1],vowel:[0.6,250,350,"a","o",1,2,0.3],chipnoise:[0.3,3000,600,"metal",6,0.2]};
+const WRAPS = {lowpass:[0.4],echo:[0.12,0.4,3],late:[0.1],env:[0.05,0.2,0.4],wobble:["volume",8,0.6],filter:["low",3000,400,0.4]};
 // starting points for a new sound
 const T = (fn,...p) => ({fn,p}), W = (fn,kid,...p) => ({fn,kid,p}), L = (...kids) => ({fn:"layers",kids});
 const PRESETS = [
-  ["Creature call", L(T("voice",0.35,420,300,900,2200,5,0.3,0.04))],
-  ["Growl", L(T("voice",0.8,110,85,380,850,2.5,0.4,0.08),T("band",0.8,0.02,0.3,3,0.25,20))],
-  ["Howl", L(T("voice",0.6,300,520,700,1400,1.5,0.28,0.03),W("late",T("voice",0.9,520,340,700,1400,1.8,0.28,0.04),0.55))],
-  ["Hoot", L(W("lowpass",L(T("sweep",0.22,380,340,"sine",8,0.25),W("late",T("sweep",0.35,370,300,"sine",6,0.22),0.3)),0.5))],
-  ["Squeal", L(T("voice",0.3,900,1300,1200,2800,6,0.25,0.1))],
-  ["Grunt", L(T("voice",0.18,140,95,450,1000,10,0.4),T("band",0.12,0.03,0.4,20,0.2))],
+  ["Creature call", L(T("vowel",0.4,420,300,"a","o",0.8,4,0.3,0.04))],
+  ["Howl", L(W("env",T("vowel",0.8,330,520,"o","u",1.4,0,0.3,0.03),0.3,0.3,0.25),W("late",W("env",T("vowel",1.0,520,390,"u","o",1.4,0,0.3,0.04),0,0.4,0.6),0.7))],
+  ["Growl", L(W("wobble",T("vowel",0.9,95,80,"a","o",2.2,1.8,0.45,0.05,0.35),"volume",17,0.5),T("band",0.9,0.02,0.25,2.5,0.2,20))],
+  ["Hoot", L(T("vowel",0.22,380,350,"u","u",1.1,6,0.35),W("late",T("vowel",0.4,370,320,"o","u",1.1,4,0.35),0.3))],
+  ["Squeal", L(T("vowel",0.3,900,1300,"i","e",0.5,5,0.7,0.1))],
+  ["Grunt", L(T("vowel",0.18,140,100,"o","a",1.6,8,0.45,0,0.2))],
+  ["Purr", L(W("wobble",T("vowel",1.2,45,42,"o","o",1.6,0.6,0.35,0,0.5),"volume",24,0.9))],
   ["Bird chirp", L(T("sweep",0.07,2400,3300,"sine",22,0.09),T("sweep",0.06,3000,2500,"sine",26,0.06))],
-  ["Wing flutter", L(T("grains",0.5,18,0.02,0.08,0.3,2),T("band",0.5,0.01,0.12,4,0.15,20))],
+  ["Wing flutter", L(W("wobble",W("filter",T("noise",0.6,0.5,2,0.6),"band",600,900,0.3),"volume",18,0.9))],
   ["Impact", L(T("band",0.04,0.2,0.95,90,0.6,3000),T("drop",0.12,210,80,35,30,0.45),T("grains",0.08,6,0.005,0.6,0.12,20))],
   ["Pickup", L(T("chime",[1046.5,1568],0.06,0.4,0.12))],
+  ["Retro coin", L(T("sweep",0.08,988,988,"square",4,0.12,0.25),W("late",T("sweep",0.3,1319,1319,"square",9,0.12,0.25),0.07))],
   ["Magic cast", L(T("fm",0.3,600,1.5,2.5,9,0.12,5),T("sweep",0.22,500,1900,"sine",9,0.1),T("band",0.22,0.05,0.5,12,0.18,40))],
+  ["Charge-up", L(W("env",W("wobble",T("sweep",1.2,200,1400,"triangle",0,0.25),"pitch",7,0.4),1.0,0.1,0.1))],
+  ["Portal", L(W("filter",T("sweep",1.2,90,70,"saw",1.2,0.5),"band",150,3000,0.8),W("filter",T("chipnoise",1.2,8000,2000,"hiss",2,0.15),"high",500,3000,0.2))],
   ["Explosion", L(T("band",0.06,0.1,0.9,50,0.9,3000),T("drop",0.9,120,32,6,4,0.9),W("lowpass",T("noise",1.3,0.03,3.2,1.6),0.4),T("grains",1,24,0.012,0.4,0.25,3))],
-  ["Laser", L(T("sweep",0.25,1800,300,"square",10,0.12))],
-  ["Whoosh", L(W("lowpass",T("noise",0.3,0.3,8,0.5),0.5))],
+  ["Retro blast", L(T("chipnoise",0.9,6000,300,"hiss",3.5,0.4),T("drop",0.5,140,40,10,6,0.5))],
+  ["Steam", L(W("env",W("filter",T("chipnoise",1.0,20000,16000,"hiss",0,0.25),"high",2000,4000,0.2),0.05,0.4,0.5))],
+  ["Engine hum", L(W("wobble",W("filter",T("sweep",1.5,55,55,"saw",0,0.4),"low",400,400,0.5),"volume",9,0.35))],
+  ["Laser", L(T("sweep",0.25,1800,300,"square",10,0.25,0.25))],
+  ["Whoosh", L(W("filter",T("noise",0.4,0.6,5,1.5),"band",300,2500,0.4))],
   ["UI blip", L(W("lowpass",T("fm",0.06,1568,2,0.35,55,0.05,40),0.45))],
   ["Footstep", L(T("drop",0.08,140,70,40,45,0.35),T("band",0.07,0.05,0.4,50,0.25))],
   ["Empty", L(T("drop",0.15,200,80,30,25,0.4))],
@@ -226,7 +239,7 @@ function gd(n){
     return ks.length === 1 ? ks[0] : ks.length === 2 ? `_mix(${ks[0]}, ${ks[1]})` : `_mixn([${ks.join(", ")}])`;
   }
   const sp = SPEC[n.fn].p;
-  const ps = n.p.map((v,i) => sp[i].kind === "shape" ? `"${v}"` : sp[i].kind === "notes" ? `[${v.map(x=>fnum(x)).join(", ")}]` : fnum(v, sp[i].kind === "int"));
+  const ps = n.p.map((v,i) => sp[i].kind === "choice" ? `"${v}"` : sp[i].kind === "notes" ? `[${v.map(x=>fnum(x)).join(", ")}]` : fnum(v, sp[i].kind === "int"));
   if (SPEC[n.fn].wrap) return `_${n.fn}(${gd(n.kid)}, ${ps.join(", ")})`;
   return `_${n.fn}(${ps.join(", ")})`;
 }
@@ -337,7 +350,7 @@ function partHTML(n, path){
   const s = SPEC[n.fn];
   const prm = s.p.map((sp,i) => {
     const v = i < n.p.length ? n.p[i] : sp.def; const id = `p${ps.replace(/\./g,"_")}_${i}`;
-    if (sp.kind === "shape") return `<div class="pr"><label for="${id}">${sp.label}</label><select id="${id}" data-p="${ps}" data-i="${i}">${["sine","square","saw"].map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select></div>`;
+    if (sp.kind === "choice") return `<div class="pr"><label for="${id}">${sp.label}</label><select id="${id}" data-p="${ps}" data-i="${i}">${sp.opts.map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select></div>`;
     if (sp.kind === "notes") return `<div class="pr"><label for="${id}">${sp.label}</label><input type="text" id="${id}" data-p="${ps}" data-i="${i}" value="${esc(v.join(", "))}"></div>`;
     return `<div class="pr"><label for="${id}">${sp.label}</label><input type="range" min="0" max="1000" value="${toS(sp,v)}" data-p="${ps}" data-i="${i}" aria-label="${esc(sp.label)}"><input type="number" id="${id}" step="any" value="${v}" data-p="${ps}" data-i="${i}" data-num="1"></div>`;
   }).join("");
@@ -348,7 +361,7 @@ function btns(n, path){
   const ps = path.join("."), s = SPEC[n.fn], inLayers = path.length && path[path.length-1] !== "k";
   let b = `<button class="btn sm" data-act="solo" data-p="${ps}" title="Play this part alone">▶</button>`;
   if (inLayers) b += `<button class="btn sm" data-act="mute" data-p="${ps}">${n.mute?"Unmute":"Mute"}</button>`;
-  b += `<select class="btn sm" data-wrap="${ps}" aria-label="Wrap this part"><option value="">Wrap in…</option><option value="lowpass">Soften</option><option value="echo">Echo</option><option value="late">Start later</option></select>`;
+  b += `<select class="btn sm" data-wrap="${ps}" aria-label="Wrap this part"><option value="">Wrap in…</option><option value="env">Shape</option><option value="filter">Filter</option><option value="wobble">Wobble</option><option value="lowpass">Soften</option><option value="echo">Echo</option><option value="late">Start later</option></select>`;
   if (s && s.wrap) b += `<button class="btn sm" data-act="unwrap" data-p="${ps}">Unwrap</button>`;
   if (inLayers) b += `<button class="btn sm" data-act="dup" data-p="${ps}" title="Add a copy of this part">Copy</button><button class="btn sm" data-act="del" data-p="${ps}">Remove</button>`;
   return b;
@@ -368,7 +381,7 @@ partsEl.addEventListener("input", e => {
 });
 partsEl.addEventListener("change", e => {
   const el = e.target;
-  if (el.dataset.wrap != null) { if (!el.value) return; const path = pathOf(el.dataset.wrap); const n = nodeAt(path); const w = W(el.value, n, ...({lowpass:[0.4],echo:[0.12,0.4,3],late:[0.1]})[el.value]); replace(path, w); return; }
+  if (el.dataset.wrap != null) { if (!el.value) return; const path = pathOf(el.dataset.wrap); const n = nodeAt(path); const w = W(el.value, n, ...clone(WRAPS[el.value])); replace(path, w); return; }
   if (el.dataset.i == null) return; commit(); if (document.getElementById("autoPlay").checked) play(mine.length?render(tree):mine);
 });
 function replace(path, n){ if (!path.length) tree = n.fn === "layers" ? n : L(n); else { const par = parentOf(path), k = path[path.length-1]; if (k === "k") par.kid = n; else par.kids[k] = n; } drawParts(); refresh(); commit(); }
