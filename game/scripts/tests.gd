@@ -243,6 +243,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_hare()
+		elif only == "crawler":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_crawler()
 		elif only == "story":
 			_go(g.player.pos)
 			await _frames(60)

@@ -73,6 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Cave Crawler | the user's own 30 x 11 sheet (idle 2, walk 4, wind-up, charge 4, recover, sleep), kept as drawn (`art/work/foes/crawler/build_crawler.py`) | done 29 Nov |
 | Glade Deer | the user's own 24 x 29 sheet (idle 2, walk 4, run 4, graze 2, alert, rest 2), kept as drawn (`art/work/foes/deer/build_deer.py`) | done 29 Nov |
 | Meadow Hare, Snow Hare | the user's own 16 x 12 sheet (idle 2, hop 4, graze 2, alert, rest 2); the Snow Hare is the same frames in its colours (`art/work/foes/hare/build_hare.py`) | done 29 Nov |
 | Vine Viper | the user's own 24 x 16 sheet (idle 2, crawl 4, wind-up 2, lunge, spit, sleep, recover, swallow), kept as drawn (`art/work/foes/viper/build_viper.py`) | done 28 Nov |
@@ -259,6 +260,13 @@ wind-up 260 and release 180, the punch 220, the summons 320/250, the crumbling 1
 Greenwing flying 100 a frame, the wind-up 220/160 as shares of the game's, the dive 100, perched 800, asleep 1100.
 Walking stays tied to how fast he moves (his steps keep to the ground); the throw and the leap keep the game's own
 timing, their wind-ups only show them coming.
+
+## The Cave Crawler (29 Nov)
+The user's package (`art/references/foes/crawler/`, 120 x 66: 30 x 11 frames, right-facing, its own outline; the
+sleeping frame's eyes dimmed). Every frame "gap": 0. overlay `_charger_frame` (for any walker that charges, drawn the
+same way: `HAND_CHARGERS`), timings from its spec in ticks: asleep or resting, its sleep; through the wind-up (or
+growling at you), coiled; charging, four frames 4 ticks each; 15 ticks of recovery after; walking, four by distance;
+still, idle 30 ticks a frame. Its charge is the game's own (boss_ai "charge", v 3.4). Test: "crawler".
 
 ## The Glade Deer (29 Nov)
 The user's sheet (`art/references/foes/deer/`, 96 x 174: 24 x 29 frames, right-facing, its own outline), every frame

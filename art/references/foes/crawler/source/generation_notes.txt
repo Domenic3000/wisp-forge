@@ -1,0 +1,26 @@
+CAVE CRAWLER / WISP FORGE
+
+Visual reference generated with the built-in image generation tool. Final
+sprites are separately authored native30x11 pixel geometry, with seven
+semantic colors and binary transparency. There is no image downsampling,
+antialiasing, blur, glow halo or generated in-between motion in native files.
+The reference image is a design aid, not a native sprite atlas.
+
+All tails are complete pose-specific shapes. Color details are clipped to
+existing shapes to prevent leftover tail-tip or highlight pixels. The legs
+are thin and layered by depth; no broad joint disks are used. Red tell tint,
+hit flash and death fade are intended to remain game-rendered effects.
+
+Exact reference prompt:
+Use case: stylized-concept.
+Asset type: extremely low-resolution pixel-art reference sheet for the Cave Crawler, an underground lizard predator in Wisp Forge.
+Primary request: exactly thirteen animation poses of ONE coherent character, always in true side profile facing RIGHT. Native design target is 30 pixels wide by 11 pixels tall per pose, enlarged for inspection. Low and very long silhouette: long tapered attached tail occupying roughly the left third, a squat scaly lizard torso, flattened predatory head and small crawling legs. Exactly FOUR small pointed spikes along the back, with clear gaps between their tips. One glowing mint eye and a few mint spots entirely inside the body. Readable connected anatomy at a genuine tiny native grid, not detailed high-resolution pixel-style painting.
+Palette: near-black outline #1a1a20; dark gray scales #4a4a52; lighter gray belly #7a7a84; mint eye and spots #7affd0; dark scale shadows #34343c; muted gray spike tips #a1a1ad; dim mint #3b806c only for sleeping glow. Flat solid square pixels, no antialiasing, gradients, translucent glow halo, blur or texture noise.
+Layout: 4 columns by 6 rows, equal cells, transparent gaps and transparent background. Ground baseline at the bottom of each cell. Keep every spike, foot and tail tip inside its cell. No labels or borders.
+Row1: two idle poses, low to the ground; a tiny tail sway in the second. Last two cells empty.
+Row2: four slow sprawling lizard-crawl poses, short angular legs stepping out from the hips and shoulders, near legs slightly stronger than the shaded far legs. Natural alternating placements with clearly attached feet.
+Row3: one wind-up pose, compressed and pulled backward, tail tightened into a curve, rear body coiled, head lowered toward the ground and staring right. Last three cells empty.
+Row4: four fast ground-charge poses, body stretched flat and long, head low, short legs cycling rapidly through reach, push, tuck and contact. Show distinct crisp limb placements to suggest speed; no literal blur, no ghost limbs, no motion streaks, no airborne jump.
+Row5: one recovery pose, low braced legs skidding to stop, head tilted slightly as it regains balance. Last three cells empty.
+Row6: one sleeping pose, body curled with the long tail wrapped around it, head resting, eyes closed, mint markings dimmed. Last three cells empty.
+Constraints: exactly13 poses. All parts attached. Four back spikes in each pose, no horns on head. Continuous belly shading, no black seams fragmenting the torso. No additional creatures, wings, weapons, red tell tint, hit flash, death, blood, ground effects, scenery, floor, cast shadow, text or watermark. Genuine transparency.

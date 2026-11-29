@@ -1504,6 +1504,42 @@ func _test_imp() -> void:
 	_go(start_pos)
 
 
+## The Cave Crawler (29 Nov, the user's sheet): it walks to you, winds up, charges and recovers, in the user's frames;
+## asleep it lies with its eyes dimmed (overlay `_charger_frame`). Picture crawler.png. Run alone ("crawler").
+func _test_crawler() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 140, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var cr_a: float = float(st.x + 80) / float(Defs.NS) * TAU
+	var cr = g.spawn_enemy("c_crawler", Vector2(cos(cr_a), sin(cr_a)) * (g.gpu.surf_at(cr_a).x + 4.0))
+	cr.awake = true
+	var seen := {}
+	var shot := false
+	for f in 720:
+		var key: String = g.overlay._charger_frame(cr, "crawler")
+		seen[key] = true
+		if key.begins_with("crawler_c") and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("crawler.png"))
+		g.player.hp = g.player.max_hp
+		await _frames(1)
+	var keys := seen.keys()
+	keys.sort()
+	var walk_ok: bool = keys.filter(func(k): return String(k).begins_with("crawler_w") and k != "crawler_wu").size() >= 3
+	var charge_ok: bool = seen.has("crawler_wu") and keys.filter(func(k): return String(k).begins_with("crawler_c")).size() >= 3
+	var rec_ok: bool = seen.has("crawler_r")
+	cr.asleep = true
+	var sleep_ok: bool = g.overlay._charger_frame(cr, "crawler") == "crawler_s"
+	_ok("the cave crawler walks, winds up, charges, recovers and sleeps, in the user's frames", walk_ok and charge_ok and rec_ok and sleep_ok,
+		"frames shown: %s%s; picture crawler.png" % [", ".join(keys), "" if sleep_ok else " (!) not asleep"])
+	g.enemies.clear()
+	_go(start_pos)
+
+
 ## The Meadow Hare, the Snow Hare and the Glade Deer (29 Nov, the user's sheets; the Snow Hare the hare recoloured):
 ## left alone they stand, graze and rest, the deer walks, in the user's frames; startled, they start up and run off
 ## (overlay `_grazer_frame`). Picture hare.png. Run alone ("hare").

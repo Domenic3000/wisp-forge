@@ -812,7 +812,9 @@ func _mimic_frame(e) -> String:
 
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
 const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
-	"c_snowhare": "snowhare", "c_deer": "deer"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler"}     # foe type -> its picture standing (a carcass is drawn with it)
+## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
+const HAND_CHARGERS := {"c_crawler": "crawler"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer"}
@@ -894,6 +896,27 @@ func _grazer_frame(e, n: String) -> String:
 		return n + "_a"
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")
 
+## A charging walker's frame (29 Nov, the user's Cave Crawler; any walker drawn the same way: `<n>` idle 1, `<n>_i2`,
+## `_w1..4` walking, `_wu` the wind-up, `_c1..4` the charge, `_r` recovering, `_s` asleep; timings from the crawler's
+## spec in ticks): asleep or resting, its sleep; through the wind-up (and growling at you), coiled; charging, four
+## frames 4 ticks each; for 15 ticks after, the recovery; walking, four by how far it's gone; still, the two idle
+## frames, 30 ticks each.
+func _charger_frame(e, n: String) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return n + "_s"
+	if e.act == "windup" or (e.act == "" and e.pose == "wind"):
+		return n + "_wu"
+	if e.act == "go":
+		return n + "_c%d" % (1 + (t / 4) % 4)
+	if e.act == "recover" and e.act_len - e.act_t < 15:
+		return n + "_r"
+	if e.leaping or e.air_on:
+		return n + "_w2"
+	if absf(e.vx) > 0.1:
+		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
+	return n + ("_i2" if (t / 30) % 2 == 1 else "")
+
 ## A hand-drawn bird's frame (28 Nov, the user's Greenwing; any bird drawn the same way: `<n>` flying 1, `<n>_f2..4`,
 ## `_w1..2` wind-up, `_d1..2` dive, `_p1..2` perched, `_s1..2` asleep): asleep, breathing slowly; diving at you, the
 ## two dive frames; winding up, wings raised then tipping over (half the wind-up each); perched in a tree or standing
@@ -922,6 +945,8 @@ func _boss_frame(e) -> String:
 		return _viper_frame(e)
 	if HAND_GRAZERS.has(e.type):
 		return _grazer_frame(e, HAND_GRAZERS[e.type])
+	if HAND_CHARGERS.has(e.type):
+		return _charger_frame(e, HAND_CHARGERS[e.type])
 	if HAND_BIRDS.has(e.type):
 		return _bird_frame(e, HAND_BIRDS[e.type])
 	var plan: String = e.d["def"]["body"]["plan"]
