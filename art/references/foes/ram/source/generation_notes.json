@@ -1,0 +1,12 @@
+{
+  "asset": "rock_ram",
+  "prompt": "Use case: precise-object-edit.\nAsset type: Rock Ram creature concept for a tiny native-resolution side-view game sprite.\nInput image 1 is the edit target. Keep this sturdy mountain ram's right-facing side profile, attached curled horn, four-legged anatomy, short tail and clear blocky pixel-art silhouette.\nChange the design to the user's updated palette: stony grey-brown wool #8a8478, pale cream belly and muzzle #d8d0c0, large DARK GREY curled horns #5a5248 with subtle grey highlights, dark hooves and outline #2a2622, and a clearly visible small amber eye #ffb03a. The horn must read as a rounded spiral with an open inner notch, rather than a solid plate.\nSimplify the wool texture into a few clean connected clusters suitable for a 26×20 pixel game sprite. Keep the body heavy, broad and low, with four leg silhouettes easy to distinguish and proper visible hooves. Keep all anatomy attached. The near legs are lighter than the far legs.\nShow one complete standing ram, facing fully to the right, in a roomy transparent canvas. Clean nearest-neighbour-style pixel edges, no scene, no ground, no text, no effects, no extra characters. Preserve true alpha transparency. This is a design reference; the native animation asset will be exported separately.",
+  "working_reference": "rock_ram_revised_concept.png",
+  "packaged_reference": "concept.png",
+  "workflow": "Updated concept generated with the built-in image tool for character design. Native animation poses are authored on the exact game pixel grid with a fixed indexed palette; native sprites are not downsampled from the enlarged reference.",
+  "native_frame_size": [
+    26,
+    20
+  ],
+  "revision": "Updated to the user's grey-brown coat, dark grey horns and amber eyes. Added grazing, a pawing wind-up, a rear/crash slam and a second lying rest pose, for 19 poses."
+}

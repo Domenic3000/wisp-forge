@@ -815,11 +815,11 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
 	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
 	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf", "c_snowowl": "snowowl",
-	"c_craghawk": "craghawk"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_craghawk": "craghawk", "c_ram": "ram"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
-const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf"}
+const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer"}
@@ -920,18 +920,32 @@ func _grazer_frame(e, n: String) -> String:
 func _charger_frame(e, n: String) -> String:
 	var t: int = game.frame + int(e.phase * 977.0)
 	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
-		return n + "_s"
+		# (a second resting frame where there is one, the Rock Ram's: 50 ticks each, from its spec)
+		return n + ("_s2" if tex.has(n + "_s2") and (t / 50) % 2 == 1 else "_s")
 	if e.act == "windup" or (e.act == "" and e.pose == "wind"):
+		# (a two-frame wind-up, the Rock Ram's: the second from halfway through)
+		if e.act == "windup" and tex.has(n + "_wu2") and float(e.act_t) <= float(e.act_len) * 0.5:
+			return n + "_wu2"
 		return n + "_wu"
 	var mk: String = String(e.move).rstrip("0123456789")       # (the kind of move: boss_ai `kind_of`)
 	if e.act == "go" and mk == "charge":
 		return n + "_c%d" % (1 + (t / 4) % 4)
+	if mk == "slam" and tex.has(n + "_sl1"):
+		# (the Rock Ram's slam, 29 Nov: rearing as it leaps, the crash as it comes down and just after it lands)
+		if e.act == "go":
+			return n + ("_sl1" if e.vy < 0.0 else "_sl2")
+		if e.act == "recover" and e.act_len - e.act_t < 10:
+			return n + "_sl2"
+		if e.act == "recover" and e.act_len - e.act_t < 25:
+			return n + "_r"
 	if e.act == "go" or e.leaping or e.air_on:
 		return n + ("_l" if tex.has(n + "_l") else "_w2")
 	if e.act == "recover" and e.act_len - e.act_t < 15:
 		return n + "_r"
 	if absf(e.vx) > 0.1:
 		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
+	if e.pose == "graze" and tex.has(n + "_g1"):
+		return n + "_g%d" % (1 + (t / 12) % 2)         # (the Rock Ram grazing: 12 ticks a frame, its spec)
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")
 
 ## A frog's or toad's frame (29 Nov, the user's Reed Frog, Ember Frog, Bog Toad and Stone Toad; any hopper drawn the same

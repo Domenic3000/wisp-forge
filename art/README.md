@@ -73,6 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Rock Ram | the user's own 26 x 20 sheet (idle 2, walk 4, graze 2, wind-up 2, charge 4, slam 2: rearing then the crash, recover, rest 2), kept as drawn (`art/work/foes/ram/build_ram.py`) | done 29 Nov |
 | Crag Hawk | the user's own 20 x 15 sheet (the Greenwing's rows, and two glide frames it soars on while circling, one wingbeat every 3 s), kept as drawn (`art/work/foes/hawk/build_hawk.py`) | done 29 Nov |
 | Snow Owl | the user's own 20 x 15 sheet (the Greenwing's rows: fly 4, wind-up 2, dive 2, perched 2, asleep 2), kept as drawn (`art/work/foes/owl/build_owl.py`) | done 29 Nov |
 | Frost Wolf | the user's own 29 x 16 sheet (the Cave Crawler's rows: idle 2, trot 4, wind-up, gallop 4, recover, sleep), kept as drawn (`art/work/foes/wolf/build_wolf.py`) | done 29 Nov |
@@ -267,6 +268,14 @@ wind-up 260 and release 180, the punch 220, the summons 320/250, the crumbling 1
 Greenwing flying 100 a frame, the wind-up 220/160 as shares of the game's, the dive 100, perched 800, asleep 1100.
 Walking stays tied to how fast he moves (his steps keep to the ground); the throw and the leap keep the game's own
 timing, their wind-ups only show them coming.
+
+## The Rock Ram (29 Nov)
+The user's own package (`art/references/foes/ram`, from "rock_ram_26x20_assets.zip"): 26 x 20, eight rows, every frame
+standing on the bottom row. overlay `_charger_frame` with the Cave Crawler's set and what the ram adds, each only used
+where the frames exist: a second wind-up frame from halfway (`_wu2`), its slam (a leap, boss_ai "slam"): rearing while
+it rises (`_sl1`), the crash coming down and for 10 ticks after landing (`_sl2`), then the recover frame to 25; grazing
+(`pose` "graze", `_g1`/`_g2` at 12 ticks); a second rest frame (`_s2`, 50 ticks each). Test: "crawler" (with the
+crawler, the lurker and the wolf; checks the slam, both wind-up frames and grazing; picture ram.png).
 
 ## The Crag Hawk (29 Nov)
 The user's own package (`art/references/foes/hawk`, from "crag_hawk_20x15_assets.zip"): 20 x 15, the Greenwing's

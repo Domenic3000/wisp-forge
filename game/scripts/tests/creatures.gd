@@ -1857,7 +1857,7 @@ func _test_crawler() -> void:
 	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
 	var rows := []
 	var all_ok := true
-	for n in ["crawler", "mosslurker", "frostwolf"]:
+	for n in ["crawler", "mosslurker", "frostwolf", "ram"]:
 		_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
 		var cr_a: float = float(st.x + 70) / float(Defs.NS) * TAU
 		var cr = g.spawn_enemy("c_" + n, Vector2(cos(cr_a), sin(cr_a)) * (g.gpu.surf_at(cr_a).x + 4.0))
@@ -1878,10 +1878,11 @@ func _test_crawler() -> void:
 		var keys := seen.keys()
 		keys.sort()
 		var walk_ok: bool = keys.filter(func(k): return String(k).begins_with(n + "_w") and k != n + "_wu").size() >= 3
-		var strike_ok: bool = seen.has(n + "_wu") and (keys.filter(func(k): return String(k).begins_with(n + "_c")).size() >= 3 or seen.has(n + "_l"))
+		var strike_ok: bool = seen.has(n + "_wu") and (keys.filter(func(k): return String(k).begins_with(n + "_c")).size() >= 3 or seen.has(n + "_l") or seen.has(n + "_sl1"))
 		var rec_ok: bool = seen.has(n + "_r")
 		cr.asleep = true
-		var sleep_ok: bool = g.overlay._charger_frame(cr, n) == n + "_s"
+		var sk: String = g.overlay._charger_frame(cr, n)
+		var sleep_ok: bool = sk == n + "_s" or sk == n + "_s2"
 		cr.asleep = false
 		var leap_ok := true
 		if n == "mosslurker":
@@ -1891,13 +1892,38 @@ func _test_crawler() -> void:
 			leap_ok = g.overlay._charger_frame(cr, n) == n + "_l"
 			cr.act = ""
 			cr.move = ""
+		if n == "ram":
+			# (the Rock Ram, 29 Nov: its slam rears as it leaps and crashes coming down; its wind-up has two frames;
+			# it grazes)
+			cr.act = "go"
+			cr.move = "slam"
+			cr.vy = -2.0
+			var rear: String = g.overlay._charger_frame(cr, n)
+			cr.vy = 2.0
+			var crash: String = g.overlay._charger_frame(cr, n)
+			cr.act = "windup"
+			cr.act_len = 30
+			cr.act_t = 28
+			var wu1: String = g.overlay._charger_frame(cr, n)
+			cr.act_t = 4
+			var wu2: String = g.overlay._charger_frame(cr, n)
+			cr.act = ""
+			cr.move = ""
+			cr.vx = 0.0
+			cr.vy = 0.0
+			cr.pose = "graze"
+			var gz: String = g.overlay._charger_frame(cr, n)
+			cr.pose = ""
+			leap_ok = rear == "ram_sl1" and crash == "ram_sl2" and wu1 == "ram_wu" and wu2 == "ram_wu2" and gz.begins_with("ram_g")
+			if not leap_ok:
+				rows.append("(!) ram: slam %s/%s, wind-up %s/%s, grazing %s" % [rear, crash, wu1, wu2, gz])
 		var ok: bool = walk_ok and strike_ok and rec_ok and sleep_ok and leap_ok
 		all_ok = all_ok and ok
 		rows.append("%s%s: %s%s%s" % ["" if ok else "(!) ", n, ", ".join(keys), "" if sleep_ok else " (!) not asleep",
 			"" if leap_ok else " (!) no leap in its slam"])
 		g.enemies.erase(cr)
-	_ok("the cave crawler, the moss lurker and the frost wolf walk, wind up, charge or leap, recover and sleep, in the user's frames", all_ok,
-		"; ".join(rows) + "; pictures crawler.png, mosslurker.png, frostwolf.png")
+	_ok("the cave crawler, the moss lurker, the frost wolf and the rock ram walk, wind up, charge or leap, recover and sleep, in the user's frames", all_ok,
+		"; ".join(rows) + "; pictures crawler.png, mosslurker.png, frostwolf.png, ram.png")
 	g.enemies.clear()
 	_go(start_pos)
 
