@@ -1,0 +1,26 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "reference_file": "glowcap_moth_concept.png",
+  "prompt": "Use case: stylized-concept. Asset type: ultra-low-resolution pixel game creature design reference. Create one right-facing Glowcap Moth, a large bioluminescent cave moth for a side-scrolling pixel game. Design it for a 21-pixel-wide by16-pixel-tall native sprite, shown enlarged as chunky crisp square pixels. Strict side profile with compact horizontal insect body, round small head on the right, a tapered abdomen toward the left, two attached gently feathery antennae angled forward/up. Broad rounded moth wings attached to a central thorax, near wing raised high and far wing visible behind it, a smaller rounded hindwing. The wing shape must read as a moth with smooth scalloped lobes and bright cyan eye-spots, no bat membranes, no bird feathers, no beak. Dark teal body #2a5a56, very dark outline #0e2422, pale glowing mint belly #a0fff0, vivid cyan wing spots #3fffe0, pale cyan eye, muted teal wing fields. Minimal flat palette, crisp connected clusters. Thin insect legs gently tucked and attached, all antennae and wing tips fully in frame, no detached pixels. Use big readable colored spots instead of tiny noisy detail. Transparent background, no scene, no text, no labels, no ground shadow, no external glow halo, no sparkles, no gradients, no antialiasing. A quiet magical cave moth, elegant and broad-winged, never a butterfly frontal view.",
+  "workflow": "Generated a visual reference, then authored the game frames directly on a 21x16 pixel grid with a fixed eight-colour palette. Native frames are not downscaled from the reference.",
+  "native_dimensions": [
+    21,
+    16
+  ],
+  "palette_roles": [
+    "outline",
+    "body",
+    "wing",
+    "belly",
+    "spot",
+    "eye",
+    "shadow",
+    "dim_glow"
+  ],
+  "native_revisions": [
+    {
+      "reason": "Near wing read as behind the body",
+      "change": "Corrected the native draw order to far wing, body and appendages, near hindwing, near forewing. Applied the same depth order to spot-cleanup underpainting. Preserved frame geometry, palette, dimensions and animation timing."
+    }
+  ]
+}

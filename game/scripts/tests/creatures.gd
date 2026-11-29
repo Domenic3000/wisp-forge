@@ -1594,6 +1594,72 @@ func _test_imp() -> void:
 	_go(start_pos)
 
 
+## The fliers drawn by the user (the Greenwing, 28 Nov; the Glowcap Moth, 29 Nov: the same rows, each its own timings):
+## each flies through its wingbeat, winds up and dives, perches and sleeps in the user's frames (overlay `_bird_frame`):
+## a while of its own life, then each state set up and its frame read. Picture birds.png. Run alone ("birds").
+func _test_birds() -> void:
+	g.test_god = true
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 120, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var kinds := ["greenwing", "glowmoth"]
+	var birds := []
+	for i in kinds.size():
+		var ba: float = float(st.x + 40 + i * 25) / float(Defs.NS) * TAU
+		birds.append(g.spawn_enemy("c_" + kinds[i], Vector2(cos(ba), sin(ba)) * (g.gpu.surf_at(ba).x + 30.0)))
+	var seen := [{}, {}]
+	for f in 240:
+		for i in kinds.size():
+			var bk: String = g.overlay._bird_frame(birds[i], kinds[i])
+			if bk == kinds[i] or bk.begins_with(kinds[i] + "_f"):
+				seen[i][bk] = true
+		if f == 120:
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("birds.png"))
+		await _frames(1)
+	var rows := []
+	var all_ok := true
+	for i in kinds.size():
+		var b = birds[i]
+		var n: String = kinds[i]
+		var want := {}
+		b.act = "windup"
+		b.move = "dive"
+		b.act_len = 30
+		b.act_t = 28
+		want["winding up, early"] = [g.overlay._bird_frame(b, n), n + "_w1"]
+		b.act_t = 4
+		want["winding up, late"] = [g.overlay._bird_frame(b, n), n + "_w2"]
+		b.act = "go"
+		var dk: String = g.overlay._bird_frame(b, n)
+		want["diving"] = [dk.substr(0, n.length() + 2), n + "_d"]
+		b.act = ""
+		b.move = ""
+		var was_pose: String = b.pose
+		b.pose = "perch"
+		var pk: String = g.overlay._bird_frame(b, n)
+		want["perched"] = [pk.substr(0, n.length() + 2), n + "_p"]
+		b.pose = was_pose
+		b.asleep = true
+		var sk: String = g.overlay._bird_frame(b, n)
+		want["asleep"] = [sk.substr(0, n.length() + 2), n + "_s"]
+		b.asleep = false
+		var bad := []
+		for k in want:
+			if want[k][0] != want[k][1]:
+				bad.append("%s showed %s" % [k, want[k][0]])
+		var keys: Array = seen[i].keys()
+		keys.sort()
+		var ok: bool = bad.is_empty() and keys.size() >= 4
+		all_ok = all_ok and ok
+		rows.append("%s%s: flying %s%s" % ["" if ok else "(!) ", n, ", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
+	_ok("the greenwing and the glowcap moth fly through their wingbeats, wind up, dive, perch and sleep, in the user's frames",
+		all_ok, "; ".join(rows) + "; picture birds.png")
+	g.enemies.clear()
+	_go(start_pos)
+
+
 ## The frogs and toads (29 Nov, the user's four sheets): each sits, croaks, crouches and hops, opens its mouth for its
 ## tongue and its spit, and sleeps, in the user's frames (overlay `_hopper_frame`): a while of its own life, then each
 ## state set up and its frame read. Picture frogs.png. Run alone ("frogs").

@@ -73,6 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Glowcap Moth | the user's own 21 x 16 sheet (the Greenwing's rows: fly 4, wind-up 2, dive 2, perched 2, asleep 2), kept as drawn (`art/work/foes/moth/build_moth.py`) | done 29 Nov |
 | Moss Lurker | the user's own 25 x 14 sheet (the Cave Crawler's rows and a leap for its slam), kept as drawn (`art/work/foes/lurker/build_lurker.py`) | done 29 Nov |
 | Reed Frog, Ember Frog, Bog Toad, Stone Toad | the user's own sheets (frogs 8 x 7, toads 12 x 12: idle 2, croak 2, crouch, hop 2, mouth open, asleep), kept as drawn (`art/work/foes/frogs/build_frogs.py`) | done 29 Nov |
 | Cave Crawler | the user's own 30 x 11 sheet (idle 2, walk 4, wind-up, charge 4, recover, sleep), kept as drawn (`art/work/foes/crawler/build_crawler.py`) | done 29 Nov |
@@ -262,6 +263,12 @@ wind-up 260 and release 180, the punch 220, the summons 320/250, the crumbling 1
 Greenwing flying 100 a frame, the wind-up 220/160 as shares of the game's, the dive 100, perched 800, asleep 1100.
 Walking stays tied to how fast he moves (his steps keep to the ground); the throw and the leap keep the game's own
 timing, their wind-ups only show them coming.
+
+## The Glowcap Moth (29 Nov)
+The user's package (`art/references/foes/moth/`, 84 x 80: 21 x 16 frames, right-facing, its own outline; asleep with its
+glow dimmed), the Greenwing's rows, every frame "gap": 0. overlay `_bird_frame` with its own timings (`BIRD_TICKS`, from
+its spec: flying 5 ticks a frame, the dive 6, perched 30, asleep 50; the wind-up's second frame from halfway). Test:
+"birds" (with the Greenwing).
 
 ## The Moss Lurker (29 Nov)
 The user's package (`art/references/foes/lurker/`, 100 x 98: 25 x 14 frames, right-facing, its own outline): the Cave

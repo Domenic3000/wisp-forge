@@ -813,7 +813,7 @@ func _mimic_frame(e) -> String:
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
 const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper", "c_hare": "hare",
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
-	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
@@ -822,7 +822,13 @@ const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker"}
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer"}
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
-const HAND_BIRDS := {"c_greenwing": "greenwing"}
+const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth"}
+## each hand-drawn flier's timings in ticks, from its spec: asleep, perched and flying a frame, the dive a frame, and
+## where in the wind-up (the share of it still to go) the second wind-up frame comes in
+const BIRD_TICKS := {
+	"greenwing": {"s": 66, "p": 48, "f": 6.25, "d": 6, "w": 0.42},      # (the Greenwing's spec: 1100, 800, 100, 100 ms)
+	"glowmoth": {"s": 50, "p": 30, "f": 5.0, "d": 6, "w": 0.5},        # (29 Nov, the moth's spec: 50, 30, 5, 6 ticks)
+}
 
 ## The Thornback Boar's frame (28 Nov, the user's sheet: "here is the thornback boar"): braced through the wind-up,
 ## driving and gathering (boar_c2..5) as it charges, settling for the first moments after; a 4-frame walk (a
@@ -953,17 +959,18 @@ func _hopper_frame(e, n: String) -> String:
 ## on the ground, its two perched frames; else flying, four wingbeats.
 func _bird_frame(e, n: String) -> String:
 	var t: int = game.frame + int(e.phase * 977.0)
-	# (the timings are the user's Greenwing spec's, art/references/foes/greenwing/animation_spec.json: asleep 1100 ms a
-	# frame, the dive 100, the wind-up 220 then 160 (as shares of the game's wind-up), perched 800, flying 100)
+	# (the timings are each one's own spec's, `BIRD_TICKS`: the Greenwing's art/references/foes/greenwing, the
+	# Glowcap Moth's art/references/foes/moth; the wind-up's two frames as shares of the game's wind-up)
+	var bt: Dictionary = BIRD_TICKS.get(n, BIRD_TICKS["greenwing"])
 	if e.asleep:
-		return n + "_s%d" % (1 + (t / 66) % 2)
+		return n + "_s%d" % (1 + (t / int(bt["s"])) % 2)
 	if e.move.begins_with("dive") and e.act == "go":
-		return n + "_d%d" % (1 + (t / 6) % 2)
+		return n + "_d%d" % (1 + (t / int(bt["d"])) % 2)
 	if e.act == "windup":
-		return n + ("_w1" if float(e.act_t) > float(e.act_len) * 0.42 else "_w2")
+		return n + ("_w1" if float(e.act_t) > float(e.act_len) * float(bt["w"]) else "_w2")
 	if e.pose == "perch" or (e.on_ground and absf(e.vx) < 0.2):
-		return n + "_p%d" % (1 + (t / 48) % 2)
-	var fl := int(float(game.frame) * 0.16 + e.phase) % 4
+		return n + "_p%d" % (1 + (t / int(bt["p"])) % 2)
+	var fl := int(float(game.frame) / float(bt["f"]) + e.phase) % 4
 	return n if fl == 0 else n + "_f%d" % (fl + 1)
 
 ## a guardian's frame for what it's doing (boss_art.gd names them)
