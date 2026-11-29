@@ -25,32 +25,23 @@ ONE BIOME (on any planet): "biome_", the biome, then the moment
 The most particular track there is plays: the biome's own, then the planet kind's, then the common one,
 then the moment's fallback (shown above). Walking into a biome with no track of its own keeps what's playing.
 
-HAVE NOW: title, surface_day, surface_night, underground, deep, boss.
+HAVE NOW (29 Nov, all made with Suno in one style): title, surface_day, surface_night, underground, deep, boss,
+space, pocket, village, outpost, derelict; volcanic, ocean, desert, marsh, frozen, wild, realm, abyss and giant
+_surface_day; biome_ desert, jungle, tundra, mountain, grove and marsh _surface_day; biome_forest_underground,
+biome_desert_underground.
+More than one take (they take turns): surface_night, underground, deep, derelict (_2), volcanic_surface_day
+(_2, _3), frozen_surface_day (_2), biome_tundra_surface_day (_2). The user listened to them all (29 Nov: "use them
+they sounded fine to me i listened to all of them").
+Still none: the kinds' and biomes' night and underground tracks (they play the common ones), temperate (plays the
+common ones), biome savanna, ashland, ocean.
 
-SUNO PROMPTS for what's missing (instrumental, loopable; name the file as shown). Most wanted first.
-
-  space.mp3                   slow cosmic 16-bit ambient, shimmering arpeggios, deep sub pads, weightless and vast, sparse melody
-  pocket.mp3                  dreamy 16-bit ambient lullaby, music box and soft glass bells, warm pads, a safe floating home in a violet nebula, gentle and slow
-  village.mp3                 cozy 16-bit village theme, plucked lute and recorder, light hand drum, warm and friendly, market morning
-  outpost.mp3                 16-bit space cantina, laid-back synth bass groove, muted trumpet-like lead, soft hum of a busy station, relaxed
-  derelict.mp3                tense 16-bit sci-fi horror ambient, low metallic drones, distant clanks, sparse eerie bleeps, dread building slowly
-  volcanic_surface_day.mp3    ominous 16-bit chiptune, rumbling low synth drones, slow taiko hits, crackling fire texture
-  ocean_surface_day.mp3       airy 16-bit chiptune, rolling arpeggios like waves, soft flute lead, open sea, calm
-  desert_surface_day.mp3      16-bit desert chiptune, plucked oud-like synth, hand percussion, heat-haze pads, sparse
-  marsh_surface_day.mp3       murky 16-bit ambient, bubbling synth, low clarinet, frog-like plucks, foggy and mysterious
-  frozen_surface_day.mp3      icy 16-bit ambient, glassy bells, slow choir pads, howling wind, lonely and vast
-  wild_surface_day.mp3        primal 16-bit adventure, tribal drums, bold horn melody, lush jungle texture, energetic
-  realm_surface_day.mp3       regal 16-bit medieval chiptune, lute and recorder melody, light marching snare, warm villages
-  abyss_surface_day.mp3       vast 16-bit underwater ambient, slow whale-song synth, deep pulsing bass, glimmering bioluminescent arps, crushing depth and wonder
-  giant_surface_day.mp3       soaring 16-bit sky theme, wind-swept pads, distant thunder, airy pan flute, floating isles above an endless storm
-  biome_desert_surface_day.mp3     sun-bleached 16-bit desert, slow plucked strings, shaker, shimmering heat, lonely dunes
-  biome_jungle_surface_day.mp3     humid 16-bit jungle, marimba-like plucks, layered hand drums, bird-call synth, lush
-  biome_tundra_surface_day.mp3     quiet 16-bit snowfield, celesta and soft pads, crisp and cold, slow
-  biome_mountain_surface_day.mp3   heroic 16-bit highlands, open fifths, horn-like lead, wind, wide vistas
-  biome_grove_surface_day.mp3      whimsical 16-bit mushroom forest, bubbly synth plucks, music box, glowing and strange
-  biome_marsh_surface_day.mp3      damp 16-bit bog, slow bass clarinet, dripping plucks, mist
-  biome_forest_underground.mp3     glowing 16-bit cavern, soft bell arpeggios, gentle drip percussion, roots and crystals, curious
-  biome_desert_underground.mp3     buried 16-bit tomb ambient, low drones, sparse plucked strings, ancient and dusty
+HOW THEY WERE MADE (Suno, instrumental, about 150 s; two takes each, the one with no voice kept)
+  Style: "SNES 16-bit chiptune instrumental, square and triangle wave synths, <the place and mood>, <lead>,
+  <bass>, noise-channel <drums/texture>, <tempo and feel>, retro RPG overworld loop" (or "dungeon loop").
+  Exclude: vocals, voice, humming, choir, choir pad, vocal chops, chant, singing, ah, ooh, orchestral, cinematic,
+  acoustic, modern ambient, synthwave, EDM.
+  Slow, dark or "ominous" wording pulls in choir pads and vocals; "mid-tempo" and a plucked lead keep them out.
+  Don't write "only pulse, triangle and noise channels": it comes out thin, not like the rest.
 
 Night versions (kind_surface_night.mp3, biome_<biome>_surface_night.mp3) work the same way: the day prompt,
 slower and quieter. Under water every track is muffled by itself; no track is needed for it.

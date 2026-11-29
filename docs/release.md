@@ -26,6 +26,15 @@ Notes for development sessions on this part of the game. The rules that apply ev
   crossing into a biome with no music of its own keeps what's playing. The user makes tracks with Suno; the folder's
   README lists every moment, what exists, and prompts for the missing ones (26 Nov, user: "some areas dont have
   their own music").
+- 29 Nov: 28 tracks made through the Suno connector, the six first ones redone so all match (user: "can you redo the
+  existing tracks with the style prompt type you used for these"). Each take was checked for vocals and for sounding
+  SNES-era; the style that worked starts "SNES 16-bit chiptune instrumental, square and triangle wave synths" with
+  vocals, choir, orchestral, cinematic and modern ambient as negatives. "Only pulse, triangle and noise channels"
+  came out thin (user: "it sounds different than the rest less high def"), so none are made that way. Some takes
+  keep a choir-like synth pad; the user listened to every one and kept them ("use them they sounded fine to me i
+  listened to all of them"), the extra takes as _2/_3 variations that take turns. The README has the style. Suno's sound effects didn't sound
+  like what they were meant to be (user: "the sound effects dont sound close to what they are supposed to be"), so
+  the code-built sound effects stay.
 - Where you are (`here`, worked out every 6 frames by `_place_now`): title, pocket, outpost, derelict (a station's
   or wreck's halls, `space.inst`), space, or surface / underground (40+) / deep (220+); under water (the head in a
   liquid), under the open sky (`exposed`), the biome, a living village round you, the sea near, a lit workshop near.
