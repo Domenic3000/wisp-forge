@@ -2679,7 +2679,7 @@ func _biome_name_at(a: float) -> String:
 ## Each is weighed by where it lives and when it's out (ecology.gd `spawn_weight`: frogs only near water,
 ## the creatures of the night more rarely by day, met asleep); prey has its own count, so the hunters
 ## and the hunted are both about.
-func _wild_pick(where: String, most: int) -> String:
+func _wild_pick(where: String, most: int, foes_only := false) -> String:
 	var ids: Array = Defs.creatures_of(where)
 	if ids.is_empty() or test_no_wild:
 		return ""
@@ -2697,8 +2697,10 @@ func _wild_pick(where: String, most: int) -> String:
 	for id in ids:
 		var w := Ecology.spawn_weight(self, id, a, player.pos)
 		if Defs.CREATURES[id].get("temper", "") == "prey":
-			if prey >= 3:
+			if prey >= PREY_MOST or foes_only:
 				w = 0.0
+		elif foes_only and Defs.CREATURES[id].get("temper", "") == "neutral":
+			w = 0.0                           # (wanted: one that'll come for you, not one that keeps to itself)
 		elif wild >= most:
 			w = 0.0
 		ws.append(w)
@@ -4015,6 +4017,9 @@ func _kill_enemy(e: Enemy) -> void:
 	e.dead = true
 	audio.play("foe_die", e.pos)
 	if not e.boss:
+		# (29 Nov; user: foes shouldn't come back the moment you kill one) the next try waits KILL_PAUSE intervals
+		if not (e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey"):
+			spawn_timer = maxi(spawn_timer, int(float(_spawn_interval()) * KILL_PAUSE))
 		_check_cleared()
 	towns.on_kill(e.type)                # (a villager's hunt may want it)
 	if e.guard_id >= 0:
@@ -4827,16 +4832,15 @@ func _try_spawn() -> void:
 	spawn_timer -= 1
 	if spawn_timer > 0 or dead:
 		return
-	var first_world := int(planet.get("index", 0)) == 0
-	spawn_timer = int(float(SPAWN_EVERY) * (FIRST_CALM if first_world else 1.0) / (maxf(float(clim.get("wild", 1.0)), 0.3) * spawn_mult()))
-	var below: bool = player.pos.length() < gpu.surf_at(atan2(player.pos.y, player.pos.x)).x - 14.0
-	if below:
-		spawn_timer = int(float(spawn_timer) * 0.55)        # (the caves are lived in: more often down there)
+	spawn_timer = _spawn_interval()
 	if frame < quiet_until and player.pos.distance_to(quiet_at) < QUIET_R and sky_ev != "bloodmoon":
 		return
 	var night := _local_daylight(player.pos) < 0.3
 	if _spawn_room() <= 0:
 		return
+	# (29 Nov; user: "I want enemies to always be threatening the player"): with no foe at all round you, this try
+	# always brings one, and one that'll fight (not prey); otherwise the odds below as before
+	var lonely := _foe_count() == 0
 	var a := atan2(player.pos.y, player.pos.x)
 	var sa: Vector4 = gpu.surf_at(a)
 	var r := player.pos.length()
@@ -4855,38 +4859,40 @@ func _try_spawn() -> void:
 		# jellies, gulpers)
 		var seal: float = gpu.surf_b(a).y
 		if type == "" and seal > 0.0 and seal - r > 150.0 and randf() < 0.6:
-			type = _wild_pick("abyss", 4)
+			type = _wild_pick("abyss", 4, lonely)
 		if type == "":
 			# the biome's own creatures, by day and (more of them) by night
-			if randf() < (0.5 if night else 0.32):
-				type = _wild_pick(_biome_name_at(a), 4 if night else 3)
+			if lonely or randf() < (0.5 if night else 0.32):
+				type = _wild_pick(_biome_name_at(a), 4 if night else 3, lonely)
 		if type == "":
 			var slimes := 0
 			for e in enemies:
 				if e.type == "slime":
 					slimes += 1
-			if slimes >= (5 if night else 2) or randf() > (0.5 if night else 0.12):
+			if not lonely and (slimes >= (5 if night else 2) or randf() > (0.5 if night else 0.12)):
 				return
 			type = "slime"
 	elif r > sa.z:
 		# (the upper caves: the cave layer of the biome above has its own, 27 Nov; then the depth's, and bats)
-		if randf() > 0.8:
+		if randf() > 0.8 and not lonely:
 			return
 		var ugk := "ug%d" % int(Defs.BIOMES.get(_biome_name_at(a), {}).get("ug", 0))
 		var rk0 := randf()
-		type = _wild_pick(ugk, 5) if rk0 < 0.6 else ("bat" if rk0 < 0.8 else _wild_pick("cave1", 4))
+		type = _wild_pick(ugk, 5, lonely) if rk0 < 0.6 else ("bat" if rk0 < 0.8 else _wild_pick("cave1", 4, lonely))
 		if type == "":
 			type = "bat"
 	elif r > sa.w:
-		if randf() > 0.7:
+		if randf() > 0.7 and not lonely:
 			return
 		var ugk2 := "ug%d" % int(Defs.BIOMES.get(_biome_name_at(a), {}).get("ug", 0))
 		var rk := randf()
-		type = "bat" if rk < 0.2 else ("imp" if rk < 0.35 else (_wild_pick(ugk2, 5) if rk < 0.6 else _wild_pick("cave2", 4)))
+		type = "bat" if rk < 0.2 else ("imp" if rk < 0.35 else (_wild_pick(ugk2, 5, lonely) if rk < 0.6 else _wild_pick("cave2", 4, lonely)))
 	else:
-		if randf() > 0.6:
+		if randf() > 0.6 and not lonely:
 			return
-		type = "imp" if randf() < 0.4 else _wild_pick("cave3", 4)
+		type = "imp" if randf() < 0.4 else _wild_pick("cave3", 4, lonely)
+	if type == "" and lonely and r <= sa.x - 14.0:
+		type = "bat"                          # (nothing of the layer's own came up: the caves' commonest)
 	if type == "":
 		return
 	var d: Dictionary = Defs.enemy_def(type)
@@ -4917,7 +4923,7 @@ func _try_spawn() -> void:
 				Ecology.on_spawn(self, first)
 			# (a pack or a herd comes together, a few strides apart, following the first: as many as the
 			# cap leaves room for)
-			for pk in mini(pack - 1, _spawn_room()):
+			for pk in mini(pack - 1, _prey_room() if _is_prey_type(type) else _spawn_room()):
 				var pa := ga + side * float(pk + 1) * (float(d["w"]) + 6.0) / maxf(gs.x, 1.0)
 				var mate := spawn_enemy(type, Vector2(cos(pa), sin(pa)) * (gpu.surf_at(pa).x + float(d["h"]) * 0.5 + 1.0))
 				mate.leader = first
@@ -4957,11 +4963,37 @@ func _spawn_ask() -> void:
 
 ## how many more foes the cap (`spawn_cap`, by the local time of day) has room for
 func _spawn_room() -> int:
+	return spawn_cap(_local_daylight(player.pos) < 0.3) - _foe_count()
+
+## (29 Nov; user: animals shouldn't take foes' places) the foes round you: everything but bosses and prey (hares, deer
+## ...). Prey has its own room (`PREY_MOST`, `_prey_room`), so a field of hares never keeps the foes away.
+const PREY_MOST := 3
+const KILL_PAUSE := 2.0      # (after a kill, the next spawn try waits this many spawn intervals)
+func _foe_count() -> int:
 	var count := 0
 	for e in enemies:
-		if not e.boss:
+		if not e.boss and not e.dead and not (e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey"):
 			count += 1
-	return spawn_cap(_local_daylight(player.pos) < 0.3) - count
+	return count
+
+func _prey_room() -> int:
+	var count := 0
+	for e in enemies:
+		if not e.dead and e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey":
+			count += 1
+	return PREY_MOST - count
+
+func _is_prey_type(type: String) -> bool:
+	return type.begins_with("c_") and String(Defs.CREATURES.get(type.substr(2), {}).get("temper", "")) == "prey"
+
+## How long between spawn tries (SPAWN_EVERY over the planet's wildness and any sky event; FIRST_CALM on the first
+## planet; underground 0.55 of it: the caves are lived in).
+func _spawn_interval() -> int:
+	var first_world := int(planet.get("index", 0)) == 0
+	var t := int(float(SPAWN_EVERY) * (FIRST_CALM if first_world else 1.0) / (maxf(float(clim.get("wild", 1.0)), 0.3) * spawn_mult()))
+	if player != null and player.pos.length() < gpu.surf_at(atan2(player.pos.y, player.pos.x)).x - 14.0:
+		t = int(float(t) * 0.55)
+	return t
 
 const SPAWN_RW := 40
 const SPAWN_RH := 90
@@ -5020,7 +5052,7 @@ func _spawn_finish() -> void:
 				continue                  # (a bird of the surface comes in through the air, not a cave)
 			if sp.distance_to(player.pos) < SPAWN_MIN_DIST - 2.0:
 				continue                  # (you came this way while it was read)
-			if _spawn_room() <= 0:
+			if (_prey_room() if _is_prey_type(type) else _spawn_room()) <= 0:
 				_spawn_req = {}               # (the cap filled up while this was read back)
 				return
 			var cfirst := spawn_enemy(type, sp)

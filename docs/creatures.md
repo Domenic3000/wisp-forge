@@ -39,6 +39,19 @@ Notes for development sessions on this part of the game. The rules that apply ev
   always over or under the screen). Killing the last roused foe within 320 (`_check_cleared`, from `_kill_enemy`)
   makes the area quiet: no spawns for `QUIET_TICKS` (90 s) within `QUIET_R` (450) of there (a blood moon
   ignores it), toast "The area falls quiet". Test: `_test_spawns` ("spawns").
+- Always a threat, never an instant replacement (user, 29 Nov: "I want enemies to always be threatening the player,
+  but not [respawn] instantly if they kill them with a short break if they kill them all"):
+  - the cap counts foes only (`_foe_count`: not bosses, not prey). Prey has its own room, `PREY_MOST` (3, `_prey_room`;
+    a herd's mates by it too), so hares and deer never keep the foes away (until 29 Nov they filled the cap: three
+    hares on the first planet by day and nothing else could come).
+  - with no foe round you (`lonely` in `_try_spawn`), a try always brings one, and one that'll come for you:
+    `_wild_pick(..., foes_only)` leaves out prey and neutral creatures, the random empty tries are skipped, the
+    surface falls back to a slime and the caves to a bat.
+  - a kill puts the next try off `KILL_PAUSE` (2) spawn intervals (`_spawn_interval`: about 9 s on the first planet's
+    surface, 5 s in its caves), so a foe you kill isn't replaced at once; killing all of them still quiets the area
+    for `QUIET_TICKS`.
+  The cap is round you, not the planet's: a foe farther than 420 cells is let go (`_update_enemies`) and new ones come
+  in near you as you go.
 - A beast asleep ("_sleep": lie, graze 0.9) rests its head low in front, long ears laid back along its body and
   antlers tilted back (user, 22 Nov: held up over a body flat on the ground they read as legs in the air, and
   deer and hares looked upside down until they woke). `_test_ecology` saves `eco_prey_sleep.png` / `_woke.png`.

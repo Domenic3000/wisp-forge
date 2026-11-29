@@ -1375,15 +1375,21 @@ func _test_spawns() -> void:
 	var near := 0
 	var seen := 0
 	var most := 0
+	var most_prey := 0
 	var vrect := Rect2(0, 0, g.VW, g.VH)
 	for k in 160:
 		g.spawn_timer = 0
 		g._try_spawn()
 		var cnt := 0
+		var cnt_prey := 0
 		for e in g.enemies:
 			if e.boss:
 				continue
-			cnt += 1
+			if e.d.has("def") and String(e.d["def"].get("temper", "")) == "prey":
+				cnt_prey += 1                     # (29 Nov: prey has its own room, apart from the foes' cap)
+				most_prey = maxi(most_prey, cnt_prey)
+			else:
+				cnt += 1
 			var key: int = e.get_instance_id()
 			if known.has(key):
 				continue
@@ -1413,13 +1419,61 @@ func _test_spawns() -> void:
 	for e4 in g.enemies.duplicate():
 		if not e4.boss:
 			g.enemies.erase(e4)
+	# ---- (29 Nov; user: "I want enemies to always be threatening the player, but not [respawn] instantly if they kill
+	# them with a short break if they kill them all") prey doesn't take the foes' places; with no foe round you a try
+	# always brings one that'll fight; a kill puts the next try off
+	g.quiet_until = -1
+	var far_a: float = atan2(g.player.pos.y, g.player.pos.x) + 300.0 / maxf(g.player.pos.length(), 1.0)
+	var far_p: Vector2 = Vector2(cos(far_a), sin(far_a)) * (g.gpu.surf_at(far_a).x + 4.0)
+	for hk in 3:
+		g.spawn_enemy("c_hare", far_p)
+	var room_ok: bool = g._spawn_room() == g.spawn_cap(g._local_daylight(g.player.pos) < 0.3)
+	var picks_ok := true
+	for pk in 40:
+		var pt: String = g._wild_pick("forest", 3, true)
+		if pt != "" and ["prey", "neutral"].has(String(Defs.CREATURES[pt.substr(2)].get("temper", ""))):
+			picks_ok = false
+	for e5 in g.enemies.duplicate():
+		if not e5.boss:
+			g.enemies.erase(e5)
+	var lonely_ok := 0
+	for lk in 10:
+		for e6 in g.enemies.duplicate():
+			if not e6.boss:
+				g.enemies.erase(e6)
+		g.quiet_until = -1
+		g.spawn_timer = 0
+		g._try_spawn()
+		for wait in 30:
+			if g._spawn_req.is_empty():
+				break
+			await _frames(1)
+			g._try_spawn()
+		if g._foe_count() > 0:
+			lonely_ok += 1
+	for e7 in g.enemies.duplicate():
+		if not e7.boss:
+			g.enemies.erase(e7)
+	var slm = g.spawn_enemy("slime", far_p)
+	g.spawn_timer = 0
+	g._kill_enemy(slm)
+	var paused: int = g.spawn_timer
+	var pause_ok: bool = paused >= int(float(g._spawn_interval()) * g.KILL_PAUSE) - 1
+	for e8 in g.enemies.duplicate():
+		if not e8.boss:
+			g.enemies.erase(e8)
 	g.test_no_wild = true
 	g.quiet_until = -1
 	g.time = sw_time0
 	_go(sw_back)
 	await _frames(20)
 	_ok("foes come in fewer and farther: out of view, never near, and a cleared area stays quiet", made >= 2 and most <= cap and near == 0 and seen == 0 and quiet and after == 0,
-		"%d came in (at most %d at once, the cap %d), %d nearer than %d, %d in view; cleared: quiet %s, %d came after" % [made, most, cap, near, int(g.SPAWN_MIN_DIST), seen, quiet, after])
+		"%d came in (at most %d foes at once, the cap %d; at most %d prey besides), %d nearer than %d, %d in view; cleared: quiet %s, %d came after" % [made, most, cap, most_prey, near, int(g.SPAWN_MIN_DIST), seen, quiet, after])
+	_ok("animals don't take foes' places, with nothing round you a foe comes, and a kill isn't replaced at once",
+		room_ok and picks_ok and lonely_ok >= 6 and pause_ok and most_prey <= g.PREY_MOST,
+		"three hares about: room for %s foes still%s; the always-a-foe pick %s; alone, a foe came %d of 10 tries; after a kill the next try waits %d ticks (%.0f s)" % [
+		"all the" if room_ok else "(!) fewer", "" if most_prey <= g.PREY_MOST else " (!) more prey than %d" % g.PREY_MOST,
+		"never gave prey or a neutral one" if picks_ok else "(!) gave prey or a neutral one", lonely_ok, paused, float(paused) / 60.0])
 	# ---- (28 Nov; user: "i am digging down into the planet and i still dont see any creatures down there in the cave
 	# systems") underground, what comes in comes into the caves round you: below the ground, in open space, standing on
 	# a floor if it walks
