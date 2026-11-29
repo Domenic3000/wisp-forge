@@ -14,7 +14,9 @@ uint cellC(ivec3 q) { return q.x < 0 ? 0u : world.cells[cellIdx(q.x, q.y, q.z)];
 // which plant a background cell belongs to (bit 31 + bits 16-30, set by the generator; 0 = none).
 // Plants only hold each other up within one plant, so cutting a trunk drops that whole tree even
 // where its crown touches a neighbour's.
-uint plantId(uint a) { return (a & 0x80000000u) != 0u ? (a >> 16) : 0u; }
+// (drawn foliage, foliage.gd: its bits 16-21 are each cell's own colour and 22-25 its height above the plant's foot, so
+// only bits 26-31 name the plant; the 0x10000 keeps that apart from every other plant's id)
+uint plantId(uint a) { return (a & 0x80000000u) == 0u ? 0u : ((a & 255u) == M_FOLIAGE ? (0x10000u | (a >> 26)) : (a >> 16)); }
 // support of a neighbour of the same plant (62 = none)
 uint supAt(ivec3 q, uint id) {
 	if (q.x < 0) return 62u;
@@ -87,7 +89,10 @@ void main() {
 					uint s2 = (na >> 8) & 63u;
 					if (s2 < bestS) { bestS = s2; bestA = na; }
 				}
-				if (bestA != 0u) { ab = (ab & 0xFFFFu) | (bestA & 0xFFFF0000u); ns = bestS + 1u; }
+				if (bestA != 0u) {
+					if (bgm == M_FOLIAGE) { if ((bestA & 255u) == M_FOLIAGE) { ab = (ab & 0x03FFFFFFu) | (bestA & 0xFC000000u); ns = bestS + 1u; } }
+					else if ((bestA & 255u) != M_FOLIAGE) { ab = (ab & 0xFFFFu) | (bestA & 0xFFFF0000u); ns = bestS + 1u; }
+				}
 			}
 		}
 		if (pc.b.z == 1) {

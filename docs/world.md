@@ -77,7 +77,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   - bits 8-13: support
   - bit 14: built back wall
   - bit 15: anchored (generated structures stay as built until digging nearby clears it, like bit 30 in front)
-  - bits 16-31: plant id (bit 31 set; 0x8000 range = a tree, 0xC000 range = a bush), written by gen.comp.
+  - bits 16-31: plant id (bit 31 set; 0x8000 range = a tree, 0xC000 range = a bush), written by gen.comp. Drawn
+    foliage (FOLIAGE cells, generation.md "Drawn foliage") splits them: 16-21 its colour, 22-25 its height above
+    the plant's foot, 26-29 which plant, 30-31 = 3.
     `shaders/plants.comp` (6 passes per frame) only lets cells of the same plant hold each other up, and a
     tree is only held by its wood touching the ground, so a cut tree drops whole and fast. Resting on its own
     cell below OR diagonally below is free (sideways and hanging cost 1, 62 = loose), so a branch or crown two

@@ -252,10 +252,32 @@ vec3 fgColor(uint t, uint c, ivec2 w, uint cu, uint cd, uint cl, uint cr) {
 	return col;
 }
 
+// Drawn foliage's lean (foliage.gd, 29 Nov; the user chose foliage that sways and parts as you walk through), in
+// picture pixels (-1, 0 or 1) for a cell at cp, `pr` being one picture pixel to the right in the world: the wind
+// (main `wind`, P.p[5].z, + toward screen right) with gusts running along the ground, more the higher the cell is
+// above its plant's foot (bits 22-25; the bottom two rows hold still), and away from the mage brushing through
+int folShift(uint a, vec2 cp, vec2 pr) {
+	float hgt = float((a >> 22) & 15u);
+	if (hgt < 2.0) return 0;
+	float side = dot(camR(), pr) >= 0.0 ? 1.0 : -1.0;
+	float u = float(cellCoord(cp).x);
+	float g = sin(TIME * 0.028 + u * 0.23) * 0.55 + sin(TIME * 0.0105 + u * 0.057) * 0.45;
+	float wd = P.p[5].z;
+	float lean = (wd * 0.8 + g * (0.75 + min(abs(wd), 1.5) * 0.35)) * side * hgt / 4.0;   // (a breeze sways the taller ones even in calm weather)
+	vec2 mp = P.p[6].zw;
+	vec2 d = cp - mp;
+	float along = dot(d, pr) / max(dot(pr, pr), 1e-6);
+	float upd = dot(d, mp / max(length(mp), 1.0));
+	if (abs(along) < 4.5 && abs(upd) < 10.0) lean += (along >= 0.0 ? 1.0 : -1.0) * (1.7 - abs(along) * 0.3) * hgt / 4.0;
+	return lean >= 0.5 ? 1 : (lean <= -0.5 ? -1 : 0);
+}
+
 // Trees, bushes and cacti, shaded from their shape: light from the upper left, so top and left
 // edges catch it and the right side and undersides fall into shadow. Leaves clump, bark has
 // grooves and knots, cacti have ribs, spines and the odd flower on top, charred wood glints.
 vec3 plantColor(uint b, uint ab, ivec2 w, uint bu, uint bd, uint bl, uint br) {
+	// (drawn foliage, foliage.gd: each cell its own colour from the art)
+	if (b == M_FOLIAGE) return FOL_PAL[(ab >> 16) & 63u];
 	uint hs = hashu(uint(w.x) * 2654435761u ^ uint(w.y) * 40503u ^ 0x77u);
 	float hr = float(hs & 1023u) / 1024.0;
 	int l = 1;
@@ -675,9 +697,25 @@ void main() {
 		vec3 bg = vec3(0.0); int bgf = 0;
 		bool opaque = t != 0u && ALPHA[t] >= 1.0;
 		if (!opaque) {
+			// drawn foliage sways (`folShift`): this pixel shows the foliage cell leaning onto it from beside it, and a
+			// foliage cell that leans away shows what's behind it
+			if (b == M_FOLIAGE || b == 0u) {
+				vec2 pr = screenToWorld(px + vec2(1.0, 0.0)) - pos;
+				uint sab = 0u;
+				if (b == M_FOLIAGE && folShift(ab, pos, pr) == 0) sab = ab;
+				else {
+					vec2 pl = screenToWorld(px + vec2(-1.0, 0.0)), pq = screenToWorld(px + vec2(1.0, 0.0));
+					int il = idxAt(pl), iq = idxAt(pq);
+					uint al = il < 0 ? 0u : aux.a[il], aq = iq < 0 ? 0u : aux.a[iq];
+					if ((al & 255u) == M_FOLIAGE && (al & BG_WALL) == 0u && folShift(al, pl, pr) == 1) sab = al;
+					else if ((aq & 255u) == M_FOLIAGE && (aq & BG_WALL) == 0u && folShift(aq, pq, pr) == -1) sab = aq;
+				}
+				if (sab != 0u) { ab = sab; b = M_FOLIAGE; }
+				else if (b == M_FOLIAGE) { ab = 0u; b = 0u; }
+			}
 			if (b != 0u) {
 				uint bu = 0u, bd = 0u, bl = 0u, br = 0u;
-				bool plant = (b == M_LEAF || b == M_WOOD || b == M_ROOT || b == M_CACTUS || b == M_COAL || b == M_CAP || b == M_STALK || b == M_DRYGRASS) && (ab & BG_WALL) == 0u;
+				bool plant = (b == M_LEAF || b == M_WOOD || b == M_ROOT || b == M_CACTUS || b == M_COAL || b == M_CAP || b == M_STALK || b == M_DRYGRASS || b == M_FOLIAGE) && (ab & BG_WALL) == 0u;
 				if (plant) {
 					bu = bgAtPos(screenToWorld(px + vec2(0.0, -1.0))); bd = bgAtPos(screenToWorld(px + vec2(0.0, 1.0)));
 					bl = bgAtPos(screenToWorld(px + vec2(-1.0, 0.0))); br = bgAtPos(screenToWorld(px + vec2(1.0, 0.0)));

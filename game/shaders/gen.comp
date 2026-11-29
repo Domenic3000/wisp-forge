@@ -755,6 +755,35 @@ uint caveFlora(vec2 p, float r, float th, int ug, bool shallow) {
 	return 0u;
 }
 
+// ---- drawn foliage (foliage.gd, 29 Nov; user: "can we do some foliage for the first areas too"): the user's plants,
+// pictures stood on the ground in 6-cell slots, for the flora types that have a drawn set ----
+#define FOL_SLOT 6.0
+#define FOL_REACH 3
+int folSetOf(int ft) {
+	for (int k = 0; k < FOL_SET_N; k++) if (FOL_SET_FT[k] == ft) return k;
+	return -1;
+}
+// a plant of the set, by weight (h in 0..1)
+int folPick(int set, float h) {
+	uint want = uint(h * 255.0);
+	for (int k = FOL_SET_A[set]; k < FOL_SET_B[set]; k++) if (((FOL_ITEM[k] >> 8) & 255u) >= want) return int(FOL_ITEM[k] & 255u);
+	return int(FOL_ITEM[FOL_SET_B[set] - 1] & 255u);
+}
+// the palette index of a plant's pixel (x from the left, y from the top; 0 empty)
+uint folPx(uint dim, int x, int y) {
+	int w = int(dim & 255u);
+	int idx = int(dim >> 16) + y * w + x;
+	return (FOL_PX[idx >> 2] >> (8 * (idx & 3))) & 255u;
+}
+// the slot's plant, if it has one: where its middle stands
+bool folSlot(int set, int bb, out int pl, out float cx) {
+	pl = 0; cx = 0.0;
+	if (h2(ivec2(bb, 731), SEED) > FOL_SET_DENS[set]) return false;
+	pl = folPick(set, h2(ivec2(bb, 732), SEED));
+	cx = (float(bb) + 0.5) * FOL_SLOT + (h2(ivec2(bb, 733), SEED) - 0.5) * FOL_SLOT * 0.6;
+	return true;
+}
+
 // Rootlets (27 Nov; user: "foliage that goes a bit underground and doesnt just cut off so they are more belivable and
 // part of the world"): under the small plants, threads of root (front cells, so they show) reach down into the soil
 // below its top row: a tap root and a fan of fibres under a bush, a single thread under a tuft, wide and shallow under
@@ -770,6 +799,19 @@ uint rootlets(float r, float th, int floraType) {
 	if (d < 1.0 || d > 9.0) return 0u;
 	if (onSite(th, 1.0)) return 0u;
 	float hc = h2(ivec2(col, int(floor(d)) + 400), SEED);
+	// (drawn foliage: a thread of root under each plant, wandering down 1-4 cells)
+	int fset = folSetOf(floraType);
+	if (fset >= 0) {
+		int fb = int(floor(arc / FOL_SLOT));
+		for (int k = -1; k <= 1; k++) {
+			int pl; float cx;
+			if (!folSlot(fset, fb + k, pl, cx)) continue;
+			float bd = floor(surfA(cx / RS0).x) - r;
+			float tap = 1.0 + floor(h2(ivec2(fb + k, 735), SEED) * 4.0);
+			if (bd >= 1.0 && bd <= tap && abs(arc - cx - sin(bd * 0.9 + float(fb + k)) * 0.6) < 0.55 && hc < 0.85) return M_ROOT;
+		}
+		return 0u;
+	}
 	if (floraType == 1 || floraType == 2 || floraType == 4 || floraType == 7 || floraType == 17) {
 		bool jng = floraType == 7;
 		float bw2 = floraType == 17 ? 41.0 : (jng ? 11.0 : 9.0);
@@ -934,6 +976,32 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 		floraId = 0u;
 		float hr5 = h2(ivec2(col, 621), SEED);
 		if (hr5 < 0.4 && dy < 1.0 + floor(hr5 * 5.0)) return hr5 < 0.18 ? M_DRYGRASS : M_LEAF;
+		return 0u;
+	}
+	// drawn foliage: where the flora type has a drawn set, its undergrowth is the user's plants, each picture stood on
+	// the ground with every column of it on that column's own ground (so it follows a slope and nothing hangs loose),
+	// mirrored at random; FOLIAGE cells keep their colour (bits 0-5 of the id), height above the foot (6-9) and which
+	// plant they are (10-13). render.comp draws and sways them, plants.comp holds each plant together
+	int fset = folSetOf(floraType);
+	if (fset >= 0) {
+		if (inWater) return 0u;
+		int fb = int(floor(arc / FOL_SLOT));
+		int up = int(dy);
+		for (int k = -FOL_REACH; k <= FOL_REACH; k++) {
+			int pl; float cx;
+			if (!folSlot(fset, fb + k, pl, cx)) continue;
+			uint dim = FOL_DIM[pl];
+			int w = int(dim & 255u), h = int((dim >> 8) & 255u);
+			if (up >= h) continue;
+			int ix = int(floor(arc - cx + float(w) * 0.5));
+			if (ix < 0 || ix >= w) continue;
+			if (h2(ivec2(fb + k, 734), SEED) < 0.5) ix = w - 1 - ix;
+			uint ci = folPx(dim, ix, h - 1 - up);
+			if (ci == 0u) continue;
+			floraId = 0xC000u | ci | (uint(min(up, 15)) << 6) | ((uint(fb + k) & 15u) << 10);
+			return M_FOLIAGE;
+		}
+		floraId = 0u;
 		return 0u;
 	}
 	if (floraType == 1 || floraType == 2 || floraType == 4 || floraType == 7) {

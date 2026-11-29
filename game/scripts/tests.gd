@@ -195,6 +195,10 @@ func run() -> void:
 			await _test_cores()
 		elif only == "worlds":
 			await _test_worlds()
+		elif only == "foliage":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_foliage()
 		elif only == "terrain4":
 			await _test_terrain4()
 		elif only == "stampdiag":
@@ -1593,6 +1597,7 @@ func run() -> void:
 	await _test_lights()
 	await _test_harvest()
 	await _test_hand()
+	await _test_foliage()
 	await _test_audio()
 	await _test_inworld()
 	await _test_spawns()

@@ -1273,7 +1273,7 @@ func _write_frame_params() -> void:
 	# pale would look just like them)
 	var fall_rate := rr * 0.0015 if rr > 0.05 and sky_ev != "hail" else 0.0
 	gpu.setp(3, Vector4(fall_rate, wmat, maxf(rr, 0.5 * sky_ramp()) if sky_ev == "hail" else rr, flash))
-	gpu.setp(5, Vector4(player.pos.x, player.pos.y, atan2(player.pos.y, player.pos.x), GS))
+	gpu.setp(5, Vector4(player.pos.x, player.pos.y, wind, GS))   # (.z: the wind, for drawn foliage's sway in render.comp)
 	# (w, flags: 1 the close view drawn in strips (see screenToWorld), 2 out in space: clear past the
 	# orbit band, where space.gd draws the stars under the picture)
 	var vflags := (1 if unrolled() else 0) | (2 if space.active or state == "map" else 0) | (4 if cellpic else 0) | (8 if space.backdrop() and state != "map" else 0)

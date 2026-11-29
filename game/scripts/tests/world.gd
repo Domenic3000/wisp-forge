@@ -887,3 +887,69 @@ func _test_far_biomes() -> void:
 	g.test_god = fb_god0
 	_ok("Thalassa: the sanctum lies under the sea, and its swimmers come after you and keep to the water", fb_good and fb_rows.size() >= 2,
 		"%s; sea found %s; %s" % [fb_wet, fb_col >= 0, "; ".join(fb_rows)])
+
+
+## Drawn foliage (29 Nov, foliage.gd; user: "can we do some foliage for the first areas too"): the starting forest's
+## undergrowth is the drawn plants: FOLIAGE cells in the background, each with a colour in the shared palette, its
+## height above its plant's foot and its plant's name (bits 30-31 a bush's), and standing (none loose); falling or dug,
+## it is leaves; the wind reaches the picture (P.p[5].z) and sways it: a gale one way, then the other, changes the
+## picture along the ground. Pictures foliage.png and foliage2.png (leaning left, then right). Run alone ("foliage").
+func _test_foliage() -> void:
+	var bs = g.builds
+	await _frames(30)
+	var pc: Vector2i = Build.cell_of(g.player.pos)
+	var pal_n: int = Defs.Foliage.palette().size()
+	var cells := 0
+	var loose := 0
+	var bad := []
+	var heights := {}
+	var colours := {}
+	var plants := {}
+	for k in 30:
+		var c: int = pc.x - 300 + k * 20
+		var gr: int = bs.ground_row(c)
+		var rr: Dictionary = g.gpu.read_rect(c, gr - 16, 20, 17)
+		var bgs: PackedInt32Array = rr["bg"]
+		for i in bgs.size():
+			var v: int = bgs[i]
+			if (v & 255) != Defs.FOLIAGE:
+				continue
+			cells += 1
+			var ci := (v >> 16) & 63
+			if ci <= 0 or ci >= pal_n:
+				bad.append("colour %d" % ci)
+			if ((v >> 30) & 3) != 3:
+				bad.append("not a bush's id (%x)" % (v & 0xFFFFFFFF))
+			if ((v >> 8) & 63) >= 62:
+				loose += 1
+			heights[(v >> 22) & 15] = true
+			colours[ci] = true
+			plants["%d:%d" % [int((c + i % 20) / 6), (v >> 26) & 15]] = true
+	var wind_ok: bool = absf(float(g.gpu.params[5 * 4 + 2]) - float(g.wind)) < 0.001
+	var leaf_ok: bool = Defs.BGDEBRIS[Defs.FOLIAGE] == Defs.LITTER and Defs.DEBRIS[Defs.FOLIAGE] == Defs.LITTER and Defs.PLACE[Defs.FOLIAGE] == 0
+	# the sway: a gale one way, then the other (main `wind`, eased back each frame toward the climate's), a picture of
+	# each; the ground's plants away from the mage lean, so the two differ there
+	var shots := []
+	for wv in [-3.0, 3.0]:
+		for f in 12:
+			g.wind = wv
+			await _frames(1)
+		var img: Image = g.get_viewport().get_texture().get_image()
+		img.save_png(g._real_save_dir().path_join("shots").path_join("foliage.png" if wv < 0.0 else "foliage2.png"))
+		shots.append(img)
+	var moved := 0
+	var iw: int = shots[0].get_width()
+	var ih: int = shots[0].get_height()
+	for y in range(ih / 2 - 60, ih / 2 + 100, 2):
+		for x in range(0, iw, 2):
+			if absi(x - iw / 2) < 300:
+				continue
+			var c0: Color = shots[0].get_pixel(x, y)
+			var c1: Color = shots[1].get_pixel(x, y)
+			if absf(c0.r - c1.r) + absf(c0.g - c1.g) + absf(c0.b - c1.b) > 0.12:
+				moved += 1
+	var sway_ok := moved > 20
+	var ok: bool = cells >= 40 and plants.size() >= 6 and heights.size() >= 3 and colours.size() >= 3 and bad.is_empty() and loose * 20 <= cells and wind_ok and leaf_ok and sway_ok
+	_ok("drawn foliage grows in the starting forest: its own colours, heights and plants, standing, and swaying in the wind", ok,
+		"%d cells, about %d plants, %d colours, heights %s, %d loose%s; wind passed %s; leaves %s; %d sample pixels changed leaning left then right; pictures foliage.png, foliage2.png" % [cells,
+		plants.size(), colours.size(), str(heights.keys()), loose, ("; " + ", ".join(bad.slice(0, 5))) if not bad.is_empty() else "", wind_ok, leaf_ok, moved])

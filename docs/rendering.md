@@ -103,3 +103,12 @@ Notes for development sessions on this part of the game. The rules that apply ev
   second or so (more swimming hard), rising and wobbling (a BUBBLE particle) and popping in droplets at the top;
   swimming along the top, foam behind you. Test: `_test_water` (ui section: a spill's spread, a splash, bubbles;
   water.png).
+
+## Drawn foliage's look and sway (29 Nov, render.comp; generation.md "Drawn foliage")
+- `plantColor`: a FOLIAGE cell is its own colour, FOL_PAL[bits 16-21], lit like any plant.
+- `folShift`: each foliage cell leans -1, 0 or 1 picture pixels: the wind (main `wind`, sent as P.p[5].z, + toward
+  screen right) and gusts running along the ground (two sines, about 3.7 s and 10 s), times its height above the
+  plant's foot / 4, so the bottom two rows hold still and tall stems sway even in calm weather; and away from the mage
+  (P.p[6].zw) within 4.5 pixels along and 10 up or down. A see-through pixel shows the foliage cell leaning onto it
+  from beside it (its own cell first if that holds still); a foliage cell that leans away shows what's behind it.
+  Left and right are the picture's own (`pr`, one picture pixel to the right in the world), so it holds in every view.

@@ -181,3 +181,22 @@ Notes for development sessions on this part of the game. The rules that apply ev
 - places.gd plans an archive, a sanctum and a fallen starship per 8192 columns on worlds made from now on (after
   everything else, its own RNG). gen.comp `rootlets` threads front ROOT cells under the small plants; gen.comp's
   mend mode (pc.a.w = 1) puts the made world back for mending.gd. docs/exploration.md.
+
+## Drawn foliage (29 Nov; user: "can we do some foliage for the first areas too maybe we can do them in batches with animations", then "Both" to real cells that sway plus a few animated sprite plants, and "lets starty with the starting areas and then work our ways deeper")
+- The user draws plants (batch 1: the starting forest, flora type 1); `scripts/foliage.gd` holds them: `PLANTS` (each
+  "set", "weight", "rows" from the top, the bottom row on the ground, and "pal" its letters' colours) and `SETS` (flora
+  type -> set and density). All their colours share one palette (`palette()`, at most 63). `Foliage.glsl()` (in
+  `Defs.glsl_prefix`) gives every shader FOL_PAL, FOL_DIM, FOL_PX (four palette indices a word), FOL_SET_* and FOL_ITEM.
+  Until the user's batch comes, placeholder plants of Claude's stand in (ids "ph_...").
+- gen.comp `flora()`: for a flora type with a set, its undergrowth (in place of the old bushes and tufts) is the drawn
+  plants, one or none per 6-cell slot (`FOL_SLOT`, density `FOL_SET_DENS`, picked by weight, `folSlot`), jittered,
+  mirrored at random, every column of the picture on that column's own ground (it follows a slope; nothing hangs
+  loose). The cells are FOLIAGE (Defs, 84: background only, so above 64 is fine) with the plant id's 16 bits holding
+  the colour (0-5), the height above the plant's foot (6-9, up to 15) and which plant (10-13), 0xC000 a bush's. So in
+  the background layer: bits 16-21 colour, 22-25 height, 26-29 plant, 30-31 = 3. `rootlets()` threads a root 1-4 cells
+  down under each plant. The Worldsong's regrowth runs `flora()`, so a healed patch regrows the drawn plants.
+- plants.comp `plantId`: for FOLIAGE only bits 26-31 name the plant (| 0x10000, apart from every other id), so a plant's
+  cells hold each other up whatever their colours; knitting only gives a foliage cell another foliage plant's name and
+  keeps its colour and height. Burning, falling (LITTER) and digging (collected as Leaves, `collectAs`) are leaves'.
+- Worlds already made keep their old undergrowth (GEN_VERSION unchanged); new worlds, and patches the Worldsong heals,
+  have the drawn plants. Test: `_test_foliage` ("foliage", tests/world.gd).
