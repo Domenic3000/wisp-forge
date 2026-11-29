@@ -1696,12 +1696,12 @@ func _test_birds() -> void:
 	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 120, 40, 3)
 	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
 	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
-	var kinds := ["greenwing", "glowmoth", "snowowl"]
+	var kinds := ["greenwing", "glowmoth", "snowowl", "craghawk"]
 	var birds := []
 	for i in kinds.size():
 		var ba: float = float(st.x + 40 + i * 25) / float(Defs.NS) * TAU
 		birds.append(g.spawn_enemy("c_" + kinds[i], Vector2(cos(ba), sin(ba)) * (g.gpu.surf_at(ba).x + 30.0)))
-	var seen := [{}, {}, {}]
+	var seen := [{}, {}, {}, {}]
 	for f in 240:
 		for i in kinds.size():
 			var bw = birds[i]
@@ -1754,7 +1754,7 @@ func _test_birds() -> void:
 		var ok: bool = bad.is_empty() and keys.size() >= 4
 		all_ok = all_ok and ok
 		rows.append("%s%s: flying %s%s" % ["" if ok else "(!) ", n, ", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
-	_ok("the greenwing, the glowcap moth and the snow owl fly through their wingbeats, wind up, dive, perch and sleep, in the user's frames",
+	_ok("the greenwing, the glowcap moth, the snow owl and the crag hawk fly through their wingbeats, wind up, dive, perch and sleep, in the user's frames",
 		all_ok, "; ".join(rows) + "; picture birds.png")
 	g.enemies.clear()
 	_go(start_pos)

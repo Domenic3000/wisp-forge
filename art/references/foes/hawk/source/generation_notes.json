@@ -1,0 +1,11 @@
+{
+  "asset": "crag_hawk",
+  "prompt": "Use case: stylized-concept. Asset type: tiny pixel-art mountain bird for the Wisp Forge game. Draw ONE Crag Hawk in strict right-facing side view, designed for a native 20-pixel-wide by15-pixel-tall sprite, enlarged as sharp square pixels. A lean brown hawk, angular alert head, strong brow above a bright yellow eye, short hooked golden beak, tan breast, broad powerful feathered wings, short barred tail and compact hooked talons. Pose: soaring with camera-near wing extending back and partially down, visibly IN FRONT of and overlapping the flank and belly; farther wing is darker and behind the body. Palette: brown #7a5a3a, tan belly #c8a878, golden feather bars #e8c040, dark brown outline #2e2018, bright eye #ffea3a, warm shadow #503a29 and lightbrown #a78354. Small flat palette, readable connected pixels, no detail smaller than the apparent pixel grid. Hawk anatomy, not owl: no round facial disc, no ear tufts, no huge round head. No environment, rock, branch, shadows, labels, text, floating particles, glows, antialiasing, gradients or painted detail. All anatomy inside canvas. Transparent background. One reference pose, not animation sheet.",
+  "working_reference": "crag_hawk_concept.png",
+  "packaged_reference": "concept.png",
+  "workflow": "Generated concept used for character design. Native animation poses are authored on the exact game pixel grid with a fixed indexed palette; native sprites are not downsampled from the enlarged reference.",
+  "native_frame_size": [
+    20,
+    15
+  ]
+}

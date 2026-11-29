@@ -1,0 +1,698 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Crag Hawk",
+  "description": "Right-facing hawk with a sharply hooked beak, broad soaring pose, strong wingbeat and tucked stoop.",
+  "facing": "right",
+  "unique_pose_count": 12,
+  "animation_count": 5,
+  "variant_count": 1,
+  "native_frame_file_count": 12,
+  "frame_size": [
+    20,
+    15
+  ],
+  "origin": [
+    10,
+    15
+  ],
+  "origin_units": "Pixel-edge coordinates from top-left; bottom-center of the 20x15 frame.",
+  "ground_pixel_row_y": 14,
+  "ground_edge_y": 15,
+  "grounded_states": [
+    "perched",
+    "sleep"
+  ],
+  "body_reference_anchor": {
+    "position": [
+      12,
+      8
+    ],
+    "coordinate_units": "pixel-center indices from top-left",
+    "status": "renderer_defined",
+    "role": "Logical body registration reference."
+  },
+  "atlas": {
+    "image": "crag_hawk_sheet_80x75.png",
+    "size": [
+      80,
+      75
+    ],
+    "columns": 4,
+    "rows": 5,
+    "margin": 0,
+    "spacing": 0
+  },
+  "row_order": [
+    "fly",
+    "wind_up",
+    "dive",
+    "perched",
+    "sleep"
+  ],
+  "unused_cells": [
+    {
+      "row": 1,
+      "column": 2
+    },
+    {
+      "row": 1,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 3,
+      "column": 2
+    },
+    {
+      "row": 3,
+      "column": 3
+    },
+    {
+      "row": 4,
+      "column": 2
+    },
+    {
+      "row": 4,
+      "column": 3
+    }
+  ],
+  "asset_patterns": {
+    "frame": "frames/{pose}.png",
+    "strip": "strips/{animation}.png",
+    "atlas": "crag_hawk_sheet_80x75.png",
+    "indexed_atlas": "indexed/crag_hawk_palette_ids_80x75.png",
+    "palette": "palette.json",
+    "native_perched": "crag_hawk_perched_20x15.png",
+    "viewer": "crag_hawk_interactive_preview.html"
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 8
+  },
+  "palette": {
+    "outline": "#2e2018",
+    "plumage": "#7a5a3a",
+    "belly": "#c8a878",
+    "gold": "#e8c040",
+    "eye": "#ffea3a",
+    "shadow": "#503a29",
+    "deep": "#1b1714",
+    "light": "#a78354"
+  },
+  "palette_slots": [
+    "outline",
+    "plumage",
+    "belly",
+    "gold",
+    "eye",
+    "shadow",
+    "deep",
+    "light"
+  ],
+  "palette_status": "renderer_defined",
+  "indexed_source": {
+    "image": "indexed/crag_hawk_palette_ids_80x75.png",
+    "image_mode": "L",
+    "bit_depth": 8,
+    "indices": {
+      "transparent": 0,
+      "outline": 1,
+      "plumage": 2,
+      "belly": 3,
+      "gold": 4,
+      "eye": 5,
+      "shadow": 6,
+      "deep": 7,
+      "light": 8
+    },
+    "transparent_index": 0,
+    "decode": "Index 0 becomes RGBA(0,0,0,0). Indices 1..8 select the corresponding semantic palette color with alpha 255.",
+    "sampling": "Read exact integer grayscale IDs without filtering, rescaling or color conversion."
+  },
+  "timebase": {
+    "simulation_ticks_per_second": 60,
+    "authoritative_unit_for_timed_states": "simulation_tick",
+    "milliseconds_formula": "ticks * 1000 / 60",
+    "timing_sources": {
+      "fly": "Six ticks per pose selected within the user-provided five-to-six-tick range.",
+      "perched_sleep": "40 and 50 simulation ticks per pose, respectively, as specified.",
+      "dive": "Four ticks per pose is a chosen adjustable default; the user requested looping dive poses without a frame duration.",
+      "wind_up": "External tell progress; 200 ms per pose is an inspection profile only."
+    },
+    "duration_null_by_playback_type": {
+      "external_tell_phase": "Select the two ordered wind-up poses from external tell progress; no mandatory elapsed duration."
+    },
+    "gif_rounding": "Cumulative 10 ms GIF rounding preserves exact timing averages: one fly cycle is 400 ms, three dive cycles 400 ms, three perched cycles 4000 ms, and three asleep cycles 5000 ms."
+  },
+  "animations": {
+    "fly": {
+      "row": 0,
+      "frame_count": 4,
+      "display_name": "Fly",
+      "sequence": [
+        "fly_01",
+        "fly_02",
+        "fly_03",
+        "fly_04"
+      ],
+      "phase_names": [
+        "Broad soaring glide",
+        "Wings raised",
+        "Wings down",
+        "Recovery"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "durations_ms": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "loop": true,
+      "strip": "strips/fly.png",
+      "strip_size": [
+        80,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "chosen_within_user_tick_range",
+      "user_tick_range": [
+        5,
+        6
+      ],
+      "selected_ticks_per_pose": 6,
+      "notes": "Six ticks per pose is selected within the requested five-to-six-tick range. fly_01 is the broad soaring glide; body anatomy stays fixed through the wingbeat."
+    },
+    "wind_up": {
+      "row": 1,
+      "frame_count": 2,
+      "display_name": "Wind-up",
+      "sequence": [
+        "wind_up_01",
+        "wind_up_02"
+      ],
+      "phase_names": [
+        "Fold wings",
+        "Tip into stoop"
+      ],
+      "playback_type": "external_tell_phase",
+      "durations_ticks": [
+        null,
+        null
+      ],
+      "durations_ms": [
+        null,
+        null
+      ],
+      "loop": false,
+      "strip": "strips/wind_up.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "external_tell_progress",
+      "progress_source": "externally supplied normalized tell progress in [0,1]",
+      "phase_mapping": [
+        {
+          "frame": "wind_up_01",
+          "progress_start": 0.0,
+          "progress_end": 0.5,
+          "end_inclusive": false
+        },
+        {
+          "frame": "wind_up_02",
+          "progress_start": 0.5,
+          "progress_end": 1.0,
+          "end_inclusive": true
+        }
+      ],
+      "phase_mapping_source": "chosen_adjustable_visual_mapping",
+      "exit_transitions": [
+        {
+          "event": "tell_complete",
+          "to": "dive"
+        }
+      ],
+      "events": [
+        {
+          "name": "start_dive",
+          "when": "external_event",
+          "trigger": "tell_complete",
+          "kind": "gameplay_hint",
+          "note": "External tell completion may enter dive once; an inspection timer does not trigger gameplay."
+        }
+      ],
+      "preview_profiles": {
+        "default": {
+          "durations_ms": [
+            200,
+            200
+          ],
+          "loop": false,
+          "on_complete": "hold_last",
+          "timing_source": "chosen_review_only",
+          "runtime_binding": false
+        }
+      },
+      "notes": "Fold the wings and tip into the stoop over external tell progress. No fixed tell duration; the half-progress pose mapping remains adjustable."
+    },
+    "dive": {
+      "row": 2,
+      "frame_count": 2,
+      "display_name": "Dive",
+      "sequence": [
+        "dive_01",
+        "dive_02"
+      ],
+      "phase_names": [
+        "Tucked stoop",
+        "Talons out"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        4,
+        4
+      ],
+      "durations_ms": [
+        66.66666666666667,
+        66.66666666666667
+      ],
+      "loop": true,
+      "strip": "strips/dive.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "chosen_adjustable_default",
+      "notes": "Four ticks per pose is a chosen faster hawk dive cadence. The user requested a loop without specifying its duration; world flight speed remains external.",
+      "adjustable_default": true
+    },
+    "perched": {
+      "row": 3,
+      "frame_count": 2,
+      "display_name": "Perched",
+      "sequence": [
+        "perched_01",
+        "perched_02"
+      ],
+      "phase_names": [
+        "Perched",
+        "Head turn"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        40,
+        40
+      ],
+      "durations_ms": [
+        666.6666666666666,
+        666.6666666666666
+      ],
+      "loop": true,
+      "strip": "strips/perched.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "user_specified_simulation_ticks",
+      "notes": "The second pose turns the head toward the camera, showing two eyes and a centered beak while the right-facing body stays fixed."
+    },
+    "sleep": {
+      "row": 4,
+      "frame_count": 2,
+      "display_name": "Asleep",
+      "sequence": [
+        "sleep_01",
+        "sleep_02"
+      ],
+      "phase_names": [
+        "Head tucked",
+        "Sleep breath"
+      ],
+      "playback_type": "tick_loop",
+      "durations_ticks": [
+        50,
+        50
+      ],
+      "durations_ms": [
+        833.3333333333334,
+        833.3333333333334
+      ],
+      "loop": true,
+      "strip": "strips/sleep.png",
+      "strip_size": [
+        40,
+        15
+      ],
+      "exit_on": "external_gameplay_state_change",
+      "timing_source": "user_specified_simulation_ticks",
+      "notes": "Display as Asleep, retaining the sleep key. Both poses hunch with the head tucked against the shoulder; no awake eye pixels remain."
+    }
+  },
+  "frames": [
+    {
+      "name": "fly_01",
+      "pose_index": 0,
+      "animation": "fly",
+      "phase": "Broad soaring glide",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_01.png"
+    },
+    {
+      "name": "fly_02",
+      "pose_index": 1,
+      "animation": "fly",
+      "phase": "Wings raised",
+      "rect": {
+        "x": 20,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_02.png"
+    },
+    {
+      "name": "fly_03",
+      "pose_index": 2,
+      "animation": "fly",
+      "phase": "Wings down",
+      "rect": {
+        "x": 40,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_03.png"
+    },
+    {
+      "name": "fly_04",
+      "pose_index": 3,
+      "animation": "fly",
+      "phase": "Recovery",
+      "rect": {
+        "x": 60,
+        "y": 0,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 6,
+      "duration_ms": 100.0,
+      "file": "frames/fly_04.png"
+    },
+    {
+      "name": "wind_up_01",
+      "pose_index": 4,
+      "animation": "wind_up",
+      "phase": "Fold wings",
+      "rect": {
+        "x": 0,
+        "y": 15,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "external_tell_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/wind_up_01.png"
+    },
+    {
+      "name": "wind_up_02",
+      "pose_index": 5,
+      "animation": "wind_up",
+      "phase": "Tip into stoop",
+      "rect": {
+        "x": 20,
+        "y": 15,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "external_tell_phase",
+      "duration_ticks": null,
+      "duration_ms": null,
+      "file": "frames/wind_up_02.png"
+    },
+    {
+      "name": "dive_01",
+      "pose_index": 6,
+      "animation": "dive",
+      "phase": "Tucked stoop",
+      "rect": {
+        "x": 0,
+        "y": 30,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/dive_01.png"
+    },
+    {
+      "name": "dive_02",
+      "pose_index": 7,
+      "animation": "dive",
+      "phase": "Talons out",
+      "rect": {
+        "x": 20,
+        "y": 30,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 4,
+      "duration_ms": 66.66666666666667,
+      "file": "frames/dive_02.png"
+    },
+    {
+      "name": "perched_01",
+      "pose_index": 8,
+      "animation": "perched",
+      "phase": "Perched",
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 40,
+      "duration_ms": 666.6666666666666,
+      "file": "frames/perched_01.png"
+    },
+    {
+      "name": "perched_02",
+      "pose_index": 9,
+      "animation": "perched",
+      "phase": "Head turn",
+      "rect": {
+        "x": 20,
+        "y": 45,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 40,
+      "duration_ms": 666.6666666666666,
+      "file": "frames/perched_02.png",
+      "head_direction": "toward_camera",
+      "body_direction": "right",
+      "visible_eyes": 2
+    },
+    {
+      "name": "sleep_01",
+      "pose_index": 10,
+      "animation": "sleep",
+      "phase": "Head tucked",
+      "rect": {
+        "x": 0,
+        "y": 60,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 50,
+      "duration_ms": 833.3333333333334,
+      "file": "frames/sleep_01.png"
+    },
+    {
+      "name": "sleep_02",
+      "pose_index": 11,
+      "animation": "sleep",
+      "phase": "Sleep breath",
+      "rect": {
+        "x": 20,
+        "y": 60,
+        "w": 20,
+        "h": 15
+      },
+      "origin": [
+        10,
+        15
+      ],
+      "duration_mode": "tick_loop",
+      "duration_ticks": 50,
+      "duration_ms": 833.3333333333334,
+      "file": "frames/sleep_02.png"
+    }
+  ],
+  "compatibility": {
+    "reference_layout": "Shared five-state bird sprite layout",
+    "preserved": [
+      "animation keys",
+      "row order",
+      "frame counts",
+      "frame IDs",
+      "four-column atlas layout"
+    ],
+    "scope": "Asset state and atlas compatibility only."
+  },
+  "art_notes": {
+    "identity": "Hawk profile with a sharply hooked beak.",
+    "flight": "fly_01 is a broad soaring glide. The remaining poses provide a strong wingbeat with fixed body anatomy and registration.",
+    "wind_up": "The wings fold while the bird tips into a stoop.",
+    "dive": "Two poses show a tight tucked stoop and talons extended.",
+    "perched_head_turn": "perched_02 turns toward the camera with two eyes and a centered beak; the body remains fixed and right-facing.",
+    "sleep": "The hawk hunches with its head genuinely tucked against the shoulder. Gold feather markings remain.",
+    "sleep_forbidden_slots": [
+      "eye"
+    ],
+    "sleep_forbidden_indices": [
+      5
+    ],
+    "grounding": "Perched and asleep poses contact native ground pixel row 14. Flight and dive may leave bottom margin."
+  },
+  "gameplay_scope": "The user-provided bird behavior descriptions guide the artwork. Flight paths, targeting, attack decisions, tell duration, collisions and other behavior are not implemented; game code controls them.",
+  "preview_notes": {
+    "viewer": "Open crag_hawk_interactive_preview.html locally. Timed loops use their native tick values; wind-up uses the labeled 200 ms inspection profile and then holds its final pose.",
+    "wind_up": "Inspection timing and GIF repetition do not impose a fixed tell duration or a gameplay transition.",
+    "tick_loop_review_cycles": {
+      "fly": 1,
+      "dive": 3,
+      "perched": 3,
+      "sleep": 3
+    },
+    "tick_loop_review_totals_ms": {
+      "fly": 400,
+      "dive": 400,
+      "perched": 4000,
+      "sleep": 5000
+    },
+    "attack_review": {
+      "file": "previews/crag_hawk_wind_up_dive_review.gif",
+      "sequence": [
+        "wind_up_01",
+        "wind_up_02",
+        "dive_01",
+        "dive_02",
+        "dive_01",
+        "dive_02",
+        "dive_01",
+        "dive_02",
+        "fly_01"
+      ],
+      "durations_ms": [
+        200.0,
+        200.0,
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667,
+        66.66666666666667,
+        400.0
+      ],
+      "exact_durations_ms_fractions": [
+        "200",
+        "200",
+        "200/3",
+        "200/3",
+        "200/3",
+        "200/3",
+        "200/3",
+        "200/3",
+        "400"
+      ],
+      "total_duration_ms": 1200,
+      "runtime_binding": false,
+      "note": "Two 200 ms wind-up inspections, three four-tick dive cycles, then fly_01 held 400 ms as a labeled reset. Tell/reset holds and cycle counts are review-only; no gameplay duration or trajectory is prescribed."
+    }
+  }
+}
