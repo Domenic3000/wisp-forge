@@ -36,17 +36,19 @@ def weapon_point(grip, angle, along, across=0):
 
 def _pose(animation, phase, loadout):
     p = base._pose(animation, phase, 'shopkeeper' if animation == 'work' else 'townsfolk')
-    p.update(far_elbow=(9, 10), far_hand=(12, 11),
-             near_elbow=(13, 11), near_hand=(16, 10), angle=-90,
+    # The body uses the common side-profile shoulder roots. Keep the combat
+    # grips fixed and route both elbows forward from the overlapping roots.
+    p.update(far_elbow=(11, 10), far_hand=(12, 11),
+             near_elbow=(12, 11), near_hand=(16, 10), angle=-90,
              stowed=False, shield_stowed=False)
     if loadout == 'sword_shield':
         p.update(near_hand=(15, 12), angle=-80)
     if animation == 'breathe':
-        p.update(far_elbow=(9, 11), far_hand=(12, 12), near_elbow=(13, 12))
+        p.update(far_elbow=(11, 11), far_hand=(12, 12), near_elbow=(12, 12))
     elif animation == 'walk':
-        p.update(near_elbow=(13, 11 + phase % 2),
+        p.update(near_elbow=(12, 11 + phase % 2),
                  near_hand=(15, 10 + phase % 2),
-                 far_elbow=(9, 10 + phase % 2),
+                 far_elbow=(11, 10 + phase % 2),
                  far_hand=(12, 11 + phase % 2), angle=-86)
         if loadout == 'sword_shield':
             p.update(near_hand=(15, 12 + phase % 2), angle=-80 + (phase % 2)*4)
@@ -57,47 +59,47 @@ def _pose(animation, phase, loadout):
             p.update(near_hand=(15, 12), angle=-80 if phase == 0 else -72)
     elif animation == 'wave':
         p.update(stowed=True, near_elbow=(14, 7),
-                 near_hand=(14, 3) if phase == 0 else (16, 4))
+                 near_hand=(15, 3) if phase == 0 else (16, 4))
     elif animation == 'work':
         p.update(stowed=True, shield_stowed=True, far_hand=(11, 12),
                  near_elbow=(12, 11), near_hand=(14, 12), mouth=phase == 1)
     elif animation == 'flee':
-        p.update(near_elbow=(14, 11 + phase % 2),
+        p.update(near_elbow=(13, 11 + phase % 2),
                  near_hand=(16, 10 + phase % 2),
-                 far_elbow=(9, 11 + phase % 2), far_hand=(11, 12 + phase % 2),
+                 far_elbow=(11, 11 + phase % 2), far_hand=(11, 12 + phase % 2),
                  angle=-84)
         if loadout == 'sword_shield':
-            p.update(near_elbow=(14, 11 + phase % 2),
+            p.update(near_elbow=(13, 11 + phase % 2),
                      near_hand=(16, 11 + phase % 2), angle=-90 + (phase % 2)*6)
     elif animation == 'jab':
         # A quick shield jab preserves the original civilian row as a utility pose.
-        p.update(near_elbow=(8, 10), near_hand=(4, 10), angle=-90,
-                 far_elbow=(12, 10), far_hand=(16, 10), mouth=True)
+        p.update(near_elbow=(7, 10), near_hand=(4, 10), angle=-90,
+                 far_elbow=(13, 10), far_hand=(16, 10), mouth=True)
     elif animation == 'attack':
         common = [
             dict(dx=-1, dy=0, near_knee=(9, 17), near_foot=(11, 20),
-                 far_knee=(6, 17), far_foot=(5, 20), far_elbow=(8, 10), far_hand=(11, 11)),
+                 far_knee=(6, 17), far_foot=(5, 20), far_elbow=(10, 10), far_hand=(11, 11)),
             dict(dx=0, dy=1, near_knee=(12, 16), near_foot=(14, 20),
-                 far_knee=(6, 17), far_foot=(4, 20), far_elbow=(9, 11), far_hand=(12, 11)),
+                 far_knee=(6, 17), far_foot=(4, 20), far_elbow=(11, 10), far_hand=(12, 11)),
             dict(dx=0, dy=1, near_knee=(12, 17), near_foot=(14, 20),
-                 far_knee=(7, 17), far_foot=(5, 20), far_elbow=(9, 12), far_hand=(12, 12)),
+                 far_knee=(7, 17), far_foot=(5, 20), far_elbow=(11, 11), far_hand=(12, 12)),
             dict(dx=0, dy=0, near_knee=(10, 17), near_foot=(12, 20),
-                 far_knee=(7, 17), far_foot=(6, 20), far_elbow=(9, 10), far_hand=(12, 11)),
+                 far_knee=(7, 17), far_foot=(6, 20), far_elbow=(11, 10), far_hand=(12, 11)),
         ][phase]
         p.update(common, mouth=phase in (1, 2))
         if loadout == 'spear_shield':
             p.update([
-                dict(near_elbow=(10, 10), near_hand=(9, 11), angle=-45),
-                dict(near_elbow=(11, 11), near_hand=(9, 12), angle=0),
-                dict(near_elbow=(11, 12), near_hand=(9, 13), angle=0),
-                dict(near_elbow=(12, 10), near_hand=(11, 10), angle=-60),
+                dict(near_elbow=(8, 10), near_hand=(9, 11), angle=-45),
+                dict(near_elbow=(8, 11), near_hand=(9, 12), angle=0),
+                dict(near_elbow=(8, 12), near_hand=(9, 13), angle=0),
+                dict(near_elbow=(9, 10), near_hand=(11, 10), angle=-60),
             ][phase])
         else:
             p.update([
-                dict(near_elbow=(12, 10), near_hand=(14, 10), angle=-90),
-                dict(near_elbow=(11, 10), near_hand=(10, 10), angle=0),
-                dict(near_elbow=(12, 10), near_hand=(11, 11), angle=35),
-                dict(near_elbow=(13, 10), near_hand=(14, 11), angle=-60),
+                dict(near_elbow=(11, 10), near_hand=(14, 10), angle=-90),
+                dict(near_elbow=(8, 10), near_hand=(10, 10), angle=0),
+                dict(near_elbow=(9, 11), near_hand=(11, 11), angle=35),
+                dict(near_elbow=(12, 10), near_hand=(14, 11), angle=-60),
             ][phase])
     return p
 
@@ -136,27 +138,30 @@ def render_indexed(animation='stand', phase=0, loadout='spear_shield', padding=0
             dot(*pos,key)
             prev=pos
 
-    def hand(pos):
+    def hand(pos, near=True):
         x,y=pos
-        poly([(x-1,y-1),(x,y-1),(x+1,y),(x+1,y+1),(x-1,y+1)],'skin','outline')
-        dot(x,y,'skin_light')
+        poly([(x-1,y-1),(x,y-1),(x+1,y),(x+1,y+1),(x-1,y+1)],
+             'skin' if near else 'skin_shadow','outline')
+        dot(x,y,'skin_light' if near else 'skin')
 
     def arm(shoulder, elbow, wrist, near=True):
         line([shoulder,elbow,wrist],'outline',3)
         line([shoulder,elbow],'shirt' if near else 'shirt_shadow',2)
         line([elbow,wrist],'skin' if near else 'skin_shadow')
-        hand(wrist)
+        if near: dot(*shoulder,'shirt_light')
+        hand(wrist,near)
 
     def foot(pos, near=True):
         x,y=pos
-        poly([(x-1,y-2),(x+1,y-2),(x+1,y-1),(x+2,y-1),(x+2,y),(x-2,y),(x-2,y-1)],
+        # Short heel, longer toe: both boots agree with the right-facing head.
+        poly([(x-1,y-2),(x,y-2),(x,y-1),(x+2,y-1),(x+2,y),(x-1,y)],
              'leather' if near else 'leather_shadow','outline')
         line([(x,y-1),(x+1,y-1)],'leather_light' if near else 'leather')
 
     def leg(hip,knee,heel,near):
-        line([hip,knee,(heel[0],heel[1]-2)],'outline',4)
-        line([hip,knee,(heel[0],heel[1]-2)],'pants' if near else 'pants_shadow',2)
-        if near: line([hip,knee],'pants_light')
+        line([hip,knee,(heel[0],heel[1]-2)],'outline',3)
+        line([hip,knee,(heel[0],heel[1]-2)],'pants' if near else 'pants_shadow',2 if near else 1)
+        if near: dot(knee[0],knee[1],'pants_light')
         foot(heel,near)
 
     def weapon(grip, angle):
@@ -222,30 +227,29 @@ def render_indexed(animation='stand', phase=0, loadout='spear_shield', padding=0
 
     if p['stowed']:
         weapon((9,9),-120) if loadout=='spear_shield' else weapon((4,13),-90)
-    far_shoulder=(6+dx,8+dy); near_shoulder=(11+dx,8+dy)
-    far_hip=(7+dx,13+dy); near_hip=(10+dx,13+dy)
+    far_shoulder=(10+dx,8+dy); near_shoulder=(9+dx,8+dy)
+    far_hip=(10+dx,13+dy); near_hip=(9+dx,13+dy)
     leg(far_hip,p['far_knee'],p['far_foot'],False)
     arm(far_shoulder,p['far_elbow'],p['far_hand'],False)
     if p['shield_stowed']:
         shield((4,11))
-    # Neck, same tunic silhouette, and modest metal protection.
-    line(body([(9,6),(9,8)]),'outline',3)
-    line(body([(9,6),(9,8)]),'skin')
-    poly(body([(6,7),(8,7),(9,8),(10,7),(12,8),(12,12),
-               (11,14),(6,14),(5,12),(5,8)]),'shirt','outline')
-    poly(body([(7,8),(8,8),(9,9),(10,8),(11,9),(11,12),(7,12)]),'shirt')
-    line(body([(7,8),(7,10),(8,11)]),'shirt_light')
-    line(body([(10,9),(10,11),(11,12)]),'shirt_shadow')
+    # Match the shared right-profile chest rather than a frontal V-neck.
+    line(body([(10,6),(10,8)]),'outline',3)
+    line(body([(10,6),(10,8)]),'skin')
+    poly(body([(8,7),(10,7),(12,8),(12,11),(11,13),(11,14),
+               (7,14),(7,10),(7,8)]),'shirt','outline')
+    line(body([(8,9),(8,12)]),'shirt_shadow')
+    line(body([(11,9),(11,11),(10,12)]),'shirt_light')
+    line(body([(9,7),(10,8),(11,8)]),'shirt_shadow')
     leg(near_hip,p['near_knee'],p['near_foot'],True)
-    line(body([(6,13),(11,13)]),'leather_shadow',2)
-    dot(10+dx,13+dy,'metal')
-    line(body([(6,7),(8,7)]),'metal')
-    dot(7+dx,7+dy,'metal_light')
-    line(body([(8,8),(9,9),(10,8)]),'metal_shadow')
-    line(body([(8,9),(8,10),(9,11),(10,10)]),'metal')
-    dot(9+dx,10+dy,'metal_light')
+    line(body([(7,13),(11,13)]),'leather_shadow')
+    dot(11+dx,13+dy,'metal')
+    # A narrow chest-side plate follows the forward edge, not a paired breastplate.
+    line(body([(11,8),(11,10),(10,11)]),'metal_shadow')
+    line(body([(11,9),(11,10)]),'metal')
+    dot(11+dx,8+dy,'metal_light')
     if p['stowed']:
-        line(body([(6,8),(8,10),(11,12)]),'leather_shadow')
+        line(body([(8,8),(10,10),(11,12)]),'leather_shadow')
     # The far forearm reaches forward around the body. Its shield covers the
     # tunic, while the near weapon arm remains visibly in front of the shield.
     if not p['shield_stowed']:

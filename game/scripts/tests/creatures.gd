@@ -1504,6 +1504,53 @@ func _test_imp() -> void:
 	_go(start_pos)
 
 
+## The Vine Viper (28 Nov, the user's sheet: a ground crawler now, not a serpent in the air): it crawls along the
+## ground to you, winds up, lunges in a low leap or spits, and recovers, in the user's frames; asleep it coils, and with
+## a frog just caught it shows the bulge (overlay `_viper_frame`, boss_ai "lunge"). Picture viper.png. Run alone ("viper").
+func _test_viper() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 120, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var vp_a: float = float(st.x + 70) / float(Defs.NS) * TAU
+	var vp = g.spawn_enemy("c_viper", Vector2(cos(vp_a), sin(vp_a)) * (g.gpu.surf_at(vp_a).x + 4.0))
+	vp.awake = true
+	var seen := {}
+	var grounded := 0
+	var shot := false
+	for f in 720:
+		var key: String = g.overlay._viper_frame(vp)
+		seen[key] = true
+		if vp.on_ground or vp.leaping or vp.act == "go":
+			grounded += 1
+		if key == "viper_l" and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("viper.png"))
+		g.player.hp = g.player.max_hp
+		await _frames(1)
+	var keys := seen.keys()
+	keys.sort()
+	var crawl_ok: bool = keys.any(func(k): return String(k).begins_with("viper_c"))
+	var wind_ok: bool = seen.has("viper_w1") and seen.has("viper_w2")
+	var strike_ok: bool = seen.has("viper_l") or seen.has("viper_sp")
+	var ground_ok: bool = grounded >= 650
+	# asleep, coiled; a frog just caught, the bulge
+	vp.asleep = true
+	var sleep_ok: bool = g.overlay._viper_frame(vp) == "viper_s"
+	vp.asleep = false
+	vp.eat_t = 360
+	var gulp_ok: bool = g.overlay._viper_frame(vp) == "viper_sw"
+	_ok("the vine viper crawls along the ground, winds up, lunges or spits, sleeps coiled and swallows, in the user's frames",
+		crawl_ok and wind_ok and strike_ok and ground_ok and sleep_ok and gulp_ok,
+		"frames shown: %s; on the ground %d of 720 frames%s%s; picture viper.png" % [", ".join(keys), grounded,
+		"" if sleep_ok else " (!) not coiled asleep", "" if gulp_ok else " (!) no bulge"])
+	g.enemies.clear()
+	_go(start_pos)
+
+
 ## Vulkhar's own frames (28 Nov, the user's two sheets): he sleeps, wakes as you come near (rising, then moving),
 ## walks, crouches and leaps and lands, holds his fire back and throws it, calls imps, and below 40% health shows the
 ## enraged sheet; beaten, he crumbles where he fell (overlay `_golem_frame`, `_draw_golem_fall`). Pictures

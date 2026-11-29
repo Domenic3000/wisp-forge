@@ -101,48 +101,56 @@ def make_palette(seed):
 
 
 def _pose(animation, phase, role):
-    p = dict(dx=0, dy=0, near_elbow=(12, 11), near_hand=(12, 14),
-             far_elbow=(5, 11), far_hand=(5, 13),
-             near_knee=(10, 17), near_foot=(11, 20),
-             far_knee=(7, 17), far_foot=(7, 20), eyes=True, mouth=False)
+    # The two shoulders and hips overlap in a true right-facing profile.
+    # Near limbs cross the visible side; far upper limbs hide behind the chest.
+    p = dict(dx=0, dy=0, near_elbow=(9, 11), near_hand=(10, 14),
+             far_elbow=(11, 11), far_hand=(12, 13),
+             near_knee=(10, 17), near_foot=(10, 20),
+             far_knee=(8, 17), far_foot=(8, 20), eyes=True, mouth=False)
     if animation == 'breathe':
-        p.update(dy=1, near_elbow=(12, 12), near_hand=(12, 15), far_hand=(5, 14))
+        p.update(dy=1, near_elbow=(9, 12), near_hand=(10, 15),
+                 far_elbow=(11, 12), far_hand=(12, 14))
     elif animation == 'blink':
         p['eyes'] = False
     elif animation == 'walk':
         p.update([
             dict(near_foot=(14, 20), near_knee=(12, 17), far_foot=(5, 20), far_knee=(6, 17),
-                 near_hand=(10, 14), far_hand=(7, 13)),
+                 near_elbow=(8, 11), near_hand=(7, 14),
+                 far_elbow=(12, 10), far_hand=(13, 12)),
             dict(dy=1, near_foot=(10, 20), near_knee=(10, 17), far_foot=(8, 18), far_knee=(6, 15),
-                 near_hand=(12, 15), far_hand=(5, 14)),
+                 near_elbow=(9, 12), near_hand=(9, 15),
+                 far_elbow=(12, 11), far_hand=(12, 14)),
             dict(near_foot=(5, 20), near_knee=(7, 17), far_foot=(13, 20), far_knee=(10, 17),
-                 near_hand=(14, 13), far_hand=(4, 14)),
+                 near_elbow=(11, 11), near_hand=(13, 12),
+                 far_elbow=(8, 11), far_hand=(6, 13)),
             dict(dy=1, near_foot=(10, 18), near_knee=(12, 15), far_foot=(9, 20), far_knee=(8, 17),
-                 near_hand=(13, 14), far_hand=(5, 13)),
+                 near_elbow=(10, 12), near_hand=(11, 14),
+                 far_elbow=(9, 11), far_hand=(8, 14)),
         ][phase])
     elif animation == 'talk':
         p.update(mouth=phase == 1)
         if phase == 0:
-            p.update(near_elbow=(12, 10), near_hand=(14, 11))
+            p.update(near_elbow=(10, 11), near_hand=(13, 11))
         else:
-            p.update(near_elbow=(13, 10), near_hand=(15, 9))
+            p.update(near_elbow=(11, 11), near_hand=(14, 9))
     elif animation == 'wave':
-        p.update(near_elbow=(14, 7), near_hand=(14, 3) if phase == 0 else (16, 4))
+        # Keep the raised forearm outside the nose rather than across the face.
+        p.update(near_elbow=(14, 7), near_hand=(15, 3) if phase == 0 else (16, 4))
     elif animation == 'work':
         if role == 'smith':
-            p.update(near_elbow=(12, 10), near_hand=(13, 8) if phase == 0 else (15, 12),
-                     far_hand=(9, 12), dx=phase)
+            p.update(near_elbow=(11, 10), near_hand=(13, 8) if phase == 0 else (15, 12),
+                     far_elbow=(12, 10), far_hand=(12, 12), dx=phase)
         elif role == 'farmer':
-            p.update(near_elbow=(12, 10), near_hand=(13, 9) if phase == 0 else (14, 13),
-                     far_hand=(10, 12), dx=phase)
+            p.update(near_elbow=(11, 10), near_hand=(13, 9) if phase == 0 else (14, 13),
+                     far_elbow=(12, 11), far_hand=(13, 12), dx=phase)
         elif role == 'shopkeeper':
             p.update(near_elbow=(12, 11), near_hand=(14, 12), far_hand=(11, 12), mouth=phase == 1)
         elif role == 'trader':
-            p.update(near_elbow=(12, 10), near_hand=(12, 12) if phase == 0 else (14, 11),
-                     far_hand=(8, 12), dx=phase)
+            p.update(near_elbow=(10, 11), near_hand=(12, 12) if phase == 0 else (14, 11),
+                     far_elbow=(11, 11), far_hand=(12, 13), dx=phase)
         elif role == 'outpost':
-            p.update(near_elbow=(12, 10), near_hand=(14, 10) if phase == 0 else (14, 13),
-                     far_hand=(10, 12))
+            p.update(near_elbow=(11, 10), near_hand=(14, 10) if phase == 0 else (14, 13),
+                     far_elbow=(11, 11), far_hand=(12, 13))
         else:
             p.update(near_elbow=(12, 11), near_hand=(14, 14) if phase == 0 else (14, 11),
                      far_hand=(11, 13) if phase == 0 else (11, 10), dy=1-phase)
@@ -150,17 +158,22 @@ def _pose(animation, phase, role):
         p.update(dx=1, dy=1, mouth=True)
         p.update([
             dict(near_foot=(14, 20), near_knee=(12, 16), far_foot=(4, 20), far_knee=(6, 17),
-                 near_elbow=(14, 10), near_hand=(14, 7), far_elbow=(5, 10), far_hand=(3, 12)),
+                 near_elbow=(8, 11), near_hand=(6, 13),
+                 far_elbow=(13, 10), far_hand=(15, 8)),
             dict(near_foot=(10, 20), near_knee=(11, 17), far_foot=(6, 17), far_knee=(5, 15),
-                 near_elbow=(14, 10), near_hand=(15, 8), far_elbow=(5, 12), far_hand=(4, 14)),
+                 near_elbow=(9, 12), near_hand=(7, 14),
+                 far_elbow=(13, 10), far_hand=(14, 8)),
             dict(near_foot=(5, 20), near_knee=(7, 17), far_foot=(14, 20), far_knee=(11, 17),
-                 near_elbow=(10, 12), near_hand=(7, 13), far_elbow=(13, 10), far_hand=(15, 8)),
+                 near_elbow=(13, 10), near_hand=(15, 8),
+                 far_elbow=(8, 11), far_hand=(6, 13)),
             dict(near_foot=(12, 17), near_knee=(13, 15), far_foot=(9, 20), far_knee=(9, 17),
-                 near_elbow=(10, 12), near_hand=(7, 14), far_elbow=(13, 10), far_hand=(15, 9)),
+                 near_elbow=(12, 11), near_hand=(13, 10),
+                 far_elbow=(9, 12), far_hand=(8, 14)),
         ][phase])
     elif animation == 'jab':
         p.update(dx=1, dy=1, near_elbow=(14, 10), near_hand=(17, 10),
-                 far_hand=(7, 12), near_foot=(14, 20), far_foot=(5, 20))
+                 far_elbow=(10, 11), far_hand=(9, 13),
+                 near_foot=(14, 20), far_foot=(5, 20))
     return p
 
 
@@ -182,28 +195,32 @@ def render_indexed(animation='stand', phase=0, role='townsfolk', padding=0):
         x0,y0,x1,y1=box; d.rectangle((x0+padding,y0+padding,x1+padding,y1+padding),fill=color(key))
     def torso_points(points): return [(x+dx,y+dy) for x,y in points]
 
-    def hand(pos, glove=False):
+    def hand(pos, glove=False, near=True):
         x,y=pos
         poly([(x-1,y-1),(x,y-1),(x+1,y),(x+1,y+1),(x-1,y+1)],
-             'leather' if glove else 'skin','outline')
-        dot(x,y,'leather_light' if glove else 'skin_light')
+             ('leather' if near else 'leather_shadow') if glove else
+             ('skin' if near else 'skin_shadow'),'outline')
+        dot(x,y,('leather_light' if near else 'leather') if glove else
+                 ('skin_light' if near else 'skin'))
 
     def arm(shoulder, elbow, wrist, near=True):
         line([shoulder,elbow,wrist],'outline',3)
         line([shoulder,elbow],'shirt' if near else 'shirt_shadow',2)
         line([elbow,wrist],'skin' if near else 'skin_shadow')
-        hand(wrist,role=='smith')
+        if near: dot(*shoulder,'shirt_light')
+        hand(wrist,role=='smith',near)
 
     def foot(pos, near=True):
         x,y=pos
-        poly([(x-1,y-2),(x+1,y-2),(x+1,y-1),(x+2,y-1),(x+2,y),(x-2,y),(x-2,y-1)],
+        # A short heel and a longer right-pointing toe agree with the face.
+        poly([(x-1,y-2),(x,y-2),(x,y-1),(x+2,y-1),(x+2,y),(x-1,y)],
              'leather' if near else 'leather_shadow','outline')
         line([(x,y-1),(x+1,y-1)],'leather_light' if near else 'leather')
 
     def leg(hip,knee,heel,near):
-        line([hip,knee,(heel[0],heel[1]-2)],'outline',4)
-        line([hip,knee,(heel[0],heel[1]-2)],'pants' if near else 'pants_shadow',2)
-        if near:line([hip,knee],'pants_light')
+        line([hip,knee,(heel[0],heel[1]-2)],'outline',3)
+        line([hip,knee,(heel[0],heel[1]-2)],'pants' if near else 'pants_shadow',2 if near else 1)
+        if near:dot(knee[0],knee[1],'pants_light')
         foot(heel,near)
 
     def head():
@@ -260,8 +277,8 @@ def render_indexed(animation='stand', phase=0, role='townsfolk', padding=0):
             line([(10,14),(16,14)],'accessory')
         return im
 
-    near_shoulder=(11+dx,8+dy);far_shoulder=(6+dx,8+dy)
-    far_hip=(7+dx,13+dy);near_hip=(10+dx,13+dy)
+    near_shoulder=(9+dx,8+dy);far_shoulder=(10+dx,8+dy)
+    far_hip=(10+dx,13+dy);near_hip=(9+dx,13+dy)
     leg(far_hip,p['far_knee'],p['far_foot'],False)
     arm(far_shoulder,p['far_elbow'],p['far_hand'],False)
     if role=='trader':
@@ -270,35 +287,36 @@ def render_indexed(animation='stand', phase=0, role='townsfolk', padding=0):
         dot(4+dx,10+dy,'metal')
     elif role=='outpost':
         poly(torso_points([(6,6),(8,7),(8,11),(5,12),(4,9)]),'accessory','outline')
-    # Neck and tunic.
-    line(torso_points([(9,6),(9,8)]),'outline',3)
-    line(torso_points([(9,6),(9,8)]),'skin')
-    poly(torso_points([(6,7),(8,7),(9,8),(10,7),(12,8),(12,12),
-                       (11,14),(6,14),(5,12),(5,8)]),'shirt','outline')
-    poly(torso_points([(7,8),(8,8),(9,9),(10,8),(11,9),(11,12),(7,12)]),'shirt')
-    line(torso_points([(7,8),(7,10),(8,11)]),'shirt_light')
-    line(torso_points([(10,9),(10,11),(11,12)]),'shirt_shadow')
+    # A side-on chest projects right of the shoulder, with a narrow waist.
+    # No paired shoulders or frontal U/V-shaped chest shading.
+    line(torso_points([(10,6),(10,8)]),'outline',3)
+    line(torso_points([(10,6),(10,8)]),'skin')
+    poly(torso_points([(8,7),(10,7),(12,8),(12,11),(11,13),(11,14),
+                       (7,14),(7,10),(7,8)]),'shirt','outline')
+    line(torso_points([(8,9),(8,12)]),'shirt_shadow')
+    line(torso_points([(11,9),(11,11),(10,12)]),'shirt_light')
+    line(torso_points([(9,7),(10,8),(11,8)]),'shirt_shadow')
     leg(near_hip,p['near_knee'],p['near_foot'],True)
-    line(torso_points([(6,13),(11,13)]),'leather_shadow',2)
-    dot(10+dx,13+dy,'metal')
+    line(torso_points([(7,13),(11,13)]),'leather_shadow')
+    dot(11+dx,13+dy,'metal')
     if role in ('smith','shopkeeper'):
         material='leather' if role=='smith' else 'accessory'
-        line(torso_points([(8,8),(8,10)]),material+'_light')
+        line(torso_points([(10,8),(10,10)]),material+'_light')
         hem = 16 if role == 'smith' else 14
-        poly(torso_points([(8,9),(10,9),(11,hem),(7,hem),(7,11)]),material,'outline')
-        line(torso_points([(8,10),(8,hem-1)]),material+'_light')
+        poly(torso_points([(10,9),(12,9),(12,hem-1),(11,hem),(9,hem),(9,11)]),material,'outline')
+        line(torso_points([(11,10),(11,hem-1)]),material+'_light')
     elif role=='farmer':
-        line(torso_points([(7,8),(7,12),(10,12),(10,8)]),'accessory')
-        rect((7+dx,11+dy,10+dx,13+dy),'accessory_shadow')
-        line(torso_points([(8,11),(9,11)]),'accessory_light')
+        line(torso_points([(10,8),(10,11)]),'accessory')
+        poly(torso_points([(10,10),(12,10),(11,14),(9,14),(9,12)]),'accessory_shadow')
+        line(torso_points([(10,11),(11,11),(11,12)]),'accessory_light')
     elif role=='trader':
-        line(torso_points([(6,8),(9,10),(11,12)]),'leather_shadow',2)
-        line(torso_points([(6,8),(9,10),(11,12)]),'leather_light')
-        rect((10+dx,12+dy,12+dx,14+dy),'leather_shadow')
-        dot(11+dx,13+dy,'leather')
+        line(torso_points([(8,8),(10,10),(11,12)]),'leather_shadow',2)
+        line(torso_points([(8,8),(10,10),(11,12)]),'leather_light')
+        rect((11+dx,12+dy,13+dx,14+dy),'leather_shadow')
+        dot(12+dx,13+dy,'leather')
     elif role=='outpost':
-        line(torso_points([(8,7),(11,7),(10,8),(9,8)]),'accessory',2)
-        line(torso_points([(9,8),(8,10)]),'accessory_light')
+        line(torso_points([(9,7),(11,7),(11,8)]),'accessory',2)
+        line(torso_points([(11,8),(11,10)]),'accessory_light')
     head()
     arm(near_shoulder,p['near_elbow'],p['near_hand'],True)
 

@@ -811,7 +811,7 @@ func _mimic_frame(e) -> String:
 	return "mimic_peek" if int(game.frame / 12 + e.get_instance_id()) % 5 == 4 else "mimic"
 
 ## creatures drawn from the user's own frames (Defs.SPRITES) instead of frames grown from parts
-const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing"}     # foe type -> its picture standing (a carcass is drawn with it)
+const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "viper"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
 const HAND_BIRDS := {"c_greenwing": "greenwing"}
 
@@ -839,6 +839,33 @@ func _boar_frame(e) -> String:
 		return "boar_walk%d" % (1 + int(e.anim * 0.6) % 4)
 	return "boar_breathe" if (t / 45) % 2 == 1 else "boar"
 
+## The Vine Viper's frame (28 Nov, the user's sheet, 24 x 16, timings from its spec in ticks): asleep or resting, coiled
+## with its head down; winding up, drawn back into a coil then reared (15 ticks each, as shares of the game's wind-up);
+## through its lunge, stretched out; just after, the spit for 10 ticks (it spits as the wind-up ends) or, after a
+## lunge, the recovery for 10; for 30 ticks after it catches a frog, the bulge; crawling, the S-wave four frames by
+## how far it's gone; still, the two idle frames (its tongue out on the second), 20 ticks each.
+func _viper_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return "viper_s"
+	if e.act == "windup":
+		return "viper_w1" if e.act_t > e.act_len / 2 else "viper_w2"
+	if e.act == "go" and e.move == "lunge":
+		return "viper_l"
+	if e.act == "recover":
+		var since: int = e.act_len - e.act_t
+		if e.move.begins_with("spit") and since < 10:
+			return "viper_sp"
+		if since < (20 if e.move.begins_with("spit") else 10):
+			return "viper_r"
+	if e.eat_t > 330:
+		return "viper_sw"                 # (a frog just caught: ecology.gd sets 360 as it's caught)
+	if e.leaping or e.air_on:
+		return "viper_c2"
+	if absf(e.vx) > 0.1:
+		return "viper_c%d" % (1 + int(e.anim * 0.6) % 4)
+	return "viper_i2" if (t / 20) % 2 == 1 else "viper"
+
 ## A hand-drawn bird's frame (28 Nov, the user's Greenwing; any bird drawn the same way: `<n>` flying 1, `<n>_f2..4`,
 ## `_w1..2` wind-up, `_d1..2` dive, `_p1..2` perched, `_s1..2` asleep): asleep, breathing slowly; diving at you, the
 ## two dive frames; winding up, wings raised then tipping over (half the wind-up each); perched in a tree or standing
@@ -863,6 +890,8 @@ func _boss_frame(e) -> String:
 	var id: String = e.type
 	if e.type == "c_boar":
 		return _boar_frame(e)
+	if e.type == "c_viper":
+		return _viper_frame(e)
 	if HAND_BIRDS.has(e.type):
 		return _bird_frame(e, HAND_BIRDS[e.type])
 	var plan: String = e.d["def"]["body"]["plan"]

@@ -1,0 +1,307 @@
+{
+  "character": "Villager family",
+  "frame_size": [
+    19,
+    21
+  ],
+  "body_rect": [
+    2,
+    0,
+    15,
+    21
+  ],
+  "pose_count_per_role": 19,
+  "role_count": 6,
+  "native_frame_count": 114,
+  "role_examples": {
+    "townsfolk": {
+      "seed": 1101,
+      "atlas": "people/townsfolk/villager_townsfolk_sheet_76x210.png",
+      "indexed_atlas": "indexed/townsfolk_palette_ids_76x210.png",
+      "palette": "people/townsfolk/palette.json"
+    },
+    "shopkeeper": {
+      "seed": 2202,
+      "atlas": "people/shopkeeper/villager_shopkeeper_sheet_76x210.png",
+      "indexed_atlas": "indexed/shopkeeper_palette_ids_76x210.png",
+      "palette": "people/shopkeeper/palette.json"
+    },
+    "smith": {
+      "seed": 3303,
+      "atlas": "people/smith/villager_smith_sheet_76x210.png",
+      "indexed_atlas": "indexed/smith_palette_ids_76x210.png",
+      "palette": "people/smith/palette.json"
+    },
+    "farmer": {
+      "seed": 4404,
+      "atlas": "people/farmer/villager_farmer_sheet_76x210.png",
+      "indexed_atlas": "indexed/farmer_palette_ids_76x210.png",
+      "palette": "people/farmer/palette.json"
+    },
+    "trader": {
+      "seed": 5505,
+      "atlas": "people/trader/villager_trader_sheet_76x210.png",
+      "indexed_atlas": "indexed/trader_palette_ids_76x210.png",
+      "palette": "people/trader/palette.json"
+    },
+    "outpost": {
+      "seed": 6606,
+      "atlas": "people/outpost/villager_outpost_sheet_76x210.png",
+      "indexed_atlas": "indexed/outpost_palette_ids_76x210.png",
+      "palette": "people/outpost/palette.json"
+    }
+  },
+  "metadata": "animation_spec.json",
+  "palette_schema": "palette_schema.json",
+  "palette_ids": "palette_ids.json",
+  "validation": "validation.json",
+  "previews": {
+    "contact": "villager_animation_preview.png",
+    "role_lineup": "villager_role_lineup_preview.png",
+    "palette_samples": "villager_palette_samples_preview.png"
+  },
+  "palette_samples": [
+    {
+      "role": "townsfolk",
+      "pose": "stand_01",
+      "seed": 1101,
+      "image": "palette_samples/villager_seed_1101_19x21.png",
+      "palette": "palette_samples/palette_seed_1101.json"
+    },
+    {
+      "role": "townsfolk",
+      "pose": "stand_01",
+      "seed": 2202,
+      "image": "palette_samples/villager_seed_2202_19x21.png",
+      "palette": "palette_samples/palette_seed_2202.json"
+    },
+    {
+      "role": "townsfolk",
+      "pose": "stand_01",
+      "seed": 3303,
+      "image": "palette_samples/villager_seed_3303_19x21.png",
+      "palette": "palette_samples/palette_seed_3303.json"
+    },
+    {
+      "role": "townsfolk",
+      "pose": "stand_01",
+      "seed": 4404,
+      "image": "palette_samples/villager_seed_4404_19x21.png",
+      "palette": "palette_samples/palette_seed_4404.json"
+    },
+    {
+      "role": "townsfolk",
+      "pose": "stand_01",
+      "seed": 5505,
+      "image": "palette_samples/villager_seed_5505_19x21.png",
+      "palette": "palette_samples/palette_seed_5505.json"
+    },
+    {
+      "role": "townsfolk",
+      "pose": "stand_01",
+      "seed": 6606,
+      "image": "palette_samples/villager_seed_6606_19x21.png",
+      "palette": "palette_samples/palette_seed_6606.json"
+    }
+  ],
+  "gif_previews": {
+    "townsfolk_idle": {
+      "file": "previews/villager_townsfolk_idle.gif",
+      "sequence": [
+        "stand_01",
+        "breathe_01"
+      ],
+      "sprite_frame_durations_ms": [
+        1300,
+        650
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "townsfolk_walk": {
+      "file": "previews/villager_townsfolk_walk.gif",
+      "sequence": [
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04"
+      ],
+      "sprite_frame_durations_ms": [
+        150,
+        120,
+        150,
+        120
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "townsfolk_talk": {
+      "file": "previews/villager_townsfolk_talk.gif",
+      "sequence": [
+        "talk_01",
+        "talk_02"
+      ],
+      "sprite_frame_durations_ms": [
+        180,
+        220
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "townsfolk_wave": {
+      "file": "previews/villager_townsfolk_wave.gif",
+      "sequence": [
+        "wave_01",
+        "wave_02"
+      ],
+      "sprite_frame_durations_ms": [
+        220,
+        220
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "townsfolk_flee": {
+      "file": "previews/villager_townsfolk_flee.gif",
+      "sequence": [
+        "flee_01",
+        "flee_02",
+        "flee_03",
+        "flee_04"
+      ],
+      "sprite_frame_durations_ms": [
+        90,
+        70,
+        90,
+        70
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "townsfolk_jab": {
+      "file": "previews/villager_townsfolk_jab.gif",
+      "sequence": [
+        "stand_01",
+        "jab_01",
+        "stand_01"
+      ],
+      "sprite_frame_durations_ms": [
+        650,
+        120,
+        650
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "townsfolk_sleep": {
+      "file": "previews/villager_townsfolk_sleep.gif",
+      "sequence": [
+        "sleep_01"
+      ],
+      "sprite_frame_durations_ms": [
+        1600
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "townsfolk_work": {
+      "file": "previews/villager_townsfolk_work.gif",
+      "sequence": [
+        "work_01",
+        "work_02"
+      ],
+      "sprite_frame_durations_ms": [
+        260,
+        180
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "shopkeeper_work": {
+      "file": "previews/villager_shopkeeper_work.gif",
+      "sequence": [
+        "work_01",
+        "work_02"
+      ],
+      "sprite_frame_durations_ms": [
+        260,
+        180
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "smith_work": {
+      "file": "previews/villager_smith_work.gif",
+      "sequence": [
+        "work_01",
+        "work_02"
+      ],
+      "sprite_frame_durations_ms": [
+        260,
+        180
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "farmer_work": {
+      "file": "previews/villager_farmer_work.gif",
+      "sequence": [
+        "work_01",
+        "work_02"
+      ],
+      "sprite_frame_durations_ms": [
+        260,
+        180
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "trader_work": {
+      "file": "previews/villager_trader_work.gif",
+      "sequence": [
+        "work_01",
+        "work_02"
+      ],
+      "sprite_frame_durations_ms": [
+        260,
+        180
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    },
+    "outpost_work": {
+      "file": "previews/villager_outpost_work.gif",
+      "sequence": [
+        "work_01",
+        "work_02"
+      ],
+      "sprite_frame_durations_ms": [
+        260,
+        180
+      ],
+      "reset_card_ms": 0,
+      "loops_for_review": true
+    }
+  },
+  "interactive_preview": "villager_interactive_preview.html",
+  "preview_notes": {
+    "native_assets": "Core deliverables contain 114 role pose files. The six additional palette samples reuse one townsfolk pose with other seeds.",
+    "gif_idle": "Consecutive identical stand exposures are combined as 1300ms followed by breathe650ms, preserving the optional idle alias timing.",
+    "gif_jab": "Review shows existing stand650ms, jab120ms, stand650ms. It adds no new pose or native frame.",
+    "gif_sleep": "The one sleep pose is displayed as a static held GIF; its metadata duration remains null.",
+    "interactive_preview": "All primary animations and the idle alias can be inspected. Null states hold; timed single poses remain visible on completion. Skin/hair/clothing use matching seeded xorshift32 randomization and indexed recoloring. Changing seed or role preserves playback progress; changing role restores that role's example seed.",
+    "downloads": "Viewer downloads are native 76×210 RGBA atlases and matching {seed,colors} palette JSONs."
+  },
+  "editable_source_files": [
+    "source/README_draft.txt",
+    "source/animation_spec.json",
+    "source/concept.png",
+    "source/draw_villager.py",
+    "source/generate_villager.py",
+    "source/generation_notes.txt",
+    "source/package_villagers.py",
+    "source/requirements.txt"
+  ],
+  "generate_example": "python source/generate_villager.py --role farmer --seed 123 --count 6 --out generated_villagers",
+  "rebuild": "Install source/requirements.txt, then run python source/package_villagers.py. Output defaults to this package directory."
+}

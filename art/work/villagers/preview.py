@@ -1,8 +1,8 @@
-# Before/after sheets of the villagers' and guards' frames (folk_draw.py), coloured by a person's seed the way the game
-# does (the user's palette schema), for looking at a fix. python3 preview.py out.png [villagers|guards]
+# Helpers for looking at the villagers' and guards' frames: colour a palette-ID frame by a person's seed the way the
+# game does (the user's palette schema), and lay frames out in a sheet, feet aligned.
 import json, sys
 sys.path.insert(0, '/home/claude/wisp-forge/art/work/villagers')
-import folk_draw as F
+import guard_draw as F
 from PIL import Image, ImageColor
 
 SCH = json.load(open('/home/claude/wisp-forge/art/references/villagers/palette_schema.json'))
@@ -40,19 +40,3 @@ def sheet(rows, scale=6, bg=(70, 66, 80, 255)):
             x = i * cw + (cw - im.width) // 2
             out.paste(im, (x, j * ch + 1), im)
     return out.resize((out.width * scale, out.height * scale), Image.NEAREST)
-
-
-if __name__ == '__main__':
-    what = sys.argv[2] if len(sys.argv) > 2 else 'villagers'
-    poses = [('stand', 0), ('breathe', 0), ('walk', 0), ('walk', 1), ('walk', 2), ('walk', 3), ('talk', 1), ('wave', 1), ('work', 0), ('work', 1), ('flee', 0), ('flee', 2), ('jab', 0)]
-    rows = []
-    if what == 'villagers':
-        for k, role in enumerate(F.ROLES):
-            for fix in (False, True):
-                rows.append([colour(F.villager(a, ph, role, fix), 1101 + k * 1101) for a, ph in poses])
-    else:
-        gp = poses + [('attack', 0), ('attack', 1), ('attack', 2), ('attack', 3)]
-        for lo in F.LOADOUTS:
-            for fix in (False, True):
-                rows.append([colour(F.guard(a, ph, lo, fix), 7731) for a, ph in gp])
-    sheet(rows).save(sys.argv[1])

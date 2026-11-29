@@ -29,6 +29,7 @@ const WAKE := 110.0            # (you have to come into its lair to wake it)
 # how high it leaps (cells), whatever the planet's pull: the jump speed is worked out from it, so a
 # leap always stays on screen
 const SLAM_H := 34.0
+const LUNGE_H := 5.0            # (a snake's lunge: how high its low leap goes)
 const HOP_H := 20.0
 const BREACH_H := 50.0
 const CLIMB := 24.0            # the tallest thing it jumps over; anything taller it smashes through
@@ -504,7 +505,7 @@ static func _begin(g, e, tgt, dx: float, dy: float, dist: float) -> void:
 			e.move = mv
 			e.moves_done += 1
 			var wt := {"charge": 40, "slam": 30, "spit": 26, "rain": 45, "erupt": 45, "roar": 32, "summon": 30,
-				"cloud": 30, "dive": 30, "gust": 30, "breach": 50, "tongue": 14}
+				"cloud": 30, "dive": 30, "gust": 30, "breach": 50, "tongue": 14, "lunge": 30}
 			FoeAI.start(e, "windup", int(float(wt.get(kind_of(mv), 30)) * (0.75 if e.raged else 1.0)))
 			e.hit_done = false
 			e.spot = tgt.pos
@@ -532,6 +533,9 @@ static func _suits(e, k: String, dx: float, dy: float, dist: float) -> bool:
 			return dist < 120.0
 		"tongue":
 			return dist < 34.0 and absf(dy) < 18.0
+		"lunge":
+			# (a snake's strike: a low leap at you from close by, on its own level)
+			return e.on_ground and absf(dy) < 14.0 and absf(dx) > 6.0 and absf(dx) < 64.0 and e.unreach_t <= 60
 		"summon":
 			return true
 	return dist < 230.0
@@ -612,6 +616,17 @@ static func _strike(g, e, tgt, dx: float, dy: float, dist: float, k: String, pr:
 			e.vy = -vy0
 			e.leaping = true
 			FoeAI.start(e, "go", 140)
+		"lunge":
+			# (28 Nov, the Vine Viper: a low leap aimed to land just past you, LUNGE_H high, no faster than its "v")
+			var lg: float = 0.17 * float(g.gravity_at(e.pos))
+			var lv := sqrt(2.0 * lg * LUNGE_H)
+			var lair: float = 2.0 * lv / maxf(lg, 0.01)
+			var lim := float(pr.get("v", 3.6))
+			e.vx = clampf((dx + signf(dx) * 6.0) / lair, -lim, lim)
+			e.vy = -lv
+			e.facing = -1 if dx < 0 else 1
+			e.leaping = true
+			FoeAI.start(e, "go", 60)
 		"spit":
 			var n: int = int(pr.get("n", 3)) + (1 if e.raged else 0)
 			FoeAI.shoot(g, e, tgt, String(pr.get("proj", "efire")), n, float(pr.get("spread", 0.2)), 0.8)
@@ -753,6 +768,14 @@ static func _going(g, e, tgt, dx: float, dy: float, k: String, pr: Dictionary, s
 				FoeAI.start(e, "recover", 28)
 			elif e.act_t <= 0:
 				e.leaping = false
+				FoeAI.start(e, "recover", 10)
+		"lunge":
+			if not e.hit_done and _touching(g, e, tgt, 3.0):
+				e.hit_done = true
+				g.hurt(tgt, float(e.d["dmg"]) * 1.4, Vector2(signf(e.vx) * 3.0, -2.0), true)
+			if (e.on_ground and e.act_t < 56) or e.act_t <= 0:
+				e.leaping = false
+				e.vx *= 0.3
 				FoeAI.start(e, "recover", 10)
 		"rain":
 			if e.act_t % 4 == 0:

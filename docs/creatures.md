@@ -173,3 +173,11 @@ Notes for development sessions on this part of the game. The rules that apply ev
 - A serpent's body follows its head whatever its life is doing (boss_ai `tick`: Ecology DONE now runs `_trail` for
   slither and burrow creatures; 27 Nov; user: after a Starfall blast near a marsh worm "the body stopped moving with
   the head of the worm for a short period": running from the blast skipped it).
+
+## The Vine Viper on the ground (28 Nov)
+(user, 28 Nov, planning its art: "the specs look a bit weird ... maybe these creatures need a redesign if we are making
+sprites") The Vine Viper is a ground crawler drawn from the user's sheet: `go` "walk" (walk_to, climbing like the other
+walkers), idle wander / coil / rest, and two moves, boss_ai "lunge" (a low leap at you, `LUNGE_H`) and "spit". The
+other small snakes and worms (Mire Leech, Glow Worm, Rootcrawler, Cinder Slug) still slither as serpents until their art
+comes. art/README.md "The Vine Viper" has its frames and timings.
+

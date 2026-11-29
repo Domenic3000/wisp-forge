@@ -1,0 +1,720 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Vine Viper",
+  "description": "Right-facing jungle snake predator",
+  "facing": "right",
+  "unique_pose_count": 13,
+  "animation_count": 8,
+  "native_frame_file_count": 13,
+  "frame_size": [
+    24,
+    16
+  ],
+  "frame_size_source": {
+    "width": "User-requested 24-pixel lunge width, used as the common canvas width.",
+    "height": "Chosen 16-pixel canvas height to allow rearing poses; not a user-specified height."
+  },
+  "atlas": {
+    "image": "vine_viper_sheet_96x128.png",
+    "size": [
+      96,
+      128
+    ],
+    "columns": 4,
+    "rows": 8,
+    "margin": 0,
+    "spacing": 0
+  },
+  "row_order": [
+    "idle",
+    "crawl",
+    "wind_up",
+    "lunge",
+    "spit",
+    "sleep",
+    "recover",
+    "swallow"
+  ],
+  "unused_cells": [
+    {
+      "row": 0,
+      "column": 2
+    },
+    {
+      "row": 0,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 3,
+      "column": 1
+    },
+    {
+      "row": 3,
+      "column": 2
+    },
+    {
+      "row": 3,
+      "column": 3
+    },
+    {
+      "row": 4,
+      "column": 1
+    },
+    {
+      "row": 4,
+      "column": 2
+    },
+    {
+      "row": 4,
+      "column": 3
+    },
+    {
+      "row": 5,
+      "column": 1
+    },
+    {
+      "row": 5,
+      "column": 2
+    },
+    {
+      "row": 5,
+      "column": 3
+    },
+    {
+      "row": 6,
+      "column": 1
+    },
+    {
+      "row": 6,
+      "column": 2
+    },
+    {
+      "row": 6,
+      "column": 3
+    },
+    {
+      "row": 7,
+      "column": 1
+    },
+    {
+      "row": 7,
+      "column": 2
+    },
+    {
+      "row": 7,
+      "column": 3
+    }
+  ],
+  "origin": [
+    12,
+    16
+  ],
+  "origin_units": "pixel-edge coordinates from top-left; bottom-center of the 24x16 canvas",
+  "ground_baseline_y": 16,
+  "asset_patterns": {
+    "frame": "frames/{pose}.png",
+    "strip": "strips/{animation}.png",
+    "atlas": "vine_viper_sheet_96x128.png",
+    "native_idle": "vine_viper_idle_24x16.png",
+    "viewer": "vine_viper_interactive_preview.html",
+    "source_readme": "source/README_viper.txt",
+    "generation_notes": "source/generation_notes.txt"
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor"
+  },
+  "timebase": {
+    "simulation_ticks_per_second": 60,
+    "authoritative_unit": "simulation_tick",
+    "milliseconds_formula": "ticks * 1000 / 60",
+    "milliseconds_role": "Derived preview/display values; prefer integer simulation ticks for playback logic.",
+    "duration_null": "Indefinite state/event hold, not zero ticks.",
+    "refresh_rate_note": "Simulation ticks are the timing reference; display refresh rate does not redefine the animation durations."
+  },
+  "attachments": {
+    "mouth": {
+      "position": [
+        20.5,
+        5.5
+      ],
+      "coordinate_units": "local pixel-center coordinates measured from the top-left canvas edge",
+      "status": "renderer_defined",
+      "applies_to_frame": "spit_01",
+      "purpose": "Optional venom projectile spawn attachment; the projectile remains external.",
+      "coordinate_convention": "The top-left pixel center is (0.5,0.5); these are coordinates, not integer pixel indices.",
+      "direction": [
+        1,
+        0
+      ],
+      "suggested_spawn_offset": [
+        1,
+        0
+      ],
+      "suggested_spawn_position": [
+        21.5,
+        5.5
+      ],
+      "spawn_offset_policy": "Optional one-pixel outward offset to clear the body; the game chooses whether and how to use it. It does not implement projectile spawning or motion."
+    }
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frame_count": 2,
+      "sequence": [
+        "idle_01",
+        "idle_02"
+      ],
+      "phase_names": [
+        "Idle A",
+        "Idle B"
+      ],
+      "durations_ticks": [
+        20,
+        20
+      ],
+      "durations_ms": [
+        333.3333333333333,
+        333.3333333333333
+      ],
+      "loop": true,
+      "timing_source": "user_specified_simulation_ticks",
+      "strip": "strips/idle.png",
+      "strip_size": [
+        48,
+        16
+      ],
+      "exit_on": "external_gameplay_state_change"
+    },
+    "crawl": {
+      "row": 1,
+      "frame_count": 4,
+      "sequence": [
+        "crawl_01",
+        "crawl_02",
+        "crawl_03",
+        "crawl_04"
+      ],
+      "phase_names": [
+        "Crawl A",
+        "Crawl B",
+        "Crawl C",
+        "Crawl D"
+      ],
+      "durations_ticks": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "durations_ms": [
+        133.33333333333334,
+        133.33333333333334,
+        133.33333333333334,
+        133.33333333333334
+      ],
+      "loop": true,
+      "timing_source": "user_specified_simulation_ticks",
+      "strip": "strips/crawl.png",
+      "strip_size": [
+        96,
+        16
+      ],
+      "exit_on": "external_gameplay_state_change"
+    },
+    "wind_up": {
+      "row": 2,
+      "frame_count": 2,
+      "sequence": [
+        "wind_up_01",
+        "wind_up_02"
+      ],
+      "phase_names": [
+        "Gather",
+        "Ready"
+      ],
+      "durations_ticks": [
+        15,
+        15
+      ],
+      "durations_ms": [
+        250.0,
+        250.0
+      ],
+      "loop": false,
+      "timing_source": "user_total_30_ticks_with_chosen_equal_split",
+      "strip": "strips/wind_up.png",
+      "strip_size": [
+        48,
+        16
+      ],
+      "total_duration_ticks": 30,
+      "frame_split": "Chosen even split of the requested 30-tick total: 15 ticks per frame.",
+      "on_complete": "external_choice_lunge_or_spit",
+      "allowed_next_states": [
+        "lunge",
+        "spit"
+      ],
+      "next_state_source": "external_game_choice",
+      "red_tell": "Optional game-controlled red tint overlay; not present in the PNG."
+    },
+    "lunge": {
+      "row": 3,
+      "frame_count": 1,
+      "sequence": [
+        "lunge_01"
+      ],
+      "phase_names": [
+        "Extended lunge"
+      ],
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "timing_source": "external_state_hold",
+      "strip": "strips/lunge.png",
+      "strip_size": [
+        24,
+        16
+      ],
+      "hold_last": true,
+      "held_frames": {
+        "lunge_01": {
+          "until_any_event": [
+            "landed",
+            "impact"
+          ],
+          "next_state": "recover",
+          "clock_behavior": "Hold the extended pose while external game physics controls the airborne lunge."
+        }
+      },
+      "on_complete": null,
+      "exit_transitions": [
+        {
+          "event": "landed",
+          "to": "recover"
+        },
+        {
+          "event": "impact",
+          "to": "recover"
+        }
+      ]
+    },
+    "spit": {
+      "row": 4,
+      "frame_count": 1,
+      "sequence": [
+        "spit_01"
+      ],
+      "phase_names": [
+        "Spit"
+      ],
+      "durations_ticks": [
+        10
+      ],
+      "durations_ms": [
+        166.66666666666666
+      ],
+      "loop": false,
+      "timing_source": "user_specified_simulation_ticks",
+      "strip": "strips/spit.png",
+      "strip_size": [
+        24,
+        16
+      ],
+      "on_complete": "recover",
+      "events": [
+        {
+          "name": "spawn_venom_hint",
+          "frame": "spit_01",
+          "sequence_index": 0,
+          "when": "frame_start",
+          "time_from_animation_start_ticks": 0,
+          "time_from_animation_start_ms": 0,
+          "kind": "gameplay_hint",
+          "attachment": "mouth",
+          "note": "Spawn an independent venom projectile once on entering spit_01. The game controls trajectory, speed, target, collision and damage."
+        }
+      ]
+    },
+    "sleep": {
+      "row": 5,
+      "frame_count": 1,
+      "sequence": [
+        "sleep_01"
+      ],
+      "phase_names": [
+        "Coiled sleep"
+      ],
+      "durations_ticks": [
+        null
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "timing_source": "external_state_hold",
+      "strip": "strips/sleep.png",
+      "strip_size": [
+        24,
+        16
+      ],
+      "hold_last": true,
+      "final_hold_until": "external_gameplay_state_change",
+      "on_complete": null
+    },
+    "recover": {
+      "row": 6,
+      "frame_count": 1,
+      "sequence": [
+        "recover_01"
+      ],
+      "phase_names": [
+        "Recover"
+      ],
+      "durations_ticks": [
+        10
+      ],
+      "durations_ms": [
+        166.66666666666666
+      ],
+      "loop": false,
+      "timing_source": "chosen_adjustable_default",
+      "strip": "strips/recover.png",
+      "strip_size": [
+        24,
+        16
+      ],
+      "on_complete": "crawl",
+      "default_duration_note": "Chosen adjustable recovery duration of 10 ticks, approximately 166.67 ms."
+    },
+    "swallow": {
+      "row": 7,
+      "frame_count": 1,
+      "sequence": [
+        "swallow_01"
+      ],
+      "phase_names": [
+        "Full belly"
+      ],
+      "durations_ticks": [
+        30
+      ],
+      "durations_ms": [
+        500.0
+      ],
+      "loop": false,
+      "timing_source": "chosen_adjustable_default",
+      "strip": "strips/swallow.png",
+      "strip_size": [
+        24,
+        16
+      ],
+      "trigger": "confirmed_catch_of_Reed_Frog_or_Ember_Frog",
+      "on_complete": "external_gameplay_state",
+      "default_duration_note": "Chosen adjustable swallow duration of 30 ticks, 500 ms.",
+      "trigger_note": "Enter only after the game confirms a catch; this frame does not itself capture or remove prey."
+    }
+  },
+  "frames": [
+    {
+      "name": "idle_01",
+      "pose_index": 0,
+      "animation": "idle",
+      "phase": "Idle A",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 20,
+      "duration_ms": 333.3333333333333,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/idle_01.png"
+    },
+    {
+      "name": "idle_02",
+      "pose_index": 1,
+      "animation": "idle",
+      "phase": "Idle B",
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 20,
+      "duration_ms": 333.3333333333333,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/idle_02.png"
+    },
+    {
+      "name": "crawl_01",
+      "pose_index": 2,
+      "animation": "crawl",
+      "phase": "Crawl A",
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 8,
+      "duration_ms": 133.33333333333334,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/crawl_01.png"
+    },
+    {
+      "name": "crawl_02",
+      "pose_index": 3,
+      "animation": "crawl",
+      "phase": "Crawl B",
+      "rect": {
+        "x": 24,
+        "y": 16,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 8,
+      "duration_ms": 133.33333333333334,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/crawl_02.png"
+    },
+    {
+      "name": "crawl_03",
+      "pose_index": 4,
+      "animation": "crawl",
+      "phase": "Crawl C",
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 8,
+      "duration_ms": 133.33333333333334,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/crawl_03.png"
+    },
+    {
+      "name": "crawl_04",
+      "pose_index": 5,
+      "animation": "crawl",
+      "phase": "Crawl D",
+      "rect": {
+        "x": 72,
+        "y": 16,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 8,
+      "duration_ms": 133.33333333333334,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/crawl_04.png"
+    },
+    {
+      "name": "wind_up_01",
+      "pose_index": 6,
+      "animation": "wind_up",
+      "phase": "Gather",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 15,
+      "duration_ms": 250.0,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/wind_up_01.png"
+    },
+    {
+      "name": "wind_up_02",
+      "pose_index": 7,
+      "animation": "wind_up",
+      "phase": "Ready",
+      "rect": {
+        "x": 24,
+        "y": 32,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 15,
+      "duration_ms": 250.0,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/wind_up_02.png"
+    },
+    {
+      "name": "lunge_01",
+      "pose_index": 8,
+      "animation": "lunge",
+      "phase": "Extended lunge",
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": null,
+      "duration_ms": null,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/lunge_01.png"
+    },
+    {
+      "name": "spit_01",
+      "pose_index": 9,
+      "animation": "spit",
+      "phase": "Spit",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 10,
+      "duration_ms": 166.66666666666666,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/spit_01.png"
+    },
+    {
+      "name": "sleep_01",
+      "pose_index": 10,
+      "animation": "sleep",
+      "phase": "Coiled sleep",
+      "rect": {
+        "x": 0,
+        "y": 80,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": null,
+      "duration_ms": null,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/sleep_01.png"
+    },
+    {
+      "name": "recover_01",
+      "pose_index": 11,
+      "animation": "recover",
+      "phase": "Recover",
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 10,
+      "duration_ms": 166.66666666666666,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/recover_01.png"
+    },
+    {
+      "name": "swallow_01",
+      "pose_index": 12,
+      "animation": "swallow",
+      "phase": "Full belly",
+      "rect": {
+        "x": 0,
+        "y": 112,
+        "w": 24,
+        "h": 16
+      },
+      "duration_ticks": 30,
+      "duration_ms": 500.0,
+      "origin": [
+        12,
+        16
+      ],
+      "file": "frames/swallow_01.png"
+    }
+  ],
+  "art_notes": {
+    "crawl": "Keep the head level across the four crawl frames while an S-wave travels rearward through the body.",
+    "lunge": "The fully extended pose fits the common 24-pixel-wide canvas.",
+    "sleep": "Closed eye, with the head resting on the coil.",
+    "swallow": "Show a belly bulge after the game confirms a frog catch.",
+    "wind_up_tell": "No red tell is baked into the native sprite; the game may overlay its red warning tint.",
+    "venom": "No venom glob or detached projectile is baked into the character PNGs."
+  },
+  "event_policy": {
+    "status": "hints_only",
+    "fire_on_frame_entry_once": true,
+    "no_duplicates_when_holding": "Do not repeat the venom-spawn hint on each update while spit_01 is displayed.",
+    "wind_up_branch": "The game chooses lunge or spit; the art template does not choose targets or attacks.",
+    "interrupts": "An external gameplay interruption can change state; do not fire events for states that were never entered."
+  },
+  "movement": {
+    "frames_animate_in_place": true,
+    "crawl_world_motion": "external_game_control",
+    "lunge_world_motion": "external_game_physics",
+    "lunge_exit": "A game-provided landing or impact event changes lunge to recover; there is no fixed flight duration."
+  },
+  "prey_behavior": {
+    "information_only": true,
+    "prey_labels": [
+      "Reed Frog",
+      "Ember Frog"
+    ],
+    "swallow_trigger": "Game-confirmed catch of a Reed Frog or Ember Frog.",
+    "note": "Target selection, pursuit, catching, prey removal and any gameplay effects remain game-controlled; this metadata does not implement predator AI."
+  },
+  "external_effects": {
+    "wind_up_red_tint": "game_overlay",
+    "venom_projectile": "independent_game_spawn"
+  },
+  "collision_shape": null,
+  "damage_hitboxes": null,
+  "ai_behavior": "external_game_control",
+  "integration_note": "Native artwork and animation metadata only; no game repository integration, movement, AI, collision, projectile behavior or damage is implemented by these assets."
+}

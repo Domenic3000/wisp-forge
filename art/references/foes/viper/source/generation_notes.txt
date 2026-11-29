@@ -1,0 +1,60 @@
+VINE VIPER — NATIVE ANIMATION SOURCE NOTES
+
+User request: a jungle snake predator that hunts Reed Frogs and Ember Frogs
+and attacks the player on sight. Requested poses: Idle2, Crawl4, Wind-up2,
+Lunge1, Spit1, Sleep1, Recover1 and Swallow1, for13 distinct native frames.
+
+The user specified a lunge across24 pixels. A24x16 frame was chosen to retain
+that width and give the fully reared warning/spit poses vertical clearance.
+Height16 is a design choice, not an explicitly supplied user dimension.
+
+The equipment-free snake design reference was generated with the built-in
+image_gen tool. CLI/API fallback was not used. The generated bitmap is
+included as source/concept.png. Native PNGs are constructed directly on a
+24x16 grid by draw_viper.py; the reference bitmap is not downsampled into
+animation frames. Native drawing has10 flat colours and binary transparency.
+The reference's soft glow is omitted from native game artwork.
+
+The side-profile skull retains a six-pixel length across poses. A fixed head
+anchor is used for all four crawl frames. Body sine phase advances by pi/2
+per frame, moving the wave3.5 pixels toward the tail between phases before
+wrapping. The front neck blends into a fixed head attachment. Source curve
+points and head anchors are exposed for inspection.
+
+Wind-up2 has the mouth starting to open, following the user's wording. Spit
+keeps the same raised skull/neck and opens the lower jaw one pixel farther.
+The red warning tint and venom glob are left to game code. Lunge is one held
+airborne pose; actual movement and collision are not implemented by this
+asset pack. Sleep is one held closed-eye coil pose. Swallow adds a localized
+belly bulge after a confirmed frog catch; no visible prey is baked into art.
+
+Metadata stores60Hz simulation ticks as authoritative timing. Idle uses20
+ticks per pose, Crawl8, Wind-up15+15 across the30-tick tell, and Spit10. The
+15/15 split, Recover10 and Swallow30 are chosen adjustable defaults. Lunge and
+Sleep are held until an external game state changes. GIF timing is quantized
+to centiseconds; the preview exporter repeats cycles to preserve mean timing.
+
+The spit mouth is at local pixel-center(20.5,5.5), facing right(1,0). An
+optional one-pixel outward projectile spawn offset gives(21.5,5.5). Actual
+venom spawning, warning tint, target detection, damage and ecology belong to
+the game. These assets include only art and integration metadata.
+
+Native frames are drawn on an oversized scratch canvas to check clipping,
+then checked for connected foreground and unique poses. Previews enlarge
+the native frames using integer nearest-neighbour scaling.
+
+REVISION: MOUTH AND SWALLOW READABILITY
+
+The open-mouth pixel clusters were redrawn so the upper snout stays green,
+a short fang hangs from the upper jaw with a visible gap above the lower jaw,
+and a muted plum mouth interior remains visible. The lower jaw has a stepped,
+sloping cream edge. This shared correction applies to the warning, lunge and
+spit poses, retaining their original head anchors and mouth attachment point.
+The swallow bulge is merged into the existing body silhouette before adding
+the exterior outline. Its entry and exit are shaded continuously, removing
+the transverse dark borders that previously cut across the body. Native size,
+palette, timing, frame order and all other poses remain unchanged.
+
+EXACT BUILT-IN IMAGE GENERATION PROMPT
+
+Use case: stylized-concept. Create one very low resolution pixel-art game enemy design: the VINE VIPER, a small venomous jungle snake, shown entirely in right-facing side profile. A simple compact snake with a long continuous body lying in one loose readable S-curve, tapering to a narrow tail on the left, with a small triangular viper head raised slightly at the right. Real snake anatomy: no legs, no arms, no horns, no actual leaves or branches stuck to its body. The snake is designed on a logical grid only24 pixels wide and16 pixels tall, with a3-pixel-thick body and about a6x4-pixel head, then displayed enlarged with crisp square pixels. Restrained dark outline, emerald and fern green body, a pale sage-cream underside, three or four dark leaf-shaped blotches on the back, one tiny coral-orange eye with dark pupil, a short magenta forked tongue physically joined to the mouth. Natural cunning predator, not a smiling cartoon and not a giant boss. Extremely simple pixel clusters, about8 flat colors, no fine scales, no gradients, no antialiasing, no glow. Entire body, tail and tongue fully visible. Transparent background with no baked-in checkerboard, no text, no captions, no floor, no shadow, no props, no prey. This is an enlarged pixel design reference for native24x16 animation assets.

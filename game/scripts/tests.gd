@@ -235,6 +235,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_imp()
+		elif only == "viper":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_viper()
 		elif only == "story":
 			_go(g.player.pos)
 			await _frames(60)

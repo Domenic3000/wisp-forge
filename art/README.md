@@ -73,6 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Vine Viper | the user's own 24 x 16 sheet (idle 2, crawl 4, wind-up 2, lunge, spit, sleep, recover, swallow), kept as drawn (`art/work/foes/viper/build_viper.py`) | done 28 Nov |
 | Greenwing | the user's own 18 x 13 sheet (fly 4, wind-up 2, dive 2, perched 2, asleep 2), kept as drawn (`art/work/foes/greenwing/build_greenwing.py`) | done 28 Nov |
 | Mimic | the user's own pixel sheet, kept as drawn (`art/work/foes/chest2/build_chest.py`) | done 28 Nov |
 | Imp | the user's own: flap 4, cast 6 (+ wings folded), blink out 3, kept as drawn (`art/work/foes/imp/build_imp.py`) | done 28 Nov |
@@ -257,6 +258,17 @@ Greenwing flying 100 a frame, the wind-up 220/160 as shares of the game's, the d
 Walking stays tied to how fast he moves (his steps keep to the ground); the throw and the leap keep the game's own
 timing, their wind-ups only show them coming.
 
+## The Vine Viper (28 Nov)
+The user's sheet (`art/references/foes/viper/`, 24 x 16, right-facing, its own outline; timings in ticks in its spec).
+It's a ground crawler now (defs.gd: `go` "walk", 10 x 4 body, its idle wander / coil / rest), not the old serpent of 16
+one-pixel segments slithering through the air. Its moves: "lunge" (boss_ai: a low leap, `LUNGE_H` 5 cells high, aimed
+just past you from within 64 cells on its own level, no faster than its `v` 3.6, biting once on touching; it lands
+into a 10-tick recovery) and "spit" (one venom glob). overlay `_viper_frame`: asleep or resting, coiled; the wind-up
+in two halves (drawn back, reared); the lunge held through the leap; after a spit, the spit frame 10 ticks then the
+recovery; after a lunge, the recovery 10; for 30 ticks after it catches a frog (ecology.gd sets `eat_t` 360), the bulge;
+crawling, four frames by distance; still, the two idle frames 20 ticks each. Test: "viper" (tests/creatures.gd
+`_test_viper`).
+
 ## The villagers (28 Nov)
 The user's own family (`art/references/villagers/`: six roles, 19 x 21 frames, the same 19 poses each, palette-ID
 atlases and a palette schema). `build_villagers.py` writes `game/scripts/folk_sprites.gd` (each pose as rows of
@@ -269,25 +281,22 @@ the blanket as drawn, turned the way the head lies. Times from the user's spec: 
 a blink 100, standing twice then breathing, 650 ms each; walking and fleeing keep to their steps, the smith's
 hammer to the sparks.
 
-**Drawn, not read (28 Nov).** The user's packages were made by their own drawing scripts (`art/references/villagers`,
-`art/references/guards/source`). `art/work/villagers/folk_draw.py` is a port of that drawing (read, not run: their
-scripts weren't executed), and `build_villagers.py --check` confirms it draws every frame of the user's atlases
-exactly with its fixes off. `build_villagers.py` now writes `folk_sprites.gd` from the drawing with two fixes on:
-- (user, 28 Nov: "on all the villagers their torso looks backwards. it looks like ther front arm is on the right when
-  they are walking to the right") the near arm hung from the front edge of the tunic with the tunic lit on its back,
-  so the body read as turned away. Now the near shoulder is in the middle of the tunic (side-on), its sleeve a shade
-  darker than the tunic and not outlined over it (`side_arm`), the far arm behind the body, the tunic lit on the
-  chest; walking and fleeing, the arms swing against the legs (`_side_arms`). Aprons and bibs stay where they were.
-- (user, 28 Nov: "the gaurd attacks need improvement. he looks like he swings the wrong end of the spear") the old
-  thrust swung the spear round a hand held behind the body, so the shaft swept out behind him. Now: a step back with
-  the spear drawn back level (tip first), a lunge driving it straight out through the hand, held, then back upright;
-  the sword is raised behind the head, cut down in front, followed through low and brought back up. Attack frames
-  are 27 wide (`WIDE` 4 spare columns each side, the feet where they were) so the weapon reaches out of the 19.
-`preview.py out.png villagers|guards` draws before/after sheets in a person's colours.
+**The user's second packages (28 Nov).** The first packages' bodies read as turned away (user: "on all the villagers
+their torso looks backwards. it looks like ther front arm is on the right when they are walking to the right"); the user
+fixed the art themselves ("here i fixedf the art"): a true side profile, shoulders and hips overlapping, the near arm
+across the side. `build_villagers.py` reads their new palette-ID atlases as drawn.
 
 ## The guard (28 Nov)
 The user's guard (`art/references/guards/`: the villager family with a metal cap, two loadouts, spear and shield or
-sword and shield, the 19 everyday poses plus a four-frame attack). folk_sprites.gd "guard_spear" and "guard_sword";
+sword and shield, the 19 everyday poses plus a four-frame attack). The everyday poses are as drawn; the attack is
+redone (user, 28 Nov: "the gaurd attacks need improvement. he looks like he swings the wrong end of the spear", and
+with the fixed art "if you could fix the attacks for this one same way"): the user's thrust swung the spear round a hand
+held behind the body, so the shaft swept out behind him. `art/work/villagers/guard_draw.py` ports the user's guard
+drawing (read, not run; `build_villagers.py --check` confirms it draws their attack frames exactly with the fix off) and
+draws the attack: a step back with the spear drawn back level, tip first; a lunge driving it straight out through the
+hand; held; back upright. The sword is raised behind the head, cut down in front, followed through low and brought
+back up. Attack frames are 27 wide (`WIDE` 4 spare columns each side, the feet where they were) so the weapon reaches
+out of the 19. folk_sprites.gd "guard_spear" and "guard_sword";
 folk_art `art_role` gives a guard one by its seed (`(fseed >> 3) % 2`), coloured from the seed like anyone else. The
 attack's times (160/90/90/150 ms) are towns.gd `SWING_HIT` 10 and `SWING_END` 29 ticks: the swing starts in reach,
 the blow lands on the thrust (frame 2), and overlay `_folk_frame` shows "attack0".."attack3" by `swing_t`.

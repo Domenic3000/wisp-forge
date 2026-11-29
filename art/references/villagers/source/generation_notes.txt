@@ -1,0 +1,58 @@
+VILLAGER FAMILY — NATIVE ART AND COLOR VARIATION
+
+The visual concept was generated with the built-in image generation tool.
+Native poses and role details were then authored directly on a19 x21 integer
+pixel grid. The logical body region is15 x21 at x=2. All game frames use fully
+opaque colored pixels or full transparency. Previews use nearest-neighbor scale.
+
+REFERENCE PROMPT
+Use case: stylized-concept. Make one base design reference for a medieval fantasy
+VILLAGER NPC in a side-scrolling pixel art game, an ordinary friendly adult human.
+Entire body standing in true right-facing side profile, short tousled brown hair,
+warm medium skin, plain blue work tunic with short sleeves, darker blue collar,
+brown belt and trousers, sturdy dark leather ankle boots. Arms relaxed but visibly
+separate, near hand open simply with no individual tiny fingers. Near and far legs
+distinguishable. A small projecting nose, one clear dark eye; approachable neutral
+expression, no huge grin. A compact readable head and stocky practical body
+proportions appropriate for15 logical pixels wide by21 tall. Very coarse native
+pixel-art style on a logical15x21 grid, enlarged uniformly with crisp square
+blocks: about14 flat colors, one logical-pixel dark plum outline, simple2-tone
+skin/hair/clothing clusters, no microtexture, no gradient, no antialiasing or
+painterly detail. These will become15x21 human bodies within19x21 game animation
+cells, with spare room at the sides for gestures. Clearly a human villager, no
+mage robe, no staff, no armor, no sword, no magical effects, no hat, no background
+scenery or ground shadow. Full silhouette including head and feet, all body parts
+attached, one person only. Truly transparent background, no text, no labels, no
+checkerboard. This is a large visual concept reference; exact native-sized frames
+are produced separately.
+
+NATIVE FAMILY
+Townsfolk have a plain tunic and lift a crate while working. Shopkeepers wear an
+apron and handle a ledger. Smiths wear a leather apron and use a hammer. Farmers
+wear a wide hat/overall straps and work with a hoe. Traders carry a pack and
+handle parcels. Outpost folk wear a scarf/short cape and use a small repair tool.
+The artist-authored geometry is separate from skin, hair, shirt, pants, accessory
+and leather colors. Each category selects a coherent three-tone palette ramp.
+The six example people use different documented seeds. A generated person keeps
+one palette for every animation, with no per-frame randomization.
+
+SEED ALGORITHM
+state = seed converted to uint32; zero becomes0x6D2B79F5.
+For each family in skin,hair,shirt,pants,accessory,leather order:
+ state ^= (state <<13)&0xffffffff
+ state ^= state >>17
+ state ^= (state <<5)&0xffffffff
+ state &= 0xffffffff
+ selected family index = state % family length.
+The Python generator and HTML viewer use the same selection algorithm.
+
+PALETTE ID TEXTURES
+R is the8-bit semantic palette ID; G=0 and B=0. Alpha is0 for empty pixels
+and255 for occupied pixels. These are data textures, not display artwork.
+Use nearest-neighbor sampling and preserve channel bytes when importing them.
+
+SIDE-VIEW ANATOMY REVISION
+Adjusted the torso silhouette, near/far arm placement and layering, and foot
+direction so the upper and lower body read as one right-facing character across
+all six roles. All 19 poses retain the existing native cells and animation
+timings. Semantic palette IDs, palette families and example seeds are unchanged.

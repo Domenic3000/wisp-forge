@@ -37,6 +37,14 @@ pose and equipment set. Both supplied equipment examples use seed7731.
 Source dependencies: draw_guard.py, villager_base.py, generate_guard.py,
 package_guard.py, animation_spec.json, README_draft.txt and Pillow.
 
+SIDE-VIEW ANATOMY REVISION
+Matched the approved villager anatomy with a narrow right-facing torso,
+overlapping shoulder and hip roots, side armor, shaded far hand, thinner legs
+and right-pointing boot toes. Elbows now reach the existing combat grips from
+the revised shoulders. The local villager_base.py includes the same corrected
+anatomy and wave arm. Both loadouts retain their weapon lengths, grips, angles,
+native cells, origin, palette IDs, example seeds and animation timings.
+
 EXACT BUILT-IN IMAGE GENERATION PROMPT
 
 Use case: stylized-concept. Native pixel game character equipment reference. Use the supplied villager role lineup ONLY as the style, human body proportions, one-eye right-facing side profile, palette and pixel-cluster reference. Create a clean two-character equipment design sheet: LEFT a simple village guard holding a short spear in his near/right hand and a small shield on his far/left forearm; RIGHT the SAME guard holding a short straight sword in his near/right hand and the same shield on his far/left forearm. Both guards face fully RIGHT in a genuine side view. Keep exactly the reference's very low resolution look: each character designed with only about a 15x21 pixel body, on a 19x21 logical grid including equipment, then displayed as large crisp squares. Simple grey metal cap replacing the top hair pixels, bare visible face and hair at the back, a blue tunic, modest shoulder/chest metal protection, brown belt and boots. Use very few large solid pixel clusters. Humble town guard, not elaborate knight. Spear and sword have an obvious grip in the hand; shield is visibly attached to the opposite forearm. Entire figure and weapons visible, no cropped tips. Same person, height and proportions between the two designs, a small gap between them. Transparent background, no checkerboard baked into image, no labels, no text, no scenery, no shadows outside sprite, no glow, no smooth shading or antialiasing. This is only an equipment reference; final native animations will be created separately.

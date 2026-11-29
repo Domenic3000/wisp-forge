@@ -1,0 +1,868 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Villager family",
+  "roles": [
+    "townsfolk",
+    "shopkeeper",
+    "smith",
+    "farmer",
+    "trader",
+    "outpost"
+  ],
+  "role_labels": {
+    "townsfolk": "Townsfolk",
+    "shopkeeper": "Shopkeeper",
+    "smith": "Smith",
+    "farmer": "Farmer",
+    "trader": "Trader",
+    "outpost": "Outpost folk"
+  },
+  "unique_pose_count": 19,
+  "animation_count": 10,
+  "animation_alias_count": 1,
+  "example_role_count": 6,
+  "native_frame_file_count": 114,
+  "pose_ids_and_atlas_layout_shared_by_all_roles": true,
+  "frame_size": [
+    19,
+    21
+  ],
+  "body_rect": {
+    "x": 2,
+    "y": 0,
+    "w": 15,
+    "h": 21
+  },
+  "body_rect_note": "The main body fits this 15x21 region; arms and held work props may use the two-pixel side margins inside the 19x21 canvas. This rectangle is not a collision shape.",
+  "atlas": {
+    "image_pattern": "people/{role}/villager_{role}_sheet_76x210.png",
+    "size": [
+      76,
+      210
+    ],
+    "columns": 4,
+    "rows": 10,
+    "margin": 0,
+    "spacing": 0
+  },
+  "row_order": [
+    "stand",
+    "breathe",
+    "blink",
+    "sleep",
+    "walk",
+    "talk",
+    "wave",
+    "work",
+    "flee",
+    "jab"
+  ],
+  "unused_cells": [
+    {
+      "row": 0,
+      "column": 1
+    },
+    {
+      "row": 0,
+      "column": 2
+    },
+    {
+      "row": 0,
+      "column": 3
+    },
+    {
+      "row": 1,
+      "column": 1
+    },
+    {
+      "row": 1,
+      "column": 2
+    },
+    {
+      "row": 1,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 1
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 3,
+      "column": 1
+    },
+    {
+      "row": 3,
+      "column": 2
+    },
+    {
+      "row": 3,
+      "column": 3
+    },
+    {
+      "row": 5,
+      "column": 2
+    },
+    {
+      "row": 5,
+      "column": 3
+    },
+    {
+      "row": 6,
+      "column": 2
+    },
+    {
+      "row": 6,
+      "column": 3
+    },
+    {
+      "row": 7,
+      "column": 2
+    },
+    {
+      "row": 7,
+      "column": 3
+    },
+    {
+      "row": 9,
+      "column": 1
+    },
+    {
+      "row": 9,
+      "column": 2
+    },
+    {
+      "row": 9,
+      "column": 3
+    }
+  ],
+  "origin": [
+    9.5,
+    21
+  ],
+  "origin_units": "pixel-edge coordinates from top-left; bottom-center of the 19x21 canvas",
+  "ground_baseline_y": 21,
+  "asset_patterns": {
+    "frame": "people/{role}/frames/{pose}.png",
+    "atlas": "people/{role}/villager_{role}_sheet_76x210.png",
+    "strip": "people/{role}/strips/{animation}.png",
+    "palette_ids_atlas": "indexed/{role}_palette_ids_76x210.png",
+    "example_palette": "people/{role}/palette.json",
+    "palette_ids_mapping": "palette_ids.json",
+    "generator": "source/generate_villager.py",
+    "palette_schema": "palette_schema.json"
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor"
+  },
+  "palette_randomization": {
+    "color_groups": [
+      "skin",
+      "hair",
+      "shirt",
+      "pants",
+      "accessory",
+      "leather"
+    ],
+    "randomize_once_on_actor_creation": true,
+    "seed_scope": "one persistent color seed per person",
+    "persist_across_all_frames": true,
+    "randomize_on_frame_change": false,
+    "randomize_on_animation_change": false,
+    "example_role_seeds": {
+      "townsfolk": 1101,
+      "shopkeeper": 2202,
+      "smith": 3303,
+      "farmer": 4404,
+      "trader": 5505,
+      "outpost": 6606
+    },
+    "example_role_seeds_source": "renderer-defined fixed example seeds",
+    "mapping_source": "palette_schema.json",
+    "instructions": "Resolve a seeded palette once when a person is created. Apply that same palette to every pose for the person. Store the seed or resolved palette so save/load and animation changes preserve their appearance.",
+    "palette_family_rules": "Use the renderer-exported palette groups and shade mapping together so shadows and highlights follow each selected skin, hair and clothing color.",
+    "fixed_color_groups": [
+      "outline",
+      "eye",
+      "metal"
+    ],
+    "semantic_slot_id_lookup": "palette_ids.json",
+    "prng": {
+      "algorithm": "xorshift32",
+      "seed_type": "uint32",
+      "zero_seed_fallback": 1831565813,
+      "zero_seed_fallback_hex": "0x6D2B79F5",
+      "implementation_reference": "palette_schema.json",
+      "initialization": "Initialize once from the actor color seed; resolve the complete actor palette once and retain it across every frame."
+    },
+    "example_palette_format": {
+      "seed": "uint32 example seed",
+      "colors": "Mapping from semantic palette slot names to #RRGGBB colors."
+    }
+  },
+  "palette_id_encoding": {
+    "format": "RGBA PNG",
+    "channel_bit_depth": 8,
+    "red_channel": "palette index in the range 0..255",
+    "green_channel": 0,
+    "blue_channel": 0,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "alpha_zero": "transparent; ignore the stored RGB values when decoding",
+    "alpha_255": "opaque; resolve the red-channel index through the renderer-exported palette mapping",
+    "mapping_file": "palette_schema.json",
+    "atlas_layout": "Identical rectangles, cells and origin to each corresponding colored atlas.",
+    "sampling": "Read original integer channel values without filtering, resizing, color conversion or compression that changes pixel values.",
+    "purpose": "Machine-readable recolor source, not a display-ready red-tinted sprite atlas.",
+    "semantic_slot_id_lookup": "palette_ids.json",
+    "decode": "Resolve the red-channel palette index to a semantic slot using palette_schema.json, then fetch that slot in the selected person palette.json colors mapping. palette_ids.json also exports semantic slot names to indices."
+  },
+  "animations": {
+    "stand": {
+      "row": 0,
+      "frame_count": 1,
+      "sequence": [
+        "stand_01"
+      ],
+      "phase_names": [
+        "Stand"
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/stand.png",
+      "strip_size": [
+        19,
+        21
+      ],
+      "hold_last": true,
+      "final_hold_until": "external_gameplay_state_change",
+      "on_complete": null
+    },
+    "breathe": {
+      "row": 1,
+      "frame_count": 1,
+      "sequence": [
+        "breathe_01"
+      ],
+      "phase_names": [
+        "Breathe"
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/breathe.png",
+      "strip_size": [
+        19,
+        21
+      ],
+      "hold_last": true,
+      "final_hold_until": "external_gameplay_state_change",
+      "on_complete": null
+    },
+    "blink": {
+      "row": 2,
+      "frame_count": 1,
+      "sequence": [
+        "blink_01"
+      ],
+      "phase_names": [
+        "Blink"
+      ],
+      "durations_ms": [
+        100
+      ],
+      "loop": false,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/blink.png",
+      "strip_size": [
+        19,
+        21
+      ],
+      "on_complete": "previous_gameplay_state"
+    },
+    "sleep": {
+      "row": 3,
+      "frame_count": 1,
+      "sequence": [
+        "sleep_01"
+      ],
+      "phase_names": [
+        "Sleep"
+      ],
+      "durations_ms": [
+        null
+      ],
+      "loop": false,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/sleep.png",
+      "strip_size": [
+        19,
+        21
+      ],
+      "hold_last": true,
+      "final_hold_until": "external_gameplay_state_change",
+      "on_complete": null
+    },
+    "walk": {
+      "row": 4,
+      "frame_count": 4,
+      "sequence": [
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04"
+      ],
+      "phase_names": [
+        "Step A",
+        "Passing A",
+        "Step B",
+        "Passing B"
+      ],
+      "durations_ms": [
+        150,
+        120,
+        150,
+        120
+      ],
+      "loop": true,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/walk.png",
+      "strip_size": [
+        76,
+        21
+      ],
+      "exit_on": "external_gameplay_state_change"
+    },
+    "talk": {
+      "row": 5,
+      "frame_count": 2,
+      "sequence": [
+        "talk_01",
+        "talk_02"
+      ],
+      "phase_names": [
+        "Talk A",
+        "Talk B"
+      ],
+      "durations_ms": [
+        180,
+        220
+      ],
+      "loop": true,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/talk.png",
+      "strip_size": [
+        38,
+        21
+      ],
+      "exit_on": "external_gameplay_state_change"
+    },
+    "wave": {
+      "row": 6,
+      "frame_count": 2,
+      "sequence": [
+        "wave_01",
+        "wave_02"
+      ],
+      "phase_names": [
+        "Wave A",
+        "Wave B"
+      ],
+      "durations_ms": [
+        220,
+        220
+      ],
+      "loop": true,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/wave.png",
+      "strip_size": [
+        38,
+        21
+      ],
+      "exit_on": "external_gameplay_state_change"
+    },
+    "work": {
+      "row": 7,
+      "frame_count": 2,
+      "sequence": [
+        "work_01",
+        "work_02"
+      ],
+      "phase_names": [
+        "Prepare",
+        "Work"
+      ],
+      "durations_ms": [
+        260,
+        180
+      ],
+      "loop": true,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/work.png",
+      "strip_size": [
+        38,
+        21
+      ],
+      "exit_on": "external_gameplay_state_change"
+    },
+    "flee": {
+      "row": 8,
+      "frame_count": 4,
+      "sequence": [
+        "flee_01",
+        "flee_02",
+        "flee_03",
+        "flee_04"
+      ],
+      "phase_names": [
+        "Run A",
+        "Passing A",
+        "Run B",
+        "Passing B"
+      ],
+      "durations_ms": [
+        90,
+        70,
+        90,
+        70
+      ],
+      "loop": true,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/flee.png",
+      "strip_size": [
+        76,
+        21
+      ],
+      "exit_on": "external_gameplay_state_change"
+    },
+    "jab": {
+      "row": 9,
+      "frame_count": 1,
+      "sequence": [
+        "jab_01"
+      ],
+      "phase_names": [
+        "Jab"
+      ],
+      "durations_ms": [
+        120
+      ],
+      "loop": false,
+      "timing_source": "chosen_adjustable_default",
+      "strip_pattern": "people/{role}/strips/jab.png",
+      "strip_size": [
+        19,
+        21
+      ],
+      "on_complete": "previous_gameplay_state",
+      "events": [
+        {
+          "name": "jab_impact_hint",
+          "frame": "jab_01",
+          "sequence_index": 0,
+          "when": "frame_start",
+          "time_from_animation_start_ms": 0,
+          "kind": "gameplay_hint",
+          "note": "A suggested hand-jab contact cue only. The game chooses whether it has an effect and supplies reach, hit detection, damage and any knockback."
+        }
+      ]
+    }
+  },
+  "animation_aliases": {
+    "idle": {
+      "sequence": [
+        "stand_01",
+        "stand_01",
+        "breathe_01"
+      ],
+      "durations_ms": [
+        650,
+        650,
+        650
+      ],
+      "loop": true,
+      "timing_source": "chosen_adjustable_default",
+      "purpose": "Optional idle playback alias using existing stand and breathe poses; adds no atlas row or unique frame.",
+      "duration_override": "These alias durations override the stand/breathe pose holds while playing this sequence."
+    }
+  },
+  "frames": [
+    {
+      "name": "stand_01",
+      "pose_index": 0,
+      "animation": "stand",
+      "phase": "Stand",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": null,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/stand_01.png"
+    },
+    {
+      "name": "breathe_01",
+      "pose_index": 1,
+      "animation": "breathe",
+      "phase": "Breathe",
+      "rect": {
+        "x": 0,
+        "y": 21,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": null,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/breathe_01.png"
+    },
+    {
+      "name": "blink_01",
+      "pose_index": 2,
+      "animation": "blink",
+      "phase": "Blink",
+      "rect": {
+        "x": 0,
+        "y": 42,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 100,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/blink_01.png"
+    },
+    {
+      "name": "sleep_01",
+      "pose_index": 3,
+      "animation": "sleep",
+      "phase": "Sleep",
+      "rect": {
+        "x": 0,
+        "y": 63,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": null,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/sleep_01.png"
+    },
+    {
+      "name": "walk_01",
+      "pose_index": 4,
+      "animation": "walk",
+      "phase": "Step A",
+      "rect": {
+        "x": 0,
+        "y": 84,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 150,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/walk_01.png"
+    },
+    {
+      "name": "walk_02",
+      "pose_index": 5,
+      "animation": "walk",
+      "phase": "Passing A",
+      "rect": {
+        "x": 19,
+        "y": 84,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 120,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/walk_02.png"
+    },
+    {
+      "name": "walk_03",
+      "pose_index": 6,
+      "animation": "walk",
+      "phase": "Step B",
+      "rect": {
+        "x": 38,
+        "y": 84,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 150,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/walk_03.png"
+    },
+    {
+      "name": "walk_04",
+      "pose_index": 7,
+      "animation": "walk",
+      "phase": "Passing B",
+      "rect": {
+        "x": 57,
+        "y": 84,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 120,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/walk_04.png"
+    },
+    {
+      "name": "talk_01",
+      "pose_index": 8,
+      "animation": "talk",
+      "phase": "Talk A",
+      "rect": {
+        "x": 0,
+        "y": 105,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 180,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/talk_01.png"
+    },
+    {
+      "name": "talk_02",
+      "pose_index": 9,
+      "animation": "talk",
+      "phase": "Talk B",
+      "rect": {
+        "x": 19,
+        "y": 105,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 220,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/talk_02.png"
+    },
+    {
+      "name": "wave_01",
+      "pose_index": 10,
+      "animation": "wave",
+      "phase": "Wave A",
+      "rect": {
+        "x": 0,
+        "y": 126,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 220,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/wave_01.png"
+    },
+    {
+      "name": "wave_02",
+      "pose_index": 11,
+      "animation": "wave",
+      "phase": "Wave B",
+      "rect": {
+        "x": 19,
+        "y": 126,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 220,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/wave_02.png"
+    },
+    {
+      "name": "work_01",
+      "pose_index": 12,
+      "animation": "work",
+      "phase": "Prepare",
+      "rect": {
+        "x": 0,
+        "y": 147,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 260,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/work_01.png"
+    },
+    {
+      "name": "work_02",
+      "pose_index": 13,
+      "animation": "work",
+      "phase": "Work",
+      "rect": {
+        "x": 19,
+        "y": 147,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 180,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/work_02.png"
+    },
+    {
+      "name": "flee_01",
+      "pose_index": 14,
+      "animation": "flee",
+      "phase": "Run A",
+      "rect": {
+        "x": 0,
+        "y": 168,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 90,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/flee_01.png"
+    },
+    {
+      "name": "flee_02",
+      "pose_index": 15,
+      "animation": "flee",
+      "phase": "Passing A",
+      "rect": {
+        "x": 19,
+        "y": 168,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 70,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/flee_02.png"
+    },
+    {
+      "name": "flee_03",
+      "pose_index": 16,
+      "animation": "flee",
+      "phase": "Run B",
+      "rect": {
+        "x": 38,
+        "y": 168,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 90,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/flee_03.png"
+    },
+    {
+      "name": "flee_04",
+      "pose_index": 17,
+      "animation": "flee",
+      "phase": "Passing B",
+      "rect": {
+        "x": 57,
+        "y": 168,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 70,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/flee_04.png"
+    },
+    {
+      "name": "jab_01",
+      "pose_index": 18,
+      "animation": "jab",
+      "phase": "Jab",
+      "rect": {
+        "x": 0,
+        "y": 189,
+        "w": 19,
+        "h": 21
+      },
+      "duration_ms": 120,
+      "origin": [
+        9.5,
+        21
+      ],
+      "file_pattern": "people/{role}/frames/jab_01.png"
+    }
+  ],
+  "event_policy": {
+    "status": "hints_only",
+    "fire_on_frame_entry_once": true,
+    "no_duplicates_while_displaying_a_frame": true,
+    "duration_null": "Hold until an external gameplay state change; never treat null as zero milliseconds.",
+    "blink_trigger": "The game chooses when to blink; this template does not impose a timer.",
+    "loop_exit": "The game decides when talking, waving, working, walking or fleeing stops."
+  },
+  "movement": {
+    "frames_animate_in_place": true,
+    "walk_world_motion": "external_game_control",
+    "flee_world_motion": "external_game_control"
+  },
+  "collision_shape": null,
+  "damage_hitboxes": null,
+  "ai_behavior": "external_game_control",
+  "integration_note": "Native artwork, palette sources and playback metadata only. No game repository integration, NPC AI, collision, combat or world movement is implemented by this pack.",
+  "facing": "right"
+}
