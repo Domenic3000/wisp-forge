@@ -93,8 +93,19 @@ class Chain:
 			if d.length() > 0.0001:
 				np = p[i - 1] + d.normalized() * L
 			p[i] = np
+	## keep point i at or behind column x (the cloak can't pass through him), its swing stopped there
+	func hold_back(i: int, x: float) -> void:
+		if p[i].x > x:
+			var v := p[i]
+			v.x = x
+			p[i] = v
+			q[i] = v
 
 var hat := Chain.new(HAT_REST, 0.22, 0.03, 0.12, 0.55)
+## the cloak's trailing edge, from the shoulder down to the hem: hanging down his back, flaring out at the hem so
+## its corner shows behind his legs standing (as in the reference)
+const CLOTH_REST := [Vector2(-0.2, 1.7), Vector2(-0.3, 1.7), Vector2(-0.5, 1.6), Vector2(-0.9, 1.5), Vector2(-1.3, 1.2), Vector2(-1.2, 0.9)]
+var cloth := Chain.new(CLOTH_REST, 0.08, 0.09, 0.06, 0.7)
 var staff_a := -0.1       # radians from straight up; positive leans the top forward
 var staff_w := 0.0
 var _prev_v := Vector2.ZERO
@@ -104,6 +115,7 @@ var _anch := {}
 ## (Defs.MAGE_CAPE), hung from MAGE_ANCHORS "cape"; a damped spring for how far it's swept back (cape_s, in
 ## pixels at its hem) and how far it's lifted (cape_l), driven by the air of his moving and his inertia, and a
 ## ripple running down it; swept back it also streams out longer behind him
+## (28 Nov: the cloak is drawn from the `cloth` chain now, `_cape_pixels`; these springs are kept but draw nothing)
 var cape_s := 0.0
 var cape_sv := 0.0
 var cape_l := 0.0
@@ -134,6 +146,14 @@ func update(pose: String, vel: Vector2, aim: Vector2, wind := Vector2.ZERO, cast
 	var air := -vel.limit_length(4.0) + wind
 	var run := absf(vel.x)
 	hat.step(_v(_anch["hat"]) + Vector2(0.5, 0.5), acc * 0.5, air, 0.0, _t)
+	if _anch.has("cape"):
+		# the cloak's edge: hung inside his back at the shoulder, a little breeze standing; it can't pass through him
+		var ca := Vector2(float(_anch["cape"][0]) + 1.5, float(_cape_top()) + 0.5)
+		cloth.step(ca, acc * 0.6, air + Vector2(sin(_t * 0.045) * 0.15, 0.0), 0.0, _t)
+		for i in range(1, cloth.p.size()):
+			var cb := _back_edge(floori(cloth.p[i].y))
+			if cb >= 0:
+				cloth.hold_back(i, float(cb) + 1.0)
 	# the cloak: swept back by the air as he runs (and forward as he stops, by its own weight), lifted as he
 	# falls, dropped as he rises; it settles back slowly, with a little sway even standing (a breeze)
 	var ts := clampf(-air.x * 1.6 + acc.x * 2.0, -2.0, 6.0)
@@ -170,69 +190,92 @@ func back_pixels() -> Dictionary:
 	_staff_pixels(px, Color(0.35, 0.95, 1.0), true)
 	return px
 
-## The cloak, row by row (user, 28 Nov: "his cape needs parts that fill in the empty space when it flows backwards
-## since just a corner was showing in the reference"). It hangs from his back all the way down, from the
-## shoulders (CAPE_TOP) to the hem: at rest only the picture's corner shows past his robe; swept back by cape_s it
-## streams out behind him as whole cloth, more toward the hem (the shoulders hardly move), its folds running down
-## it and rippling, a lit edge, a ragged hem. Each row's cloth reaches from his back (the frame's first pixel in
-## that row) out to the swept edge; the picture's corner rides on the end of it.
+## The cloak as one cloth (user, 28 Nov: "fix the cape physics a bit so they dont split the cloak into pieces",
+## "maybe if you track it behind the mage as a cloth object or something?", "and only show what comes out the
+## side"). Its trailing edge is a chain of points (`cloth`, Verlet like the hat's tip) hung inside his back at the
+## shoulder: the air sweeps it back as he runs, his stopping swings it forward, falling lifts it, and it can't pass
+## through him. The cloth is everything between that edge and his back, filled as one shape and drawn behind him, so
+## only what comes out past him shows; a pixel or two the sampling cuts off from the rest is dropped, so it stays
+## one piece. Lit along its outer edge, a shade lighter along its hem, in his shadow against his back, folds between.
 const CAPE_TOP := 10        # (the shoulder: the cloak hangs from here)
 const CLOAK := [Color("#24132a"), Color("#3c1b40"), Color("#562453"), Color("#682a5c"), Color("#732e61"), Color("#863665")]
+const NB4 := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+func _cape_top() -> int:
+	return CAPE_TOP + int(_anch["cape"][1]) - 17          # (the frame's rows ride up with a bob or a breath)
+
+func _on_frame(x: int, y: int) -> bool:
+	if y < 0 or y >= _rows.size() or x < 0:
+		return false
+	var r: String = _rows[y]
+	return x < r.length() and r[x] != "."
+
 func _cape_pixels(px: Dictionary) -> void:
-	if not _anch.has("cape"):
+	if not _anch.has("cape") or not cloth.placed:
 		return
-	var at := _v(_anch["cape"])
-	var bob := int(at.y) - 17                     # (the frame's rows ride up with a bob or a breath)
-	var corner := {}                              # the picture's corner: row -> {dx: colour}
-	for e in Defs.MAGE_CAPE:
-		var c := Color(String(e[2]))
-		if c.r + c.g + c.b < 0.25:
+	var y0 := _cape_top()
+	var y1 := int(_anch["cape"][1]) + 3
+	var hb := _back_edge(y1)
+	if hb < 0:
+		return
+	# the shape: down the edge, across the hem to his back, up his back (inside him) to the shoulder
+	var poly := PackedVector2Array()
+	for cp in cloth.p:
+		poly.append(cp)
+	poly.append(Vector2(float(hb) + 2.0, float(y1) + 1.0))
+	for y in range(y1, y0 - 1, -1):
+		var b := _back_edge(y)
+		if b >= 0:
+			poly.append(Vector2(float(b) + 2.0, float(y) + 0.5))
+	var lo := INF
+	var hi := -INF
+	for cp in poly:
+		lo = minf(lo, cp.y)
+		hi = maxf(hi, cp.y)
+	var cl := {}
+	var n := poly.size()
+	for y in range(floori(lo), ceili(hi) + 1):
+		var yc := float(y) + 0.5
+		var xs: Array[float] = []
+		for i in n:
+			var pa: Vector2 = poly[i]
+			var pb: Vector2 = poly[(i + 1) % n]
+			if (pa.y <= yc) != (pb.y <= yc):
+				xs.append(pa.x + (yc - pa.y) / (pb.y - pa.y) * (pb.x - pa.x))
+		xs.sort()
+		for k in range(0, xs.size() - 1, 2):
+			for x in range(floori(xs[k] - 0.5) + 1, floori(xs[k + 1] - 0.5) + 1):
+				var xc := float(x) + 0.5
+				if xc > xs[k] and xc < xs[k + 1] and not _on_frame(x, y):
+					cl[Vector2i(x, y)] = true
+	# one piece: only cloth joined to him through other cloth
+	var keep := {}
+	var stack: Array[Vector2i] = []
+	for cq in cl:
+		for o in NB4:
+			if _on_frame(cq.x + o.x, cq.y + o.y):
+				stack.append(cq)
+				break
+	while not stack.is_empty():
+		var sq: Vector2i = stack.pop_back()
+		if keep.has(sq):
 			continue
-		var cr: int = int(e[1])
-		if not corner.has(cr):
-			corner[cr] = {}
-		corner[cr][int(e[0])] = c
-	var hem := 0
-	for ck in corner:
-		hem = maxi(hem, int(ck))
-	var y0 := CAPE_TOP + bob
-	var y1 := int(at.y) + hem
-	for y in range(y0, y1 + 1):
-		var back := _back_edge(y)
-		if back < 0:
-			continue
-		# (straight from the shoulder to the hem, the shoulder already a little out from his back, so the swept
-		# cloak's edge is one line running down from his shoulder; user: "it doesnt look like its coming from his
-		# shoulder")
-		var w := 0.2 + 0.8 * clampf(float(y - y0) / float(maxi(1, y1 - y0)), 0.0, 1.0)
-		var ripple := sin(_t * 0.21 - float(y) * 0.9) * (0.35 + 0.25 * clampf(absf(cape_s), 0.0, 3.0)) * w
-		var breeze := sin(_t * 0.045) * 0.4 * w
-		var reach := maxf(0.0, cape_s * w + maxf(cape_l, 0.0) * w * w * 0.8 + ripple + breeze)
-		var row: Dictionary = corner.get(y - int(at.y), {})
-		var far := 0
-		for dx in row:
-			far = mini(far, int(dx))
-		# the corner's own width (stretched as it streams out), then the cloth between it and his back
-		var cw := roundi(float(-far) * (1.0 + cape_st * w))
-		var edge := back - roundi(reach)          # where the cloth ends before the corner
-		if not row.is_empty():
-			edge = mini(edge, int(at.x) + 1 - roundi(reach))
-		for x in range(edge, back):
-			var d := back - x
-			var fold := sin(float(d) * 0.8 - float(y) * 0.55 + _t * 0.18)
-			var k := 2 + roundi(fold)
-			if d == 1:
-				k = 1                              # (in his shadow, against his back)
-			px[Vector2i(x, y)] = CLOAK[clampi(k, 0, CLOAK.size() - 1)]
-		# (the corner a column further in than the picture had it: at rest its inner column is behind his robe and
-		# only one shows past his back; user, 28 Nov, marking the column of purple behind his back foot)
-		for kk in range(1, cw + 1):
-			var src := clampi(-roundi(float(kk) / (1.0 + cape_st * w)), far, -1)
-			if row.has(src):
-				px[Vector2i(edge - kk + 1, y)] = row[src]
-		if row.is_empty() and edge < back:
-			# a lit edge where there's no corner to finish it; the hem ragged
-			px[Vector2i(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
+		keep[sq] = true
+		for o in NB4:
+			var nq: Vector2i = sq + o
+			if cl.has(nq) and not keep.has(nq):
+				stack.append(nq)
+	for kq in keep:
+		var d := 0
+		while keep.has(Vector2i(kq.x + d + 1, kq.y)):
+			d += 1
+		var shade := 2 + roundi(sin(float(kq.x) * 0.8 - float(kq.y) * 0.55 + _t * 0.18))
+		if d == 0:
+			shade = 1                                   # (in his shadow, against his back)
+		if not keep.has(Vector2i(kq.x - 1, kq.y)):
+			shade = 4                                   # (its outer edge, lit)
+		elif not keep.has(Vector2i(kq.x, kq.y + 1)):
+			shade = 3                                   # (the hem)
+		px[kq] = CLOAK[clampi(shade, 0, CLOAK.size() - 1)]
 
 ## the first opaque column of this frame's row y (his back), or -1
 func _back_edge(y: int) -> int:

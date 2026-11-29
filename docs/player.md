@@ -58,6 +58,15 @@ Notes for development sessions on this part of the game. The rules that apply ev
   mage looking like this please"): after a cloak with rim light, then no cloak and the user's redraw without it,
   his frames, `Defs.MAGE_CAPE` and mage_rig.gd are as they were at commit cb122bb (the cloak's corner in the
   picture's colours, flowing; the staff beside him; no rim light on the hat tip).
+- Under his back arm a little slimmer (user, 28 Nov: "fix this section of the sprite that isnt part of the cloak.
+  its a little too fat under his arm", "it needs to taper in under his arm a bit"): the left side of the user's own
+  redraw (rows 16-21: a column off below the arm, darker under it) carried into every frame with the same rows, and
+  the stray pixel under it in the walk, jump, fall, float and swim frames taken off.
+- The cloak as one cloth (user, 28 Nov: "fix the cape physics a bit so they dont split the cloak into pieces",
+  "maybe if you track it behind the mage as a cloth object", "and only show what comes out the side"): mage_rig.gd
+  `cloth`, a chain of points for its trailing edge hung inside his back at the shoulder (`CLOTH_REST` flares to the
+  hem so its corner shows standing), held behind his back; `_cape_pixels` fills the shape between the edge and his
+  back as one polygon behind him and keeps only cloth joined to him. Its rows can't come apart any more.
 - His eyes and the jewel glow (overlay `_draw_mage`, `_pixel_glow`: whole pixels, not dimmed by the dark, a slow
   pulse, a flare while casting); `rig.eyes()` and `rig.crystal()` say where. The title screen draws the eye glow too.
 - What's in your hand (Conjure held) is carried in his near arm, drawn by the rig too (`carry`, `_carry_pixels`;

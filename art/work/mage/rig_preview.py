@@ -49,9 +49,11 @@ class Chain:
             d = (np_[0] - s.p[i - 1][0], np_[1] - s.p[i - 1][1]); L = math.hypot(*s.rest[i - 1]); dl = math.hypot(*d)
             if dl > 1e-4: np_ = (s.p[i - 1][0] + d[0] / dl * L, s.p[i - 1][1] + d[1] / dl * L)
             s.p[i] = np_
+CLOTH_REST = [(-0.2, 1.7), (-0.3, 1.7), (-0.5, 1.6), (-0.9, 1.5), (-1.3, 1.2), (-1.2, 0.9)]
 class Rig:
     def __init__(s):
         s.hat = Chain([(-0.8, 0.5), (-0.5, 0.8)], 0.22, 0.03, 0.12, 0.55)
+        s.cloth = Chain(CLOTH_REST, 0.08, 0.09, 0.06, 0.7)
         s.cs = s.csv = s.cl = s.clv = s.cst = 0.0; s.t = 0.0; s.pv = (0.0, 0.0); s.sa = -0.1; s.sw = 0.0
     def update(s, pose, vel, aim=(0, 0), casting=False):
         s.t += 1; s.pose = pose; s.an = ANCH.get(pose, ANCH['mage']); s.rows = FR.get(pose, FR['mage'])
@@ -69,40 +71,63 @@ class Rig:
         k, c = (0.32, 0.85) if casting else (0.22, 0.75)
         s.sw += (target - s.sa) * k - s.sw * c - acc[0] * 0.03 + acc[1] * 0.01
         s.sw = max(-0.35, min(0.35, s.sw)); s.sa += s.sw
+        # the cloak's edge (mage_rig.gd `cloth`): hung inside his back at the shoulder; it can't pass through him
+        y0 = s.top()
+        s.cloth.step((s.an['cape'][0] + 1.5, y0 + 0.5), (acc[0] * 0.6, acc[1] * 0.6), (air[0] + math.sin(s.t * 0.045) * 0.15, air[1]))
+        for i in range(1, len(s.cloth.p)):
+            x, y = s.cloth.p[i]; bb = s.back_edge(math.floor(y))
+            if bb >= 0 and x > bb + 1.0:
+                s.cloth.p[i] = (bb + 1.0, y); s.cloth.q[i] = s.cloth.p[i]
+    def top(s):
+        return 10 + s.an['cape'][1] - 17
     def back_edge(s, y):
         if y < 0 or y >= len(s.rows): return -1
         for x, ch in enumerate(s.rows[y]):
             if ch != '.': return x
         return -1
     def cape(s, px):
-        at = s.an['cape']; bob = at[1] - 17
-        corner = {}
-        for dx, dy, c in CAPE:
-            cc = hx(c)
-            if sum(cc) / 255 < 0.25: continue
-            corner.setdefault(dy, {})[dx] = cc
-        hem = max(corner); y0 = 10 + bob; y1 = at[1] + hem
-        for y in range(y0, y1 + 1):
-            back = s.back_edge(y)
-            if back < 0: continue
-            w = 0.2 + 0.8 * max(0.0, min(1.0, (y - y0) / max(1, y1 - y0)))
-            ripple = math.sin(s.t * 0.21 - y * 0.9) * (0.35 + 0.25 * max(0.0, min(3.0, abs(s.cs)))) * w
-            breeze = math.sin(s.t * 0.045) * 0.4 * w
-            reach = max(0.0, s.cs * w + max(s.cl, 0.0) * w * w * 0.8 + ripple + breeze)
-            row = corner.get(y - at[1], {})
-            far = min([0] + list(row))
-            cw = round(-far * (1.0 + s.cst * w))
-            edge = back - round(reach)
-            if row: edge = min(edge, at[0] + 1 - round(reach))
-            for x in range(edge, back):
-                d = back - x; fold = math.sin(d * 0.8 - y * 0.55 + s.t * 0.18); k = 2 + round(fold)
-                if d == 1: k = 1
-                px[(x, y)] = CLOAK[max(0, min(5, k))]
-            for kk in range(1, cw + 1):
-                src = max(far, min(-1, -round(kk / (1.0 + s.cst * w))))
-                if src in row: px[(edge - kk + 1, y)] = row[src]
-            if not row and edge < back:
-                px[(edge - 1, y)] = CLOAK[4] if y < y1 else CLOAK[3]
+        y0=s.top(); y1=s.an['cape'][1]+3
+        pts=list(s.cloth.p)
+        side=[]
+        for y in range(y1,y0-1,-1):
+            b=s.back_edge(y)
+            if b>=0: side.append((b+2.0,y+0.5))
+        hb=s.back_edge(y1)
+        poly=pts+[(hb+2.0,y1+1.0)]+side
+        ys=[p[1] for p in poly]; xs=[p[0] for p in poly]
+        body={(x,y) for y,r in enumerate(s.rows) for x,c in enumerate(r) if c!='.'}
+        cl={}
+        for y in range(math.floor(min(ys)),math.ceil(max(ys))+1):
+            yc=y+0.5; xsx=[]
+            for i in range(len(poly)):
+                a=poly[i]; c=poly[(i+1)%len(poly)]
+                if (a[1]<=yc)!=(c[1]<=yc):
+                    xsx.append(a[0]+(yc-a[1])/(c[1]-a[1])*(c[0]-a[0]))
+            xsx.sort()
+            for k in range(0,len(xsx)-1,2):
+                for x in range(math.floor(xsx[k]-0.5)+1, math.floor(xsx[k+1]-0.5)+1):
+                    if x+0.5>xsx[k] and x+0.5<xsx[k+1]: cl[(x,y)]=1
+        # one piece: only cloth joined to him (through other cloth) is kept; a sliver the sampling cut off is dropped
+        cl={q:1 for q in cl if q not in body}
+        seen=set(); stack=[q for q in cl if any((q[0]+dx,q[1]+dy) in body for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)))]
+        while stack:
+            q=stack.pop()
+            if q in seen: continue
+            seen.add(q)
+            for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                n=(q[0]+dx,q[1]+dy)
+                if n in cl and n not in seen: stack.append(n)
+        cl={q:1 for q in seen}
+        for (x,y) in cl:
+            left=(x-1,y) not in cl; below=(x,y+1) not in cl
+            d=0
+            while (x+d+1,y) in cl and (x+d+1,y) not in body: d+=1
+            fold=math.sin(x*0.8-y*0.55+s.t*0.18)
+            k=2+round(fold)
+            if d==0: k=1
+            if left: k=4
+            elif below: k=3
+            px[(x,y)]=CLOAK[max(0,min(5,k))]
     def staff(s, px, back):
         deep = (0.016, 0.04, 0.12); g = GEM
         L = lambda a, b, t: tuple(int((a[i] + (b[i] - a[i]) * t) * 255) for i in range(3))
