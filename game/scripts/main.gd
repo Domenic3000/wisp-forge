@@ -210,6 +210,11 @@ class Enemy extends Body:
 	var pace := 0.0            # where round you it's heading (cells along the ground from you)
 	var pace_t := 0
 	var smash_f := -100        # (the frame it last smashed through something)
+	# Vulkhar's moments, for his frames (overlay `_golem_frame`): when he woke, landed a leap, threw fire, called imps
+	var woke_f := -1000
+	var slam_f := -1000
+	var shot_f := -1000
+	var call_f := -1000
 	# getting to another level (foe_ai.gd `climb`): a jump up onto a platform or ledge, or a drop
 	var climb_t := 0           # frames left for the plan (0: none)
 	var climb_cd := 0          # frames before it looks for another
@@ -4052,6 +4057,7 @@ func _kill_enemy(e: Enemy) -> void:
 		else:
 			_guardian_falls(e)
 	if e.type == "golem":
+		golem_fall = {"pos": e.pos, "facing": e.facing, "f": frame, "h": e.h, "w": e.w}
 		items["heart"] = true
 		planet_state["boss_dead"] = true
 		player.inv[Defs.EMBER] += 40
@@ -4574,10 +4580,14 @@ func _update_enemies() -> void:
 				if not e.awake and dist < 150:
 					e.awake = true
 					ui.toast("VULKHAR, THE EMBER GOLEM awakens!", Color(1, 0.48, 0.16), 4.0)
+					e.woke_f = frame
 					story.vulkhar_wakes(e)
 					audio.play("roar", e.pos, 1.2)
 					shake = 10.0
-				if e.awake and not tgt.dead and not Pursuit.tick(self, e, tgt, Pursuit.walk_key(e, 5.2, g), 3, false):
+				# (he rises and roars before he moves: the user's waking frames, 28 Nov)
+				if e.awake and frame - e.woke_f < GOLEM_WAKE:
+					e.vx *= 0.8
+				elif e.awake and not tgt.dead and not Pursuit.tick(self, e, tgt, Pursuit.walk_key(e, 5.2, g), 3, false):
 					var enraged := e.hp < e.max_hp * 0.4
 					_golem_reach(e, tgt, dist, g, enraged)
 					var gd2 := _walker_nav(e, dx, dist, 0.5, 5.2, g)
@@ -4596,6 +4606,7 @@ func _update_enemies() -> void:
 						e.call_t = GOLEM_CALL_EVERY - (180 if enraged else 0)
 						if dist < 260.0:
 							_golem_imps(e)
+							e.call_f = frame
 					if e.on_ground:
 						e.vx += (gd2 * (0.75 if enraged else 0.5) * slow_f - e.vx) * 0.1
 					e.t -= 1
@@ -4603,6 +4614,7 @@ func _update_enemies() -> void:
 					if e.shoot_t <= 0:
 						FoeAI.shoot(self, e, tgt, "efire", 7 if enraged else 5, 0.18, 0.6)
 						e.shoot_t = 110 if enraged else 170
+						e.shot_f = frame
 					if e.t <= 0 and e.on_ground:
 						e.vy = -5.2
 						e.vx = signf(dx) * 2.0
@@ -4610,6 +4622,7 @@ func _update_enemies() -> void:
 						e.leaping = true
 					if e.leaping and e.on_ground and e.vy == 0:
 						e.leaping = false
+						e.slam_f = frame
 						shake = 12.0
 						_explode(e.pos - basis_d(atan2(e.pos.y, e.pos.x)) * (-e.h * 0.5 - 1.0), 8.0, 1, 0, 0.0)
 						if absf(dx) < 38 and absf(dy) < 28:
@@ -4728,6 +4741,9 @@ func _golem_reach(e: Enemy, tgt: Mage, dist: float, g: float, enraged: bool) -> 
 	_golem_imps(e)
 
 const GOLEM_CALL_EVERY := 600
+const GOLEM_WAKE := 48            # frames he takes to rise when he wakes (his four waking frames, 12 each)
+## where Vulkhar fell, for his crumbling (overlay `_draw_golem_fall`): {"pos", "facing", "f", "h", "w"}
+var golem_fall := {}
 ## two imps called up out of the heart's fire beside him (at most 4 about him)
 func _golem_imps(e: Enemy) -> void:
 	var imps := 0

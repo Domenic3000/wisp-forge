@@ -1502,3 +1502,55 @@ func _test_imp() -> void:
 		"frames shown: %s; picture imp.png" % ", ".join(keys))
 	g.enemies.clear()
 	_go(start_pos)
+
+
+## Vulkhar's own frames (28 Nov, the user's two sheets): he sleeps, wakes as you come near (rising, then moving),
+## walks, crouches and leaps and lands, holds his fire back and throws it, calls imps, and below 40% health shows the
+## enraged sheet; beaten, he crumbles where he fell (overlay `_golem_frame`, `_draw_golem_fall`). Pictures
+## vulkhar_wake.png, vulkhar.png, vulkhar_fall.png. Run alone ("vulkhar").
+func _test_vulkhar() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 40, 240, 90, 4)
+	var vk_a: float = float(st.x + 215) / float(Defs.NS) * TAU
+	var vk_at: Vector2 = Vector2(cos(vk_a), sin(vk_a)) * (g.gpu.surf_at(vk_a).x + 24.0)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var vk = g.spawn_enemy("golem", vk_at)
+	var seen := {}
+	for f in 60:
+		seen[g.overlay._golem_frame(vk)] = true
+		await _frames(1)
+	var asleep_ok: bool = seen.has("golem_s1") or seen.has("golem_s2")
+	_go(vk.pos - vk.pos.normalized() * 8.0 + g.basis_r(atan2(vk.pos.y, vk.pos.x)) * -60.0)
+	var woke_shot := false
+	for f in 900:
+		var key: String = g.overlay._golem_frame(vk)
+		seen[key] = true
+		if key == "golem_k3" and not woke_shot:
+			woke_shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("vulkhar_wake.png"))
+		if f == 600:
+			vk.hp = vk.max_hp * 0.3                 # (enraged)
+		g.player.hp = g.player.max_hp
+		await _frames(1)
+	g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("vulkhar.png"))
+	var keys := seen.keys()
+	keys.sort()
+	var woke_ok: bool = seen.has("golem_k1") and seen.has("golem_k4")
+	var move_ok: bool = seen.has("golem_m1") or seen.has("golem_m2") or seen.has("golemr_m1")
+	var rage_ok: bool = keys.any(func(k): return String(k).begins_with("golemr"))
+	# beaten: he crumbles where he fell
+	g._hurt_enemy(vk, 99999.0, 0.0, 0.0)
+	await _frames(40)
+	g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("vulkhar_fall.png"))
+	var fall_ok: bool = not g.golem_fall.is_empty()
+	_ok("Vulkhar sleeps, wakes, walks, fights and falls in the user's frames", asleep_ok and woke_ok and move_ok and rage_ok and fall_ok,
+		"asleep %s, woke %s, walked %s, enraged %s, crumbled %s; frames shown: %s; pictures vulkhar_wake.png, vulkhar.png, vulkhar_fall.png" % [asleep_ok, woke_ok, move_ok, rage_ok, fall_ok, ", ".join(keys)])
+	g.enemies.clear()
+	g.golem_fall = {}
+	g.planet_state.erase("boss_dead")
+	g.items.erase("heart")
+	_go(start_pos)

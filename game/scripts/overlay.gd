@@ -455,13 +455,8 @@ func _foe_frame(e) -> String:
 			# (28 Nov, the user's mimic)
 			return _mimic_frame(e)
 		"golem":
-			if not e.awake:
-				return "golem_sleep"
-			if e.leaping or not e.on_ground:
-				return "golem_leap"
-			if absf(e.vx) > 0.1:
-				return ["golem", "golem2", "golem", "golem3"][int(e.anim * 0.7) % 4]
-			return "golem"
+			# (28 Nov, the user's Vulkhar)
+			return _golem_frame(e)
 		_:
 			if e.act == "windup" and tex.has(key + "_draw"):
 				return key + "_draw"         # (an archer drawing its bow)
@@ -734,6 +729,55 @@ func _imp_blink_out(e, tint: Color) -> void:
 	if bt < 0 or bt >= IMP_BLINK:
 		return
 	_sprite("imp_b%d" % (1 + bt / 4), e.blink_from, e.facing < 0, false, e.h, false, 1.0, 1.0, tint, false, e.w, false, null)
+
+## Vulkhar's frame (28 Nov, the user's two sheets): the enraged sheet below 40% health (as his AI enrages); asleep,
+## breathing slowly; rising as he wakes (GOLEM_WAKE frames, still); a fist raised then a punch as he smashes a wall;
+## arms up calling imps; the fire held back through the last 18 frames before he throws, the throw for 14 after (the
+## throw itself keeps its time: the wind-up only shows it coming); crouched for the last 14 frames before a leap, in
+## the air, landing hard for 14 frames; walking, four steps; standing, two.
+const GOLEM_WAKE := 48             # (main's: his four waking frames, 12 each)
+func _golem_frame(e) -> String:
+	var p: String = "golemr" if e.awake and e.hp < e.max_hp * 0.4 else "golem"
+	var t: int = game.frame
+	if not e.awake:
+		return p + "_s%d" % (1 + (t / 60) % 2)
+	var wk: int = t - e.woke_f
+	if wk >= 0 and wk < GOLEM_WAKE:
+		return p + "_k%d" % mini(1 + wk * 4 / GOLEM_WAKE, 4)
+	var sm: int = t - e.smash_f
+	if sm >= 0 and sm < 16:
+		return p + ("_p1" if sm < 4 else "_p2")
+	var cl: int = t - e.call_f
+	if cl >= 0 and cl < 40:
+		return p + "_c%d" % (1 + (cl / 10) % 2)
+	if e.leaping or not e.on_ground:
+		return p + "_l2"
+	var ld: int = t - e.slam_f
+	if ld >= 0 and ld < 14:
+		return p + "_l3"
+	var sh: int = t - e.shot_f
+	if sh >= 0 and sh < 14:
+		return p + "_t2"
+	if e.shoot_t > 0.0 and e.shoot_t <= 18.0:
+		return p + "_t1"
+	if e.t > 0.0 and e.t <= 14.0:
+		return p + "_l1"
+	if absf(e.vx) > 0.1:
+		return p + "_m%d" % (1 + int(e.anim * 0.7) % 4)
+	return p + "_i2" if (t / 40) % 2 == 1 else p
+
+## where Vulkhar fell: he crumbles (his five death frames, 12 game frames each), the cracks cooling, and the heap of
+## his stones lies there a while, then fades
+func _draw_golem_fall() -> void:
+	var gf: Dictionary = game.golem_fall
+	if gf.is_empty():
+		return
+	var dt: int = game.frame - int(gf["f"])
+	if dt < 0 or dt > 1200:
+		return
+	var k := mini(1 + dt / 12, 5)
+	var al := 1.0 if dt < 900 else 1.0 - float(dt - 900) / 300.0
+	_sprite("golem_d%d" % k, gf["pos"], int(gf["facing"]) < 0, false, float(gf["h"]), true, al, 1.0, Color(1, 1, 1), false, float(gf["w"]), false, null)
 
 ## The skeleton archer's frame (28 Nov, the user's sheet): drawing its bow through the windup (archer_d1..3, a
 ## third of it each), the bow loosed for a moment after the arrow flies (the shot resets act_cd to the full
@@ -1672,6 +1716,7 @@ func _draw_all() -> void:
 		if e.type == "imp":
 			_imp_blink_out(e, tint)
 		_eco_marks(e)
+	_draw_golem_fall()
 	tq = _part("draw: foes", tq)
 	# projectiles
 	for pr in game.projs:

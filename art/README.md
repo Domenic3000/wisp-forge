@@ -61,7 +61,7 @@ code).
 |---|---|---|
 | Brambelthorn (forest guardian, was Bramblehorn) | code-drawn (`art/work/brambelthorn/treant2.js`), after the user's pictures | in progress: look, walk and all seven moves animated; next into the game |
 | 16 other biome guardians (jungle, marsh, tundra, mountain, savanna, desert, grove, ashland, ocean, basalt, kelp, saltflats, mangrove, crystalfields, elder, meadow) | code-grown now; Codixel when the user has pictures | to do |
-| Vulkhar, the Ember Golem (the main villain, temperate worlds' heart) | hand sprite now | to do |
+| Vulkhar, the Ember Golem (the main villain, temperate worlds' heart) | the user's own two sheets, normal and enraged, 26 frames each (`art/work/vulkhar/build_vulkhar.py`) | done 28 Nov |
 | 10 other heart bosses (ocean, desert, marsh, frozen, wild, realm, abyss, giant, star, void) | code-grown now | to do |
 | Crypt wardens | code-grown from the guardians' plans | to do |
 
@@ -227,4 +227,16 @@ quarter each), thrown for 5 frames after the shot and following through for 10 (
 where it was (flash, fireball, ember, 4 frames each: `_imp_blink_out`, from `Enemy.blink_from` / `blink_f` set in
 foe_ai `blink`) and the same backwards where it appears. The wings-folded frame (`imp_rest`) is in but unused. Test:
 the "imp" section (`_test_imp`, picture imp.png).
+
+## Vulkhar (28 Nov)
+The user's own two sheets (`art/references/vulkhar/`, normal and enraged, 40 x 42 a frame, own outline): asleep 2,
+waking 4, idle 2, walk 4, leap 3, throw 2, smash 2, summon 2, death 5. Sprites "golem" (idle 1) and golem_s/k/i/m/l/t/
+p/c/d, the enraged sheet "golemr" the same; all `"gap": 0` so they keep their places. overlay `_golem_frame`: the
+enraged sheet below 40% health; asleep breathing; waking (main `GOLEM_WAKE`, 48 frames: he rises and roars before he
+moves, `Enemy.woke_f`); a fist raised then a punch as he smashes a wall (`smash_f`); arms up as he calls imps
+(`call_f`); his fire held back through the last 18 frames before he throws and the throw for 14 after (`shot_f`; the
+throw keeps its old time, the wind-up only shows it coming); crouched for the last 14 frames before a leap, in the
+air, landing hard for 14 (`slam_f`); walking, standing. Beaten, he crumbles where he fell in the normal sheet's death
+frames, the cracks cooling, and the heap lies there 15 s then fades (main `golem_fall`, `_draw_golem_fall`). Test:
+the "vulkhar" section (`_test_vulkhar`, pictures vulkhar_wake.png, vulkhar.png, vulkhar_fall.png).
 
