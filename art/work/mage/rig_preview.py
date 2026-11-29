@@ -118,14 +118,6 @@ class Rig:
                 n=(q[0]+dx,q[1]+dy)
                 if n in cl and n not in seen: stack.append(n)
         cl={q:1 for q in seen}
-        # no lone pixel poking out past the rows above and below it (mage_rig.gd)
-        lefts={}
-        for (x,y) in cl: lefts[y]=min(lefts.get(y,1<<20),x)
-        for ly in list(lefts):
-            up=lefts.get(ly-1, s.back_edge(ly-1)); dn=lefts.get(ly+1, s.back_edge(ly+1))
-            if up<0 or dn<0: continue
-            lx=lefts[ly]
-            if lx==min(up,dn)-1 and (lx+1,ly) in cl: del cl[(lx,ly)]
         for (x,y) in cl:
             left=(x-1,y) not in cl; below=(x,y+1) not in cl
             d=0
