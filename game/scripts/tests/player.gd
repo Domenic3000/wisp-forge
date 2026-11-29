@@ -1940,6 +1940,55 @@ func _test_art() -> void:
 
 ## The bosses' art (28 Nov; user: "fix up the boss artwork as well and make them more detailed too"): every
 ## guardian, heart boss and a row of wild creatures grown by boss_art.gd, laid out at three times their size on
+## Every picture grown from parts, with its exact size, written to saves/art_sizes.txt (user, 28 Nov: "can you give
+## me a list of all of the things that need art what their exact size is in pixels and what animations they need"):
+## group, id, frame, the picture's size and the box its pixels fill. Run alone ("artlist"); not in the full run.
+func _test_artlist() -> void:
+	var al_lines := PackedStringArray()
+	for al_set in [["guardian", Defs.BOSSES, "boss_"], ["heart", Defs.HEARTS, "heart_"], ["creature", Defs.CREATURES, "c_"], ["warden", Defs.WARDENS, ""]]:
+		var al_defs: Dictionary = al_set[1]
+		for al_k in al_defs:
+			var al_d: Dictionary = al_defs[al_k]
+			if not al_d.has("body"):
+				continue
+			var al_id: String = String(al_set[2]) + String(al_k)
+			var al_fr: Dictionary = BossArtT.frames(al_id, al_d["body"])
+			for al_f in al_fr:
+				var al_im: Image = al_fr[al_f]
+				if al_im == null:
+					continue
+				var al_u: Rect2i = al_im.get_used_rect()
+				al_lines.append("%s\t%s\t%s\t%s\t%s\t%dx%d\t%dx%d" % [al_set[0], al_k, String(al_d.get("name", al_k)), String(al_d["body"]["plan"]), String(al_f).trim_prefix(al_id).trim_prefix("_"), al_im.get_width(), al_im.get_height(), al_u.size.x, al_u.size.y])
+	var al_folk = load("res://scripts/folk_art.gd")
+	for al_role in ["home", "guard", "shop", "smith", "farmer", "trader"]:
+		var al_ff: Dictionary = al_folk.frames(12345, al_role)
+		for al_f2 in al_ff:
+			var al_v = al_ff[al_f2]
+			if al_v is Image:
+				var al_im2: Image = al_v
+				var al_u2: Rect2i = al_im2.get_used_rect()
+				al_lines.append("villager\t%s\t%s\t-\t%s\t%dx%d\t%dx%d" % [al_role, al_role, al_f2, al_im2.get_width(), al_im2.get_height(), al_u2.size.x, al_u2.size.y])
+	# props (furniture and town details): each kind grown from 40 seeds, its smallest and largest
+	var al_props = load("res://scripts/props.gd")
+	for al_pk in ["table", "chair", "bed", "bookshelf", "goods", "barrel", "keg", "barrels", "crate", "crates", "dresser", "fireplace", "forge", "painting", "banner", "plant", "rug", "anvil", "cauldron", "rack", "counter", "sign", "lamp", "fence", "hedge", "flowers", "well", "stall", "hay"]:
+		var al_mn := Vector2i(9999, 9999)
+		var al_mx := Vector2i.ZERO
+		for al_s in 40:
+			var al_rng := RandomNumberGenerator.new()
+			al_rng.seed = 1000 + al_s
+			var al_pd: Dictionary = al_props.make(al_pk, al_rng)
+			var al_rows: Array = al_pd.get("rows", [])
+			if al_rows.is_empty():
+				continue
+			var al_sz := Vector2i(String(al_rows[0]).length(), al_rows.size())
+			al_mn = Vector2i(mini(al_mn.x, al_sz.x), mini(al_mn.y, al_sz.y))
+			al_mx = Vector2i(maxi(al_mx.x, al_sz.x), maxi(al_mx.y, al_sz.y))
+		al_lines.append("prop\t%s\t%s\t-\t-\t%dx%d\t%dx%d" % [al_pk, al_pk, al_mn.x, al_mn.y, al_mx.x, al_mx.y])
+	var al_out := FileAccess.open(g._real_save_dir().path_join("art_sizes.txt"), FileAccess.WRITE)
+	al_out.store_string("\n".join(al_lines) + "\n")
+	al_out.close()
+	_ok("every grown picture's size written to saves/art_sizes.txt", al_lines.size() > 100, "%d pictures" % al_lines.size())
+
 ## a plain ground, pictures bossart_guardians.png, bossart_hearts.png and bossart_creatures.png (a serpent is
 ## shown reared up, as its statue)
 func _test_bossart() -> void:
