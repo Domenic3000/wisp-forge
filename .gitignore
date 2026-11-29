@@ -14,3 +14,4 @@ game/out/
 # the built game (Build game.bat)
 build/
 __pycache__/
+tools/soundlab/recipes.json

@@ -57,6 +57,25 @@ Notes for development sessions on this part of the game. The rules that apply ev
   shield. Remade: jump, land, hurt, place, hit, foe_die, fire, water, splash, boom, blink, roar, mimic, creak,
   rumble, crack, coin, chest_open, forge, the doors, the UI.
 
+## The Sound Lab (tools/soundlab; 29 Nov, user: "is there something we could do to create a small program to help
+you create retro sound effects", then "alright lets build the soundlab")
+- A page (the claude.ai artifact "Wisp Forge Sound Lab", https://claude.ai/artifact/QLtPbUH5Gjg4WuKgJ8zjqn) where
+  the user shapes sounds by ear. It holds every `_build_sfx` recipe, made with the same parts as audio.gd
+  (engine.js is a line-for-line port: drop, band, noise, sweep, fm, voice, grains, chime, creak, bubbles, lowpass,
+  echo, late, mix) and the same `_wav` finish (soft peaks, faded tail), at 22050 Hz. Only the noise differs in its
+  fine grain (its own seeded random numbers, not Godot's).
+- The user moves sliders, mutes, wraps (Soften, Echo, Start later), adds parts, Nudges or Shakes, and starts new
+  sounds from presets (creature calls, growl, howl, hoot, squeal, grunt, chirp, flutter, impact, pickup, cast,
+  explosion, laser, whoosh, UI blip, footstep). "Copy for the game" gives `sfx["name"] = _wav(...)` lines to paste
+  into chat: replace the line of the same name in `_build_sfx`; a new name also needs its `play("name")` call where
+  it should sound (ask the user where). Edits stay in the user's browser (localStorage).
+- Rebuild after changing audio.gd's recipes or parts: `python3 tools/soundlab/build.py` (extract.py reads
+  `_build_sfx` into recipes.json; template.html + engine.js + recipes -> index.html), check with
+  `node tools/soundlab/rt.js` (every game sound through the editor and back: all must render the same; code may differ
+  only in _mix vs _mixn), then republish index.html to the artifact. A new part in audio.gd needs its port in
+  engine.js and ref.py and its knobs in template.html's SPEC; `node cmp.js recipes.json ref_out.json` after
+  `python3 -I ref.py recipes.json ref_out.json` checks engine.js against the Python transliteration.
+
 ## Crackling (26 Nov, user playtesting on another PC: "im getting crackling in the audio engine. the main menu when i
 hover over options and during the game occasional snaps that sound like audio crackling")
 - `_wav` rounds loud peaks off softly (`SOFT_KNEE` 0.7 bending toward `SOFT_CEIL` 0.97; boom, zap and the roar had

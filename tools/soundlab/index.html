@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisp Forge Sound Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet workbench in the game's own arcane UI, for tuning sounds by ear
+   IDEA: the forge's spell-card panel: runed violet frames on a night field, mana-blue for sound
+   PICTURE: the sound itself, a large glowing waveform with a moving playhead; the game version as a violet ghost
+   COLOUR and TYPE: night #0b0a1a, violet trim #8f7ae0, mana #73d9ff, gold #ffd65c for what's chosen; Pixelify Sans + Atkinson
+   LAYOUT: sound list at left, the stage and its parts in the middle; stacks to list, stage, parts on a phone */
+:root{color-scheme:dark;--bg:#0b0a1a;--panel:#131129;--panel2:#1a1736;--ink:#e0e6ff;--dim:#9a9ecc;--trim:#8f7ae0;--trim2:#4c4580;--mana:#73d9ff;--gold:#ffd65c;--bad:#fa8c80;--good:#99f28c}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#211c46 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.px{font-family:"Pixelify Sans","Atkinson Hyperlegible",sans-serif;font-weight:600;letter-spacing:.01em}
+header{padding:20px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+header h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;color:var(--ink)}
+header h1 b{color:var(--mana);font-weight:600}
+header p{margin:0;color:var(--dim);max-width:62ch}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;padding:8px max(3vw,16px) 40px;max-width:1400px}
+.frame{background:var(--panel);border:2px solid var(--trim2);box-shadow:inset 0 0 0 1px #0007,inset 0 0 0 3px #73d9ff14,0 0 0 1px #000;border-radius:4px}
+aside{padding:10px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+aside input[type=search]{width:100%;margin-bottom:8px}
+.grp{margin:10px 0 4px;font-size:13px;color:var(--trim);font-family:"Pixelify Sans",sans-serif}
+.snd{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:7px 8px;border-radius:3px;font:15px "Atkinson Hyperlegible",sans-serif;cursor:pointer;min-height:36px}
+.snd:hover{background:var(--panel2)}.snd.on{background:#ffd65c1f;color:var(--gold);box-shadow:inset 2px 0 0 var(--gold)}
+.snd i{font-style:normal;font-size:12px;color:var(--mana)}
+main{display:grid;gap:14px;align-content:start}
+.stage{padding:16px}
+.stage .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.stage h2{margin:0;font-size:32px;line-height:1.05;color:var(--gold)}
+.note{color:var(--dim);margin:4px 0 10px;max-width:75ch;font-size:15px}
+.fig{position:relative;height:clamp(150px,26vw,230px);margin:6px 0 12px;background:#07061299;border:1px solid var(--trim2);border-radius:3px;cursor:pointer}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.legend span::before{content:"";display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:var(--mana)}
+.legend .g::before{background:var(--trim)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;color:var(--ink)}
+.btn{background:var(--panel2);border:2px solid var(--trim2);border-radius:3px;padding:8px 14px;min-height:44px;cursor:pointer;font-family:"Pixelify Sans",sans-serif;font-size:16px}
+.btn:hover{border-color:var(--trim)}.btn:active{transform:translateY(1px)}
+.btn.main{background:#73d9ff22;border-color:var(--mana);color:var(--mana);font-size:20px;padding:8px 22px}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=search],input[type=text],input[type=number],select{background:#0b0a1a;border:2px solid var(--trim2);border-radius:3px;padding:8px 10px;font-size:16px;min-height:44px}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:15px}
+.stats{font-size:13px;color:var(--dim)}.stats b{color:var(--ink);font-weight:400}.warn{color:var(--bad)}
+.tools{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.part{border:2px solid var(--trim2);border-radius:4px;background:var(--panel2);padding:10px 12px;margin:8px 0}
+.part.mute{opacity:.45}
+.part.wrap{background:#73d9ff0a;border-style:dashed}
+.part.layers{background:transparent;border:0;padding:0;margin:0}
+.ph{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.ph h3{margin:0;font-size:17px;color:var(--mana)}
+.ph small{color:var(--dim);font-size:13px}
+.ph .row{gap:6px}
+.kids{margin-left:14px;padding-left:10px;border-left:2px solid var(--trim2)}
+.prm{margin-top:6px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 90px;gap:2px 10px;align-items:center;margin-top:4px}
+.pr label{font-size:14px;color:var(--dim)}
+.pr input[type=number]{min-height:34px;padding:4px 6px;font-size:14px;width:100%}
+.pr input[type=text],.pr select{min-height:34px;padding:4px 6px;font-size:14px;grid-column:2/4}
+input[type=range]{width:100%;accent-color:var(--mana);min-height:28px}
+.addrow{margin-top:8px}
+.copy{padding:14px 16px}
+.copy h3{margin:0 0 6px;font-size:18px}
+pre{margin:8px 0;background:#07061299;border:1px solid var(--trim2);border-radius:3px;padding:10px;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:#cfe9ff;max-height:240px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:2px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:4px;font-family:"Pixelify Sans",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.dlg{padding:16px;display:none}.dlg.on{display:block}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.presets .btn{text-align:left}
+.presets .btn.on{border-color:var(--gold);color:var(--gold)}
+.hint{font-size:13px;color:var(--dim)}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:42vh}}
+@media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr) 84px;grid-template-areas:"l n" "r r"}.pr label{grid-area:l}.pr input[type=number]{grid-area:n}.pr input[type=range]{grid-area:r}.pr input[type=text],.pr select{grid-column:1/3}.stage h2{font-size:26px}.kids{margin-left:4px;padding-left:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Wisp Forge <b>Sound Lab</b></h1>
+  <p>Shape a sound by ear, then copy it into the game. Every slider is one of the game's own sound parts, so what you hear here is what plays.</p>
+</header>
+<div class="app">
+  <aside class="frame" aria-label="Sounds">
+    <input type="search" id="q" placeholder="Find a sound" aria-label="Find a sound">
+    <button class="btn gold sm" id="newBtn" style="width:100%">+ New sound</button>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <section class="frame dlg" id="dlg" aria-label="New sound">
+      <h3 class="px" style="margin:0;font-size:20px;color:var(--gold)">A new sound</h3>
+      <p class="hint" style="margin:4px 0 0">Pick a starting point, then shape it. The name is what the game will call it (letters, numbers and _).</p>
+      <div class="presets" id="presets"></div>
+      <div class="row">
+        <input type="text" id="newName" placeholder="name, e.g. wolf_howl" aria-label="Name for the new sound" style="flex:1 1 200px">
+        <button class="btn gold" id="mkBtn">Make it</button>
+        <button class="btn" id="cancelBtn">Cancel</button>
+      </div>
+    </section>
+    <section class="frame stage" aria-label="The sound">
+      <div class="top">
+        <h2 id="title">…</h2>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="note" id="note"></div>
+      <div class="fig" id="fig" title="Click to play"><canvas id="wave"></canvas></div>
+      <div class="row" style="justify-content:space-between">
+        <div class="row">
+          <button class="btn main" id="playBtn" aria-keyshortcuts="Space">▶ Play</button>
+          <button class="btn" id="gameBtn" aria-keyshortcuts="g">Play game version</button>
+          <label class="chk"><input type="checkbox" id="autoPlay" checked> Play when I let go of a slider</label>
+        </div>
+        <div class="row">
+          <label class="chk" for="pitch">Pitch (preview)</label>
+          <input type="range" id="pitch" autocomplete="off" min="0.5" max="2" step="0.01" value="1" style="width:130px" aria-label="Preview pitch">
+          <button class="btn sm" id="pitchV" title="Back to normal pitch">1.00×</button>
+        </div>
+      </div>
+      <div class="legend" style="margin-top:8px"><span>Yours</span><span class="g">Game version (when you've changed it)</span></div>
+    </section>
+    <section class="frame tools" aria-label="Tools">
+      <div class="row">
+        <button class="btn" id="nudgeBtn" title="Small random changes to every number">Nudge</button>
+        <button class="btn" id="wildBtn" title="Bigger random changes">Shake it up</button>
+        <button class="btn" id="undoBtn">Undo</button>
+        <button class="btn" id="redoBtn">Redo</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="dupBtn">Copy as a new sound</button>
+        <button class="btn" id="resetBtn">Back to the game version</button>
+        <button class="btn" id="delBtn">Delete this sound</button>
+      </div>
+    </section>
+    <section class="frame" style="padding:6px 16px 14px" aria-label="Parts">
+      <h3 class="px" style="margin:10px 0 0;font-size:18px">Parts</h3>
+      <p class="hint" style="margin:2px 0 4px">Each part makes a layer; the layers play together. ▶ plays one part alone. Muted parts are left out of the copy.</p>
+      <div id="parts"></div>
+    </section>
+    <section class="frame copy" aria-label="Copy for the game">
+      <h3 class="px">Copy for the game</h3>
+      <p class="hint" style="margin:0">Paste this to Claude and it goes into the game's <code>audio.gd</code> as it is.</p>
+      <pre id="code"></pre>
+      <div class="row">
+        <button class="btn gold" id="copyBtn">Copy this sound</button>
+        <button class="btn" id="copyAllBtn">Copy all my changes</button>
+        <span class="hint" id="changed"></span>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// Wisp Forge Sound Lab engine: the sound parts of game/scripts/audio.gd, ported line for line.
+// Every part makes a Float32Array at RATE samples a second; rnd() stands in for Godot's randf().
+const SL = (() => {
+  const RATE = 22050, TAU = Math.PI * 2;
+  const SOFT_KNEE = 0.7, SOFT_CEIL = 0.97, TAIL_FADE = 0.004;
+  let seed = 4242;
+  // a small seeded generator (mulberry32), so a sound sounds the same every time you play it
+  function rnd() {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const rrange = (a, b) => a + (b - a) * rnd();
+  const fmod1 = (x) => x - Math.floor(x);           // fmod(ph, 1.0) for ph >= 0
+  const buf = (sec) => new Float32Array(Math.max(0, Math.trunc(sec * RATE)));
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  function reso(x, f, q, s) {
+    const w = TAU * f / RATE;
+    const rr = 1.0 - w / (2.0 * q);
+    const y = x * (1.0 - rr) + 2.0 * rr * Math.cos(w) * s[0] - rr * rr * s[1];
+    s[1] = s[0]; s[0] = y;
+    return y;
+  }
+  const P = {};
+  P.noise = (sec, cutoff, decay, gain) => {
+    const a = buf(sec); let lp = 0; const k = clamp(cutoff, 0.001, 1.0);
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      lp += (rnd() * 2 - 1 - lp) * k;
+      a[i] = lp * Math.exp(-t * decay) * gain * Math.min(1, t * 250);
+    }
+    return a;
+  };
+  P.band = (sec, lo_k, hi_k, decay, gain, attack = 250.0) => {
+    const a = buf(sec); let l1 = 0, l2 = 0;
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE; const x = rnd() * 2 - 1;
+      l1 += (x - l1) * hi_k; l2 += (x - l2) * lo_k;
+      a[i] = (l1 - l2) * Math.exp(-t * decay) * gain * Math.min(1, t * attack);
+    }
+    return a;
+  };
+  P.sweep = (sec, f0, f1, shape, decay, gain) => {
+    const a = buf(sec); let ph = 0;
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      const f = f0 + (f1 - f0) * (t / sec);
+      ph += f / RATE;
+      let x = Math.sin(ph * TAU);
+      if (shape === "square") x = fmod1(ph) < 0.5 ? 1 : -1;
+      else if (shape === "saw") x = fmod1(ph) * 2 - 1;
+      a[i] = x * Math.exp(-t * decay) * gain * Math.min(1, t * 400);
+    }
+    return a;
+  };
+  P.drop = (sec, f0, f1, speed, decay, gain) => {
+    const a = buf(sec); let ph = 0;
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      const f = f1 + (f0 - f1) * Math.exp(-t * speed);
+      ph += f / RATE;
+      a[i] = Math.sin(ph * TAU) * Math.exp(-t * decay) * gain * Math.min(1, t * 800);
+    }
+    return a;
+  };
+  P.fm = (sec, fc, ratio, index, decay, gain, idx_decay = 6.0) => {
+    const a = buf(sec);
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      const md = Math.sin(t * fc * ratio * TAU) * index * Math.exp(-t * idx_decay);
+      a[i] = Math.sin(t * fc * TAU + md) * Math.exp(-t * decay) * gain * Math.min(1, t * 900);
+    }
+    return a;
+  };
+  P.voice = (sec, f0, f1, form1, form2, decay, gain, vib = 0.0) => {
+    const a = buf(sec); let ph = 0; const s1 = [0, 0], s2 = [0, 0];
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      const f = (f0 + (f1 - f0) * (t / sec)) * (1 + vib * Math.sin(t * 34));
+      ph += f / RATE;
+      const saw = fmod1(ph) * 2 - 1;
+      const y = reso(saw, form1, 5, s1) + 0.6 * reso(saw, form2, 7, s2);
+      a[i] = y * Math.exp(-t * decay) * gain * Math.min(1, t * 120) * Math.min(1, (sec - t) * 30);
+    }
+    return a;
+  };
+  P.grains = (sec, count, glen, bright, gain, decay) => {
+    const a = buf(sec);
+    for (let g = 0; g < count; g++) {
+      const t0 = rnd() * sec * 0.7;
+      const s0 = Math.trunc(t0 * RATE);
+      const n = Math.trunc(glen * RATE * rrange(0.5, 1.5));
+      const gg = gain * rrange(0.4, 1.0) * Math.exp(-t0 * decay);
+      let lp = 0;
+      for (let j = 0; j < n; j++) {
+        if (s0 + j >= a.length) break;
+        const x = rnd() * 2 - 1;
+        lp += (x - lp) * bright;
+        a[s0 + j] += lp * gg * (1 - j / n);
+      }
+    }
+    return a;
+  };
+  P.chime = (notes, gap, ring, gain) => {
+    const a = buf(gap * notes.length + ring);
+    for (let n = 0; n < notes.length; n++) {
+      const f = notes[n]; const s0 = Math.trunc(n * gap * RATE);
+      for (let i = s0; i < a.length; i++) {
+        const t = (i - s0) / RATE;
+        const env = Math.exp(-t * (5 / ring)) * Math.min(1, t * 600);
+        a[i] += (Math.sin(t * f * TAU) + 0.35 * Math.sin(t * f * 2 * TAU) + 0.12 * Math.sin(t * f * 3.01 * TAU)) * env * gain;
+      }
+    }
+    return a;
+  };
+  P.creak = (sec, f0, gain) => {
+    const a = buf(sec); let ph = 0; const rs = [0, 0];
+    for (let i = 0; i < a.length; i++) {
+      const t = i / RATE;
+      ph += (f0 * (1 + 0.3 * t / sec) + rrange(-f0 * 0.25, f0 * 0.25)) / RATE;
+      const saw = fmod1(ph) * 2 - 1;
+      const env = Math.sin(Math.PI * clamp(t / sec, 0, 1));
+      a[i] = (reso(saw, f0 * 6, 4, rs) * 0.8 + saw * 0.2) * env * gain;
+    }
+    return a;
+  };
+  P.bubbles = (sec, count, gain) => {
+    const a = buf(sec);
+    for (let b = 0; b < count; b++) {
+      const s0 = Math.trunc(rnd() * sec * 0.8 * RATE);
+      const f0 = rrange(350, 900); let ph = 0;
+      for (let j = 0; j < Math.trunc(0.04 * RATE); j++) {
+        if (s0 + j >= a.length) break;
+        const tt = j / RATE;
+        ph += f0 * (1 + tt * 25) / RATE;
+        a[s0 + j] += Math.sin(ph * TAU) * Math.exp(-tt * 70) * gain * rrange(0.6, 1.0);
+      }
+    }
+    return a;
+  };
+  P.lowpass = (a, k) => {
+    const out = Float32Array.from(a); let lp = 0;
+    for (let i = 0; i < out.length; i++) { lp += (out[i] - lp) * k; out[i] = lp; }
+    return out;
+  };
+  P.echo = (a, delay, fb, times) => {
+    const d = Math.trunc(delay * RATE);
+    const out = new Float32Array(a.length + d * times); out.set(a);
+    for (let e = 1; e <= times; e++) {
+      const g = Math.pow(fb, e);
+      for (let i = 0; i < a.length; i++) out[i + d * e] += a[i] * g;
+    }
+    return out;
+  };
+  P.late = (a, sec) => {
+    const d = Math.trunc(sec * RATE);
+    const out = new Float32Array(a.length + d); out.set(a, d);
+    return out;
+  };
+  P.mix = (a, b) => {
+    const big = a.length >= b.length ? a : b, other = a.length >= b.length ? b : a;
+    const out = Float32Array.from(big);
+    for (let i = 0; i < other.length; i++) out[i] += other[i];
+    return out;
+  };
+  P.mixn = (parts) => { let out = parts[0]; for (let k = 1; k < parts.length; k++) out = P.mix(out, parts[k]); return out; };
+
+  // what _wav does before the game plays it: soft peaks and a faded tail, as 16-bit samples
+  function finish(a, tail = true) {
+    const n = a.length, out = new Float32Array(n);
+    const fade = tail ? Math.trunc(TAIL_FADE * RATE) : 0;
+    for (let i = 0; i < n; i++) {
+      let x = a[i]; const ax = Math.abs(x);
+      if (ax > SOFT_KNEE) x = Math.sign(x) * (SOFT_KNEE + (SOFT_CEIL - SOFT_KNEE) * Math.tanh((ax - SOFT_KNEE) / (SOFT_CEIL - SOFT_KNEE)));
+      if (i >= n - fade) x *= (n - 1 - i) / fade;
+      out[i] = Math.trunc(x * 32000) / 32768;
+    }
+    return out;
+  }
+  // evaluate a recipe tree: {fn, args} / {n} / {s} / {list}
+  function ev(node) {
+    if ("n" in node) return node.n;
+    if ("s" in node) return node.s;
+    if ("list" in node) return node.list.map(ev);
+    const f = P[node.fn];
+    if (!f) throw new Error("unknown part " + node.fn);
+    return f(...node.args.map(ev));
+  }
+  function render(tree, s = 4242) { seed = s; return finish(ev(tree)); }
+  return { RATE, P, render, ev, finish, setSeed: (s) => { seed = s; }, rnd };
+})();
+if (typeof module !== "undefined") module.exports = SL;
+
+</script>
+<script>
+{
+const RECIPES = [{"name": "step_soft", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "", "tree": {"fn": "mix", "args": [{"fn": "drop", "args": [{"n": 0.08, "int": false}, {"n": 140.0, "int": false}, {"n": 70.0, "int": false}, {"n": 40.0, "int": false}, {"n": 45.0, "int": false}, {"n": 0.35, "int": false}]}, {"fn": "band", "args": [{"n": 0.07, "int": false}, {"n": 0.05, "int": false}, {"n": 0.4, "int": false}, {"n": 50.0, "int": false}, {"n": 0.25, "int": false}]}]}}, {"name": "step_stone", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.05, "int": false}, {"n": 320.0, "int": false}, {"n": 180.0, "int": false}, {"n": 60.0, "int": false}, {"n": 80.0, "int": false}, {"n": 0.22, "int": false}]}, {"fn": "band", "args": [{"n": 0.03, "int": false}, {"n": 0.2, "int": false}, {"n": 0.9, "int": false}, {"n": 120.0, "int": false}, {"n": 0.35, "int": false}, {"n": 900.0, "int": false}]}, {"fn": "drop", "args": [{"n": 0.06, "int": false}, {"n": 110.0, "int": false}, {"n": 80.0, "int": false}, {"n": 30.0, "int": false}, {"n": 60.0, "int": false}, {"n": 0.2, "int": false}]}]}]}}, {"name": "step_sand", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "", "tree": {"fn": "mix", "args": [{"fn": "grains", "args": [{"n": 0.11, "int": false}, {"n": 26.0, "int": true}, {"n": 0.006, "int": false}, {"n": 0.6, "int": false}, {"n": 0.22, "int": false}, {"n": 10.0, "int": false}]}, {"fn": "band", "args": [{"n": 0.1, "int": false}, {"n": 0.1, "int": false}, {"n": 0.7, "int": false}, {"n": 30.0, "int": false}, {"n": 0.12, "int": false}]}]}}, {"name": "step_snow", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "", "tree": {"fn": "mix", "args": [{"fn": "grains", "args": [{"n": 0.13, "int": false}, {"n": 34.0, "int": true}, {"n": 0.008, "int": false}, {"n": 0.35, "int": false}, {"n": 0.3, "int": false}, {"n": 8.0, "int": false}]}, {"fn": "drop", "args": [{"n": 0.06, "int": false}, {"n": 120.0, "int": false}, {"n": 80.0, "int": false}, {"n": 30.0, "int": false}, {"n": 50.0, "int": false}, {"n": 0.15, "int": false}]}]}}, {"name": "step_wood", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.12, "int": false}, {"n": 230.0, "int": false}, {"n": 160.0, "int": false}, {"n": 35.0, "int": false}, {"n": 32.0, "int": false}, {"n": 0.35, "int": false}]}, {"fn": "drop", "args": [{"n": 0.09, "int": false}, {"n": 510.0, "int": false}, {"n": 420.0, "int": false}, {"n": 30.0, "int": false}, {"n": 45.0, "int": false}, {"n": 0.1, "int": false}]}, {"fn": "band", "args": [{"n": 0.03, "int": false}, {"n": 0.15, "int": false}, {"n": 0.7, "int": false}, {"n": 110.0, "int": false}, {"n": 0.2, "int": false}, {"n": 900.0, "int": false}]}]}]}}, {"name": "step_metal", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "fm", "args": [{"n": 0.18, "int": false}, {"n": 420.0, "int": false}, {"n": 2.76, "int": false}, {"n": 3.0, "int": false}, {"n": 26.0, "int": false}, {"n": 0.12, "int": false}, {"n": 30.0, "int": false}]}, {"fn": "drop", "args": [{"n": 0.06, "int": false}, {"n": 160.0, "int": false}, {"n": 90.0, "int": false}, {"n": 40.0, "int": false}, {"n": 60.0, "int": false}, {"n": 0.25, "int": false}]}, {"fn": "band", "args": [{"n": 0.02, "int": false}, {"n": 0.3, "int": false}, {"n": 0.95, "int": false}, {"n": 150.0, "int": false}, {"n": 0.2, "int": false}, {"n": 900.0, "int": false}]}]}]}}, {"name": "jump", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "a jump: cloth and air, a soft lift", "tree": {"fn": "mix", "args": [{"fn": "band", "args": [{"n": 0.16, "int": false}, {"n": 0.04, "int": false}, {"n": 0.35, "int": false}, {"n": 16.0, "int": false}, {"n": 0.35, "int": false}, {"n": 60.0, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.12, "int": false}, {"n": 300.0, "int": false}, {"n": 460.0, "int": false}, {"s": "sine"}, {"n": 22.0, "int": false}, {"n": 0.05, "int": false}]}]}}, {"name": "land", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "landing: a thump of boots and a puff of grit", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.16, "int": false}, {"n": 150.0, "int": false}, {"n": 55.0, "int": false}, {"n": 30.0, "int": false}, {"n": 22.0, "int": false}, {"n": 0.6, "int": false}]}, {"fn": "band", "args": [{"n": 0.14, "int": false}, {"n": 0.04, "int": false}, {"n": 0.5, "int": false}, {"n": 26.0, "int": false}, {"n": 0.35, "int": false}]}, {"fn": "grains", "args": [{"n": 0.12, "int": false}, {"n": 10.0, "int": true}, {"n": 0.006, "int": false}, {"n": 0.5, "int": false}, {"n": 0.08, "int": false}, {"n": 14.0, "int": false}]}]}]}}, {"name": "hurt", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "hurt: a blow and a short grunt", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.12, "int": false}, {"n": 180.0, "int": false}, {"n": 70.0, "int": false}, {"n": 30.0, "int": false}, {"n": 26.0, "int": false}, {"n": 0.45, "int": false}]}, {"fn": "band", "args": [{"n": 0.06, "int": false}, {"n": 0.08, "int": false}, {"n": 0.6, "int": false}, {"n": 50.0, "int": false}, {"n": 0.4, "int": false}]}, {"fn": "late", "args": [{"fn": "voice", "args": [{"n": 0.17, "int": false}, {"n": 190.0, "int": false}, {"n": 140.0, "int": false}, {"n": 600.0, "int": false}, {"n": 1300.0, "int": false}, {"n": 9.0, "int": false}, {"n": 0.35, "int": false}]}, {"n": 0.02, "int": false}]}]}]}}, {"name": "levitate", "group": "the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt", "note": "", "tree": {"fn": "mix", "args": [{"fn": "band", "args": [{"n": 0.4, "int": false}, {"n": 0.02, "int": false}, {"n": 0.2, "int": false}, {"n": 5.0, "int": false}, {"n": 0.4, "int": false}, {"n": 20.0, "int": false}]}, {"fn": "fm", "args": [{"n": 0.4, "int": false}, {"n": 720.0, "int": false}, {"n": 1.5, "int": false}, {"n": 0.6, "int": false}, {"n": 6.0, "int": false}, {"n": 0.03, "int": false}, {"n": 2.0, "int": false}]}]}}, {"name": "dig", "group": "digging and building", "note": "a soft, earthy scoop: dark noise with a gentle start and a low thump under it", "tree": {"fn": "lowpass", "args": [{"fn": "mix", "args": [{"fn": "noise", "args": [{"n": 0.16, "int": false}, {"n": 0.06, "int": false}, {"n": 20.0, "int": false}, {"n": 0.75, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.12, "int": false}, {"n": 120.0, "int": false}, {"n": 70.0, "int": false}, {"s": "sine"}, {"n": 26.0, "int": false}, {"n": 0.22, "int": false}]}]}, {"n": 0.35, "int": false}]}}, {"name": "place", "group": "digging and building", "note": "setting something in place by magic: a solid \"tock\" and a glint of light", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.1, "int": false}, {"n": 260.0, "int": false}, {"n": 150.0, "int": false}, {"n": 45.0, "int": false}, {"n": 40.0, "int": false}, {"n": 0.4, "int": false}]}, {"fn": "band", "args": [{"n": 0.04, "int": false}, {"n": 0.15, "int": false}, {"n": 0.8, "int": false}, {"n": 90.0, "int": false}, {"n": 0.25, "int": false}, {"n": 900.0, "int": false}]}, {"fn": "late", "args": [{"fn": "fm", "args": [{"n": 0.25, "int": false}, {"n": 1568.0, "int": false}, {"n": 2.0, "int": false}, {"n": 1.2, "int": false}, {"n": 18.0, "int": false}, {"n": 0.035, "int": false}, {"n": 10.0, "int": false}]}, {"n": 0.02, "int": false}]}]}]}}, {"name": "creak", "group": "digging and building", "note": "", "tree": {"fn": "creak", "args": [{"n": 0.6, "int": false}, {"n": 85.0, "int": false}, {"n": 0.16, "int": false}]}}, {"name": "rumble", "group": "digging and building", "note": "", "tree": {"fn": "mix", "args": [{"fn": "lowpass", "args": [{"fn": "noise", "args": [{"n": 1.2, "int": false}, {"n": 0.03, "int": false}, {"n": 2.2, "int": false}, {"n": 1.3, "int": false}]}, {"n": 0.3, "int": false}]}, {"fn": "drop", "args": [{"n": 1.0, "int": false}, {"n": 55.0, "int": false}, {"n": 32.0, "int": false}, {"n": 2.0, "int": false}, {"n": 2.6, "int": false}, {"n": 0.35, "int": false}]}]}}, {"name": "crack", "group": "digging and building", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "band", "args": [{"n": 0.05, "int": false}, {"n": 0.2, "int": false}, {"n": 0.95, "int": false}, {"n": 70.0, "int": false}, {"n": 0.7, "int": false}, {"n": 2000.0, "int": false}]}, {"fn": "grains", "args": [{"n": 0.25, "int": false}, {"n": 14.0, "int": true}, {"n": 0.01, "int": false}, {"n": 0.7, "int": false}, {"n": 0.3, "int": false}, {"n": 10.0, "int": false}]}, {"fn": "creak", "args": [{"n": 0.2, "int": false}, {"n": 140.0, "int": false}, {"n": 0.08, "int": false}]}]}]}}, {"name": "thud", "group": "digging and building", "note": "", "tree": {"fn": "mix", "args": [{"fn": "lowpass", "args": [{"fn": "noise", "args": [{"n": 0.35, "int": false}, {"n": 0.05, "int": false}, {"n": 9.0, "int": false}, {"n": 1.1, "int": false}]}, {"n": 0.25, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.3, "int": false}, {"n": 75.0, "int": false}, {"n": 38.0, "int": false}, {"s": "sine"}, {"n": 9.0, "int": false}, {"n": 0.6, "int": false}]}]}}, {"name": "croak", "group": "creatures", "note": "a frog's croak: a low buzzing saw falling in pitch, softened; a startled bird's chirp", "tree": {"fn": "lowpass", "args": [{"fn": "mix", "args": [{"fn": "sweep", "args": [{"n": 0.16, "int": false}, {"n": 210.0, "int": false}, {"n": 130.0, "int": false}, {"s": "saw"}, {"n": 11.0, "int": false}, {"n": 0.2, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.12, "int": false}, {"n": 420.0, "int": false}, {"n": 260.0, "int": false}, {"s": "saw"}, {"n": 16.0, "int": false}, {"n": 0.06, "int": false}]}]}, {"n": 0.35, "int": false}]}}, {"name": "chirp", "group": "creatures", "note": "", "tree": {"fn": "mix", "args": [{"fn": "sweep", "args": [{"n": 0.07, "int": false}, {"n": 2400.0, "int": false}, {"n": 3300.0, "int": false}, {"s": "sine"}, {"n": 22.0, "int": false}, {"n": 0.09, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.06, "int": false}, {"n": 3000.0, "int": false}, {"n": 2500.0, "int": false}, {"s": "sine"}, {"n": 26.0, "int": false}, {"n": 0.06, "int": false}]}]}}, {"name": "roar", "group": "creatures", "note": "a big beast's roar: a growling throat (two formants, a tremor) over a rasp of breath", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "voice", "args": [{"n": 1.3, "int": false}, {"n": 95.0, "int": false}, {"n": 60.0, "int": false}, {"n": 420.0, "int": false}, {"n": 900.0, "int": false}, {"n": 1.6, "int": false}, {"n": 0.45, "int": false}, {"n": 0.05, "int": false}]}, {"fn": "band", "args": [{"n": 1.3, "int": false}, {"n": 0.02, "int": false}, {"n": 0.3, "int": false}, {"n": 2.2, "int": false}, {"n": 0.35, "int": false}, {"n": 15.0, "int": false}]}, {"fn": "drop", "args": [{"n": 1.0, "int": false}, {"n": 70.0, "int": false}, {"n": 40.0, "int": false}, {"n": 2.0, "int": false}, {"n": 2.5, "int": false}, {"n": 0.22, "int": false}]}]}]}}, {"name": "mimic", "group": "creatures", "note": "a mimic's wooden snap", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.18, "int": false}, {"n": 260.0, "int": false}, {"n": 120.0, "int": false}, {"n": 40.0, "int": false}, {"n": 20.0, "int": false}, {"n": 0.5, "int": false}]}, {"fn": "band", "args": [{"n": 0.06, "int": false}, {"n": 0.15, "int": false}, {"n": 0.8, "int": false}, {"n": 60.0, "int": false}, {"n": 0.5, "int": false}, {"n": 2000.0, "int": false}]}, {"fn": "late", "args": [{"fn": "drop", "args": [{"n": 0.15, "int": false}, {"n": 220.0, "int": false}, {"n": 100.0, "int": false}, {"n": 40.0, "int": false}, {"n": 24.0, "int": false}, {"n": 0.4, "int": false}]}, {"n": 0.11, "int": false}]}, {"fn": "creak", "args": [{"n": 0.25, "int": false}, {"n": 110.0, "int": false}, {"n": 0.06, "int": false}]}]}]}}, {"name": "swing", "group": "creatures", "note": "foes: a blade's whoosh, a bowstring, a bat's screech", "tree": {"fn": "lowpass", "args": [{"fn": "noise", "args": [{"n": 0.16, "int": false}, {"n": 0.3, "int": false}, {"n": 14.0, "int": false}, {"n": 0.5, "int": false}]}, {"n": 0.5, "int": false}]}}, {"name": "bow", "group": "creatures", "note": "", "tree": {"fn": "mix", "args": [{"fn": "sweep", "args": [{"n": 0.14, "int": false}, {"n": 220.0, "int": false}, {"n": 150.0, "int": false}, {"s": "square"}, {"n": 18.0, "int": false}, {"n": 0.12, "int": false}]}, {"fn": "noise", "args": [{"n": 0.05, "int": false}, {"n": 0.5, "int": false}, {"n": 60.0, "int": false}, {"n": 0.25, "int": false}]}]}}, {"name": "screech", "group": "creatures", "note": "", "tree": {"fn": "sweep", "args": [{"n": 0.22, "int": false}, {"n": 2400.0, "int": false}, {"n": 1500.0, "int": false}, {"s": "square"}, {"n": 9.0, "int": false}, {"n": 0.07, "int": false}]}}, {"name": "hiss", "group": "creatures", "note": "", "tree": {"fn": "mix", "args": [{"fn": "noise", "args": [{"n": 0.45, "int": false}, {"n": 0.8, "int": false}, {"n": 6.0, "int": false}, {"n": 0.45, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.4, "int": false}, {"n": 900.0, "int": false}, {"n": 520.0, "int": false}, {"s": "square"}, {"n": 7.0, "int": false}, {"n": 0.035, "int": false}]}]}}, {"name": "chitter", "group": "creatures", "note": "", "tree": {"fn": "mix", "args": [{"fn": "sweep", "args": [{"n": 0.11, "int": false}, {"n": 1800.0, "int": false}, {"n": 2700.0, "int": false}, {"s": "square"}, {"n": 26.0, "int": false}, {"n": 0.06, "int": false}]}, {"fn": "noise", "args": [{"n": 0.09, "int": false}, {"n": 0.7, "int": false}, {"n": 36.0, "int": false}, {"n": 0.25, "int": false}]}]}}, {"name": "door", "group": "creatures", "note": "a level's doors and the dark round them (27 Nov: \"creepy abandonded ambience\"): a pneumatic hiss and a clunk, a door shutting, metal struck somewhere far off, something scuttling through the ducts, the hull groaning", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "noise", "args": [{"n": 0.35, "int": false}, {"n": 0.7, "int": false}, {"n": 7.0, "int": false}, {"n": 0.32, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.3, "int": false}, {"n": 600.0, "int": false}, {"n": 300.0, "int": false}, {"s": "sine"}, {"n": 8.0, "int": false}, {"n": 0.05, "int": false}]}, {"fn": "late", "args": [{"fn": "drop", "args": [{"n": 0.12, "int": false}, {"n": 140.0, "int": false}, {"n": 70.0, "int": false}, {"n": 30.0, "int": false}, {"n": 30.0, "int": false}, {"n": 0.4, "int": false}]}, {"n": 0.18, "int": false}]}]}]}}, {"name": "door_shut", "group": "creatures", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "noise", "args": [{"n": 0.25, "int": false}, {"n": 0.6, "int": false}, {"n": 9.0, "int": false}, {"n": 0.28, "int": false}]}, {"fn": "late", "args": [{"fn": "drop", "args": [{"n": 0.18, "int": false}, {"n": 110.0, "int": false}, {"n": 50.0, "int": false}, {"n": 25.0, "int": false}, {"n": 24.0, "int": false}, {"n": 0.6, "int": false}]}, {"n": 0.12, "int": false}]}, {"fn": "late", "args": [{"fn": "band", "args": [{"n": 0.05, "int": false}, {"n": 0.2, "int": false}, {"n": 0.9, "int": false}, {"n": 80.0, "int": false}, {"n": 0.3, "int": false}, {"n": 2000.0, "int": false}]}, {"n": 0.12, "int": false}]}]}]}}, {"name": "clank", "group": "creatures", "note": "", "tree": {"fn": "lowpass", "args": [{"fn": "mixn", "args": [{"list": [{"fn": "fm", "args": [{"n": 0.9, "int": false}, {"n": 310.0, "int": false}, {"n": 2.76, "int": false}, {"n": 3.0, "int": false}, {"n": 4.0, "int": false}, {"n": 0.18, "int": false}, {"n": 6.0, "int": false}]}, {"fn": "drop", "args": [{"n": 0.25, "int": false}, {"n": 120.0, "int": false}, {"n": 60.0, "int": false}, {"n": 12.0, "int": false}, {"n": 14.0, "int": false}, {"n": 0.35, "int": false}]}, {"fn": "noise", "args": [{"n": 0.6, "int": false}, {"n": 0.05, "int": false}, {"n": 5.0, "int": false}, {"n": 0.3, "int": false}]}]}]}, {"n": 0.4, "int": false}]}}, {"name": "scuttle", "group": "creatures", "note": "", "tree": {"fn": "lowpass", "args": [{"fn": "mixn", "args": [{"list": [{"fn": "grains", "args": [{"n": 0.9, "int": false}, {"n": 46.0, "int": true}, {"n": 0.004, "int": false}, {"n": 0.8, "int": false}, {"n": 0.32, "int": false}, {"n": 2.5, "int": false}]}, {"fn": "late", "args": [{"fn": "sweep", "args": [{"n": 0.08, "int": false}, {"n": 1600.0, "int": false}, {"n": 2300.0, "int": false}, {"s": "square"}, {"n": 30.0, "int": false}, {"n": 0.025, "int": false}]}, {"n": 0.5, "int": false}]}]}]}, {"n": 0.5, "int": false}]}}, {"name": "groan", "group": "creatures", "note": "", "tree": {"fn": "lowpass", "args": [{"fn": "creak", "args": [{"n": 1.4, "int": false}, {"n": 52.0, "int": false}, {"n": 0.22, "int": false}]}, {"n": 0.35, "int": false}]}}, {"name": "spit", "group": "creatures", "note": "", "tree": {"fn": "mix", "args": [{"fn": "noise", "args": [{"n": 0.2, "int": false}, {"n": 0.35, "int": false}, {"n": 15.0, "int": false}, {"n": 0.5, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.16, "int": false}, {"n": 520.0, "int": false}, {"n": 190.0, "int": false}, {"s": "sine"}, {"n": 13.0, "int": false}, {"n": 0.22, "int": false}]}]}}, {"name": "hit", "group": "creatures", "note": "a hit landing: a sharp smack, a body under it, a flick of grit", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "band", "args": [{"n": 0.04, "int": false}, {"n": 0.2, "int": false}, {"n": 0.95, "int": false}, {"n": 90.0, "int": false}, {"n": 0.6, "int": false}, {"n": 3000.0, "int": false}]}, {"fn": "drop", "args": [{"n": 0.12, "int": false}, {"n": 210.0, "int": false}, {"n": 80.0, "int": false}, {"n": 35.0, "int": false}, {"n": 30.0, "int": false}, {"n": 0.45, "int": false}]}, {"fn": "grains", "args": [{"n": 0.08, "int": false}, {"n": 6.0, "int": true}, {"n": 0.005, "int": false}, {"n": 0.6, "int": false}, {"n": 0.12, "int": false}, {"n": 20.0, "int": false}]}]}]}}, {"name": "foe_die", "group": "creatures", "note": "a foe falling: a dying groan that thins into a puff of dust and a last glint", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "voice", "args": [{"n": 0.35, "int": false}, {"n": 230.0, "int": false}, {"n": 90.0, "int": false}, {"n": 500.0, "int": false}, {"n": 1100.0, "int": false}, {"n": 6.0, "int": false}, {"n": 0.35, "int": false}]}, {"fn": "band", "args": [{"n": 0.45, "int": false}, {"n": 0.03, "int": false}, {"n": 0.35, "int": false}, {"n": 7.0, "int": false}, {"n": 0.4, "int": false}, {"n": 40.0, "int": false}]}, {"fn": "late", "args": [{"fn": "fm", "args": [{"n": 0.4, "int": false}, {"n": 1046.5, "int": false}, {"n": 3.0, "int": false}, {"n": 1.0, "int": false}, {"n": 9.0, "int": false}, {"n": 0.025, "int": false}, {"n": 8.0, "int": false}]}, {"n": 0.18, "int": false}]}]}]}}, {"name": "spark", "group": "spells", "note": "a light magical twinkle: two soft bell notes over a rising sine and a breath of air", "tree": {"fn": "mix", "args": [{"fn": "mix", "args": [{"fn": "chime", "args": [{"list": [{"n": 1318.5, "int": false}, {"n": 1975.5, "int": false}]}, {"n": 0.03, "int": false}, {"n": 0.2, "int": false}, {"n": 0.07, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.18, "int": false}, {"n": 700.0, "int": false}, {"n": 1250.0, "int": false}, {"s": "sine"}, {"n": 16.0, "int": false}, {"n": 0.07, "int": false}]}]}, {"fn": "lowpass", "args": [{"fn": "noise", "args": [{"n": 0.14, "int": false}, {"n": 0.5, "int": false}, {"n": 24.0, "int": false}, {"n": 0.05, "int": false}]}, {"n": 0.5, "int": false}]}]}}, {"name": "fire", "group": "spells", "note": "a fireball let go: a roaring whoosh with crackles in it", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "band", "args": [{"n": 0.55, "int": false}, {"n": 0.02, "int": false}, {"n": 0.25, "int": false}, {"n": 4.5, "int": false}, {"n": 0.9, "int": false}, {"n": 25.0, "int": false}]}, {"fn": "grains", "args": [{"n": 0.5, "int": false}, {"n": 30.0, "int": true}, {"n": 0.004, "int": false}, {"n": 0.7, "int": false}, {"n": 0.18, "int": false}, {"n": 4.0, "int": false}]}, {"fn": "drop", "args": [{"n": 0.3, "int": false}, {"n": 160.0, "int": false}, {"n": 70.0, "int": false}, {"n": 8.0, "int": false}, {"n": 7.0, "int": false}, {"n": 0.3, "int": false}]}]}]}}, {"name": "water", "group": "spells", "note": "a wave let go: a rushing gush with bubbles in it", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "band", "args": [{"n": 0.6, "int": false}, {"n": 0.03, "int": false}, {"n": 0.3, "int": false}, {"n": 4.0, "int": false}, {"n": 0.7, "int": false}, {"n": 30.0, "int": false}]}, {"fn": "bubbles", "args": [{"n": 0.5, "int": false}, {"n": 16.0, "int": true}, {"n": 0.1, "int": false}]}]}]}}, {"name": "bubble_pop", "group": "spells", "note": "(a breath bubble popping over your head, 27 Nov: one quick rising blip)", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "sweep", "args": [{"n": 0.07, "int": false}, {"n": 700.0, "int": false}, {"n": 1500.0, "int": false}, {"s": "sine"}, {"n": 40.0, "int": false}, {"n": 0.12, "int": false}]}, {"fn": "band", "args": [{"n": 0.03, "int": false}, {"n": 0.4, "int": false}, {"n": 0.9, "int": false}, {"n": 90.0, "int": false}, {"n": 0.05, "int": false}, {"n": 2000.0, "int": false}]}]}]}}, {"name": "splash", "group": "spells", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "band", "args": [{"n": 0.35, "int": false}, {"n": 0.05, "int": false}, {"n": 0.6, "int": false}, {"n": 9.0, "int": false}, {"n": 0.6, "int": false}, {"n": 600.0, "int": false}]}, {"fn": "bubbles", "args": [{"n": 0.3, "int": false}, {"n": 10.0, "int": true}, {"n": 0.08, "int": false}]}]}]}}, {"name": "frost", "group": "spells", "note": "", "tree": {"fn": "mix", "args": [{"fn": "chime", "args": [{"list": [{"n": 1568.0, "int": false}, {"n": 2093.0, "int": false}]}, {"n": 0.04, "int": false}, {"n": 0.3, "int": false}, {"n": 0.12, "int": false}]}, {"fn": "noise", "args": [{"n": 0.3, "int": false}, {"n": 0.6, "int": false}, {"n": 12.0, "int": false}, {"n": 0.2, "int": false}]}]}}, {"name": "boom", "group": "spells", "note": "a blast: a sharp crack, a deep body, and a rolling tail of rubble", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "band", "args": [{"n": 0.06, "int": false}, {"n": 0.1, "int": false}, {"n": 0.9, "int": false}, {"n": 50.0, "int": false}, {"n": 0.9, "int": false}, {"n": 3000.0, "int": false}]}, {"fn": "drop", "args": [{"n": 0.9, "int": false}, {"n": 120.0, "int": false}, {"n": 32.0, "int": false}, {"n": 6.0, "int": false}, {"n": 4.0, "int": false}, {"n": 0.9, "int": false}]}, {"fn": "lowpass", "args": [{"fn": "noise", "args": [{"n": 1.3, "int": false}, {"n": 0.03, "int": false}, {"n": 3.2, "int": false}, {"n": 1.6, "int": false}]}, {"n": 0.4, "int": false}]}, {"fn": "grains", "args": [{"n": 1.0, "int": false}, {"n": 24.0, "int": true}, {"n": 0.012, "int": false}, {"n": 0.4, "int": false}, {"n": 0.25, "int": false}, {"n": 3.0, "int": false}]}]}]}}, {"name": "blink", "group": "spells", "note": "a blink: air drawn in and a shimmer rising", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "fm", "args": [{"n": 0.3, "int": false}, {"n": 600.0, "int": false}, {"n": 1.5, "int": false}, {"n": 2.5, "int": false}, {"n": 9.0, "int": false}, {"n": 0.12, "int": false}, {"n": 5.0, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.22, "int": false}, {"n": 500.0, "int": false}, {"n": 1900.0, "int": false}, {"s": "sine"}, {"n": 9.0, "int": false}, {"n": 0.1, "int": false}]}, {"fn": "band", "args": [{"n": 0.22, "int": false}, {"n": 0.05, "int": false}, {"n": 0.5, "int": false}, {"n": 12.0, "int": false}, {"n": 0.18, "int": false}, {"n": 40.0, "int": false}]}]}]}}, {"name": "fizzle", "group": "spells", "note": "a spell sputtering out (not enough mana): little failing pops and a falling fizz", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "grains", "args": [{"n": 0.25, "int": false}, {"n": 10.0, "int": true}, {"n": 0.008, "int": false}, {"n": 0.8, "int": false}, {"n": 0.25, "int": false}, {"n": 8.0, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.22, "int": false}, {"n": 900.0, "int": false}, {"n": 260.0, "int": false}, {"s": "sine"}, {"n": 12.0, "int": false}, {"n": 0.06, "int": false}]}, {"fn": "band", "args": [{"n": 0.2, "int": false}, {"n": 0.2, "int": false}, {"n": 0.9, "int": false}, {"n": 14.0, "int": false}, {"n": 0.12, "int": false}]}]}]}}, {"name": "zap", "group": "spells", "note": "", "tree": {"fn": "mix", "args": [{"fn": "noise", "args": [{"n": 0.45, "int": false}, {"n": 0.85, "int": false}, {"n": 9.0, "int": false}, {"n": 1.0, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.3, "int": false}, {"n": 1500.0, "int": false}, {"n": 260.0, "int": false}, {"s": "saw"}, {"n": 11.0, "int": false}, {"n": 0.3, "int": false}]}]}}, {"name": "thunder", "group": "spells", "note": "thunder: a crack overhead and a long roll", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "band", "args": [{"n": 0.08, "int": false}, {"n": 0.15, "int": false}, {"n": 0.9, "int": false}, {"n": 30.0, "int": false}, {"n": 0.8, "int": false}, {"n": 3000.0, "int": false}]}, {"fn": "late", "args": [{"fn": "lowpass", "args": [{"fn": "noise", "args": [{"n": 2.8, "int": false}, {"n": 0.02, "int": false}, {"n": 1.1, "int": false}, {"n": 2.2, "int": false}]}, {"n": 0.25, "int": false}]}, {"n": 0.05, "int": false}]}, {"fn": "grains", "args": [{"n": 2.0, "int": false}, {"n": 30.0, "int": true}, {"n": 0.03, "int": false}, {"n": 0.08, "int": false}, {"n": 0.5, "int": false}, {"n": 1.4, "int": false}]}]}]}}, {"name": "ui_hover", "group": "the interface", "note": "(26 Nov: a soft rounded blip; it had a tiny burst of white noise in it that read as a crackle)", "tree": {"fn": "lowpass", "args": [{"fn": "fm", "args": [{"n": 0.06, "int": false}, {"n": 1568.0, "int": false}, {"n": 2.0, "int": false}, {"n": 0.35, "int": false}, {"n": 55.0, "int": false}, {"n": 0.05, "int": false}, {"n": 40.0, "int": false}]}, {"n": 0.45, "int": false}]}}, {"name": "ui_click", "group": "the interface", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "chime", "args": [{"list": [{"n": 784.0, "int": false}, {"n": 1175.0, "int": false}]}, {"n": 0.035, "int": false}, {"n": 0.18, "int": false}, {"n": 0.1, "int": false}]}, {"fn": "drop", "args": [{"n": 0.05, "int": false}, {"n": 300.0, "int": false}, {"n": 200.0, "int": false}, {"n": 60.0, "int": false}, {"n": 70.0, "int": false}, {"n": 0.2, "int": false}]}, {"fn": "band", "args": [{"n": 0.02, "int": false}, {"n": 0.2, "int": false}, {"n": 0.9, "int": false}, {"n": 150.0, "int": false}, {"n": 0.12, "int": false}, {"n": 3000.0, "int": false}]}]}]}}, {"name": "talk", "group": "the interface", "note": "speech blips (speech.gd): a soft, rounded \"bup\" under a breath of square, and the wisp's little chime; played at each speaker's own pitch", "tree": {"fn": "lowpass", "args": [{"fn": "mix", "args": [{"fn": "sweep", "args": [{"n": 0.055, "int": false}, {"n": 420.0, "int": false}, {"n": 380.0, "int": false}, {"s": "square"}, {"n": 38.0, "int": false}, {"n": 0.07, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.05, "int": false}, {"n": 840.0, "int": false}, {"n": 760.0, "int": false}, {"s": "sine"}, {"n": 44.0, "int": false}, {"n": 0.08, "int": false}]}]}, {"n": 0.3, "int": false}]}}, {"name": "talk_wisp", "group": "the interface", "note": "", "tree": {"fn": "mix", "args": [{"fn": "chime", "args": [{"list": [{"n": 1567.98, "int": false}]}, {"n": 0.0, "int": false}, {"n": 0.09, "int": false}, {"n": 0.05, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.05, "int": false}, {"n": 2350.0, "int": false}, {"n": 2600.0, "int": false}, {"s": "sine"}, {"n": 50.0, "int": false}, {"n": 0.035, "int": false}]}]}}, {"name": "page", "group": "the interface", "note": "a page turning and settling into the book (25 Nov): a soft papery rustle, a little chime", "tree": {"fn": "mix", "args": [{"fn": "noise", "args": [{"n": 0.16, "int": false}, {"n": 0.35, "int": false}, {"n": 18.0, "int": false}, {"n": 0.07, "int": false}]}, {"fn": "chime", "args": [{"list": [{"n": 1046.5, "int": false}, {"n": 1568.0, "int": false}]}, {"n": 0.08, "int": false}, {"n": 0.22, "int": false}, {"n": 0.035, "int": false}]}]}}, {"name": "chest_open", "group": "treasure", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "creak", "args": [{"n": 0.35, "int": false}, {"n": 120.0, "int": false}, {"n": 0.08, "int": false}]}, {"fn": "drop", "args": [{"n": 0.1, "int": false}, {"n": 200.0, "int": false}, {"n": 120.0, "int": false}, {"n": 40.0, "int": false}, {"n": 30.0, "int": false}, {"n": 0.3, "int": false}]}, {"fn": "late", "args": [{"fn": "chime", "args": [{"list": [{"n": 523.25, "int": false}, {"n": 659.25, "int": false}, {"n": 783.99, "int": false}, {"n": 1046.5, "int": false}]}, {"n": 0.08, "int": false}, {"n": 0.6, "int": false}, {"n": 0.16, "int": false}]}, {"n": 0.12, "int": false}]}]}]}}, {"name": "chest_vanish", "group": "treasure", "note": "", "tree": {"fn": "chime", "args": [{"list": [{"n": 1567.98, "int": false}, {"n": 2093.0, "int": false}, {"n": 2637.0, "int": false}, {"n": 3136.0, "int": false}, {"n": 2637.0, "int": false}]}, {"n": 0.05, "int": false}, {"n": 0.35, "int": false}, {"n": 0.1, "int": false}]}}, {"name": "coin", "group": "treasure", "note": "a coin: two bright metal pings", "tree": {"fn": "mix", "args": [{"fn": "fm", "args": [{"n": 0.25, "int": false}, {"n": 1975.5, "int": false}, {"n": 1.41, "int": false}, {"n": 2.0, "int": false}, {"n": 14.0, "int": false}, {"n": 0.09, "int": false}, {"n": 18.0, "int": false}]}, {"fn": "late", "args": [{"fn": "fm", "args": [{"n": 0.25, "int": false}, {"n": 2637.0, "int": false}, {"n": 1.41, "int": false}, {"n": 1.6, "int": false}, {"n": 16.0, "int": false}, {"n": 0.07, "int": false}, {"n": 18.0, "int": false}]}, {"n": 0.05, "int": false}]}]}}, {"name": "starcall", "group": "treasure", "note": "Starfall (27 Nov; user: \"starfall could us a rework for its graphics and sounds. its sounds th same as getting an item\"): a call rising up to the sky, the star's falling whistle, and a ringing of glassy starlight over the blast", "tree": {"fn": "echo", "args": [{"fn": "mixn", "args": [{"list": [{"fn": "sweep", "args": [{"n": 0.5, "int": false}, {"n": 260.0, "int": false}, {"n": 1300.0, "int": false}, {"s": "sine"}, {"n": 3.0, "int": false}, {"n": 0.13, "int": false}]}, {"fn": "fm", "args": [{"n": 0.6, "int": false}, {"n": 880.0, "int": false}, {"n": 2.01, "int": false}, {"n": 2.0, "int": false}, {"n": 4.0, "int": false}, {"n": 0.05, "int": false}, {"n": 3.0, "int": false}]}, {"fn": "grains", "args": [{"n": 0.55, "int": false}, {"n": 22.0, "int": true}, {"n": 0.006, "int": false}, {"n": 0.95, "int": false}, {"n": 0.1, "int": false}, {"n": 3.5, "int": false}]}]}]}, {"n": 0.11, "int": false}, {"n": 0.35, "int": false}, {"n": 3.0, "int": true}]}}, {"name": "star_fall", "group": "treasure", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "sweep", "args": [{"n": 0.75, "int": false}, {"n": 2300.0, "int": false}, {"n": 420.0, "int": false}, {"s": "sine"}, {"n": 1.6, "int": false}, {"n": 0.07, "int": false}]}, {"fn": "band", "args": [{"n": 0.75, "int": false}, {"n": 0.45, "int": false}, {"n": 0.95, "int": false}, {"n": 2.2, "int": false}, {"n": 0.06, "int": false}, {"n": 15.0, "int": false}]}]}]}}, {"name": "star_ring", "group": "treasure", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "echo", "args": [{"fn": "chime", "args": [{"list": [{"n": 1568.0, "int": false}, {"n": 1975.5, "int": false}, {"n": 2349.3, "int": false}, {"n": 3136.0, "int": false}]}, {"n": 0.035, "int": false}, {"n": 1.4, "int": false}, {"n": 0.06, "int": false}]}, {"n": 0.13, "int": false}, {"n": 0.4, "int": false}, {"n": 3.0, "int": true}]}, {"fn": "grains", "args": [{"n": 1.3, "int": false}, {"n": 44.0, "int": true}, {"n": 0.006, "int": false}, {"n": 0.9, "int": false}, {"n": 0.14, "int": false}, {"n": 2.4, "int": false}]}, {"fn": "band", "args": [{"n": 0.6, "int": false}, {"n": 0.3, "int": false}, {"n": 0.9, "int": false}, {"n": 5.0, "int": false}, {"n": 0.12, "int": false}, {"n": 60.0, "int": false}]}]}]}}, {"name": "rare", "group": "treasure", "note": "", "tree": {"fn": "chime", "args": [{"list": [{"n": 523.25, "int": false}, {"n": 659.25, "int": false}, {"n": 783.99, "int": false}, {"n": 1046.5, "int": false}, {"n": 1318.5, "int": false}, {"n": 1568.0, "int": false}]}, {"n": 0.09, "int": false}, {"n": 0.9, "int": false}, {"n": 0.2, "int": false}]}}, {"name": "forge", "group": "treasure", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "fm", "args": [{"n": 0.7, "int": false}, {"n": 392.0, "int": false}, {"n": 3.5, "int": false}, {"n": 4.0, "int": false}, {"n": 5.0, "int": false}, {"n": 0.12, "int": false}, {"n": 8.0, "int": false}]}, {"fn": "chime", "args": [{"list": [{"n": 523.25, "int": false}, {"n": 659.25, "int": false}, {"n": 783.99, "int": false}]}, {"n": 0.07, "int": false}, {"n": 0.7, "int": false}, {"n": 0.14, "int": false}]}, {"fn": "band", "args": [{"n": 0.2, "int": false}, {"n": 0.1, "int": false}, {"n": 0.8, "int": false}, {"n": 20.0, "int": false}, {"n": 0.25, "int": false}]}]}]}}, {"name": "door_open", "group": "treasure", "note": "a wooden door: a creak and a soft knock as it opens, a firmer thud as it shuts", "tree": {"fn": "mix", "args": [{"fn": "creak", "args": [{"n": 0.34, "int": false}, {"n": 150.0, "int": false}, {"n": 0.07, "int": false}]}, {"fn": "drop", "args": [{"n": 0.08, "int": false}, {"n": 200.0, "int": false}, {"n": 140.0, "int": false}, {"n": 40.0, "int": false}, {"n": 40.0, "int": false}, {"n": 0.25, "int": false}]}]}}, {"name": "door_close", "group": "treasure", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.16, "int": false}, {"n": 140.0, "int": false}, {"n": 70.0, "int": false}, {"n": 30.0, "int": false}, {"n": 20.0, "int": false}, {"n": 0.55, "int": false}]}, {"fn": "band", "args": [{"n": 0.08, "int": false}, {"n": 0.1, "int": false}, {"n": 0.7, "int": false}, {"n": 40.0, "int": false}, {"n": 0.4, "int": false}, {"n": 1500.0, "int": false}]}, {"fn": "late", "args": [{"fn": "drop", "args": [{"n": 0.08, "int": false}, {"n": 300.0, "int": false}, {"n": 200.0, "int": false}, {"n": 40.0, "int": false}, {"n": 50.0, "int": false}, {"n": 0.12, "int": false}]}, {"n": 0.03, "int": false}]}]}]}}, {"name": "dock", "group": "space and ships", "note": "lightning out of a storm belt: a sharp crackle and a falling buzz (zap, above); docking: a clunk of clamps and a hiss of air; the ship's cannon: a deep thump and a rising wisp-whine; the shield taking a hit", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.25, "int": false}, {"n": 120.0, "int": false}, {"n": 60.0, "int": false}, {"n": 20.0, "int": false}, {"n": 14.0, "int": false}, {"n": 0.6, "int": false}]}, {"fn": "fm", "args": [{"n": 0.4, "int": false}, {"n": 220.0, "int": false}, {"n": 2.76, "int": false}, {"n": 2.5, "int": false}, {"n": 10.0, "int": false}, {"n": 0.12, "int": false}, {"n": 12.0, "int": false}]}, {"fn": "late", "args": [{"fn": "band", "args": [{"n": 0.7, "int": false}, {"n": 0.1, "int": false}, {"n": 0.8, "int": false}, {"n": 4.5, "int": false}, {"n": 0.35, "int": false}, {"n": 30.0, "int": false}]}, {"n": 0.12, "int": false}]}]}]}}, {"name": "cannon", "group": "space and ships", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "drop", "args": [{"n": 0.25, "int": false}, {"n": 160.0, "int": false}, {"n": 50.0, "int": false}, {"n": 25.0, "int": false}, {"n": 14.0, "int": false}, {"n": 0.6, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.22, "int": false}, {"n": 600.0, "int": false}, {"n": 1500.0, "int": false}, {"s": "sine"}, {"n": 12.0, "int": false}, {"n": 0.08, "int": false}]}, {"fn": "band", "args": [{"n": 0.18, "int": false}, {"n": 0.08, "int": false}, {"n": 0.7, "int": false}, {"n": 18.0, "int": false}, {"n": 0.35, "int": false}, {"n": 1000.0, "int": false}]}]}]}}, {"name": "shield", "group": "space and ships", "note": "", "tree": {"fn": "mixn", "args": [{"list": [{"fn": "fm", "args": [{"n": 0.5, "int": false}, {"n": 330.0, "int": false}, {"n": 1.5, "int": false}, {"n": 3.0, "int": false}, {"n": 7.0, "int": false}, {"n": 0.16, "int": false}, {"n": 6.0, "int": false}]}, {"fn": "band", "args": [{"n": 0.3, "int": false}, {"n": 0.1, "int": false}, {"n": 0.9, "int": false}, {"n": 10.0, "int": false}, {"n": 0.25, "int": false}, {"n": 800.0, "int": false}]}, {"fn": "sweep", "args": [{"n": 0.4, "int": false}, {"n": 900.0, "int": false}, {"n": 600.0, "int": false}, {"s": "sine"}, {"n": 8.0, "int": false}, {"n": 0.05, "int": false}]}]}]}}, {"name": "song", "group": "space and ships", "note": "space's own life (voidlife.gd): a manta's low song, a glyph waking, a rift's roar", "tree": {"fn": "mix", "args": [{"fn": "sweep", "args": [{"n": 1.6, "int": false}, {"n": 150.0, "int": false}, {"n": 96.0, "int": false}, {"s": "sine"}, {"n": 1.6, "int": false}, {"n": 0.32, "int": false}]}, {"fn": "sweep", "args": [{"n": 1.2, "int": false}, {"n": 300.0, "int": false}, {"n": 210.0, "int": false}, {"s": "sine"}, {"n": 2.4, "int": false}, {"n": 0.08, "int": false}]}]}}, {"name": "glyph", "group": "space and ships", "note": "", "tree": {"fn": "chime", "args": [{"list": [{"n": 392.0, "int": false}, {"n": 587.33, "int": false}, {"n": 783.99, "int": false}]}, {"n": 0.07, "int": false}, {"n": 0.7, "int": false}, {"n": 0.18, "int": false}]}}, {"name": "rift", "group": "space and ships", "note": "", "tree": {"fn": "mix", "args": [{"fn": "lowpass", "args": [{"fn": "noise", "args": [{"n": 1.1, "int": false}, {"n": 0.4, "int": false}, {"n": 2.4, "int": false}, {"n": 0.6, "int": false}]}, {"n": 0.3, "int": false}]}, {"fn": "sweep", "args": [{"n": 1.1, "int": false}, {"n": 70.0, "int": false}, {"n": 880.0, "int": false}, {"s": "sine"}, {"n": 2.2, "int": false}, {"n": 0.35, "int": false}]}]}}];
+const GROUPS = {"the mage's own: footsteps by what's underfoot, jumping and landing, getting hurt":"The mage","digging and building":"Digging and building","creatures":"Creatures and foes","spells":"Spells","the interface":"Interface and speech","treasure":"Treasure and rewards","space and ships":"Space and ships"};
+// ---- what each part is, and its knobs ----
+const HZ = {scale:"log",min:20,max:8000};
+const P_ = (label,o) => Object.assign({label},o);
+const SEC = P_("Length (s)",{min:0.01,max:3,scale:"sq"});
+const FADE = P_("Fade speed",{min:0,max:150,scale:"sq"});
+const GAIN = P_("Loudness",{min:0,max:1.5,scale:"lin"});
+const SPEC = {
+  drop:{name:"Thump",what:"a tone whose pitch falls fast: knocks, drums, bodies",p:[SEC,P_("Start pitch (Hz)",HZ),P_("End pitch (Hz)",HZ),P_("Pitch fall speed",{min:0.5,max:200,scale:"log"}),FADE,GAIN]},
+  band:{name:"Noise burst",what:"filtered noise: hits, rustles, breath, hiss",p:[SEC,P_("Low edge",{min:0.001,max:1,scale:"log"}),P_("High edge",{min:0.001,max:1,scale:"log"}),FADE,GAIN,P_("Attack (higher is snappier)",{min:1,max:5000,scale:"log",def:250})]},
+  noise:{name:"Soft noise",what:"smoothed noise: earth, rumble, wind",p:[SEC,P_("Brightness",{min:0.001,max:1,scale:"log"}),FADE,GAIN]},
+  sweep:{name:"Tone slide",what:"a tone sliding from one pitch to another",p:[SEC,P_("Start pitch (Hz)",HZ),P_("End pitch (Hz)",HZ),P_("Wave",{kind:"shape"}),FADE,GAIN]},
+  fm:{name:"Bell / metal",what:"FM tone: bells, metal, glass, glints",p:[SEC,P_("Pitch (Hz)",HZ),P_("Metal ratio",{min:0.25,max:8,scale:"log"}),P_("Ring brightness",{min:0,max:10,scale:"lin"}),FADE,GAIN,P_("Brightness fade",{min:0,max:60,scale:"sq",def:6})]},
+  voice:{name:"Voice",what:"a throat: grunts, calls, groans, roars",p:[SEC,P_("Start pitch (Hz)",{scale:"log",min:30,max:2000}),P_("End pitch (Hz)",{scale:"log",min:30,max:2000}),P_("Mouth, low (Hz)",{scale:"log",min:100,max:5000}),P_("Mouth, high (Hz)",{scale:"log",min:100,max:6000}),FADE,GAIN,P_("Tremor",{min:0,max:0.5,scale:"lin",def:0})]},
+  grains:{name:"Crackle",what:"many tiny bursts: crunch, crackle, grit",p:[SEC,P_("How many",{min:1,max:200,scale:"lin",kind:"int"}),P_("Grain length (s)",{min:0.001,max:0.05,scale:"log"}),P_("Brightness",{min:0.01,max:1,scale:"log"}),GAIN,FADE]},
+  chime:{name:"Chime",what:"notes one after another, each ringing",p:[P_("Notes (Hz)",{kind:"notes"}),P_("Gap (s)",{min:0,max:0.5,scale:"lin"}),P_("Ring (s)",{min:0.03,max:3,scale:"log"}),GAIN]},
+  creak:{name:"Creak",what:"wood catching and slipping",p:[SEC,P_("Pitch (Hz)",{scale:"log",min:20,max:600}),GAIN]},
+  bubbles:{name:"Bubbles",what:"little rising blips",p:[SEC,P_("How many",{min:1,max:100,scale:"lin",kind:"int"}),GAIN]},
+  lowpass:{name:"Soften",what:"takes the edge off what's inside",wrap:true,p:[P_("Brightness",{min:0.01,max:1,scale:"log"})]},
+  echo:{name:"Echo",what:"repeats what's inside",wrap:true,p:[P_("Echo gap (s)",{min:0.01,max:1,scale:"log"}),P_("Each echo as loud",{min:0,max:0.95,scale:"lin"}),P_("Echoes",{min:1,max:8,scale:"lin",kind:"int"})]},
+  late:{name:"Start later",what:"delays what's inside",wrap:true,p:[P_("Delay (s)",{min:0,max:2,scale:"lin"})]},
+};
+const GENS = ["drop","band","noise","sweep","fm","voice","grains","chime","creak","bubbles"];
+const NEWPART = {drop:[0.15,200,80,30,25,0.4],band:[0.2,0.05,0.5,15,0.3],noise:[0.4,0.1,6,0.4],sweep:[0.3,600,300,"sine",8,0.15],fm:[0.4,880,2,2,8,0.1],voice:[0.4,220,160,600,1300,5,0.3],grains:[0.3,20,0.006,0.5,0.2,6],chime:[[784,1046.5],0.06,0.5,0.12],creak:[0.4,120,0.12],bubbles:[0.4,12,0.1]};
+// starting points for a new sound
+const T = (fn,...p) => ({fn,p}), W = (fn,kid,...p) => ({fn,kid,p}), L = (...kids) => ({fn:"layers",kids});
+const PRESETS = [
+  ["Creature call", L(T("voice",0.35,420,300,900,2200,5,0.3,0.04))],
+  ["Growl", L(T("voice",0.8,110,85,380,850,2.5,0.4,0.08),T("band",0.8,0.02,0.3,3,0.25,20))],
+  ["Howl", L(T("voice",0.6,300,520,700,1400,1.5,0.28,0.03),W("late",T("voice",0.9,520,340,700,1400,1.8,0.28,0.04),0.55))],
+  ["Hoot", L(W("lowpass",L(T("sweep",0.22,380,340,"sine",8,0.25),W("late",T("sweep",0.35,370,300,"sine",6,0.22),0.3)),0.5))],
+  ["Squeal", L(T("voice",0.3,900,1300,1200,2800,6,0.25,0.1))],
+  ["Grunt", L(T("voice",0.18,140,95,450,1000,10,0.4),T("band",0.12,0.03,0.4,20,0.2))],
+  ["Bird chirp", L(T("sweep",0.07,2400,3300,"sine",22,0.09),T("sweep",0.06,3000,2500,"sine",26,0.06))],
+  ["Wing flutter", L(T("grains",0.5,18,0.02,0.08,0.3,2),T("band",0.5,0.01,0.12,4,0.15,20))],
+  ["Impact", L(T("band",0.04,0.2,0.95,90,0.6,3000),T("drop",0.12,210,80,35,30,0.45),T("grains",0.08,6,0.005,0.6,0.12,20))],
+  ["Pickup", L(T("chime",[1046.5,1568],0.06,0.4,0.12))],
+  ["Magic cast", L(T("fm",0.3,600,1.5,2.5,9,0.12,5),T("sweep",0.22,500,1900,"sine",9,0.1),T("band",0.22,0.05,0.5,12,0.18,40))],
+  ["Explosion", L(T("band",0.06,0.1,0.9,50,0.9,3000),T("drop",0.9,120,32,6,4,0.9),W("lowpass",T("noise",1.3,0.03,3.2,1.6),0.4),T("grains",1,24,0.012,0.4,0.25,3))],
+  ["Laser", L(T("sweep",0.25,1800,300,"square",10,0.12))],
+  ["Whoosh", L(W("lowpass",T("noise",0.3,0.3,8,0.5),0.5))],
+  ["UI blip", L(W("lowpass",T("fm",0.06,1568,2,0.35,55,0.05,40),0.45))],
+  ["Footstep", L(T("drop",0.08,140,70,40,45,0.35),T("band",0.07,0.05,0.4,50,0.25))],
+  ["Empty", L(T("drop",0.15,200,80,30,25,0.4))],
+];
+// ---- recipe trees: the parsed GDScript tree into the editor's form, and back ----
+const val = (n) => "n" in n ? n.n : "s" in n ? n.s : n.list.map(val);
+function conv(n){
+  if (n.fn === "mix") return flat(L(conv(n.args[0]),conv(n.args[1])));
+  if (n.fn === "mixn") return flat(L(...n.args[0].list.map(conv)));
+  if (SPEC[n.fn] && SPEC[n.fn].wrap) return W(n.fn,conv(n.args[0]),...n.args.slice(1).map(val));
+  return {fn:n.fn,p:n.args.map(val)};
+}
+function flat(l){ const kids=[]; for (const k of l.kids) { if (k.fn==="layers" && !k.mute) kids.push(...k.kids); else kids.push(k); } return L(...kids); }
+const root = (n) => n.fn === "layers" ? n : L(n);
+function fnum(x, int){ if (int) return String(Math.round(x)); const v = Number(Number(x).toPrecision(6)); return Number.isInteger(v) ? v.toFixed(1) : String(v); }
+function gd(n){
+  if (n.fn === "layers") {
+    const ks = n.kids.filter(k => !k.mute).map(gd);
+    if (!ks.length) return "_buf(0.01)";
+    return ks.length === 1 ? ks[0] : ks.length === 2 ? `_mix(${ks[0]}, ${ks[1]})` : `_mixn([${ks.join(", ")}])`;
+  }
+  const sp = SPEC[n.fn].p;
+  const ps = n.p.map((v,i) => sp[i].kind === "shape" ? `"${v}"` : sp[i].kind === "notes" ? `[${v.map(x=>fnum(x)).join(", ")}]` : fnum(v, sp[i].kind === "int"));
+  if (SPEC[n.fn].wrap) return `_${n.fn}(${gd(n.kid)}, ${ps.join(", ")})`;
+  return `_${n.fn}(${ps.join(", ")})`;
+}
+function ev(n){
+  const P = SL.P;
+  if (n.fn === "layers") { const ks = n.kids.filter(k => !k.mute); return ks.length ? P.mixn(ks.map(ev)) : new Float32Array(220); }
+  if (SPEC[n.fn].wrap) return P[n.fn](ev(n.kid), ...n.p);
+  return P[n.fn](...n.p);
+}
+function render(n){ SL.setSeed(4242); return SL.finish(ev(n)); }
+const line = (name, tree) => `sfx["${name}"] = _wav(${gd(tree)})`;
+// ---- state ----
+const GAME = {}; for (const r of RECIPES) GAME[r.name] = {name:r.name, group:GROUPS[r.group]||r.group, note:r.note, tree:root(conv(r.tree))};
+let store = {edits:{}, made:{}};
+try { const s = JSON.parse(localStorage.getItem("wf-soundlab-1")||"null"); if (s && s.edits) store = s; } catch(e) {}
+const save = () => { try { localStorage.setItem("wf-soundlab-1", JSON.stringify(store)); } catch(e) {} };
+const clone = (x) => JSON.parse(JSON.stringify(x));
+let cur = "roar", tree = null, hist = {}, pitch = 1;
+function treeOf(name){ return store.made[name] ? store.made[name].tree : store.edits[name] || GAME[name].tree; }
+function changed(name){ if (store.made[name]) return true; return !!store.edits[name] && gd(store.edits[name]) !== gd(GAME[name].tree); }
+function commit(){
+  if (store.made[cur]) store.made[cur].tree = clone(tree); else store.edits[cur] = clone(tree);
+  if (!store.made[cur] && !changed(cur)) delete store.edits[cur];
+  const h = hist[cur] || (hist[cur] = {u:[],r:[]});
+  const s = JSON.stringify(tree); if (h.u[h.u.length-1] !== s) { h.u.push(s); h.r = []; }
+  save(); drawList(); drawCode(); tools();
+}
+// ---- audio ----
+let ctx = null, srcNode = null, playT0 = 0, playLen = 0;
+function play(samples){
+  try {
+    ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    if (srcNode) try { srcNode.stop(); } catch(e) {}
+    const b = ctx.createBuffer(1, Math.max(1,samples.length), SL.RATE); b.copyToChannel(samples, 0);
+    pitch = +$("pitch").value || 1; $("pitchV").textContent = pitch.toFixed(2) + "×";
+    srcNode = ctx.createBufferSource(); srcNode.buffer = b; srcNode.playbackRate.value = pitch;
+    const g = ctx.createGain(); g.gain.value = 0.9; srcNode.connect(g).connect(ctx.destination); srcNode.start();
+    playT0 = ctx.currentTime; playLen = samples.length / SL.RATE / pitch; requestAnimationFrame(head);
+  } catch(e) { toast("Sound can't play here"); }
+}
+// ---- the waveform ----
+const cv = document.getElementById("wave"); let mine = new Float32Array(1), ghost = null;
+function peaks(a, w){ const out = []; const step = a.length / w; for (let x = 0; x < w; x++) { let lo = 0, hi = 0; const s = Math.floor(x*step), e = Math.max(s+1, Math.floor((x+1)*step)); for (let i = s; i < e && i < a.length; i++) { if (a[i] < lo) lo = a[i]; if (a[i] > hi) hi = a[i]; } out.push([lo,hi]); } return out; }
+function drawWave(headX){
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio||1;
+  cv.width = W*dpr; cv.height = H*dpr; const g = cv.getContext("2d"); g.scale(dpr,dpr); g.clearRect(0,0,W,H);
+  const len = Math.max(mine.length, ghost ? ghost.length : 0, 1), mid = H/2;
+  g.strokeStyle = "#4c458055"; g.beginPath(); g.moveTo(0,mid); g.lineTo(W,mid); g.stroke();
+  for (let s = 0; s < len / SL.RATE; s += len/SL.RATE > 1.5 ? 0.5 : 0.1) { const x = s*SL.RATE/len*W; g.fillStyle="#4c4580"; g.fillRect(Math.round(x),H-6,1,6); }
+  const lay = (a, col) => { const w = Math.max(1, Math.round(a.length/len*W)); const pk = peaks(a, w); g.fillStyle = col; pk.forEach(([lo,hi],x) => g.fillRect(x, mid - hi*mid*0.95, 1, Math.max(1,(hi-lo)*mid*0.95))); };
+  if (ghost) lay(ghost, "#8f7ae066");
+  lay(mine, "#73d9ff");
+  if (headX != null) { g.fillStyle = "#ffd65c"; g.fillRect(headX, 0, 2, H); }
+}
+function head(){
+  if (!ctx) return; const t = (ctx.currentTime - playT0) / playLen;
+  if (t >= 1) { drawWave(); return; }
+  const len = Math.max(mine.length, ghost ? ghost.length : 0, 1);
+  drawWave(t * (playLen*pitch*SL.RATE) / len * cv.clientWidth); requestAnimationFrame(head);
+}
+new ResizeObserver(() => drawWave()).observe(document.getElementById("fig"));
+let pend = false;
+function refresh(){ if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; mine = render(tree); ghost = !store.made[cur] && changed(cur) ? render(GAME[cur].tree) : null; drawWave(); stats(); drawCode(); }); }
+function stats(){
+  let pk = 0; for (const x of mine) pk = Math.max(pk, Math.abs(x));
+  const el = document.getElementById("stats");
+  el.innerHTML = `<b>${(mine.length/SL.RATE).toFixed(2)} s</b> · peak <b>${(pk*100).toFixed(0)}%</b>` + (pk > 0.69 ? ` · <span class="warn">loud peaks get softened</span>` : "");
+}
+// ---- the list ----
+function allNames(){ return [...Object.keys(store.made), ...RECIPES.map(r => r.name)]; }
+function drawList(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const groups = {}; const add = (g,n) => (groups[g] = groups[g] || []).push(n);
+  for (const n of Object.keys(store.made)) add("My new sounds", n);
+  for (const r of RECIPES) add(GAME[r.name].group, r.name);
+  let h = "";
+  for (const [g, ns] of Object.entries(groups)) {
+    const shown = ns.filter(n => !q || n.includes(q) || (GAME[n] && GAME[n].note.toLowerCase().includes(q)));
+    if (!shown.length) continue;
+    h += `<div class="grp">${esc(g)}</div>` + shown.map(n => `<button class="snd${n===cur?" on":""}" data-n="${esc(n)}"><span>${esc(n)}</span>${changed(n)?(store.made[n]?"<i>new</i>":"<i>changed</i>"):""}</button>`).join("");
+  }
+  document.getElementById("list").innerHTML = h || `<p class="hint">No sound by that name.</p>`;
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("list").addEventListener("click", e => { const b = e.target.closest(".snd"); if (b) pick(b.dataset.n); });
+document.getElementById("q").addEventListener("input", drawList);
+function pick(n){
+  cur = n; tree = clone(treeOf(n));
+  const h = hist[cur] || (hist[cur] = {u:[JSON.stringify(tree)], r:[]}); if (!h.u.length) h.u.push(JSON.stringify(tree));
+  document.getElementById("title").textContent = n;
+  document.getElementById("note").textContent = store.made[n] ? (store.made[n].note || "A new sound of yours.") : (GAME[n].note || "");
+  drawList(); drawParts(); refresh(); tools();
+  try { localStorage.setItem("wf-soundlab-cur", n); } catch(e) {}
+}
+// ---- the part editor ----
+const toS = (sp, v) => { const t = sp.scale==="log" ? Math.log(Math.max(v,sp.min)/sp.min)/Math.log(sp.max/sp.min) : sp.scale==="sq" ? Math.sqrt(Math.max(0,(v-sp.min)/(sp.max-sp.min))) : (v-sp.min)/(sp.max-sp.min); return Math.round(Math.min(1,Math.max(0,t))*1000); };
+const fromS = (sp, s) => { const t = s/1000; let v = sp.scale==="log" ? sp.min*Math.pow(sp.max/sp.min,t) : sp.scale==="sq" ? sp.min+(sp.max-sp.min)*t*t : sp.min+(sp.max-sp.min)*t; v = sp.kind==="int" ? Math.round(v) : Number(v.toPrecision(3)); return v; };
+function nodeAt(path){ let n = tree; for (const k of path) n = k === "k" ? n.kid : n.kids[k]; return n; }
+function parentOf(path){ return path.length ? nodeAt(path.slice(0,-1)) : null; }
+function partHTML(n, path){
+  const ps = path.join(".");
+  if (n.fn === "layers") {
+    const top = !path.length;
+    return `<div class="part layers">${top?"":`<div class="ph"><h3>Layers</h3><div class="row">${btns(n,path)}</div></div>`}<div class="${top?"":"kids"}">${n.kids.map((k,i)=>partHTML(k,[...path,i])).join("")}</div>
+      <div class="row addrow"><select data-add="${ps}" aria-label="Part to add">${GENS.map(g=>`<option value="${g}">${SPEC[g].name}</option>`).join("")}</select><button class="btn sm" data-act="add" data-p="${ps}">+ Add a part</button></div></div>`;
+  }
+  const s = SPEC[n.fn];
+  const prm = s.p.map((sp,i) => {
+    const v = i < n.p.length ? n.p[i] : sp.def; const id = `p${ps.replace(/\./g,"_")}_${i}`;
+    if (sp.kind === "shape") return `<div class="pr"><label for="${id}">${sp.label}</label><select id="${id}" data-p="${ps}" data-i="${i}">${["sine","square","saw"].map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select></div>`;
+    if (sp.kind === "notes") return `<div class="pr"><label for="${id}">${sp.label}</label><input type="text" id="${id}" data-p="${ps}" data-i="${i}" value="${esc(v.join(", "))}"></div>`;
+    return `<div class="pr"><label for="${id}">${sp.label}</label><input type="range" min="0" max="1000" value="${toS(sp,v)}" data-p="${ps}" data-i="${i}" aria-label="${esc(sp.label)}"><input type="number" id="${id}" step="any" value="${v}" data-p="${ps}" data-i="${i}" data-num="1"></div>`;
+  }).join("");
+  const inner = s.wrap ? `<div class="kids">${partHTML(n.kid,[...path,"k"])}</div>` : "";
+  return `<div class="part${s.wrap?" wrap":""}${n.mute?" mute":""}"><div class="ph"><div><h3>${s.name}</h3><small>${s.what}</small></div><div class="row">${btns(n,path)}</div></div><div class="prm">${prm}</div>${inner}</div>`;
+}
+function btns(n, path){
+  const ps = path.join("."), s = SPEC[n.fn], inLayers = path.length && path[path.length-1] !== "k";
+  let b = `<button class="btn sm" data-act="solo" data-p="${ps}" title="Play this part alone">▶</button>`;
+  if (inLayers) b += `<button class="btn sm" data-act="mute" data-p="${ps}">${n.mute?"Unmute":"Mute"}</button>`;
+  b += `<select class="btn sm" data-wrap="${ps}" aria-label="Wrap this part"><option value="">Wrap in…</option><option value="lowpass">Soften</option><option value="echo">Echo</option><option value="late">Start later</option></select>`;
+  if (s && s.wrap) b += `<button class="btn sm" data-act="unwrap" data-p="${ps}">Unwrap</button>`;
+  if (inLayers) b += `<button class="btn sm" data-act="dup" data-p="${ps}" title="Add a copy of this part">Copy</button><button class="btn sm" data-act="del" data-p="${ps}">Remove</button>`;
+  return b;
+}
+const pathOf = (s) => s === "" ? [] : s.split(".").map(k => k === "k" ? "k" : +k);
+function drawParts(){ document.getElementById("parts").innerHTML = partHTML(tree, []); }
+const partsEl = document.getElementById("parts");
+function setP(el, v){ const n = nodeAt(pathOf(el.dataset.p)), i = +el.dataset.i; while (n.p.length < i) n.p.push(SPEC[n.fn].p[n.p.length].def); n.p[i] = v; }
+partsEl.addEventListener("input", e => {
+  const el = e.target; if (el.dataset.i == null) return;
+  const n = nodeAt(pathOf(el.dataset.p)), sp = SPEC[n.fn].p[+el.dataset.i];
+  if (el.type === "range") { const v = fromS(sp, +el.value); setP(el, v); const num = el.nextElementSibling; if (num) num.value = v; }
+  else if (el.dataset.num) { const v = parseFloat(el.value); if (!isFinite(v)) return; setP(el, sp.kind==="int"?Math.round(v):v); const r = el.previousElementSibling; if (r) r.value = toS(sp, v); }
+  else if (sp.kind === "notes") { const ns = el.value.split(/[ ,]+/).map(parseFloat).filter(x => isFinite(x) && x > 0); if (!ns.length) return; setP(el, ns); }
+  else setP(el, el.value);
+  refresh();
+});
+partsEl.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.wrap != null) { if (!el.value) return; const path = pathOf(el.dataset.wrap); const n = nodeAt(path); const w = W(el.value, n, ...({lowpass:[0.4],echo:[0.12,0.4,3],late:[0.1]})[el.value]); replace(path, w); return; }
+  if (el.dataset.i == null) return; commit(); if (document.getElementById("autoPlay").checked) play(mine.length?render(tree):mine);
+});
+function replace(path, n){ if (!path.length) tree = n.fn === "layers" ? n : L(n); else { const par = parentOf(path), k = path[path.length-1]; if (k === "k") par.kid = n; else par.kids[k] = n; } drawParts(); refresh(); commit(); }
+partsEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const path = pathOf(b.dataset.p), n = nodeAt(path), act = b.dataset.act;
+  if (act === "solo") { SL.setSeed(4242); play(SL.finish(ev(n))); return; }
+  if (act === "mute") { n.mute = !n.mute; drawParts(); refresh(); commit(); return; }
+  if (act === "unwrap") { replace(path, n.kid); return; }
+  if (act === "add") { const g = partsEl.querySelector(`select[data-add="${b.dataset.p}"]`).value; n.kids.push(T(g, ...clone(NEWPART[g]))); drawParts(); refresh(); commit(); return; }
+  if (act === "dup" || act === "del") {
+    let par = parentOf(path), k = path[path.length-1];
+    if (!par) { toast("That's the whole sound"); return; }
+    if (k === "k") return;
+    if (act === "dup") par.kids.splice(k+1, 0, clone(n)); else { par.kids.splice(k,1); if (!par.kids.length && path.length > 1) { replace(path.slice(0,-1), par); return; } }
+    drawParts(); refresh(); commit();
+  }
+});
+// ---- tools ----
+function gauss(){ return Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random()); }
+function shake(n, amt){
+  if (n.fn === "layers") { n.kids.forEach(k => shake(k, amt)); return; }
+  const sp = SPEC[n.fn].p;
+  n.p = n.p.map((v,i) => { const s = sp[i]; if (typeof v !== "number") return s.kind==="notes" && amt > 0.2 ? v.map(x => Number((x*Math.pow(2,Math.round(gauss()*2)/12)).toFixed(2))) : v; let x = v === 0 ? (s.min + (s.max-s.min)*0.02*Math.abs(gauss())*amt*10) : v*Math.exp(gauss()*amt); x = Math.min(s.max, Math.max(s.min, x)); return s.kind==="int" ? Math.max(1,Math.round(x)) : Number(x.toPrecision(3)); });
+  if (n.kid) shake(n.kid, amt);
+}
+const $ = (id) => document.getElementById(id);
+$("nudgeBtn").onclick = () => { shake(tree, 0.12); drawParts(); refresh(); commit(); requestAnimationFrame(()=>play(mine)); };
+$("wildBtn").onclick = () => { shake(tree, 0.4); drawParts(); refresh(); commit(); requestAnimationFrame(()=>play(mine)); };
+$("undoBtn").onclick = () => { const h = hist[cur]; if (!h || h.u.length < 2) return; h.r.push(h.u.pop()); tree = JSON.parse(h.u[h.u.length-1]); keep(); };
+$("redoBtn").onclick = () => { const h = hist[cur]; if (!h || !h.r.length) return; h.u.push(h.r.pop()); tree = JSON.parse(h.u[h.u.length-1]); keep(); };
+function keep(){ if (store.made[cur]) store.made[cur].tree = clone(tree); else store.edits[cur] = clone(tree); if (!store.made[cur] && !changed(cur)) delete store.edits[cur]; save(); drawParts(); refresh(); drawList(); tools(); }
+$("resetBtn").onclick = () => { if (store.made[cur]) return; tree = clone(GAME[cur].tree); commit(); drawParts(); refresh(); toast("Back to the game version"); };
+$("delBtn").onclick = () => { if (!store.made[cur]) return; if ($("delBtn").dataset.sure !== "1") { $("delBtn").dataset.sure = "1"; $("delBtn").textContent = "Sure? Delete it"; setTimeout(()=>{ $("delBtn").dataset.sure=""; $("delBtn").textContent="Delete this sound"; }, 3000); return; } delete store.made[cur]; save(); $("delBtn").dataset.sure=""; $("delBtn").textContent="Delete this sound"; pick("roar"); };
+$("dupBtn").onclick = () => openNew(clone(tree), cur + "_2");
+function tools(){
+  const h = hist[cur] || {u:[],r:[]};
+  $("undoBtn").disabled = h.u.length < 2; $("redoBtn").disabled = !h.r.length;
+  $("resetBtn").hidden = !!store.made[cur]; $("delBtn").hidden = !store.made[cur];
+  $("resetBtn").disabled = !changed(cur); $("gameBtn").disabled = !!store.made[cur];
+  const n = allNames().filter(changed).length; $("changed").textContent = n ? `${n} sound${n>1?"s":""} changed or new` : "Nothing changed yet";
+  $("copyAllBtn").disabled = !n;
+}
+$("playBtn").onclick = () => play(mine);
+$("fig").onclick = () => play(mine);
+$("gameBtn").onclick = () => { if (GAME[cur]) play(render(GAME[cur].tree)); };
+$("pitch").oninput = (e) => { pitch = +e.target.value; $("pitchV").textContent = pitch.toFixed(2) + "×"; };
+$("pitch").value = 1;
+$("pitchV").onclick = () => { $("pitch").value = 1; pitch = 1; $("pitchV").textContent = "1.00×"; };
+// the mouse wheel scrolls the page, never turns a slider
+document.addEventListener("wheel", e => { if (e.target.matches && e.target.matches("input[type=range]")) { e.preventDefault(); window.scrollBy(0, e.deltaY); } }, {passive:false});
+document.addEventListener("keydown", e => { if (e.target.closest("input,select,textarea,button")) return; if (e.key === " ") { e.preventDefault(); play(mine); } if (e.key === "g" && GAME[cur]) play(render(GAME[cur].tree)); });
+// ---- copying ----
+function drawCode(){ $("code").textContent = (store.made[cur] ? `# ${cur}: new (say where it plays)\n` : "") + line(cur, tree); }
+async function copy(text, msg){ try { await navigator.clipboard.writeText(text); toast(msg); } catch(e) { const r = document.createRange(); r.selectNodeContents($("code")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected: press Ctrl+C to copy"); } }
+$("copyBtn").onclick = () => copy($("code").textContent, "Copied");
+$("copyAllBtn").onclick = () => { const ns = allNames().filter(changed); const txt = "# from the Sound Lab\n" + ns.map(n => (store.made[n] ? `# ${n}: new\n` : "") + line(n, treeOf(n))).join("\n"); $("code").textContent = txt; copy(txt, `Copied ${ns.length} sound${ns.length>1?"s":""}`); };
+let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove("on"), 1600); }
+// ---- new sounds ----
+let pre = 0, preTree = null;
+$("presets").innerHTML = PRESETS.map((p,i) => `<button class="btn sm" data-pre="${i}">${p[0]}</button>`).join("");
+$("presets").onclick = (e) => { const b = e.target.closest("[data-pre]"); if (!b) return; pre = +b.dataset.pre; preTree = clone(PRESETS[pre][1]); [...$("presets").children].forEach((c,i)=>c.classList.toggle("on", i===pre)); play(render(preTree)); };
+function openNew(t, name){ preTree = t || null; pre = 0; $("dlg").classList.add("on"); $("newName").value = name || ""; [...$("presets").children].forEach((c,i)=>c.classList.toggle("on", !t && i===0)); $("newName").focus(); $("dlg").scrollIntoView({block:"nearest"}); }
+$("newBtn").onclick = () => openNew(null, "");
+$("cancelBtn").onclick = () => $("dlg").classList.remove("on");
+$("mkBtn").onclick = () => {
+  const nm = $("newName").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"_");
+  if (!nm) { toast("Give it a name"); $("newName").focus(); return; }
+  if (GAME[nm] || store.made[nm]) { toast("That name is taken"); return; }
+  store.made[nm] = {tree: clone(preTree || PRESETS[pre][1]), note: ""}; save(); $("dlg").classList.remove("on"); pick(nm);
+};
+// start
+let first = "roar"; try { const c = localStorage.getItem("wf-soundlab-cur"); if (c && (GAME[c] || store.made[c])) first = c; } catch(e) {}
+pick(first);
+}
+</script>
+</body>
+</html>
