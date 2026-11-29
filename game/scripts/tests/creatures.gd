@@ -1540,7 +1540,8 @@ func _test_vulkhar() -> void:
 	var keys := seen.keys()
 	keys.sort()
 	var woke_ok: bool = seen.has("golem_k1") and seen.has("golem_k4")
-	var move_ok: bool = seen.has("golem_m1") or seen.has("golem_m2") or seen.has("golemr_m1")
+	# (walking or leaping at you: which he does depends on the ground between)
+	var move_ok: bool = keys.any(func(k): return String(k).contains("_m") or String(k).ends_with("_l2"))
 	var rage_ok: bool = keys.any(func(k): return String(k).begins_with("golemr"))
 	# beaten: he crumbles where he fell
 	g._hurt_enemy(vk, 99999.0, 0.0, 0.0)

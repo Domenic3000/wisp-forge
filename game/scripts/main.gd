@@ -212,6 +212,7 @@ class Enemy extends Body:
 	var smash_f := -100        # (the frame it last smashed through something)
 	# Vulkhar's moments, for his frames (overlay `_golem_frame`): when he woke, landed a leap, threw fire, called imps
 	var woke_f := -1000
+	var roared := false
 	var slam_f := -1000
 	var shot_f := -1000
 	var call_f := -1000
@@ -4582,11 +4583,13 @@ func _update_enemies() -> void:
 					ui.toast("VULKHAR, THE EMBER GOLEM awakens!", Color(1, 0.48, 0.16), 4.0)
 					e.woke_f = frame
 					story.vulkhar_wakes(e)
-					audio.play("roar", e.pos, 1.2)
-					shake = 10.0
 				# (he rises and roars before he moves: the user's waking frames, 28 Nov)
 				if e.awake and frame - e.woke_f < GOLEM_WAKE:
 					e.vx *= 0.8
+					if frame - e.woke_f >= 22 and not e.roared:
+						e.roared = true
+						audio.play("roar", e.pos, 1.2)       # (his roar and the shake on the roaring frame, waking 3)
+						shake = 10.0
 				elif e.awake and not tgt.dead and not Pursuit.tick(self, e, tgt, Pursuit.walk_key(e, 5.2, g), 3, false):
 					var enraged := e.hp < e.max_hp * 0.4
 					_golem_reach(e, tgt, dist, g, enraged)
@@ -4741,7 +4744,7 @@ func _golem_reach(e: Enemy, tgt: Mage, dist: float, g: float, enraged: bool) -> 
 	_golem_imps(e)
 
 const GOLEM_CALL_EVERY := 600
-const GOLEM_WAKE := 48            # frames he takes to rise when he wakes (his four waking frames, 12 each)
+const GOLEM_WAKE := 52            # frames he takes to rise when he wakes (his four waking frames: 180, 180, 300, 200 ms)
 ## where Vulkhar fell, for his crumbling (overlay `_draw_golem_fall`): {"pos", "facing", "f", "h", "w"}
 var golem_fall := {}
 ## two imps called up out of the heart's fire beside him (at most 4 about him)

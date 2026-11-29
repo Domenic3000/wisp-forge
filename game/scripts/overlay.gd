@@ -735,38 +735,39 @@ func _imp_blink_out(e, tint: Color) -> void:
 ## arms up calling imps; the fire held back through the last 18 frames before he throws, the throw for 14 after (the
 ## throw itself keeps its time: the wind-up only shows it coming); crouched for the last 14 frames before a leap, in
 ## the air, landing hard for 14 frames; walking, four steps; standing, two.
-const GOLEM_WAKE := 48             # (main's: his four waking frames, 12 each)
+const GOLEM_WAKE := 52             # (main's: his four waking frames, 180, 180, 300 and 200 ms)
 func _golem_frame(e) -> String:
 	var p: String = "golemr" if e.awake and e.hp < e.max_hp * 0.4 else "golem"
 	var t: int = game.frame
+	# (the timings are the user's animation spec's, art/references/vulkhar/animation_spec.json, at 60 frames a second)
 	if not e.awake:
-		return p + "_s%d" % (1 + (t / 60) % 2)
+		return p + ("_s1" if t % 120 < 66 else "_s2")               # (1100 and 900 ms)
 	var wk: int = t - e.woke_f
 	if wk >= 0 and wk < GOLEM_WAKE:
-		return p + "_k%d" % mini(1 + wk * 4 / GOLEM_WAKE, 4)
+		return p + ("_k1" if wk < 11 else ("_k2" if wk < 22 else ("_k3" if wk < 40 else "_k4")))
 	var sm: int = t - e.smash_f
-	if sm >= 0 and sm < 16:
-		return p + ("_p1" if sm < 4 else "_p2")
+	if sm >= 0 and sm < 17:
+		return p + ("_p1" if sm < 4 else "_p2")                      # (the contact 220 ms)
 	var cl: int = t - e.call_f
-	if cl >= 0 and cl < 40:
-		return p + "_c%d" % (1 + (cl / 10) % 2)
+	if cl >= 0 and cl < 34:
+		return p + ("_c1" if cl < 19 else "_c2")                      # (320 and 250 ms)
 	if e.leaping or not e.on_ground:
 		return p + "_l2"
 	var ld: int = t - e.slam_f
-	if ld >= 0 and ld < 14:
-		return p + "_l3"
+	if ld >= 0 and ld < 11:
+		return p + "_l3"                                             # (the landing 180 ms)
 	var sh: int = t - e.shot_f
-	if sh >= 0 and sh < 14:
-		return p + "_t2"
-	if e.shoot_t > 0.0 and e.shoot_t <= 18.0:
-		return p + "_t1"
-	if e.t > 0.0 and e.t <= 14.0:
-		return p + "_l1"
+	if sh >= 0 and sh < 11:
+		return p + "_t2"                                             # (the release 180 ms)
+	if e.shoot_t > 0.0 and e.shoot_t <= 16.0:
+		return p + "_t1"                                             # (the wind-up 260 ms)
+	if e.t > 0.0 and e.t <= 13.0:
+		return p + "_l1"                                             # (the crouch 220 ms)
 	if absf(e.vx) > 0.1:
 		return p + "_m%d" % (1 + int(e.anim * 0.7) % 4)
-	return p + "_i2" if (t / 40) % 2 == 1 else p
+	return p + "_i2" if (t / 25) % 2 == 1 else p                     # (420 ms each)
 
-## where Vulkhar fell: he crumbles (his five death frames, 12 game frames each), the cracks cooling, and the heap of
+## where Vulkhar fell: he crumbles (his five death frames), the cracks cooling, and the heap of
 ## his stones lies there a while, then fades
 func _draw_golem_fall() -> void:
 	var gf: Dictionary = game.golem_fall
@@ -775,7 +776,7 @@ func _draw_golem_fall() -> void:
 	var dt: int = game.frame - int(gf["f"])
 	if dt < 0 or dt > 1200:
 		return
-	var k := mini(1 + dt / 12, 5)
+	var k := 1 if dt < 8 else (2 if dt < 19 else (3 if dt < 30 else (4 if dt < 43 else 5)))   # (140, 180, 180, 220 ms, then the heap)
 	var al := 1.0 if dt < 900 else 1.0 - float(dt - 900) / 300.0
 	_sprite("golem_d%d" % k, gf["pos"], int(gf["facing"]) < 0, false, float(gf["h"]), true, al, 1.0, Color(1, 1, 1), false, float(gf["w"]), false, null)
 
@@ -844,14 +845,16 @@ func _boar_frame(e) -> String:
 ## on the ground, its two perched frames; else flying, four wingbeats.
 func _bird_frame(e, n: String) -> String:
 	var t: int = game.frame + int(e.phase * 977.0)
+	# (the timings are the user's Greenwing spec's, art/references/foes/greenwing/animation_spec.json: asleep 1100 ms a
+	# frame, the dive 100, the wind-up 220 then 160 (as shares of the game's wind-up), perched 800, flying 100)
 	if e.asleep:
-		return n + "_s%d" % (1 + (t / 50) % 2)
+		return n + "_s%d" % (1 + (t / 66) % 2)
 	if e.move.begins_with("dive") and e.act == "go":
-		return n + "_d%d" % (1 + (t / 4) % 2)
+		return n + "_d%d" % (1 + (t / 6) % 2)
 	if e.act == "windup":
-		return n + ("_w1" if e.act_t > e.act_len / 2 else "_w2")
+		return n + ("_w1" if float(e.act_t) > float(e.act_len) * 0.42 else "_w2")
 	if e.pose == "perch" or (e.on_ground and absf(e.vx) < 0.2):
-		return n + "_p%d" % (1 + (t / 40) % 2)
+		return n + "_p%d" % (1 + (t / 48) % 2)
 	var fl := int(float(game.frame) * 0.16 + e.phase) % 4
 	return n if fl == 0 else n + "_f%d" % (fl + 1)
 

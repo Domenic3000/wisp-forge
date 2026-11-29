@@ -247,3 +247,13 @@ goes in with one line (overlay `HAND_BIRDS`, `HAND_DRAWN`): `_bird_frame` shows 
 the wind-up (wings raised, then tipping over, half each), perched in a tree or standing on the ground (2, slow), else
 the four wingbeats (as fast as the grown birds flapped).
 
+## The user's animation specs (28 Nov)
+With Vulkhar and the Greenwing the user sent packages (`animation_spec.json` and a README, kept beside each sheet in
+`art/references/`): each frame's time, the order, which frame a roar, a throw or a landing falls on. The game now plays
+them at those times (60 frames a second): Vulkhar asleep 1100/900 ms, waking 180/180/300/200 (`GOLEM_WAKE` 52 frames,
+his roar and the shake on the third, roaring frame), idle 420 each, the crouch 220, the landing 180, the throw's
+wind-up 260 and release 180, the punch 220, the summons 320/250, the crumbling 140/180/180/220 then the heap; the
+Greenwing flying 100 a frame, the wind-up 220/160 as shares of the game's, the dive 100, perched 800, asleep 1100.
+Walking stays tied to how fast he moves (his steps keep to the ground); the throw and the leap keep the game's own
+timing, their wind-ups only show them coming.
+
