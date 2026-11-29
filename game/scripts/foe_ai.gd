@@ -158,12 +158,15 @@ static func melee(g, e, tgt, dx: float, dy: float) -> bool:
 	return false
 
 ## does a foe's blade (reaching `reach` cells past its front) touch the mage?
+## (the blade reaches from its body; what it can hit of you is your picture's box, main `hit_box`)
 static func blade_hits(g, e, tgt, reach: float) -> bool:
 	var a := atan2(e.pos.y, e.pos.x)
-	var o: Vector2 = tgt.pos - e.pos
+	var tb: Array = g.hit_box(tgt)
+	var th: Vector2 = tb[2]
+	var o: Vector2 = (tb[0] as Vector2) - e.pos
 	var along := o.dot(g.basis_r(a)) * float(e.facing)
 	var up := absf(o.dot(g.basis_d(a)))
-	return along > -e.w * 0.5 and along < e.w * 0.5 + reach + tgt.w * 0.5 and up < (e.h + tgt.h) * 0.5
+	return along > -e.w * 0.5 - th.x and along < e.w * 0.5 + reach + th.x and up < e.h * 0.5 + th.y
 
 ## Shooting (archers, imps): a wind-up (a drawn bow, a gathering flame), then a shot aimed where you
 ## will be, raised to allow for the drop. Returns true while a walker should stand still to shoot.

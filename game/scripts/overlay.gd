@@ -21,6 +21,7 @@ var _door_keys := []          # pictures of damaged open doors made so far (olde
 var _masks := {}
 var _own_drop := {}           # sprites drawn with their own outline: dropped a pixel so it reaches into the ground
 var _boss_made := {}          # guardians whose frames have been grown (boss_art.gd), by type
+var _bounds := {}             # picture -> the rectangle its pixels fill, less their outline (`_note_hit`)
 
 func _ready() -> void:
 	for k in Defs.SPRITES:
@@ -42,9 +43,11 @@ func _ready() -> void:
 		if Defs.SPRITES[k].get("own_outline", false):
 			_gaps[k] += 1.0
 			_own_drop[k] = 1.0
+		_bounds[k] = _rows_bounds(srows, Defs.SPRITES[k].get("own_outline", false))
 	for hk in HAND_DRAWN:
 		tex[hk] = tex[HAND_DRAWN[hk]]
 		_gaps[hk] = _gaps[HAND_DRAWN[hk]]
+		_bounds[hk] = _bounds[HAND_DRAWN[hk]]
 	# (a bat asleep under a cave roof has its own frame now, bat_hang: the user's bat, 28 Nov)
 	tex["door_open_30"] = ImageTexture.create_from_image(_door_open_image(30))
 
@@ -826,10 +829,13 @@ func _boss_art(e) -> bool:
 		var tid := WorkerThreadPool.add_task(func():
 			var fr: Dictionary = BossArt.frames(typ, body)
 			var gp := {}
+			var bn := {}
 			for fk in fr:
 				gp[fk] = _image_gap(fr[fk])
+				bn[fk] = _image_bounds(fr[fk])
 			box["fr"] = fr
-			box["gaps"] = gp)
+			box["gaps"] = gp
+			box["bounds"] = bn)
 		_art_jobs[e.type] = [tid, box]
 		return false
 	var job: Array = _art_jobs[e.type]
@@ -841,6 +847,7 @@ func _boss_art(e) -> bool:
 	for k in frs:
 		tex[k] = ImageTexture.create_from_image(frs[k])
 		_gaps[k] = bx["gaps"][k]
+		_bounds[k] = bx["bounds"][k]
 	_art_jobs.erase(e.type)
 	_boss_made[e.type] = true
 	return true
@@ -860,7 +867,7 @@ func _draw_serpent(e, tint: Color) -> void:
 	if e.under:
 		return
 	var open: bool = e.act == "windup" or e.act == "go"
-	_sprite_mid(e.type + ("_head_open" if open else "_head"), e.pos, e.facing < 0, white, tint)
+	_sprite_mid(e.type + ("_head_open" if open else "_head"), e.pos, e.facing < 0, white, tint, e)
 
 ## A burrower under the ground: the ground over it heaves up in a moving mound (its own colour,
 ## lit on top, a crack of shadow under the lip), so you can always see where it is and where it goes.
@@ -904,7 +911,7 @@ func _draw_mound(e) -> void:
 	draw_rect(Rect2(base + Vector2(-n, 0), Vector2(2 * n + 1, 1)), col.darkened(0.45))
 
 ## a picture centred on a world point (fliers and serpents, which have no feet to stand on)
-func _sprite_mid(key: String, wpos: Vector2, flip: bool, white: bool, tint := Color(1, 1, 1)) -> void:
+func _sprite_mid(key: String, wpos: Vector2, flip: bool, white: bool, tint := Color(1, 1, 1), who: Object = null) -> void:
 	if not tex.has(key):
 		return
 	var t: Texture2D = tex[key]
@@ -920,6 +927,8 @@ func _sprite_mid(key: String, wpos: Vector2, flip: bool, white: bool, tint := Co
 	var ts := t.get_size()
 	draw_texture(t, -(ts * 0.5).floor(), mod)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if who != null:
+		_note_hit(who, key, wpos, -(ts * 0.5).floor(), flip)
 
 func _lit(sp: Vector2) -> Color:
 	if game.pocket.active:
@@ -1024,8 +1033,11 @@ func _sprite(key: String, wpos: Vector2, flip: bool, white: bool, body_h: float,
 	# the ground"); and a walk frame with a leg lifted lowers the body onto the other. (Not a door or chest,
 	# `turn`: a door with its bottom burnt off still hangs where it hung.)
 	var ts := t.get_size()
-	draw_texture(t, Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0 + (float(_own_drop.get(key, 0.0)) if turn else _gap_under(key, t))), mod)
+	var tl := Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0 + (float(_own_drop.get(key, 0.0)) if turn else _gap_under(key, t)))
+	draw_texture(t, tl, mod)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if who != null:
+		_note_hit(who, key, wpos - _up_of(wpos) * (body_h * 0.5), tl, flip)
 
 ## how many empty rows a frame has under its lowest opaque row (its feet's outline), cached by key: worked
 ## out from the Image as each texture is made (`_make_tex`). (Read back from a texture as it was first
@@ -1038,6 +1050,73 @@ func _gap_under(key: String, t: Texture2D) -> float:
 func _make_tex(key: String, img: Image) -> void:
 	tex[key] = ImageTexture.create_from_image(img)
 	_gaps[key] = _image_gap(img)
+	_bounds[key] = _image_bounds(img)
+
+## Hit areas that match the pictures (user, 28 Nov: "can you fix the hit area for all sprites to match the
+## sprite"): as a body is drawn, where its picture's pixels are in the world (less their outline, which the hit
+## tests' own pixel of slack gives back) is kept on it (`hit_off`, `hit_up`, `hit_half`, `hit_f`), and main
+## `hit_box` uses that for what hits it (spells, blasts, a foe's touch, arrows) while it's fresh. Its body box
+## (`w`, `h`) is still what it stands, walks and fits through gaps with.
+## the rectangle a picture's pixels fill, less a pixel of outline round it (texture pixels)
+static func _image_bounds(img: Image) -> Rect2:
+	if img == null:
+		return Rect2()
+	var used: Rect2i = img.get_used_rect()
+	if used.size.x <= 0:
+		return Rect2()
+	return _shrunk(Rect2(used))
+
+static func _shrunk(r: Rect2) -> Rect2:
+	var gx := 1.0 if r.size.x > 2.0 else 0.0
+	var gy := 1.0 if r.size.y > 2.0 else 0.0
+	return Rect2(r.position + Vector2(gx, gy), r.size - Vector2(gx, gy) * 2.0)
+
+## a Defs sprite's: its rows (drawn a pixel in from the texture's edge, the outline round them), or for one with its
+## own outline, the rows' rectangle less that outline
+static func _rows_bounds(rows: Array, own: bool) -> Rect2:
+	var x0 := 1 << 20
+	var y0 := 1 << 20
+	var x1 := -1
+	var y1 := -1
+	for ry in rows.size():
+		var line: String = rows[ry]
+		for rx in line.length():
+			if line[rx] != ".":
+				x0 = mini(x0, rx)
+				x1 = maxi(x1, rx)
+				y0 = mini(y0, ry)
+				y1 = maxi(y1, ry)
+	if x1 < 0:
+		return Rect2()
+	var r := Rect2(float(x0), float(y0), float(x1 - x0 + 1), float(y1 - y0 + 1))
+	return _shrunk(r) if own else Rect2(r.position + Vector2.ONE, r.size)
+
+## which way is up for a body drawn at wpos (as `_feet` stands it)
+func _up_of(wpos: Vector2) -> Vector2:
+	if game.pocket.active:
+		return Vector2(0, -1)
+	if game.space.active:
+		return (wpos - game.space.centre).normalized()
+	return wpos.normalized()
+
+## keep on `who` where picture `key` is drawn this frame: `top_left` is where the texture's corner is drawn, in
+## cells across (along its right, before a flip) and down from `anchor` (a world point)
+func _note_hit(who: Object, key: String, anchor: Vector2, top_left: Vector2, flip: bool) -> void:
+	if who == null or not _bounds.has(key) or not ("hit_f" in who):
+		return
+	var b: Rect2 = _bounds[key]
+	if b.size.x <= 0.0:
+		return
+	var up := _up_of(anchor)
+	var right := Vector2(up.y, -up.x)
+	var mid := top_left + b.position + b.size * 0.5
+	if flip:
+		mid.x = -mid.x
+	var c := anchor + right * mid.x - up * mid.y
+	who.hit_off = c - who.pos
+	who.hit_up = up
+	who.hit_half = b.size * 0.5
+	who.hit_f = game.frame
 
 static func _image_gap(img: Image) -> float:
 	if img == null:
@@ -1104,6 +1183,8 @@ func _draw_mage(m, aim_w: Vector2, gem: Color, visible_now: bool, place: Array =
 		_ground_shadow(Vector2(0.5, 0.0), 6.0, mod.a)
 	MageRig.draw_pixels(self, m.rig.back_pixels(), origin, 1.0, mod, _masks[key])
 	draw_texture(t, Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0), mod)
+	if place.is_empty():
+		_note_hit(m, key, m.pos - _up_of(m.pos) * (m.h * 0.5), Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0), m.facing < 0)
 	m.rig.carry = _carry_of(m)
 	var cm: Vector2 = m.rig.carry_mid()
 	if cm.is_finite():
@@ -1550,7 +1631,7 @@ func _draw_all() -> void:
 				_eco_marks(e)
 				continue
 			if plan == "bird":
-				_sprite_mid(_boss_frame(e), e.pos, e.facing < 0, e.flash > 0, tint)
+				_sprite_mid(_boss_frame(e), e.pos, e.facing < 0, e.flash > 0, tint, e)
 				_eco_marks(e)
 				continue
 		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e)

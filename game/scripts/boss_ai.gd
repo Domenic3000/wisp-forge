@@ -802,11 +802,9 @@ static func _going(g, e, tgt, dx: float, dy: float, k: String, pr: Dictionary, s
 				e.tongue = 0.0
 				FoeAI.start(e, "recover", 22)
 
-## is it touching you (its body box grown by `pad`)?
+## is it touching you (its picture's box and yours, main `hit_box`, grown by `pad`)?
 static func _touching(g, e, tgt, pad: float) -> bool:
-	var a := atan2(e.pos.y, e.pos.x)
-	var o: Vector2 = tgt.pos - e.pos
-	return absf(o.dot(g.basis_r(a))) < (e.w + tgt.w) * 0.5 + pad and absf(o.dot(g.basis_d(a))) < (e.h + tgt.h) * 0.5 + pad
+	return g.boxes_touch(e, tgt, pad)
 
 ## the ground bursts: it breaks (as a blast does), with a spray of its colour
 ## (a wild creature's only throws up dust: it never breaks the land)

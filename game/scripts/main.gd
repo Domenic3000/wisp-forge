@@ -48,6 +48,11 @@ var HALF := 192.0
 
 class Body:
 	var pos := Vector2.ZERO   # world-space centre
+	# where its picture was last drawn (overlay `_note_hit`): what hits it goes by this while it's fresh (`hit_box`)
+	var hit_off := Vector2.ZERO
+	var hit_up := Vector2.ZERO
+	var hit_half := Vector2.ZERO
+	var hit_f := -100
 	var vx := 0.0             # velocity in the local frame (x along the surface, y toward the core)
 	var vy := 0.0
 	var w := 5.0
@@ -3786,16 +3791,34 @@ func _update_projectiles() -> void:
 		elif randf() < 0.6:
 			_particle(pos, Vector2(randf() - 0.5, randf() - 0.5) * 0.3, 10 + randi() % 8, col, true, 0.0)
 
+## What hits a body: the rectangle its picture filled as it was last drawn (user, 28 Nov: "can you fix the hit
+## area for all sprites to match the sprite"; overlay `_note_hit`), or its body box if it hasn't been drawn in
+## the last couple of frames (off the screen). [centre, up, half size (across, up)]
+func hit_box(e: Body) -> Array:
+	if frame - e.hit_f <= 2 and e.hit_half.x > 0.0:
+		return [e.pos + e.hit_off, e.hit_up, e.hit_half]
+	var a := atan2(e.pos.y, e.pos.x)
+	return [e.pos, -basis_d(a), Vector2(e.w * 0.5, e.h * 0.5)]
+
+## do two bodies' hit boxes (`hit_box`) touch, grown by pad?
+func boxes_touch(e: Body, tgt: Body, pad: float) -> bool:
+	var eb := hit_box(e)
+	var tb := hit_box(tgt)
+	var up: Vector2 = eb[1]
+	var o: Vector2 = (tb[0] as Vector2) - (eb[0] as Vector2)
+	var hs: Vector2 = (eb[2] as Vector2) + (tb[2] as Vector2)
+	return absf(o.dot(Vector2(up.y, -up.x))) < hs.x + pad and absf(o.dot(up)) < hs.y + pad
+
 ## does a circle of radius r around p touch body e?
 func _overlaps_r(p: Vector2, e: Body, r: float) -> bool:
-	var a := atan2(e.pos.y, e.pos.x)
-	var o := p - e.pos
-	return absf(o.dot(basis_r(a))) < e.w * 0.5 + r and absf(o.dot(basis_d(a))) < e.h * 0.5 + r
+	var hb := hit_box(e)
+	var up: Vector2 = hb[1]
+	var hh: Vector2 = hb[2]
+	var o: Vector2 = p - hb[0]
+	return absf(o.dot(Vector2(up.y, -up.x))) < hh.x + r and absf(o.dot(up)) < hh.y + r
 
 func _overlaps(p: Vector2, e: Body) -> bool:
-	var a := atan2(e.pos.y, e.pos.x)
-	var o := p - e.pos
-	return absf(o.dot(basis_r(a))) < e.w * 0.5 + 1.0 and absf(o.dot(basis_d(a))) < e.h * 0.5 + 1.0
+	return _overlaps_r(p, e, 1.0)
 
 func _impact(pr: Dictionary, hit: bool, e, hit_m) -> void:
 	var p: Vector2 = pr["pos"]
@@ -3889,7 +3912,7 @@ func _arts_impact(a: Dictionary, p: Vector2, hit: bool, e) -> void:
 		for en in enemies:
 			if en.dead or en.under:
 				continue
-			var dd: float = en.pos.distance_to(p)
+			var dd: float = (hit_box(en)[0] as Vector2).distance_to(p)
 			if a.has("area") and dd < float(a["area_r"]):
 				_hurt_enemy(en, float(a["area"]) * (1.0 - 0.5 * dd / float(a["area_r"])), float(a.get("knock", 1.0)), -0.8)
 			if a.has("slow") and dd < float(a["slow_r"]):
@@ -3907,9 +3930,11 @@ func _explode(p: Vector2, r: float, power: int, kind: int, dmg: float) -> void:
 	Ecology.scare(self, p, r)            # (the wild runs from a blast)
 	if dmg > 0:
 		for e in enemies:
-			var d: float = e.pos.distance_to(p)
-			if d < r + 4.0 + e.w * 0.5:
-				_hurt_enemy(e, dmg * (1.0 - d / (r + 4.0 + e.w)), signf((e.pos - p).dot(basis_r(grid_a))) * 2.0, -2.0)
+			var hb := hit_box(e)
+			var hr: float = maxf((hb[2] as Vector2).x, (hb[2] as Vector2).y)
+			var d: float = (hb[0] as Vector2).distance_to(p)
+			if d < r + 4.0 + hr:
+				_hurt_enemy(e, dmg * (1.0 - d / (r + 4.0 + hr * 2.0)), signf((e.pos - p).dot(basis_r(grid_a))) * 2.0, -2.0)
 
 # =============================================================== enemies ===
 func spawn_enemy(type: String, p: Vector2) -> Enemy:
@@ -4646,7 +4671,7 @@ func _update_enemies() -> void:
 			if box_count(l2.x - e.w * 0.5, l2.y - e.h * 0.5, e.w, e.h, Defs.LAVA) > 0:
 				_hurt_enemy(e, 0.6, 0, 0)
 		var calm := calm_foe(e, tgt) or not Ecology.harmful(e)
-		if not tgt.dead and not e.under and not calm and absf(dx) < (e.w + tgt.w) * 0.5 and absf(dy) < (e.h + tgt.h) * 0.5:
+		if not tgt.dead and not e.under and not calm and boxes_touch(e, tgt, 0.0):
 			hurt(tgt, float(e.d["dmg"]), Vector2(signf(dx) * 2.2, -1.6), true)
 		if not tgt.dead and not e.under and not calm and not e.trail.is_empty() and e.awake:
 			# a serpent's body hurts too

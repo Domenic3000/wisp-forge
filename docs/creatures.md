@@ -129,6 +129,15 @@ Notes for development sessions on this part of the game. The rules that apply ev
   nearest ground deep enough within ~48 cells (the bottom of your hole may be too shallow), tunnelling
   straight into it when it's within 14 (a pit's side), or stays out on rock and looks again. A burrower spawned in the open still sinks as before.
 
+- Hit areas match the pictures (user, 28 Nov: "can you fix the hit area for all sprites to match the sprite"): as
+  any body is drawn (overlay `_sprite`, `_sprite_mid`, `_draw_mage`), `_note_hit` keeps on it where its picture's
+  pixels are in the world, less their outline (`_bounds`, worked out as each picture is made): `hit_off`,
+  `hit_up`, `hit_half`, `hit_f`. main `hit_box(b)` gives that while it's no more than 2 frames old, else the body
+  box. It's used by what hits a body: spells (`_overlaps`, `_overlaps_r`), blasts (`_explode`), a core spell's
+  area, a foe's touch (`boxes_touch`, and boss_ai `_touching` for charges and the like), a blade's reach to you
+  (foe_ai `blade_hits`: the blade still reaches from the foe's body) and arrows at you. The body box (`w`, `h`) is
+  still what a body stands, walks, climbs and fits through gaps with; the mage's box is his frame without the staff.
+
 ## Pathfinding (scripts/nav.gd)
 - `shaders/navmap.comp` runs after grid.comp: one byte per 4 x 4 grid cells per mage (bit 0 blocks, 1 platform, 2
   liquid, 3 all blocked, 4 a door), read back in the same buffer as the grids (`gpu.nav_off`, `NG` blocks a side,
