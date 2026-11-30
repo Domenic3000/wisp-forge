@@ -1,0 +1,352 @@
+{
+  "name": "Ash Beetle",
+  "biome": "Smoldering Vaults",
+  "facing": "right",
+  "frame_size": [
+    24,
+    13
+  ],
+  "sheet": "sheet.png",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": [
+        {
+          "file": "frames/idle_01.png",
+          "rect": [
+            0,
+            0,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/idle_02.png",
+          "rect": [
+            24,
+            0,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            3,
+            24,
+            13
+          ]
+        }
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        420,
+        420
+      ],
+      "origin": [
+        12.0,
+        13
+      ]
+    },
+    "walk": {
+      "row": 1,
+      "frames": [
+        {
+          "file": "frames/walk_01.png",
+          "rect": [
+            0,
+            13,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/walk_02.png",
+          "rect": [
+            24,
+            13,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/walk_03.png",
+          "rect": [
+            48,
+            13,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/walk_04.png",
+          "rect": [
+            72,
+            13,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        }
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "origin": [
+        12.0,
+        13
+      ]
+    },
+    "wind_up": {
+      "row": 2,
+      "frames": [
+        {
+          "file": "frames/wind_up_01.png",
+          "rect": [
+            0,
+            26,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/wind_up_02.png",
+          "rect": [
+            24,
+            26,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            3,
+            24,
+            13
+          ]
+        }
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        200,
+        200
+      ],
+      "origin": [
+        12.0,
+        13
+      ]
+    },
+    "charge": {
+      "row": 3,
+      "frames": [
+        {
+          "file": "frames/charge_01.png",
+          "rect": [
+            0,
+            39,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/charge_02.png",
+          "rect": [
+            24,
+            39,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/charge_03.png",
+          "rect": [
+            48,
+            39,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        },
+        {
+          "file": "frames/charge_04.png",
+          "rect": [
+            72,
+            39,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            13
+          ]
+        }
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "origin": [
+        12.0,
+        13
+      ]
+    },
+    "slam": {
+      "row": 4,
+      "frames": [
+        {
+          "file": "frames/slam_01.png",
+          "rect": [
+            0,
+            52,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            0,
+            21,
+            13
+          ]
+        },
+        {
+          "file": "frames/slam_02.png",
+          "rect": [
+            24,
+            52,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            3,
+            24,
+            13
+          ]
+        }
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        140,
+        140
+      ],
+      "origin": [
+        12.0,
+        13
+      ]
+    },
+    "recover": {
+      "row": 5,
+      "frames": [
+        {
+          "file": "frames/recover_01.png",
+          "rect": [
+            0,
+            65,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            3,
+            24,
+            13
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        200
+      ],
+      "origin": [
+        12.0,
+        13
+      ]
+    },
+    "asleep": {
+      "row": 6,
+      "frames": [
+        {
+          "file": "frames/asleep_01.png",
+          "rect": [
+            0,
+            78,
+            24,
+            13
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            3,
+            24,
+            13
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        650
+      ],
+      "origin": [
+        12.0,
+        13
+      ]
+    }
+  }
+}

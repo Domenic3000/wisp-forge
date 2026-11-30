@@ -817,7 +817,8 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf", "c_snowowl": "snowowl",
 	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite", "c_leech": "leech",
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink",
-	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
+	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -825,7 +826,11 @@ const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogt
 const HAND_PUFFERS := {"c_sporepuff": "sporepuff"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
 const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram",
-	"c_hyena": "hyena", "c_jackal": "jackal", "c_prismbeetle": "prismbeetle"}
+	"c_hyena": "hyena", "c_jackal": "jackal", "c_prismbeetle": "prismbeetle", "c_icecrawler": "icecrawler",
+	"c_ashbeetle": "ashbeetle"}
+## the hand-drawn spitters that crawl (on the ground or the roof): foe type -> the name its frames go by
+## (`_spitter_frame`)
+const HAND_SPITTERS := {"c_glowworm": "glowworm", "c_cinderslug": "cinderslug"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer", "c_skink": "skink"}
@@ -833,14 +838,15 @@ const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "de
 const HAND_BURROWERS := {"c_sandviper": "sandviper"}
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
 const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth", "c_snowowl": "snowowl", "c_craghawk": "craghawk",
-	"c_vulture": "vulture", "c_shardbat": "shardbat"}
+	"c_vulture": "vulture", "c_shardbat": "shardbat", "c_rimebat": "rimebat"}
 ## the hand-drawn birds that hang from a cave roof (their perched and asleep frames upside down, by the top row: drawn
 ## with that row on the roof)
-const HAND_HANGERS := {"c_shardbat": true}
+const HAND_HANGERS := {"c_shardbat": true, "c_rimebat": true}
 ## each hand-drawn flier's timings in ticks, from its spec: asleep, perched and flying a frame, the dive a frame, and
 ## where in the wind-up (the share of it still to go) the second wind-up frame comes in
 const BIRD_TICKS := {
 	"shardbat": {"s": 60, "p": 42, "f": 6.6, "d": 6, "w": 0.5},       # (30 Nov, its spec: 1000, 700, 110, 100 ms)
+	"rimebat": {"s": 39, "p": 27, "f": 6.0, "d": 8, "w": 0.5},        # (30 Nov, its spec: 650, 450, 100, 130 ms)
 	"vulture": {"s": 54, "p": 42, "f": 9.6, "d": 6, "w": 0.5, "glide": 300, "g": 30},  # (30 Nov, its spec: 900, 700, 160, 100, 500 ms; it soars)
 	"greenwing": {"s": 66, "p": 48, "f": 6.25, "d": 6, "w": 0.42},      # (the Greenwing's spec: 1100, 800, 100, 100 ms)
 	"glowmoth": {"s": 50, "p": 30, "f": 5.0, "d": 6, "w": 0.5},        # (29 Nov, the moth's spec: 50, 30, 5, 6 ticks)
@@ -981,25 +987,30 @@ func _mound_top(e) -> Vector2:
 		p += up
 	return Vector2.INF
 
-## The Glow Worm's frame (30 Nov, the user's sheet, 10 x 12, drawn hanging from the roof; timings from its spec in
-## ticks): asleep or resting, curled up dim; winding up a spit, its glow brightening (half the wind-up each); for 10
-## ticks after it spits, the spit, then recovering; crawling along the roof (or climbing to it), the crawl (10 ticks a
-## frame); else dangling on its thread (39 ticks a frame).
-func _glowworm_frame(e) -> String:
+## A crawling spitter's frame (30 Nov, the user's Glow Worm, drawn hanging from the roof, and Cinder Slug; any drawn
+## the same way: `<n>` idle 1, `<n>_i2`, `_c1..4` crawling, `_wu1..2` the wind-up, `_sp` the spit, `_r` recovering,
+## `_s` asleep; timings from their specs in ticks): asleep or resting, curled up; winding up a spit, half the wind-up
+## each frame; for 10 ticks after it spits, the spit, then recovering; crawling (or climbing to the roof), the crawl
+## (11 ticks a frame); else its idle (30 ticks a frame).
+func _spitter_frame(e, n: String) -> String:
 	var t: int = game.frame + int(e.phase * 977.0)
 	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on and e.climb <= 0):
-		return "glowworm_s"
+		return n + "_s"
 	if e.act == "windup":
-		return "glowworm_wu1" if e.act_t > e.act_len / 2 else "glowworm_wu2"
+		return n + ("_wu1" if e.act_t > e.act_len / 2 else "_wu2")
 	if e.act == "recover":
 		var since: int = e.act_len - e.act_t
 		if since < 10:
-			return "glowworm_sp"
+			return n + "_sp"
 		if since < 20:
-			return "glowworm_r"
+			return n + "_r"
 	if e.climb > 0 or absf(e.vx) > 0.1:
-		return "glowworm_c%d" % (1 + (t / 10) % 4)
-	return "glowworm" + ("_i2" if (t / 39) % 2 == 1 else "")
+		return n + "_c%d" % (1 + (t / 11) % 4)
+	return n + ("_i2" if (t / 30) % 2 == 1 else "")
+
+## the Glow Worm's frame (`_spitter_frame`)
+func _glowworm_frame(e) -> String:
+	return _spitter_frame(e, "glowworm")
 
 ## A grazer's frame (29 Nov, the user's Meadow Hare and Glade Deer sheets; the Snow Hare the hare in its colours; any
 ## grazer drawn the same way: `<n>` idle 1, `<n>_i2`, `_h1..4` the bound or run, `_w1..4` a walk if it has one, `_g1..2`
@@ -1180,8 +1191,8 @@ func _boss_frame(e) -> String:
 		return _viper_frame(e)
 	if e.type == "c_leech":
 		return _leech_frame(e)
-	if e.type == "c_glowworm":
-		return _glowworm_frame(e)
+	if HAND_SPITTERS.has(e.type):
+		return _spitter_frame(e, HAND_SPITTERS[e.type])
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):

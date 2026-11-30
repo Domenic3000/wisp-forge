@@ -1,0 +1,260 @@
+{
+  "name": "Cinder Slug",
+  "biome": "Smoldering Vaults",
+  "facing": "right",
+  "frame_size": [
+    16,
+    10
+  ],
+  "sheet": "sheet.png",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": [
+        {
+          "file": "frames/idle_01.png",
+          "rect": [
+            0,
+            0,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            15,
+            10
+          ]
+        },
+        {
+          "file": "frames/idle_02.png",
+          "rect": [
+            16,
+            0,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            15,
+            10
+          ]
+        }
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        420,
+        420
+      ],
+      "origin": [
+        8.0,
+        10
+      ]
+    },
+    "crawl": {
+      "row": 1,
+      "frames": [
+        {
+          "file": "frames/crawl_01.png",
+          "rect": [
+            0,
+            10,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            15,
+            10
+          ]
+        },
+        {
+          "file": "frames/crawl_02.png",
+          "rect": [
+            16,
+            10,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            1,
+            14,
+            10
+          ]
+        },
+        {
+          "file": "frames/crawl_03.png",
+          "rect": [
+            32,
+            10,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            1,
+            15,
+            10
+          ]
+        },
+        {
+          "file": "frames/crawl_04.png",
+          "rect": [
+            48,
+            10,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            16,
+            10
+          ]
+        }
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        190,
+        190,
+        190,
+        190
+      ],
+      "origin": [
+        8.0,
+        10
+      ]
+    },
+    "wind_up": {
+      "row": 2,
+      "frames": [
+        {
+          "file": "frames/wind_up_01.png",
+          "rect": [
+            0,
+            20,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            14,
+            10
+          ]
+        },
+        {
+          "file": "frames/wind_up_02.png",
+          "rect": [
+            16,
+            20,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            0,
+            14,
+            10
+          ]
+        }
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        200,
+        200
+      ],
+      "origin": [
+        8.0,
+        10
+      ]
+    },
+    "spit": {
+      "row": 3,
+      "frames": [
+        {
+          "file": "frames/spit_01.png",
+          "rect": [
+            0,
+            30,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            16,
+            10
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        150
+      ],
+      "origin": [
+        8.0,
+        10
+      ]
+    },
+    "recover": {
+      "row": 4,
+      "frames": [
+        {
+          "file": "frames/recover_01.png",
+          "rect": [
+            0,
+            40,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            14,
+            10
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        200
+      ],
+      "origin": [
+        8.0,
+        10
+      ]
+    },
+    "asleep": {
+      "row": 5,
+      "frames": [
+        {
+          "file": "frames/asleep_01.png",
+          "rect": [
+            0,
+            50,
+            16,
+            10
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            2,
+            14,
+            10
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        650
+      ],
+      "origin": [
+        8.0,
+        10
+      ]
+    }
+  }
+}

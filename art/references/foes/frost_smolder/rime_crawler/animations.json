@@ -1,0 +1,292 @@
+{
+  "name": "Rime Crawler",
+  "biome": "Frostvein Grottos",
+  "facing": "right",
+  "frame_size": [
+    26,
+    11
+  ],
+  "sheet": "sheet.png",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": [
+        {
+          "file": "frames/idle_01.png",
+          "rect": [
+            0,
+            0,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        },
+        {
+          "file": "frames/idle_02.png",
+          "rect": [
+            26,
+            0,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            26,
+            11
+          ]
+        }
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        420,
+        420
+      ],
+      "origin": [
+        13.0,
+        11
+      ]
+    },
+    "walk": {
+      "row": 1,
+      "frames": [
+        {
+          "file": "frames/walk_01.png",
+          "rect": [
+            0,
+            11,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        },
+        {
+          "file": "frames/walk_02.png",
+          "rect": [
+            26,
+            11,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        },
+        {
+          "file": "frames/walk_03.png",
+          "rect": [
+            52,
+            11,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        },
+        {
+          "file": "frames/walk_04.png",
+          "rect": [
+            78,
+            11,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        }
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "origin": [
+        13.0,
+        11
+      ]
+    },
+    "wind_up": {
+      "row": 2,
+      "frames": [
+        {
+          "file": "frames/wind_up_01.png",
+          "rect": [
+            0,
+            22,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            24,
+            11
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        200
+      ],
+      "origin": [
+        13.0,
+        11
+      ]
+    },
+    "charge": {
+      "row": 3,
+      "frames": [
+        {
+          "file": "frames/charge_01.png",
+          "rect": [
+            0,
+            33,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        },
+        {
+          "file": "frames/charge_02.png",
+          "rect": [
+            26,
+            33,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        },
+        {
+          "file": "frames/charge_03.png",
+          "rect": [
+            52,
+            33,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        },
+        {
+          "file": "frames/charge_04.png",
+          "rect": [
+            78,
+            33,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        }
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "origin": [
+        13.0,
+        11
+      ]
+    },
+    "recover": {
+      "row": 4,
+      "frames": [
+        {
+          "file": "frames/recover_01.png",
+          "rect": [
+            0,
+            44,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            1,
+            26,
+            11
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        200
+      ],
+      "origin": [
+        13.0,
+        11
+      ]
+    },
+    "asleep": {
+      "row": 5,
+      "frames": [
+        {
+          "file": "frames/asleep_01.png",
+          "rect": [
+            0,
+            55,
+            26,
+            11
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            3,
+            23,
+            11
+          ]
+        }
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        650
+      ],
+      "origin": [
+        13.0,
+        11
+      ]
+    }
+  }
+}

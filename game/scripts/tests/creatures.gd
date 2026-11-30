@@ -2415,12 +2415,16 @@ func _test_caves() -> void:
 	sb.doing_t = 900
 	sb.goal_p = Ecology.find_ceiling(g, sb)
 	var roosted := false
-	for f in 240:
+	for f in 480:
 		await _frames(1)
 		sb.doing = "roost"
 		sb.doing_t = maxi(sb.doing_t, 500)
 		if g.overlay._roosting(sb):
 			roosted = true
+			for f3 in 10:
+				await _frames(1)
+				sb.doing = "roost"
+				sb.doing_t = maxi(sb.doing_t, 500)
 			break
 	var hang: String = g.overlay._bird_frame(sb, "shardbat")
 	sb.doing_t = 100
@@ -2450,6 +2454,119 @@ func _test_caves() -> void:
 		"bat at its roost %s, hanging %s, dozing %s, its top on the roof %s; beetle frames %s; picture caves2.png" % [roosted, hang, doze, roof_ok, ", ".join(pkeys)])
 	g.enemies.clear()
 	g.stamps.append({"x0": cv_c.x, "y0": cv_c.y, "w": RW, "h": RH, "data": cv_clear, "ax": cv_c.x, "aw": RW})
+	await _frames(4)
+	_go(start_pos)
+
+
+## The Frostvein Grottos' and the Smoldering Vaults' creatures (30 Nov, the user's sheets), in a stone room high over the
+## ground (as `_test_caves`): the Rime Crawler and the Ash Beetle fight you in their frames (the beetle's slam too), the
+## Cinder Slug crawls on the floor and spits fire, and the Rime Bat roosts hanging from the roof and dozes. Picture
+## deepcaves.png. Run alone ("deepcaves").
+func _test_deepcaves() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var dc_a := atan2(g.player.pos.y, g.player.pos.x) + 0.12
+	var dc_up := Vector2(cos(dc_a), sin(dc_a))
+	var dc_c: Vector2i = Build.cell_of(dc_up * (g.gpu.surf_at(dc_a).x + 200.0))
+	var RW := 160
+	var RH := 40
+	var dc_d := PackedInt32Array()
+	dc_d.resize(RW * RH)
+	var dc_clear := PackedInt32Array()
+	dc_clear.resize(RW * RH)
+	dc_clear.fill(0xFFFF)
+	for rj in RH:
+		for ri in RW:
+			if rj < 4 or rj >= RH - 4 or ri < 3 or ri >= RW - 3:
+				dc_d[rj * RW + ri] = Defs.STONE | 0xFF00 | 0x20000
+				dc_clear[rj * RW + ri] = Defs.AIR | 0xFF00
+			else:
+				dc_d[rj * RW + ri] = Defs.AIR | 0xFF00
+	g.stamps.append({"x0": dc_c.x, "y0": dc_c.y, "w": RW, "h": RH, "data": dc_d, "ax": dc_c.x, "aw": RW})
+	await _frames(4)
+	var dc_at := func(ci: int, cj: int) -> Vector2:
+		return _cell_pos(dc_c.x + ci, dc_c.y + cj, dc_c.x, RW)
+	var rows := []
+	var all_ok := true
+	var shot := false
+	# ---- each fighter alone with you a while ----
+	for spec in [["c_icecrawler", "icecrawler", ["_wu", "_c"]], ["c_ashbeetle", "ashbeetle", ["_wu", "_c|_sl"]],
+			["c_cinderslug", "cinderslug", ["_wu1", "_wu2", "_sp"]]]:
+		_go(dc_at.call(30, RH - 8))
+		await _frames(20)
+		var fe = g.spawn_enemy(spec[0], dc_at.call(95, RH - 7))
+		fe.awake = true
+		fe.provoked = true
+		var seen := {}
+		var fires := 0
+		for f in 600:
+			var key: String = g.overlay._boss_frame(fe)
+			seen[key.trim_prefix(spec[1])] = true
+			for pr in g.projs:
+				if pr["type"] == "efire":
+					fires = 1
+			if spec[1] == "cinderslug" and key.ends_with("_sp") and not shot:
+				shot = true
+				await _frames(1)
+				g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("deepcaves.png"))
+			g.player.hp = g.player.max_hp
+			fe.provoked = true
+			await _frames(1)
+		var keys := seen.keys()
+		keys.sort()
+		var ok := true
+		for w in spec[2]:
+			var any_of := false
+			for alt in String(w).split("|"):
+				for k in keys:
+					if String(k).begins_with(alt):
+						any_of = true
+			ok = ok and any_of
+		ok = ok and keys.any(func(k): return String(k).begins_with("_c") or String(k).begins_with("_w"))
+		if spec[1] == "cinderslug":
+			ok = ok and fires > 0
+		fe.act = ""
+		fe.move = ""
+		fe.asleep = true
+		var zz: String = g.overlay._boss_frame(fe)
+		ok = ok and zz.begins_with(spec[1] + "_s")
+		all_ok = all_ok and ok
+		rows.append("%s%s: %s, asleep %s%s" % ["" if ok else "(!) ", spec[1], ", ".join(keys), zz, (", fire %s" % (fires > 0)) if spec[1] == "cinderslug" else ""])
+		g.enemies.clear()
+		await _frames(2)
+	# ---- the Rime Bat roosting ----
+	var rb = g.spawn_enemy("c_rimebat", dc_at.call(100, RH - 12))
+	rb.d = rb.d.duplicate(true)
+	rb.d["def"]["temper"] = "neutral"
+	rb.act = ""
+	rb.move = ""
+	await _frames(5)
+	rb.doing = "roost"
+	rb.doing_t = 900
+	rb.goal_p = Ecology.find_ceiling(g, rb)
+	var roosted := false
+	for f in 480:
+		await _frames(1)
+		rb.doing = "roost"
+		rb.doing_t = maxi(rb.doing_t, 500)
+		if g.overlay._roosting(rb):
+			roosted = true
+			for f3 in 10:
+				await _frames(1)
+				rb.doing = "roost"
+				rb.doing_t = maxi(rb.doing_t, 500)
+			break
+	var hang: String = g.overlay._bird_frame(rb, "rimebat")
+	rb.doing_t = 100
+	var doze: String = g.overlay._bird_frame(rb, "rimebat")
+	var bat_ok: bool = roosted and hang.begins_with("rimebat_p") and doze.begins_with("rimebat_s")
+	all_ok = all_ok and bat_ok
+	rows.append("%srime bat at its roost %s, hanging %s, dozing %s" % ["" if bat_ok else "(!) ", roosted, hang, doze])
+	_ok("the rime crawler, ash beetle, cinder slug and rime bat fight, crawl, spit, roost and sleep in the user's frames", all_ok,
+		"; ".join(rows) + "; picture deepcaves.png")
+	g.enemies.clear()
+	g.stamps.append({"x0": dc_c.x, "y0": dc_c.y, "w": RW, "h": RH, "data": dc_clear, "ax": dc_c.x, "aw": RW})
 	await _frames(4)
 	_go(start_pos)
 

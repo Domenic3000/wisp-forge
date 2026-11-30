@@ -106,6 +106,10 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the cloud go, deflates) and the Mycelite (a hopper, `_hopper_frame`, in the frogs' rows; its idle "croak" puffs its
   cap without the croak's sound, ecology.gd). The plant that was the Spore Puff is the Puffcap. Tests: "sporepuff",
   "frogs".
+- The Frostvein Grottos' and the Smoldering Vaults' creatures (30 Nov, the user's own sheets): the Rime Crawler charges
+  in the Cave Crawler's frames, the Ash Beetle charges and slams in the Rock Ram's; the Rime Bat roosts hanging from
+  the roof as the Shard Bat does; the Cinder Slug is no longer a serpent swimming through the air: it crawls on the
+  ground and spits fire (overlay `_spitter_frame`, which the Glow Worm's frames now go through too). Test "deepcaves".
 - Prism Hollows' and the deeper caves' creatures (30 Nov, the user's own sheets): the Prism Beetle charges in the Cave
   Crawler's frames; the Shard Bat now roosts between hunts (idle "roost": `find_ceiling`), hanging upside down from the
   roof (overlay `_roosting`, HAND_HANGERS: its picture drawn with its top row on the roof), dozing for the last 400
