@@ -567,8 +567,19 @@ static func _life(g, e, tgt, dist: float, gacc: float, spd: float, go: String) -
 			if e.doing != "perch":
 				e.doing = "perch"
 				e.goal_p = find_perch(g, e)
-			if e.goal_p == Vector2.ZERO or _perch(g, e, spd):
-				e.asleep = true                   # (nowhere to perch: it dozes on the wing)
+			if e.goal_p == Vector2.ZERO and in_open_air(g, e):
+				# (30 Nov; user: "i noticed a bird sleeping mid air": it used to doze on the wing where it was. Nowhere
+				# to perch near (high over open country): it comes down to the ground under it; over water, it keeps flying)
+				e.goal_p = ground_perch(g, e)
+				if e.goal_p == Vector2.ZERO:
+					e.doing = ""
+					return WANDER
+			if e.goal_p == Vector2.ZERO:
+				e.asleep = true                   # (underground, nowhere to perch: it dozes on the wing, as before)
+				e.act = ""
+				return DONE
+			if _perch(g, e, spd):
+				e.asleep = true
 				e.act = ""
 			return DONE
 		if go == "burrow" or go == "slither" or e.den == Vector2.ZERO or e.pos.distance_to(e.den) < 8.0 or e.den_t > 600:
@@ -1021,7 +1032,22 @@ static func find_water(g, e, reach: float, edge: bool) -> Vector2:
 			k += 5.0
 	return best
 
+## out under the sky (above its column's ground), not in a cave
+static func in_open_air(g, e) -> bool:
+	return e.pos.length() > g.gpu.surf_at(atan2(e.pos.y, e.pos.x)).x - 2.0
+
+## the ground straight under a bird, where it would stand (ZERO over water or with no ground in reach)
+static func ground_perch(g, e) -> Vector2:
+	var b: Dictionary = e.d["def"]["body"]
+	var feet: float = BossArt.bird_feet(b) if String(b["plan"]) == "bird" else e.h * 0.5
+	var s: Vector2 = surface_under(g, e.pos, 4.0, 400.0)
+	if s == Vector2.INF:
+		return Vector2.ZERO
+	return s + s.normalized() * (feet + 0.5)
+
 ## a tree's crown top near it (a bird's perch), or open ground if there's no tree
+## (30 Nov: the user's kit trees stand up to ~100 cells: it looks from 110 above it, so a crown top over it is found,
+## not a point inside the crown)
 static func find_perch(g, e) -> Vector2:
 	var a := atan2(e.pos.y, e.pos.x)
 	var br: Vector2 = g.basis_r(a)
@@ -1031,10 +1057,12 @@ static func find_perch(g, e) -> Vector2:
 	var bd := 1e9
 	for k in range(-10, 11):
 		var q: Vector2 = e.pos + br * float(k) * 6.0
-		var top := q + q.normalized() * 50.0
+		var top := q + q.normalized() * 110.0
 		if not g.in_grid(top, 4.0):
-			continue
-		for j in 110:
+			top = q + q.normalized() * 50.0
+			if not g.in_grid(top, 4.0):
+				continue
+		for j in 170:
 			var t: int = g.type_at(top)
 			var bg := _bg(g, top)
 			if bg == 3 or t == Defs.LEAF or Defs.KIND[t] == Defs.K_SOLID or Defs.KIND[t] == Defs.K_POWDER:
@@ -1137,3 +1165,18 @@ static func on_spawn(g, e) -> void:
 	if not active_now(g, e):
 		e.asleep = true
 		e.act = ""
+		# (a bird met asleep is met on its perch, or on the ground under it; over water it's awake, flying: 30 Nov, the
+		# user saw one asleep in mid-air)
+		var c: Dictionary = e.d["def"]
+		if String(c.get("go", "")) == "fly" and not c.get("swim", false) and in_open_air(g, e):
+			var pp: Vector2 = find_perch(g, e)
+			if pp == Vector2.ZERO:
+				pp = ground_perch(g, e)
+			if pp == Vector2.ZERO:
+				e.asleep = false
+			else:
+				e.pos = pp
+				e.doing = "perch"
+				e.goal_p = pp
+				e.vx = 0.0
+				e.vy = 0.0

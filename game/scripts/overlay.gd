@@ -1004,7 +1004,9 @@ func _viper_frame(e) -> String:
 	if e.eat_t > 330:
 		return "viper_sw"                 # (a frog just caught: ecology.gd sets 360 as it's caught)
 	if e.leaping or e.air_on:
-		return "viper_c2"
+		# (30 Nov; user: "a snake jumping without using a jumping animation": a hop up a step or over a gap was drawn as
+		# a crawling frame in mid-air; it springs stretched out now, its lunge frame)
+		return "viper_l"
 	if absf(e.vx) > 0.1:
 		return "viper_c%d" % (1 + int(e.anim * 0.6) % 4)
 	return "viper_i2" if (t / 20) % 2 == 1 else "viper"

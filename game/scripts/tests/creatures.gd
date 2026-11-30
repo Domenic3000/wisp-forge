@@ -1772,6 +1772,26 @@ func _test_birds() -> void:
 		rows.append("%s%s: flying %s%s" % ["" if ok else "(!) ", n, ", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
 	_ok("the greenwing, the glowcap moth, the snow owl and the crag hawk fly through their wingbeats, wind up, dive, perch and sleep, in the user's frames",
 		all_ok, "; ".join(rows) + "; picture birds.png")
+	# a bird met out of its hours is met asleep on something, never in mid-air (30 Nov; user: "i noticed a bird sleeping
+	# mid air"): an owl by day, 40 up in the open, comes to a perch or the ground under it; after a while it's still there
+	g.enemies.clear()
+	var ow_a: float = float(st.x + 60) / float(Defs.NS) * TAU
+	var ow = g.spawn_enemy("c_snowowl", Vector2(cos(ow_a), sin(ow_a)) * (g.gpu.surf_at(ow_a).x + 40.0))
+	var ow_day: bool = not Ecology.active_now(g, ow)
+	Ecology.on_spawn(g, ow)
+	await _frames(90)
+	var ow_up: Vector2 = ow.pos.normalized()
+	var ow_on := false
+	for ow_k in range(0, 12):
+		var ow_q: Vector2 = ow.pos - ow_up * float(ow_k)
+		var ow_t: int = g.type_at(ow_q)
+		if Ecology._bg(g, ow_q) == 3 or ow_t == Defs.LEAF or Defs.KIND[ow_t] == Defs.K_SOLID or Defs.KIND[ow_t] == Defs.K_POWDER:
+			ow_on = true
+			break
+	var ow_good: bool = (not ow.asleep) or ow_on
+	_ok("a bird met asleep sleeps on a perch or the ground, not in mid-air", ow_day and ow_good,
+		"by day %s (an owl sleeps then); asleep %s, %s, %.0f above the ground" % [ow_day, ow.asleep, "on something" if ow_on else "nothing under it",
+			ow.pos.length() - g.gpu.surf_at(atan2(ow.pos.y, ow.pos.x)).x])
 	g.enemies.clear()
 	_go(start_pos)
 
@@ -2107,6 +2127,7 @@ func _test_viper() -> void:
 	vp.asleep = true
 	var sleep_ok: bool = g.overlay._viper_frame(vp) == "viper_s"
 	vp.asleep = false
+	vp.act = ""                     # (not mid-attack, as the watch may have ended: its wind-up frames come first)
 	vp.eat_t = 360
 	var gulp_ok: bool = g.overlay._viper_frame(vp) == "viper_sw"
 	_ok("the vine viper crawls along the ground, winds up, lunges or spits, sleeps coiled and swallows, in the user's frames",

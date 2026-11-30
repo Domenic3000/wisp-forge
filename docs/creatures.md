@@ -264,3 +264,12 @@ A creature with `"cling": true` in its definition (the Rootcrawler: `go` "walk")
   up to a roof within reach (`_climb_move`, a cell a tick) and clings again.
 Test: "rootcrawler" (a room built in the sky: it clings, crawls along the roof to over you, drops, bites, climbs back).
 
+## Sleeping birds and a springing snake (30 Nov; user: "i noticed a bird sleeping mid air, and a snake jumping without using a jumping animation")
+- A bird met out of its hours (ecology.gd `on_spawn`) was put to sleep where it was, in mid-air, and one with no perch
+  near "dozed on the wing". Out under the sky (`in_open_air`) it's met on its perch now (`find_perch`, which looks from
+  110 above it since the user's kit trees stand ~100 tall), or on the ground under it (`ground_perch`); over water it's
+  awake, flying. Going to sleep later, the same: no perch, it lands on the ground under it; underground (a cave's
+  fliers) it still dozes where it is. Test: "birds" ("a bird met asleep sleeps on a perch or the ground").
+- The Vine Viper (a walker) hops up steps; in the air it was drawn in a crawl frame. Now its lunge frame, stretched out
+  (`_viper_frame`). The viper test's bulge check clears any attack first (it failed now and then when the watch ended
+  mid-wind-up).
