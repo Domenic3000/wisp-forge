@@ -915,7 +915,8 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
 	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound",
 	"boss_marsh": "bogmother", "boss_forest": "brambel", "boss_tundra": "rimefang", "boss_grove": "mycelord",
-	"boss_savanna": "sunmane", "boss_mountain": "skarn", "boss_jungle": "ssirra", "boss_desert": "dunewyrm"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"boss_savanna": "sunmane", "boss_mountain": "skarn", "boss_jungle": "ssirra", "boss_desert": "dunewyrm",
+	"boss_ashland": "kragmor"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn guardians on four legs (and any drawn the same way): foe type -> the name its frames go by
 ## (`_guardian_frame`)
 const HAND_GUARDIANS := {"boss_tundra": "rimefang", "boss_savanna": "sunmane", "boss_grove": "mycelord", "boss_jungle": "ssirra", "boss_ashland": "kragmor"}
