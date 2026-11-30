@@ -282,7 +282,7 @@ func _take_tree(m, wp: Vector2, R: Array, big := false) -> void:
 	var jj := cc.y - r0
 	if ii < 0 or ii >= w or jj < 0 or jj >= h:
 		return
-	var pid := (bgs[jj * w + ii] >> 16) & 0xFFFF
+	var pid := _pkey(bgs[jj * w + ii])
 	if (pid & 0x8000) == 0:
 		return
 	# the plant's cells (all of them in the block: a crown tangled with a neighbour's isn't always joined
@@ -293,7 +293,7 @@ func _take_tree(m, wp: Vector2, R: Array, big := false) -> void:
 	var mine := PackedInt32Array()
 	for k in w * h:
 		var b: int = bgs[k]
-		if ((b >> 16) & 0xFFFF) == pid and (b & 255) != 0:
+		if _pkey(b) == pid and (b & 255) != 0:
 			mark[k] = 1
 			mine.append(k)
 	var q := PackedInt32Array()
@@ -366,6 +366,15 @@ func _take_tree(m, wp: Vector2, R: Array, big := false) -> void:
 	tp = Time.get_ticks_usec()
 	_clear(R, [], cleared, [])
 	g.prof_add("lift: clear", Time.get_ticks_usec() - tp)
+
+## which plant a background cell belongs to (its id's 16 bits; a drawn tree's (the user's flora kit, 30 Nov) without its
+## colour, bits 5-12: 0xA000 standing, 0xE000 its crown fallen)
+static func _pkey(b: int) -> int:
+	var f := (b >> 16) & 0xFFFF
+	var m := b & 255
+	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM:
+		return f & 0xE01F
+	return f
 
 ## Flood through the 8 neighbours from the cells in `q`: cells marked `from` become `to` (and are
 ## added to `got`, if given).
@@ -1099,8 +1108,10 @@ func _settle(c: Chunk) -> void:
 	if w2 <= 0 or h2 <= 0:
 		return
 	# a felled tree's crown stays a plant of its own in the background, in the bushes' range of ids
-	# (0xF000..): plants.comp holds it up by any part of it resting on something
-	var pid := (0xF000 | (randi() & 0x0FFF)) << 16
+	# (0xC000..0xDFFF): plants.comp holds it up by any part of it resting on something; a drawn tree's keeps each
+	# cell's colour (0xE000 | colour << 5 | a name)
+	var pid := (0xC000 | (randi() & 0x1FFF)) << 16
+	var dpid := (0xE000 | (1 + randi() % 31)) << 16
 	var data := PackedInt32Array()
 	data.resize(w2 * h2 * 2)
 	data.fill(-1)
@@ -1122,7 +1133,8 @@ func _settle(c: Chunk) -> void:
 				# its crown stays in the background as a fallen plant
 				var bm: int = b & 255
 				if bm == Defs.LEAF or bm == Defs.SNOW:
-					data[o + 1] = bm | pid
+					var tcol := (b >> 21) & 255
+					data[o + 1] = bm | (dpid | (tcol << 21) if (b & 0xA0000000) == 0xA0000000 and tcol != 0 else pid)
 				elif bm != 0 and Defs.KIND[bm] == Defs.K_SOLID:
 					data[o] = bm | (posmod(hash(col * 13 + row), 4) << 8) | ST_ANCHOR
 				any = true

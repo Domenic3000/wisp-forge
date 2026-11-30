@@ -195,6 +195,10 @@ func run() -> void:
 			await _test_cores()
 		elif only == "worlds":
 			await _test_worlds()
+		elif only == "trees":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_trees()
 		elif only == "foliage":
 			_go(g.player.pos)
 			await _frames(60)
@@ -1121,234 +1125,9 @@ func run() -> void:
 			n_dirt += 1
 	_ok("water soaks loose dirt into mud", n_mud >= 10, "%d mud, %d dirt left in the basin; at first %s, then %s" % [n_mud, n_dirt, mb_t0, mb_count.call()])
 
-	# ---- trees stand when you walk up to them, in every biome (tall ones, and ones rooted in
-	# marsh mud, used to fall apart) ----
+	# ---- the planet's trees: they stand as you come near, and a cut one falls whole (`_test_trees`) ----
+	await _test_trees()
 	var N0: int = Defs.NS
-	var toff: int = Defs.total_cells() * 4
-	var raw_t: PackedByteArray = g.gpu.read_world()
-	var tree_lines := []
-	var tree_ok := true
-	var biomes_seen := 0
-	var forest_col := -1
-	for bname in ["forest", "jungle", "marsh", "mountain", "tundra", "savanna", "desert", "grove", "ashland", "ocean"]:
-		var best_col := -1
-		var best_n := 0
-		for k in 64:
-			var c0 := k * N0 / 64
-			if b.biome(c0 + 60) != bname or b.biome(c0) != bname or _near_lair(c0) or _near_lair(c0 + 120):
-				continue                  # (the planet's own plants: a lair's great trees are lairs.gd's)
-			var n_t := _plants(raw_t, toff, c0, b.ground_row(c0 + 60))
-			if n_t > best_n:
-				best_n = n_t
-				best_col = c0
-		if best_col < 0 or best_n < 40:
-			continue
-		biomes_seen += 1
-		if bname == "forest":
-			forest_col = best_col
-		var gr2: int = b.ground_row(best_col + 60)
-		var bpos := _cell_pos(best_col + 60, gr2 - 30)
-		_go(bpos)
-		g.ui.title.visible = false
-		g.time = fposmod(atan2(bpos.y, bpos.x) - g.spawn_angle + 1.1, TAU) / TAU * 25200.0
-		await _frames(200)
-		# a picture of each biome's plants at midday (saves/shots/biome_<name>.png)
-		g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("biome_%s.png" % bname))
-		var after_t := _plants(g.gpu.read_world(), toff, best_col, gr2)
-		tree_lines.append("%s %d->%d" % [bname, best_n, after_t])
-		# (knitted as the planet is made: nothing should drop; a few leaves may, as weather and the wild go on:
-		# a tree falling apart, the old bug, was far more)
-		if after_t < int(best_n * 0.98):
-			tree_ok = false
-	_ok("trees stand when you come near, in every biome", tree_ok and biomes_seen > 0, ", ".join(tree_lines))
-
-	# ---- a tree whose trunk is cut comes down quickly, even where its crown touches another ----
-	var cut_txt := "no forest found"
-	var cut_ok := false
-	if forest_col >= 0:
-		var rw: PackedByteArray = g.gpu.read_world()
-		var tcol := -1
-		var tid := 0
-		var most := 0
-		for i in 120:
-			var col := posmod(forest_col + i, N0)
-			var grc: int = b.ground_row(col)
-			var nw := 0
-			var idc := 0
-			if _near_lair(col):
-				continue                  # (a lair's great trees are living plants too, but grown by lairs.gd)
-			for j in range(grc - 40, grc):
-				var a := rw.decode_u32(toff + Defs.raw_idx(j, col) * 4)
-				if (a & 255) == Defs.WOOD and (a & 0x80000000) != 0:
-					nw += 1
-					idc = a >> 16
-			if nw > most:
-				most = nw
-				tcol = col
-				tid = idc
-		if tcol >= 0 and most >= 15:
-			var grt: int = b.ground_row(tcol)
-			var count_tree := func(raw: PackedByteArray) -> int:
-				var n := 0
-				for j in range(grt - 110, grt - 9):
-					for i in range(-40, 41):
-						if (raw.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4) >> 16) == tid:
-							n += 1
-				return n
-			_go(_cell_pos(tcol - 30, grt - 10))
-			await _frames(30)
-			var zone := func(raw: PackedByteArray) -> String:
-				var nwz := 0
-				var nfg := 0
-				for j in range(grt - 10, grt - 3):
-					for i in range(-5, 6):
-						var kk := Defs.raw_idx(j, posmod(tcol + i, N0)) * 4
-						if (raw.decode_u32(toff + kk) & 255) == Defs.WOOD:
-							nwz += 1
-						if (raw.decode_u32(kk) & 255) != 0:
-							nfg += 1
-				# support of the tree's wood well above the cut
-				var sup := []
-				for j in [grt - 14, grt - 20, grt - 30]:
-					var a2 := raw.decode_u32(toff + Defs.raw_idx(j, tcol) * 4)
-					sup.append("%d:%d" % [a2 & 255, (a2 >> 8) & 63])
-				# the best-held cell of that tree above the cut, and what is around it
-				var best := 99
-				var where := ""
-				for j in range(grt - 110, grt - 9):
-					for i in range(-40, 41):
-						var cc := posmod(tcol + i, N0)
-						var a3 := raw.decode_u32(toff + Defs.raw_idx(j, cc) * 4)
-						if (a3 >> 16) != tid:
-							continue
-						var sv := (a3 >> 8) & 63
-						if sv < best:
-							best = sv
-							var nb := []
-							for o in [[0, -1], [0, 1], [-1, 0], [1, 0]]:
-								nb.append(str(raw.decode_u32(Defs.raw_idx(j + o[1], posmod(cc + o[0], N0)) * 4) & 255))
-							where = "S%d mat %d at %d,%d fg %s" % [sv, a3 & 255, i, grt - j, "/".join(nb)]
-				return "wood in cut %d, front cells %d, sup %s, best %s" % [nwz, nfg, ",".join(sup), where]
-			var before_n: int = count_tree.call(g.gpu.read_world())
-			var z0: String = zone.call(g.gpu.read_world())
-			# wood in the background all around (this tree and its neighbours): a felled tree should
-			# still be wood afterwards, lying where it fell, not a heap of timber grains
-			# (wide and deep enough for a trunk that rolls down a slope: 26 Nov one rolled ~180 columns off and its
-			# wood counted as lost)
-			var wood_round := func(raw: PackedByteArray) -> int:
-				var n := 0
-				for j in range(grt - 150, grt + 40):
-					for i in range(-320, 321):
-						var kw := Defs.raw_idx(j, posmod(tcol + i, N0)) * 4
-						if (raw.decode_u32(toff + kw) & 255) == Defs.WOOD or (raw.decode_u32(kw) & 255) == Defs.WOOD:
-							n += 1
-				return n
-			var own_wood := 0
-			var rw0: PackedByteArray = g.gpu.read_world()
-			for j in range(grt - 110, grt - 9):
-				for i in range(-40, 41):
-					var a5 := rw0.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)
-					if (a5 >> 16) == tid and (a5 & 255) == Defs.WOOD:
-						own_wood += 1
-			var wood0: int = wood_round.call(rw0)
-			# loose specks (timber grains, leaf litter) and leaves around, before and after
-			var bits_round := func(raw: PackedByteArray) -> Vector2i:
-				var specks := 0
-				var leaves := 0
-				for j in range(grt - 150, grt + 6):
-					for i in range(-170, 171):
-						var kbits := Defs.raw_idx(j, posmod(tcol + i, N0)) * 4
-						var tfg := raw.decode_u32(kbits) & 255
-						if tfg == Defs.TIMBER or tfg == Defs.LITTER:
-							specks += 1
-						if (raw.decode_u32(toff + kbits) & 255) == Defs.LEAF:
-							leaves += 1
-				return Vector2i(specks, leaves)
-			var bits0: Vector2i = bits_round.call(rw0)
-			var own_leaves := 0
-			for j in range(grt - 110, grt - 9):
-				for i in range(-40, 41):
-					var a6 := rw0.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)
-					if (a6 >> 16) == tid and (a6 & 255) == Defs.LEAF:
-						own_leaves += 1
-			# its roots: its own wood below the ground line, in the background behind the earth
-			var own_roots := 0
-			for j in range(grt, grt + 19):
-				for i in range(-40, 41):
-					var a7 := rw0.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)
-					if (a7 >> 16) == tid and (a7 & 255) == Defs.ROOT:
-						own_roots += 1
-			# and across the land around: no trunk ends in the air above a slope (a flat, bare bottom):
-			# the lowest wood of a tree in a column near the ground rests on earth (or its own roots)
-			var bare := 0
-			var feet := 0
-			for i in range(-600, 601):
-				var cb: int = posmod(tcol + i, N0)
-				if _near_lair(cb):
-					continue
-				var grb: int = b.ground_row(cb)
-				var foot := -1
-				var lid := 0
-				for j in range(grb - 8, grb + 3):
-					var abf := rw0.decode_u32(toff + Defs.raw_idx(j, cb) * 4)
-					if ((abf & 255) == Defs.WOOD or (abf & 255) == Defs.ROOT) and (abf >> 30) == 2:
-						foot = j
-						lid = abf >> 16
-				if foot < 0:
-					continue
-				feet += 1
-				var below_f := rw0.decode_u32(Defs.raw_idx(foot + 1, cb) * 4) & 255
-				var below_b := rw0.decode_u32(toff + Defs.raw_idx(foot + 1, cb) * 4)
-				if below_f == 0 and (below_b >> 16) != lid:
-					bare += 1
-			_ok("trees have roots, and trunks reach the ground on slopes", own_roots > 8 and feet > 20 and bare * 20 < feet,
-				"the felled tree has %d root cells; %d of %d trunk-foot columns end over open air" % [own_roots, bare, feet])
-			var max_chunks := 0
-			g.hitch_us = 0
-			g.prof_reset()
-			# hold the dig on the trunk for a moment (each frame harvests about a third of it)
-			for fk in 15:
-				for dc in [-2, 0, 2]:
-					g.brushes.append([_cell_pos(tcol + dc, grt - 7), 2.5, 1, 0, 4, 0, 0, 0])
-				await _frames(1)
-			_go(_cell_pos(tcol - 30, grt - 10))
-			for fall_k in 40:
-				max_chunks = maxi(max_chunks, g.chunks.list.size())
-				await _frames(1)
-			var mid_n: int = count_tree.call(g.gpu.read_world())
-			var z1: String = zone.call(g.gpu.read_world())
-			for fk3 in 50:
-				max_chunks = maxi(max_chunks, g.chunks.list.size())
-				await _frames(1)
-			var after_n: int = count_tree.call(g.gpu.read_world())
-			cut_ok = before_n > 50 and after_n < before_n / 10
-			cut_txt = "column %d: %d cells of that tree above the cut, %d after 0.7 s, %d after 1.5 s" % [tcol, before_n, mid_n, after_n]
-			# then it lies where it fell, still wood (it toppled as one piece)
-			for fk4 in 400:
-				if g.chunks.list.is_empty():
-					break
-				await _frames(1)
-			# (one still rocking where it leans after that is set down where it lies, as saving would)
-			var still_moving: int = g.chunks.list.size()
-			if still_moving > 0:
-				g.chunks.settle_all()
-			await _frames(30)
-			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("felled_tree.png"))
-			var rw1: PackedByteArray = g.gpu.read_world()
-			var wood1: int = wood_round.call(rw1)
-			var bits1: Vector2i = bits_round.call(rw1)
-			# (how much of it a landing splinters depends on where it lands: a half at most is still whole)
-			var whole := max_chunks > 0 and wood0 - wood1 < own_wood / 2
-			# it leaves no scatter of loose specks (how much of its crown survives depends on what it
-			# lands on: a cottage wall crushes more of it than open ground; reported, not judged)
-			var tidy := bits1.x - bits0.x < 40
-			_ok("a felled tree topples whole and lies where it fell", whole and tidy,
-				("(still moving after 400 frames: %d, set down) " % still_moving if still_moving > 0 else "") + "it came away as %d piece(s); wood around: %d before, %d after (the tree had %d); loose specks %d -> %d; leaves %d -> %d (its own %d); the game's longest frame %.1f ms (%s [%s, %s, %s, %s], %s, %s)" % [max_chunks, wood0, wood1, own_wood, bits0.x, bits1.x, bits0.y, bits1.y, own_leaves, g.hitch_us / 1000.0, _peak("lifting pieces out"), _peak("lift: read"), _peak("lift: find"), _peak("lift: make"), _peak("lift: clear"), _peak("falling pieces"), _peak("read back")])
-			if not (before_n > 50 and after_n < before_n / 10):
-				cut_txt += " (before: %s; after: %s)" % [z0, z1]
-		else:
-			cut_txt = "no tall trunk found"
-	_ok("a cut tree falls quickly, even when its crown touches a neighbour", cut_ok, cut_txt)
 
 	# ---- sand (and other powders) is generated resting: nothing pours when you arrive ----
 	var sand_col := -1
@@ -3284,3 +3063,252 @@ func run() -> void:
 		f.close()
 	g._delete_worlds()
 	g.get_tree().quit(0 if failed == 0 else 1)
+
+## The planet's trees (moved out of `run` 30 Nov so they can run alone: "trees"): every biome's stand as you come
+## near; a forest tree cut at its trunk falls whole, has roots, and lies where it fell
+func _test_trees() -> void:
+	var b = g.builds
+	# ---- trees stand when you walk up to them, in every biome (tall ones, and ones rooted in
+	# marsh mud, used to fall apart) ----
+	var N0: int = Defs.NS
+	var toff: int = Defs.total_cells() * 4
+	var raw_t: PackedByteArray = g.gpu.read_world()
+	var tree_lines := []
+	var tree_ok := true
+	var biomes_seen := 0
+	var forest_col := -1
+	for bname in ["forest", "jungle", "marsh", "mountain", "tundra", "savanna", "desert", "grove", "ashland", "ocean"]:
+		var best_col := -1
+		var best_n := 0
+		for k in 64:
+			var c0 := k * N0 / 64
+			if b.biome(c0 + 60) != bname or b.biome(c0) != bname or _near_lair(c0) or _near_lair(c0 + 120):
+				continue                  # (the planet's own plants: a lair's great trees are lairs.gd's)
+			var n_t := _plants(raw_t, toff, c0, b.ground_row(c0 + 60))
+			if n_t > best_n:
+				best_n = n_t
+				best_col = c0
+		if best_col < 0 or best_n < 40:
+			continue
+		biomes_seen += 1
+		if bname == "forest":
+			forest_col = best_col
+		var gr2: int = b.ground_row(best_col + 60)
+		var bpos := _cell_pos(best_col + 60, gr2 - 30)
+		_go(bpos)
+		g.ui.title.visible = false
+		g.time = fposmod(atan2(bpos.y, bpos.x) - g.spawn_angle + 1.1, TAU) / TAU * 25200.0
+		await _frames(200)
+		# a picture of each biome's plants at midday (saves/shots/biome_<name>.png)
+		g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("biome_%s.png" % bname))
+		var after_t := _plants(g.gpu.read_world(), toff, best_col, gr2)
+		tree_lines.append("%s %d->%d" % [bname, best_n, after_t])
+		# (knitted as the planet is made: nothing should drop; a few leaves may, as weather and the wild go on:
+		# a tree falling apart, the old bug, was far more)
+		if after_t < int(best_n * 0.98):
+			tree_ok = false
+	_ok("trees stand when you come near, in every biome", tree_ok and biomes_seen > 0, ", ".join(tree_lines))
+
+	# ---- a tree whose trunk is cut comes down quickly, even where its crown touches another ----
+	# (30 Nov: the user's kit trees are wider and taller, and a drawn tree's id carries each cell's colour: `_tkey`)
+	var cut_txt := "no forest found"
+	var cut_ok := false
+	if forest_col >= 0:
+		var rw: PackedByteArray = g.gpu.read_world()
+		var tcol := -1
+		var tid := 0
+		var most := 0
+		for i in 120:
+			var col := posmod(forest_col + i, N0)
+			var grc: int = b.ground_row(col)
+			var nw := 0
+			var idc := 0
+			if _near_lair(col):
+				continue                  # (a lair's great trees are living plants too, but grown by lairs.gd)
+			for j in range(grc - 40, grc):
+				var a := rw.decode_u32(toff + Defs.raw_idx(j, col) * 4)
+				if (a & 255) == Defs.WOOD and (a & 0x80000000) != 0:
+					nw += 1
+					idc = _tkey(a)
+			if nw > most:
+				most = nw
+				tcol = col
+				tid = idc
+		if tcol >= 0 and most >= 15:
+			var grt: int = b.ground_row(tcol)
+			var count_tree := func(raw: PackedByteArray) -> int:
+				var n := 0
+				for j in range(grt - 115, grt - 9):
+					for i in range(-70, 71):
+						if _tkey(raw.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)) == tid:
+							n += 1
+				return n
+			_go(_cell_pos(tcol - 30, grt - 10))
+			await _frames(30)
+			var zone := func(raw: PackedByteArray) -> String:
+				var nwz := 0
+				var nfg := 0
+				for j in range(grt - 10, grt - 3):
+					for i in range(-5, 6):
+						var kk := Defs.raw_idx(j, posmod(tcol + i, N0)) * 4
+						if (raw.decode_u32(toff + kk) & 255) == Defs.WOOD:
+							nwz += 1
+						if (raw.decode_u32(kk) & 255) != 0:
+							nfg += 1
+				# support of the tree's wood well above the cut
+				var sup := []
+				for j in [grt - 14, grt - 20, grt - 30]:
+					var a2 := raw.decode_u32(toff + Defs.raw_idx(j, tcol) * 4)
+					sup.append("%d:%d" % [a2 & 255, (a2 >> 8) & 63])
+				# the best-held cell of that tree above the cut, and what is around it
+				var best := 99
+				var where := ""
+				for j in range(grt - 115, grt - 9):
+					for i in range(-70, 71):
+						var cc := posmod(tcol + i, N0)
+						var a3 := raw.decode_u32(toff + Defs.raw_idx(j, cc) * 4)
+						if _tkey(a3) != tid:
+							continue
+						var sv := (a3 >> 8) & 63
+						if sv < best:
+							best = sv
+							var nb := []
+							for o in [[0, -1], [0, 1], [-1, 0], [1, 0]]:
+								nb.append(str(raw.decode_u32(Defs.raw_idx(j + o[1], posmod(cc + o[0], N0)) * 4) & 255))
+							where = "S%d mat %d at %d,%d fg %s" % [sv, a3 & 255, i, grt - j, "/".join(nb)]
+				return "wood in cut %d, front cells %d, sup %s, best %s" % [nwz, nfg, ",".join(sup), where]
+			var before_n: int = count_tree.call(g.gpu.read_world())
+			var z0: String = zone.call(g.gpu.read_world())
+			# wood in the background all around (this tree and its neighbours): a felled tree should
+			# still be wood afterwards, lying where it fell, not a heap of timber grains
+			# (wide and deep enough for a trunk that rolls down a slope: 26 Nov one rolled ~180 columns off and its
+			# wood counted as lost)
+			var wood_round := func(raw: PackedByteArray) -> int:
+				var n := 0
+				for j in range(grt - 150, grt + 40):
+					for i in range(-320, 321):
+						var kw := Defs.raw_idx(j, posmod(tcol + i, N0)) * 4
+						if (raw.decode_u32(toff + kw) & 255) == Defs.WOOD or (raw.decode_u32(kw) & 255) == Defs.WOOD:
+							n += 1
+				return n
+			var own_wood := 0
+			var rw0: PackedByteArray = g.gpu.read_world()
+			for j in range(grt - 115, grt - 9):
+				for i in range(-70, 71):
+					var a5 := rw0.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)
+					if _tkey(a5) == tid and (a5 & 255) == Defs.WOOD:
+						own_wood += 1
+			var wood0: int = wood_round.call(rw0)
+			# loose specks (timber grains, leaf litter) and leaves around, before and after
+			var bits_round := func(raw: PackedByteArray) -> Vector2i:
+				var specks := 0
+				var leaves := 0
+				for j in range(grt - 150, grt + 6):
+					for i in range(-170, 171):
+						var kbits := Defs.raw_idx(j, posmod(tcol + i, N0)) * 4
+						var tfg := raw.decode_u32(kbits) & 255
+						if tfg == Defs.TIMBER or tfg == Defs.LITTER:
+							specks += 1
+						if (raw.decode_u32(toff + kbits) & 255) == Defs.LEAF:
+							leaves += 1
+				return Vector2i(specks, leaves)
+			var bits0: Vector2i = bits_round.call(rw0)
+			var own_leaves := 0
+			for j in range(grt - 115, grt - 9):
+				for i in range(-70, 71):
+					var a6 := rw0.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)
+					if _tkey(a6) == tid and (a6 & 255) == Defs.LEAF:
+						own_leaves += 1
+			# its roots: its own wood below the ground line, in the background behind the earth
+			var own_roots := 0
+			for j in range(grt, grt + 45):
+				for i in range(-70, 71):
+					var a7 := rw0.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)
+					if _tkey(a7) == tid and (a7 & 255) == Defs.ROOT:
+						own_roots += 1
+			# and across the land around: no trunk ends in the air above a slope (a flat, bare bottom):
+			# the lowest wood of a tree in a column near the ground rests on earth (or its own roots)
+			var bare := 0
+			var feet := 0
+			for i in range(-600, 601):
+				var cb: int = posmod(tcol + i, N0)
+				if _near_lair(cb):
+					continue
+				var grb: int = b.ground_row(cb)
+				var foot := -1
+				var lid := 0
+				for j in range(grb - 8, grb + 3):
+					var abf := rw0.decode_u32(toff + Defs.raw_idx(j, cb) * 4)
+					if ((abf & 255) == Defs.WOOD or (abf & 255) == Defs.ROOT) and (abf >> 30) == 2:
+						foot = j
+						lid = _tkey(abf)
+				if foot < 0:
+					continue
+				feet += 1
+				var below_f := rw0.decode_u32(Defs.raw_idx(foot + 1, cb) * 4) & 255
+				var below_b := rw0.decode_u32(toff + Defs.raw_idx(foot + 1, cb) * 4)
+				if below_f == 0 and _tkey(below_b) != lid:
+					bare += 1
+			_ok("trees have roots, and trunks reach the ground on slopes", own_roots > 8 and feet > 20 and bare * 20 < feet,
+				"the felled tree has %d root cells; %d of %d trunk-foot columns end over open air" % [own_roots, bare, feet])
+			var max_chunks := 0
+			g.hitch_us = 0
+			g.prof_reset()
+			# hold the dig on the trunk for a moment (each frame harvests about a third of it), right across it (the
+			# user's kit trees, 30 Nov, have trunks up to a dozen cells wide: the old three bites left most of one standing)
+			var cut_cols := [-2, 0, 2]
+			var rwc: PackedByteArray = g.gpu.read_world()
+			var tw_lo := 0
+			var tw_hi := 0
+			for i in range(-20, 21):
+				for j in range(grt - 9, grt - 4):
+					var ac := rwc.decode_u32(toff + Defs.raw_idx(j, posmod(tcol + i, N0)) * 4)
+					if _tkey(ac) == tid and (ac & 255) == Defs.WOOD:
+						tw_lo = mini(tw_lo, i)
+						tw_hi = maxi(tw_hi, i)
+			for dc2 in range(tw_lo, tw_hi + 1, 2):
+				if not cut_cols.has(dc2):
+					cut_cols.append(dc2)
+			for fk in 15:
+				for dc in cut_cols:
+					g.brushes.append([_cell_pos(tcol + dc, grt - 7), 2.5, 1, 0, 4, 0, 0, 0])
+				await _frames(1)
+			_go(_cell_pos(tcol - 30, grt - 10))
+			for fall_k in 40:
+				max_chunks = maxi(max_chunks, g.chunks.list.size())
+				await _frames(1)
+			var mid_n: int = count_tree.call(g.gpu.read_world())
+			var z1: String = zone.call(g.gpu.read_world())
+			for fk3 in 50:
+				max_chunks = maxi(max_chunks, g.chunks.list.size())
+				await _frames(1)
+			var after_n: int = count_tree.call(g.gpu.read_world())
+			cut_ok = before_n > 50 and after_n < before_n / 10
+			cut_txt = "column %d: %d cells of that tree above the cut, %d after 0.7 s, %d after 1.5 s" % [tcol, before_n, mid_n, after_n]
+			# then it lies where it fell, still wood (it toppled as one piece)
+			for fk4 in 400:
+				if g.chunks.list.is_empty():
+					break
+				await _frames(1)
+			# (one still rocking where it leans after that is set down where it lies, as saving would)
+			var still_moving: int = g.chunks.list.size()
+			if still_moving > 0:
+				g.chunks.settle_all()
+			await _frames(30)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("felled_tree.png"))
+			var rw1: PackedByteArray = g.gpu.read_world()
+			var wood1: int = wood_round.call(rw1)
+			var bits1: Vector2i = bits_round.call(rw1)
+			# (how much of it a landing splinters depends on where it lands: a half at most is still whole)
+			var whole := max_chunks > 0 and wood0 - wood1 < own_wood / 2
+			# it leaves no scatter of loose specks (how much of its crown survives depends on what it
+			# lands on: a cottage wall crushes more of it than open ground; reported, not judged)
+			var tidy := bits1.x - bits0.x < 40
+			_ok("a felled tree topples whole and lies where it fell", whole and tidy,
+				("(still moving after 400 frames: %d, set down) " % still_moving if still_moving > 0 else "") + "it came away as %d piece(s); wood around: %d before, %d after (the tree had %d); loose specks %d -> %d; leaves %d -> %d (its own %d); the game's longest frame %.1f ms (%s [%s, %s, %s, %s], %s, %s)" % [max_chunks, wood0, wood1, own_wood, bits0.x, bits1.x, bits0.y, bits1.y, own_leaves, g.hitch_us / 1000.0, _peak("lifting pieces out"), _peak("lift: read"), _peak("lift: find"), _peak("lift: make"), _peak("lift: clear"), _peak("falling pieces"), _peak("read back")])
+			if not (before_n > 50 and after_n < before_n / 10):
+				cut_txt += " (before: %s; after: %s)" % [z0, z1]
+		else:
+			cut_txt = "no tall trunk found"
+	_ok("a cut tree falls quickly, even when its crown touches a neighbour", cut_ok, cut_txt)
+

@@ -52,6 +52,7 @@ var sets := {}           # name -> uniform set RID
 var world_buf: RID
 var aux_buf: RID         # background layer (trees, plants, back walls)
 var sites_buf: RID       # building sites, so no trees grow inside them
+var tree_buf: RID        # the drawn trees' pixels (tree_art.gd), read by gen.comp
 const MAX_SITES := 160
 var params_buf: RID
 var surf_buf: RID
@@ -146,6 +147,8 @@ func _alloc() -> bool:
 	rd.buffer_clear(aux_buf, 0, cells * 4)
 	sites_buf = rd.storage_buffer_create((MAX_SITES + 1) * 16)
 	rd.buffer_clear(sites_buf, 0, (MAX_SITES + 1) * 16)
+	var tdata: PackedByteArray = load("res://scripts/tree_art.gd").data()
+	tree_buf = rd.storage_buffer_create(tdata.size(), tdata)
 	params_buf = rd.storage_buffer_create(NPARAM * 16)
 	surf_buf = rd.storage_buffer_create(Defs.NS * 32)
 	counts_buf = rd.storage_buffer_create(Defs.CNT * MAXP * 4)   # Defs.CNT counters per player
@@ -221,7 +224,7 @@ func _mkset(nm: String, pairs: Array) -> RID:
 
 func _make_static_sets() -> void:
 	sets["surface"] = _mkset("surface", [[1, params_buf], [2, surf_buf]])
-	sets["gen"] = _mkset("gen", [[0, world_buf], [1, params_buf], [2, surf_buf], [8, aux_buf], [9, sites_buf]])
+	sets["gen"] = _mkset("gen", [[0, world_buf], [1, params_buf], [2, surf_buf], [8, aux_buf], [9, sites_buf], [13, tree_buf]])
 	sets["react"] = _mkset("react", [[0, world_buf], [1, params_buf], [2, surf_buf], [8, aux_buf]])
 	sets["move"] = _mkset("move", [[0, world_buf]])
 	sets["boundary"] = _mkset("boundary", [[0, world_buf]])
@@ -1002,7 +1005,7 @@ func cleanup() -> void:
 	for nm in shaders:
 		rd.free_rid(shaders[nm]["pipeline"])
 		rd.free_rid(shaders[nm]["shader"])
-	for b in [world_buf, aux_buf, sites_buf, params_buf, surf_buf, counts_buf, grid_buf, light_a, light_b, view_buf, rb_buf, shells_buf, nav_buf, seen_buf]:
+	for b in [world_buf, aux_buf, sites_buf, tree_buf, params_buf, surf_buf, counts_buf, grid_buf, light_a, light_b, view_buf, rb_buf, shells_buf, nav_buf, seen_buf]:
 		if b.is_valid():
 			rd.free_rid(b)
 	rd.free()
@@ -1010,7 +1013,7 @@ func cleanup() -> void:
 	# (so a fresh init() on another device, for a planet of another size, starts clean)
 	sets = {}
 	shaders = {}
-	world_buf = RID(); aux_buf = RID(); sites_buf = RID(); params_buf = RID(); surf_buf = RID(); counts_buf = RID()
+	world_buf = RID(); aux_buf = RID(); sites_buf = RID(); tree_buf = RID(); params_buf = RID(); surf_buf = RID(); counts_buf = RID()
 	grid_buf = RID(); light_a = RID(); light_b = RID(); view_buf = RID(); rb_buf = RID(); shells_buf = RID(); nav_buf = RID()
 	grid = PackedByteArray()
 	grid_off = 0

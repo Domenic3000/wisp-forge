@@ -117,6 +117,15 @@ func _soft_stretch(from: int, w: int, h: int, level := 3) -> Vector2i:
 ## counts inside a structure's box: solid built blocks, loose (unsupported) blocks, treasure
 ## background plant cells (leaves, wood, cactus, coal from charred trees, snow on pines) in a
 ## 120-column window from 100 rows above the ground at the middle down to 10 below
+## which plant a background cell belongs to: its id, but a drawn tree's (the user's flora kit, 30 Nov) without the
+## colour each of its cells carries (as chunks.gd `_pkey`)
+func _tkey(a: int) -> int:
+	var f := (a >> 16) & 0xFFFF
+	var m := a & 255
+	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM:
+		return f & 0xE01F
+	return f
+
 func _plants(raw: PackedByteArray, toff: int, c0: int, gr: int) -> int:
 	var N: int = Defs.NS
 	var n := 0

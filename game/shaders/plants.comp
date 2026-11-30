@@ -18,10 +18,14 @@ uint cellC(ivec3 q) { return q.x < 0 ? 0u : world.cells[cellIdx(q.x, q.y, q.z)];
 // (drawn foliage, foliage.gd: its bits 16-21 are each cell's own colour and 22-25 its height above the plant's foot, so
 // only bits 26-31 name the plant; the 0x10000 keeps that apart from every other plant's id)
 // (FOLIWOOD the same; FOLIANIM's 26-29 are which animated plant, so 0x20000 keeps those apart again)
+// (a drawn tree's, the user's flora kit, 30 Nov: bits 21-28 are each cell's colour, so only 16-20 and the top three
+// bits name the tree (0xA000 a standing tree, 0xE000 its crown fallen); 0x40000 keeps those apart again)
 bool drawnM(uint m) { return m == M_FOLIAGE || m == M_FOLIWOOD; }
+bool drawnTree(uint a) { return (a & 0xA0000000u) == 0xA0000000u && !drawnM(a & 255u) && (a & 255u) != M_FOLIANIM; }
 uint plantId(uint a) {
 	if ((a & 0x80000000u) == 0u) return 0u;
 	uint m = a & 255u;
+	if (drawnTree(a)) return 0x40000u | ((a >> 16) & 0xE01Fu);
 	return drawnM(m) ? (0x10000u | (a >> 26)) : (m == M_FOLIANIM ? (0x20000u | (a >> 26)) : (a >> 16));
 }
 // support of a neighbour of the same plant (62 = none)
@@ -118,7 +122,9 @@ void main() {
 					// (drawn plants only take on another drawn plant's name, keeping their colour and height; an
 					// animated one keeps its own, its picture's place)
 					if (drawnM(bgm)) { if (drawnM(bestA & 255u)) { ab = (ab & 0x03FFFFFFu) | (bestA & 0xFC000000u); ns = bestS + 1u; } }
-					else if (bgm != M_FOLIANIM && !drawnM(bestA & 255u) && (bestA & 255u) != M_FOLIANIM) { ab = (ab & 0xFFFFu) | (bestA & 0xFFFF0000u); ns = bestS + 1u; }
+					// (a drawn tree's cell only takes another drawn tree's name, keeping its own colour)
+					else if (drawnTree(ab)) { if (drawnTree(bestA)) { ab = (ab & ~0xE01F0000u) | (bestA & 0xE01F0000u); ns = bestS + 1u; } }
+					else if (bgm != M_FOLIANIM && !drawnM(bestA & 255u) && (bestA & 255u) != M_FOLIANIM && !drawnTree(bestA)) { ab = (ab & 0xFFFFu) | (bestA & 0xFFFF0000u); ns = bestS + 1u; }
 				}
 			}
 		}

@@ -44,7 +44,7 @@ void put(int idx, int i, int j, int w, int col, int row) {
 		// (bit 20 without a fixed variant: a living plant, plant bits 21-26 of this blueprint: a lair's
 		// trees and giant mushrooms get a tree's plant id, so they stand and fall as the planet's own do)
 		if (bc != 0u && (d & 0x8000000u) == 0u && (d & 0x100000u) != 0u) {
-			uint pid = 0x8000u | (hashu(uint(pc.b.y) * 2654435761u ^ ((d >> 21) & 63u) * 40503u ^ 0x51ED27u) % 0x3FFFu);
+			uint pid = 0x8000u | (hashu(uint(pc.b.y) * 2654435761u ^ ((d >> 21) & 63u) * 40503u ^ 0x51ED27u) % 0x1FFFu);   // (under 0x2000: that bit marks a drawn tree's colour, gen.comp)
 			a = bc | (pid << 16);
 		}
 		if (bc == M_DECOR) {

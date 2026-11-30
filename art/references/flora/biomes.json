@@ -1,0 +1,74 @@
+{
+  "badlands": [
+    "saguaro",
+    "prickly_pear",
+    "joshua_tree",
+    "ocotillo"
+  ],
+  "desert": [
+    "saguaro",
+    "prickly_pear",
+    "joshua_tree",
+    "ocotillo"
+  ],
+  "forest": [
+    "old_oak",
+    "silver_birch",
+    "sugar_maple",
+    "golden_larch"
+  ],
+  "grassland": [
+    "plains_cottonwood",
+    "grassland_hawthorn",
+    "ocotillo",
+    "umbrella_acacia"
+  ],
+  "jungle": [
+    "jungle_kapok"
+  ],
+  "mangrove": [
+    "red_mangrove"
+  ],
+  "marsh": [
+    "marsh_willow",
+    "bald_cypress"
+  ],
+  "mountains": [
+    "snow_spruce",
+    "windswept_pine",
+    "golden_larch",
+    "mountain_birch"
+  ],
+  "plains": [
+    "silver_birch",
+    "plains_cottonwood",
+    "grassland_hawthorn",
+    "umbrella_acacia"
+  ],
+  "rainforest": [
+    "jungle_kapok"
+  ],
+  "riverbank": [
+    "marsh_willow"
+  ],
+  "savanna": [
+    "prickly_pear",
+    "umbrella_acacia"
+  ],
+  "snowy_mountains": [
+    "snow_spruce",
+    "windswept_pine",
+    "golden_larch",
+    "mountain_birch"
+  ],
+  "swamp": [
+    "bald_cypress"
+  ],
+  "tidal_marsh": [
+    "red_mangrove"
+  ],
+  "tundra": [
+    "snow_spruce",
+    "mountain_birch"
+  ]
+}

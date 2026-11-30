@@ -221,3 +221,33 @@ Notes for development sessions on this part of the game. The rules that apply ev
   now has the params buffer (gpu_world `sets["plants"]`, binding 1) for the mage's place. Burning, falling (LITTER) and digging (collected as Leaves, `collectAs`) are leaves'.
 - GEN_VERSION 39 (29 Nov, with batch 1; user: "im not worried about save files alot is going to keep changing"): every
   world made before regenerates with the drawn plants; 40 with batch 2, the same way; 41 for the bridged spores (30 Nov). Test: `_test_foliage` ("foliage", tests/world.gd).
+
+## Drawn trees (30 Nov; user: "can we use this for the foliage?" with the "Modular_Biome_Flora_1" kit, then "yes i agree to gen-version bump, i would like to start implementing this type of trees")
+- The kit (art/references/flora: 18 species, each a set of parts, trunk bases, limbs, crowns, whorls, pads, roots, with
+  sockets where each joins the last) is read as data by art/work/flora/build_trees.py (the kit's own scripts are not run):
+  its placement rule (layout.js: a seeded pick per socket, mirroring down a limb, "behind" parts first), its join
+  softening (`join_inks`), only what joins the root pixel kept. 6 variants a species (108), every pixel a colour of one
+  palette (189, `TreeArt.PAL`) and what it is: the trunk's colours (the base parts') wood, roots (any root part, or the
+  trunk, below the ground row) roots, a saguaro's and a prickly pear's body cactus, the spruce's snow snow, the rest
+  leaves (flowers too); a root part above the ground is wood (mangrove stilts). game/scripts/tree_art.gd holds them
+  deflated (`data()`), UP 101 / DOWN 41 / SIDE 65 their reach, `glsl()` the palette (TREE_PAL) and species numbers (TS_*).
+- gpu_world `tree_buf` (binding 13 of gen): gen.comp `flora` reaches 6 slots each way now (TREE_SIDE), and per tree
+  `drawnSpecies(flora type, snowy, hash)`: forest (oak, silver birch, sugar maple), mountain (windswept pine, golden larch,
+  mountain birch, spruce; on snowy ground spruce and birch), desert (saguaro, prickly pear, Joshua tree, ocotillo; the odd
+  palm still code-grown), marsh (willow, bald cypress), jungle (kapok), savanna (acacia, hawthorn, prickly pear),
+  mangroves (red mangrove), meadow (cottonwood, hawthorn). Fewer of them (forest 0.3 of a slot, was 0.62) as they're two
+  or three times as broad. Charred trees, palms, giant mushrooms and elder giants are still code-grown (the kit has none).
+  The tree's picture stands with its root pixel at the trunk's foot (row 0 the last above the ground), mirrored by a hash;
+  building sites keep 0.6 of its reach clear.
+- Cells: background WOOD, LEAF, ROOT, CACTUS or SNOW as before (they dig, burn, fall and are collected as those), the id
+  0xA000 | colour << 5 | (slot % 31) + 1 (bits 16-31; the colour is bits 21-28 of the cell). So bit 29 (0x2000 of the
+  id) now marks a drawn colour: bushes' ids are % 8000 (were % 16000), a lair tree's % 0x1FFF (stamp.comp). plants.comp
+  `drawnTree`/`plantId`: only bits 16-20 and the top three name the tree, and knitting gives a drawn tree's cell only
+  another drawn tree's name, keeping its colour. render.comp `plantColor` draws it in TREE_PAL (coal once burnt).
+  chunks.gd `_pkey` the same for a felled tree; its crown landing keeps each cell's colour (0xE000 | colour, a fallen
+  plant held by any part, as bushes); other fallen crowns are 0xC000 | 13 bits now (were 0xF000).
+- GEN_VERSION 43. Test "trees" (`_test_trees`, moved out of `run`: every biome's trees stand as you come near; a forest
+  tree cut falls whole, has roots, lies where it fell; `_tkey` reads a drawn tree's id without its colour). Not yet: the
+  kit's wind (its crowns' nine poses; the cells hold still for now) and its falling leaves (user: "the particles are a
+  little much though i dont want tons of them, especially the prickly pear", "the ones with flowers can have a few flower
+  particles rarely").

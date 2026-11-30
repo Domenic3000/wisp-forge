@@ -274,6 +274,11 @@ int folShift(uint a, vec2 cp, vec2 pr) {
 vec3 plantColor(uint b, uint ab, ivec2 w, uint bu, uint bd, uint bl, uint br) {
 	// (drawn foliage, foliage.gd: each cell its own colour from the art)
 	if (b == M_FOLIAGE || b == M_FOLIWOOD) return FOL_PAL[(ab >> 16) & 63u];
+	// (a drawn tree's cell, the user's flora kit, 30 Nov: its own colour, bits 21-28; burnt to coal it's coal's)
+	if ((ab & 0xA0000000u) == 0xA0000000u && (b == M_WOOD || b == M_LEAF || b == M_ROOT || b == M_CACTUS || b == M_SNOW)) {
+		uint tc = (ab >> 21) & 255u;
+		if (tc != 0u) return TREE_PAL[tc];
+	}
 	uint hs = hashu(uint(w.x) * 2654435761u ^ uint(w.y) * 40503u ^ 0x77u);
 	float hr = float(hs & 1023u) / 1024.0;
 	int l = 1;
@@ -728,7 +733,8 @@ void main() {
 			}
 			if (b != 0u) {
 				uint bu = 0u, bd = 0u, bl = 0u, br = 0u;
-				bool plant = (b == M_LEAF || b == M_WOOD || b == M_ROOT || b == M_CACTUS || b == M_COAL || b == M_CAP || b == M_STALK || b == M_DRYGRASS || b == M_FOLIAGE || b == M_FOLIWOOD) && (ab & BG_WALL) == 0u;
+				bool plant = (b == M_LEAF || b == M_WOOD || b == M_ROOT || b == M_CACTUS || b == M_COAL || b == M_CAP || b == M_STALK || b == M_DRYGRASS || b == M_FOLIAGE || b == M_FOLIWOOD
+					|| (b == M_SNOW && (ab & 0xA0000000u) == 0xA0000000u)) && (ab & BG_WALL) == 0u;     // (a drawn tree's snow)
 				if (plant) {
 					bu = bgAtPos(screenToWorld(px + vec2(0.0, -1.0))); bd = bgAtPos(screenToWorld(px + vec2(0.0, 1.0)));
 					bl = bgAtPos(screenToWorld(px + vec2(-1.0, 0.0))); br = bgAtPos(screenToWorld(px + vec2(1.0, 0.0)));

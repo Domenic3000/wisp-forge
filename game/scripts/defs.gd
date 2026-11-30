@@ -2,6 +2,7 @@ extends Node
 ## Wisp Forge — shared game data (autoload singleton "Defs").
 const Props := preload("res://scripts/props.gd")
 const Foliage := preload("res://scripts/foliage.gd")
+const TreeArt := preload("res://scripts/tree_art.gd")     # (the user's flora kit's trees, 30 Nov)
 ## Materials are defined once here; the GPU shaders get the same tables
 ## through glsl_prefix(), so CPU and GPU always agree.
 
@@ -574,6 +575,7 @@ func glsl_prefix() -> String:
 		dp.append("vec3(%.4f, %.4f, %.4f)" % [c.r, c.g, c.b])
 	s += "const vec3 DECOR_PAL[64] = vec3[64](%s);\n" % ", ".join(dp)
 	s += Foliage.glsl()
+	s += TreeArt.glsl()
 	s += "const uint KIND[NM] = uint[NM](%s);\n" % _join_u(KIND)
 	s += "const uint DENS[NM] = uint[NM](%s);\n" % _join_u(DENS)
 	s += "const uint HARD[NM] = uint[NM](%s);\n" % _join_u(HARD)

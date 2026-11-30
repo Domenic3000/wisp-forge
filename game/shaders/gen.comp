@@ -7,6 +7,10 @@
 #include "bglayer"
 // building sites (surface-shell column ranges) where no trees grow: s[0].x = count, s[1 + k] = (x0, x1, 0, 0)
 layout(std430, set = 0, binding = 9) restrict readonly buffer Sites { vec4 s[]; } sites;
+// the drawn trees (tree_art.gd, the user's flora kit, 30 Nov): [variant count, species count, per species (first |
+// count << 16), per variant (pixel offset, w | h << 16, root x | root y << 16, 0)], then pixels two to a word (colour |
+// what << 8: 1 wood, 2 leaves, 3 roots, 4 cactus, 5 snow)
+layout(std430, set = 0, binding = 13) restrict readonly buffer TreeArt { uint t[]; } TA;
 layout(local_size_x = 16, local_size_y = 16) in;
 
 int SEED;
@@ -874,6 +878,39 @@ uint rootlets(float r, float th, int floraType) {
 	return 0u;
 }
 
+// ---- drawn trees (30 Nov; user: "i would like to start implementing this type of trees") ----
+// Which of the kit's species grows here, for a flora type (-1: its own code-grown tree, the kinds the kit has none of
+// yet: charred trees, palms, giant mushrooms, elder giants). h picks among them.
+int drawnSpecies(int ft, bool snowy, float h) {
+	if (ft == 1) return h < 0.45 ? TS_OLD_OAK : (h < 0.75 ? TS_SILVER_BIRCH : TS_SUGAR_MAPLE);
+	if (ft == 2) {
+		if (snowy) return h < 0.75 ? TS_SNOW_SPRUCE : TS_MOUNTAIN_BIRCH;
+		return h < 0.38 ? TS_WINDSWEPT_PINE : (h < 0.62 ? TS_GOLDEN_LARCH : (h < 0.85 ? TS_MOUNTAIN_BIRCH : TS_SNOW_SPRUCE));
+	}
+	if (ft == 3) return h < 0.34 ? TS_SAGUARO : (h < 0.56 ? TS_PRICKLY_PEAR : (h < 0.78 ? TS_JOSHUA_TREE : TS_OCOTILLO));
+	if (ft == 4) return h < 0.5 ? TS_MARSH_WILLOW : TS_BALD_CYPRESS;
+	if (ft == 7) return TS_JUNGLE_KAPOK;
+	if (ft == 8) return h < 0.7 ? TS_UMBRELLA_ACACIA : (h < 0.88 ? TS_GRASSLAND_HAWTHORN : TS_PRICKLY_PEAR);
+	if (ft == 14) return TS_RED_MANGROVE;
+	if (ft == 17) return h < 0.5 ? TS_PLAINS_COTTONWOOD : TS_GRASSLAND_HAWTHORN;
+	return -1;
+}
+// a species' variant, by a hash
+uint treeVariant(int sp, float h) {
+	uint e = TA.t[2 + sp];
+	return (e & 0xFFFFu) + uint(h * float(e >> 16)) % max(e >> 16, 1u);
+}
+uvec4 treeMeta(uint v) { uint o = 2u + TA.t[1] + v * 4u; return uvec4(TA.t[o], TA.t[o + 1u], TA.t[o + 2u], TA.t[o + 3u]); }
+// the pixel at (x, y) of a variant (colour | what << 8; 0 empty)
+uint treePx(uvec4 m, int x, int y) {
+	int w = int(m.y & 0xFFFFu), h = int(m.y >> 16);
+	if (x < 0 || y < 0 || x >= w || y >= h) return 0u;
+	uint k = uint(y * w + x);
+	uint wd = TA.t[m.x + k / 2u];
+	return (k & 1u) == 0u ? (wd & 0xFFFFu) : (wd >> 16);
+}
+const uint TREE_MAT[6] = uint[6](0u, M_WOOD, M_LEAF, M_ROOT, M_CACTUS, M_SNOW);
+
 uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnly) {
 	float arc = th * RS0;
 	// One spacing grid for every kind of tree, and each tree takes its kind from the biome at its
@@ -891,12 +928,13 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 	uint best = 0u;
 	float bestScore = 1e9;
 	uint bestId = 0u;
-	for (int k = -3; k <= 3; k++) {
+	// (the user's kit trees reach further than the code-grown ones: TREE_SIDE to either side of the trunk)
+	for (int k = -6; k <= 6; k++) {
 		int bb = int(mod(float(b + k), nB));
 		float hb = h2(ivec2(bb, 77), SEED);
 		float st = (float(bb) + 0.2 + 0.6 * h2(ivec2(bb, 78), SEED)) * BW;
 		float da = arc - st; da -= floor(da / L + 0.5) * L;
-		if (abs(da) > 40.0) continue;
+		if (abs(da) > float(TREE_SIDE) + 1.0) continue;
 		float tth = st / RS0;
 		vec4 ta = surfA(tth), tb = surfB(tth);
 		int ft = int(biomeB(int(ta.y)).w) >> 4;
@@ -907,19 +945,49 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 		else if (ft == 14) dens = 0.42;
 		else if (ft == 16) dens = 0.3;
 		else if (ft == 17) dens = 0.06;
+		// (the kit's trees are two or three times as broad as the old ones: fewer of them, so a forest is a canopy
+		// of crowns rather than a wall)
+		bool snowy = false;
+		if (ft == 2) {
+			vec4 A = biomeA(int(ta.y));
+			snowy = uint(A.z) == M_SNOW || ((int(A.w) & 1) != 0 && ta.x > RS0 + 20.0);
+		}
+		int dsp = (ft == 3 && hb < 0.05) ? -1 : drawnSpecies(ft, snowy, h2(ivec2(bb, 85), SEED));
+		if (dsp >= 0) dens = ft == 1 ? 0.3 : (ft == 2 ? 0.34 : (ft == 3 ? 0.17 : (ft == 4 ? 0.22 : (ft == 7 ? 0.34 : (ft == 8 ? 0.12 :
+			(ft == 14 ? 0.3 : dens))))));
 		if (hb >= dens) continue;
+		uvec4 tm = uvec4(0u);
+		float reach = 40.0;
+		bool tflip = false;
+		if (dsp >= 0) {
+			tm = treeMeta(treeVariant(dsp, h2(ivec2(bb, 86), SEED)));
+			tflip = h2(ivec2(bb, 87), SEED) < 0.5;
+			int rx = int(tm.z & 0xFFFFu), tw0 = int(tm.y & 0xFFFFu);
+			reach = float(max(rx, tw0 - 1 - rx)) + 1.0;
+			if (abs(da) > reach) continue;
+		} else if (abs(da) > 40.0) continue;
 		float sp = abs(tth - spawnA); sp = min(sp, TAU - sp);
 		if (sp * RS0 < 30.0) continue;
-		if (onSite(tth, 26.0)) continue;
+		if (onSite(tth, dsp >= 0 ? reach * 0.6 + 8.0 : 26.0)) continue;
 		if (tb.y > ta.x + 0.5 && !(ft == 14 && tb.y < ta.x + 12.0)) continue; // trunk would be underwater (a mangrove stands in it)
 		if (TV4 && slopeAt(tth) > 0.75) continue;      // (terrain 4: no tree on a slope this steep; scrub grows there)
 		float base = floor(ta.x);
 		vec2 q = vec2(da, r - base);
-		if (q.y > 112.0 || q.y < -18.0) continue;
+		if (dsp >= 0) { if (q.y > float(TREE_UP) + 1.0 || q.y < -float(TREE_DOWN) - 1.0) continue; }
+		else if (q.y > 112.0 || q.y < -18.0) continue;
 		if (rootsOnly && q.y >= 0.0) continue;
 		float hh = h2(ivec2(bb, 79), SEED), h3 = h2(ivec2(bb, 83), SEED), h4 = h2(ivec2(bb, 84), SEED);
 		uint m = 0u;
-		if (q.y < 0.0) {
+		uint tcol = 0u;
+		if (dsp >= 0) {
+			// the kit's picture, its root pixel at the trunk's foot (row 0 the last above the ground), mirrored or not
+			int dx = int(floor(da + 0.5));
+			int ix = int(tm.z & 0xFFFFu) + (tflip ? -dx : dx);
+			int iy = int(tm.z >> 16) - int(floor(q.y));
+			uint px = treePx(tm, ix, iy);
+			if (px != 0u) { m = TREE_MAT[min(px >> 8, 5u)]; tcol = px & 255u; }
+		}
+		else if (q.y < 0.0) {
 			float rw = rootWidth(ft);
 			if (rw > 0.0) m = treeRoots(q, rw, hh, h3, bb, M_ROOT);
 		}
@@ -947,7 +1015,11 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			// where two mushroom caps overlap, the shorter one is in front: its whole cap shows and the
 			// taller one's shows round it (nearest-trunk split them down a straight line, each its own colour)
 			if (m == M_CAP) sc = 500.0 + (h3 < 0.15 ? 50.0 + floor(hh * 12.0) : 18.0 + floor(hh * 26.0)) * 4.0 + abs(da) * 0.01;
-			if (sc < bestScore) { bestScore = sc; best = m; bestId = 0x8000u | uint(bb + 1); }
+			if (m == M_SNOW && tcol != 0u) sc = abs(da);
+			// (a drawn tree's cell keeps its colour, bits 5-12 of its id, under 0xA000, and which tree it is in bits 0-4:
+			// neighbouring trees are a slot or more apart, so 31 names keep them apart; plants.comp, render.comp)
+			uint tid = tcol != 0u ? (0xA000u | (tcol << 5) | (uint(bb % 31) + 1u)) : (0x8000u | uint(bb + 1));
+			if (sc < bestScore) { bestScore = sc; best = m; bestId = tid; }
 		}
 	}
 	if (best != 0u) { floraId = bestId; return best; }
@@ -975,7 +1047,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			float dx = arc - cx;
 			float mh = ry * 1.4 * sqrt(max(0.0, 1.0 - (dx * dx) / (rx * rx))) * (1.0 - nz * 0.3);
 			if (by > -12.0 && mh >= 1.0 && dy < mh) {
-				floraId = 0xC000u | uint(bb + 600000) % 16000u;
+				floraId = 0xC000u | uint(bb + 600000) % 8000u;
 				return M_LEAF;
 			}
 		}
@@ -1036,13 +1108,13 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			float by = r - floor(ba.x);
 			if (floraType == 2) {
 				float hs = 4.0 + floor(hb * 8.0);
-				floraId = 0xC000u | uint(bb + 100000) % 16000u;
+				floraId = 0xC000u | uint(bb + 100000) % 8000u;
 				if (by >= 1.0 && by < hs && abs(dx) < (hs - by) * 0.4 + 0.5) return M_LEAF;
 				if (by >= 0.0 && by < 1.0 && abs(dx) < 0.6) return M_WOOD;
 			} else {
 				float rx = jng ? 3.5 + hb * 7.0 : 2.5 + hb * 4.0, ry = jng ? 3.0 + hb * 5.0 : 2.0 + hb * 3.0;
 				float e = (dx * dx) / (rx * rx) + (by - ry * 0.6) * (by - ry * 0.6) / (ry * ry);
-				floraId = 0xC000u | uint(bb + 100000) % 16000u;
+				floraId = 0xC000u | uint(bb + 100000) % 8000u;
 				if (by >= 0.0 && e < 1.0 - nz * 0.25) return M_LEAF;
 			}
 			floraId = 0u;
@@ -1064,7 +1136,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			float by = r - floor(surfA(cx / RS0).x);
 			float rx = 2.2 + hb * 9.0, ry = rx * 1.15;
 			if (by >= 0.0 && (dx * dx) / (rx * rx) + (by - ry * 0.75) * (by - ry * 0.75) / (ry * ry) < 1.0) {
-				floraId = 0xC000u | uint(bb + 200000) % 16000u;
+				floraId = 0xC000u | uint(bb + 200000) % 8000u;
 				return M_CACTUS;
 			}
 		}
@@ -1089,7 +1161,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			float by = r - floor(surfA(cx / RS0).x);
 			float hs = 2.0 + floor(hb * 10.0);
 			float rc = 2.0 + hb * 6.0;
-			floraId = 0xC000u | uint(bb + 300000) % 16000u;
+			floraId = 0xC000u | uint(bb + 300000) % 8000u;
 			if (by >= hs && by < hs + 3.0 && abs(dx) < rc * (1.0 - (by - hs) / 3.4)) return M_CAP;
 			if (by >= 0.0 && by < hs && abs(dx) < 0.7 + hb) return M_STALK;
 			floraId = 0u;
@@ -1186,7 +1258,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			float x = arc - cx;
 			if (by < 0.0 || abs(x) > fw) continue;
 			float yf = fh * (1.0 - (x / fw) * (x / fw));
-			floraId = 0xC000u | uint(bb + 400000) % 16000u;
+			floraId = 0xC000u | uint(bb + 400000) % 8000u;
 			if (abs(by - yf) < 0.9 || (abs(x) < 0.6 && by < fh)) return M_LEAF;
 			floraId = 0u;
 		}
@@ -1209,7 +1281,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			if (hb < 0.25) {
 				float hh2 = 4.0 + hb * 6.0;
 				float top = hh2 - max(0.0, abs(x) - hw + 3.0) * 1.2;
-				floraId = 0xC000u | uint(bb + 500000) % 16000u;
+				floraId = 0xC000u | uint(bb + 500000) % 8000u;
 				if (by < top - nz * 1.2) return M_LEAF;
 				floraId = 0u;
 			} else if (by < 3.0 + step(0.5, h2(ivec2(int(arc) / 3, 179), SEED))) {
