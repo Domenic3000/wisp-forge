@@ -1,0 +1,154 @@
+{
+  "schema": "fallen-keeper-palette/1",
+  "transparent_id": 0,
+  "slot_to_id": {
+    "outline": 1,
+    "face_void": 2,
+    "cloth_shadow": 3,
+    "cloth_base": 4,
+    "cloth_light": 5,
+    "armour_shadow": 6,
+    "armour_base": 7,
+    "armour_light": 8,
+    "bone_shadow": 9,
+    "bone_base": 10,
+    "bone_light": 11,
+    "trim_metal_shadow": 12,
+    "trim_metal_base": 13,
+    "trim_metal_light": 14,
+    "accent_shadow": 15,
+    "accent_base": 16,
+    "accent_light": 17
+  },
+  "id_to_slot": {
+    "1": "outline",
+    "2": "face_void",
+    "3": "cloth_shadow",
+    "4": "cloth_base",
+    "5": "cloth_light",
+    "6": "armour_shadow",
+    "7": "armour_base",
+    "8": "armour_light",
+    "9": "bone_shadow",
+    "10": "bone_base",
+    "11": "bone_light",
+    "12": "trim_metal_shadow",
+    "13": "trim_metal_base",
+    "14": "trim_metal_light",
+    "15": "accent_shadow",
+    "16": "accent_base",
+    "17": "accent_light"
+  },
+  "id_encoding": {
+    "format": "RGBA8",
+    "red": "slot ID",
+    "green": 0,
+    "blue": 0,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "crypts": {
+    "bone": {
+      "colors": {
+        "outline": "#211D2A",
+        "face_void": "#100D18",
+        "cloth_shadow": "#453847",
+        "cloth_base": "#705569",
+        "cloth_light": "#A48389",
+        "armour_shadow": "#424550",
+        "armour_base": "#74747A",
+        "armour_light": "#A9A6A3",
+        "bone_shadow": "#826951",
+        "bone_base": "#C4AD88",
+        "bone_light": "#F0DBB2",
+        "trim_metal_shadow": "#695039",
+        "trim_metal_base": "#A8804A",
+        "trim_metal_light": "#E0B977",
+        "accent_shadow": "#387571",
+        "accent_base": "#68D9D1",
+        "accent_light": "#BBEEEA"
+      },
+      "default_accent": "#68D9D1"
+    },
+    "shade": {
+      "colors": {
+        "outline": "#191727",
+        "face_void": "#0B0A15",
+        "cloth_shadow": "#302C4A",
+        "cloth_base": "#53436F",
+        "cloth_light": "#85709B",
+        "armour_shadow": "#39374D",
+        "armour_base": "#625D79",
+        "armour_light": "#9A92AD",
+        "bone_shadow": "#6E627B",
+        "bone_base": "#A79CB5",
+        "bone_light": "#D5C8DB",
+        "trim_metal_shadow": "#535065",
+        "trim_metal_base": "#89829F",
+        "trim_metal_light": "#BEB9CD",
+        "accent_shadow": "#5F5085",
+        "accent_base": "#B094F6",
+        "accent_light": "#DBCFFB"
+      },
+      "default_accent": "#B094F6"
+    },
+    "rot": {
+      "colors": {
+        "outline": "#22241F",
+        "face_void": "#101713",
+        "cloth_shadow": "#343D2C",
+        "cloth_base": "#596345",
+        "cloth_light": "#90966D",
+        "armour_shadow": "#414839",
+        "armour_base": "#6C7358",
+        "armour_light": "#A4A78A",
+        "bone_shadow": "#80714F",
+        "bone_base": "#B7AA78",
+        "bone_light": "#DDD2A0",
+        "trim_metal_shadow": "#62513A",
+        "trim_metal_base": "#958057",
+        "trim_metal_light": "#C8B582",
+        "accent_shadow": "#5A7532",
+        "accent_base": "#A6D85C",
+        "accent_light": "#D7EDB6"
+      },
+      "default_accent": "#A6D85C"
+    },
+    "ember": {
+      "colors": {
+        "outline": "#281B21",
+        "face_void": "#140E14",
+        "cloth_shadow": "#4A2C35",
+        "cloth_base": "#75404A",
+        "cloth_light": "#A46662",
+        "armour_shadow": "#423C40",
+        "armour_base": "#706368",
+        "armour_light": "#A5928D",
+        "bone_shadow": "#8A685A",
+        "bone_base": "#BF9B81",
+        "bone_light": "#E8C8AB",
+        "trim_metal_shadow": "#724831",
+        "trim_metal_base": "#AB7045",
+        "trim_metal_light": "#DEA76E",
+        "accent_shadow": "#8A492C",
+        "accent_base": "#FF8752",
+        "accent_light": "#FFC9B1"
+      },
+      "default_accent": "#FF8752"
+    }
+  },
+  "accent_algorithm": {
+    "input": "Biome RGB (sRGB bytes)",
+    "slots": [
+      15,
+      16,
+      17
+    ],
+    "shadow": "floor(0.54*c+0.5)",
+    "base": "c",
+    "light": "floor(0.45*c+0.55*255+0.5)",
+    "mask": "Use IDs 15 through 17 for emissive pixels."
+  }
+}

@@ -13,6 +13,9 @@ const PixelFont := preload("res://scripts/pixel_font.gd")
 const Speech := preload("res://scripts/speech.gd")
 const Ecology := preload("res://scripts/ecology.gd")
 const BossAI := preload("res://scripts/boss_ai.gd")
+const KeeperArt := preload("res://scripts/keeper_art.gd")
+var _keeper_rise := {}      # a warden's instance id -> the frame it was first seen awake (its rising)
+var _dying := []            # fallen keepers, their death playing: {type, pos, h, w, facing, f, acc}
 
 var _art_jobs := {}         # foe type -> [worker task, {"fr", "gaps"}] (`_boss_art`)
 var _gaps := {}             # empty rows under each sprite frame's feet (`_gap_under`)
@@ -1158,6 +1161,119 @@ func _guardian_frame(e, n: String) -> String:
 		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
 	return n + ("_i2" if (t / 23) % 2 == 1 else "")
 
+## A crypt warden's frame (30 Nov, the user's Fallen Keepers; their spec's poses in ticks): kneeling until it wakes
+## (you come into its hall), then rising (two frames, 12 ticks each); its wind-ups and moves by build (the Knight's
+## shield-first charge and overhead slam, the Sentinel's thrust, leap and landing slam and its spear throw, the Seer's
+## cast, call-down and veil; any of them raising the dead, the Knight's howl enraged); just after a move, its own
+## frame a moment, else the recovery; walking (4 steps by distance); else breathing (two frames, 23 ticks).
+func _keeper_frame(e) -> String:
+	var n: String = e.type + "_"
+	var b: String = e.d["def"]["body"]["keeper"]
+	var t: int = game.frame + int(e.phase * 977.0)
+	if not e.awake:
+		_keeper_rise.erase(e.get_instance_id())
+		return n + "kneeling1"
+	var iid: int = e.get_instance_id()
+	if not _keeper_rise.has(iid):
+		_keeper_rise[iid] = game.frame
+	var rise: int = game.frame - int(_keeper_rise[iid])
+	if rise < 24 and e.act == "":
+		return n + ("rising1" if rise < 12 else "rising2")
+	var mk: String = String(e.move).rstrip("0123456789")
+	var since: int = e.act_len - e.act_t
+	var wu := {"knight": {"charge": "charge_wind_up1", "slam": "slam_wind_up1", "summon": "summon1", "roar": "roar1"},
+		"sentinel": {"lunge": "thrust_wind_up1", "slam": "leap_wind_up1", "spit": "spear_throw_wind_up1", "summon": "summon1"},
+		"seer": {"spit": "cast_wind_up1", "rain": "call_down1", "cloud": "veil1", "summon": "summon1"}}
+	if e.act == "windup":
+		return n + String(wu[b].get(mk, "recover1"))
+	if e.act == "go":
+		match b + ":" + mk:
+			"knight:charge":
+				return n + "charge%d" % (1 + (t / 6) % 4)
+			"knight:slam":
+				return n + "slam1"
+			"sentinel:lunge":
+				return n + ("thrust1" if since < 5 else "thrust2")
+			"sentinel:slam":
+				return n + "leap1"
+			"seer:rain":
+				return n + "call_down2"
+	if e.act == "recover":
+		match b + ":" + mk:
+			"knight:slam":
+				if since < 14:
+					return n + "slam2"
+			"knight:roar":
+				if since < 24:
+					return n + "roar1"
+			"sentinel:slam":
+				if since < 14:
+					return n + "landing_slam1"
+			"sentinel:spit":
+				if since < 10:
+					return n + "throw1"
+			"sentinel:lunge":
+				if since < 10:
+					return n + "thrust2"
+			"seer:spit":
+				if since < 10:
+					return n + "cast_release1"
+			"seer:cloud":
+				if since < 12:
+					return n + "veil2"
+		if mk == "summon" and since < 14:
+			return n + "summon2"
+		if since < 16:
+			return n + "recover1"
+	if e.leaping or e.air_on:
+		return n + ("leap1" if b == "sentinel" else ("charge3" if b == "knight" else "walk2"))
+	if absf(e.vx) > 0.1:
+		return n + "walk%d" % (1 + int(e.anim * 0.5) % 4)
+	return n + ("idle2" if (t / 23) % 2 == 1 else "idle1")
+
+## A keeper has fallen (main `_warden_falls`): its death plays where it stood (staggering, to its knees, collapsing,
+## and its light leaving it: the user's four frames, then a spark of the accent rising: the verse it gives back),
+## then it fades.
+func keeper_falls(e) -> void:
+	if not e.d["def"]["body"].has("keeper"):
+		return
+	_dying.append({"type": e.type, "pos": e.pos, "h": e.h, "w": e.w, "facing": e.facing, "f": game.frame,
+		"acc": Color(String(e.d["def"]["body"]["accent"]))})
+
+func _draw_dying() -> void:
+	var keep := []
+	for dd in _dying:
+		var age: int = game.frame - int(dd["f"])
+		if age > 330:
+			continue
+		keep.append(dd)
+		var k := "death4"
+		if age < 10:
+			k = "death1"
+		elif age < 21:
+			k = "death2"
+		elif age < 32:
+			k = "death3"
+		var key: String = String(dd["type"]) + "_" + k
+		if not tex.has(key):
+			continue
+		var a := 1.0 if age < 270 else 1.0 - float(age - 270) / 60.0
+		_sprite(key, dd["pos"], int(dd["facing"]) < 0, false, float(dd["h"]), true, a, 1.0, Color(1, 1, 1), false, float(dd["w"]))
+		# the spark of its light, rising out of it and away (the verse returned)
+		if age >= 32 and age < 150:
+			var up: Vector2 = (dd["pos"] as Vector2).normalized()
+			var rise := float(age - 32)
+			var sp: Vector2 = dd["pos"] + up * (6.0 + rise * 0.45) + game.basis_r(atan2(dd["pos"].y, dd["pos"].x)) * sin(rise * 0.12) * 3.0
+			var sa := 1.0 if age < 120 else 1.0 - float(age - 120) / 30.0
+			var acc: Color = dd["acc"]
+			var ss: Vector2 = _snap(game.world_to_screen(sp))
+			var z: float = game.zoom
+			draw_circle(ss, 5.0 / z, Color(acc, 0.22 * sa))
+			draw_rect(Rect2(ss - Vector2(1.5, 0.5) / z, Vector2(3, 1) / z), Color(acc.lightened(0.4), sa))
+			draw_rect(Rect2(ss - Vector2(0.5, 1.5) / z, Vector2(1, 3) / z), Color(acc.lightened(0.4), sa))
+			draw_rect(Rect2(ss - Vector2(0.5, 0.5) / z, Vector2(1, 1) / z), Color(1, 1, 1, sa))
+	_dying = keep
+
 ## The Dune Wyrm's frame (30 Nov, the user's whole-body sheets; timings from its spec, the reared head held longer so
 ## you can hit it): dug out of its sand, thrashing on the open ground (`dunewyrm_x1`/`2`, 10 ticks a frame); resting,
 ## its head half buried (`_s`); through its rise (boss_ai `_rise`, RISE ticks): emerging, reared, spraying (its sand
@@ -1508,6 +1624,8 @@ func _boss_frame(e) -> String:
 		return _skarn_frame(e)
 	if e.type == "boss_desert":
 		return _wyrm_frame(e)
+	if e.d["def"]["body"].has("keeper"):
+		return _keeper_frame(e)
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):
@@ -1578,6 +1696,16 @@ func _beast_idle(e, id: String, plan: String) -> String:
 ## guardians and wardens were first drawn, the first frame took 750 ms: user, 21 Nov, "a hitch on start up".)
 func _boss_art(e) -> bool:
 	if _boss_made.has(e.type):
+		return true
+	var kb: Dictionary = e.d["def"]["body"]
+	if kb.has("keeper"):
+		# (30 Nov, the user's Fallen Keepers: coloured here in its crypt and accent, a pixel into the ground as every
+		# own-outlined sprite)
+		var kf: Dictionary = KeeperArt.frames(String(kb["keeper"]), String(kb["crypt"]), Color(String(kb["accent"])))
+		for kk in kf:
+			_make_tex(e.type + "_" + kk, kf[kk])
+			_gaps[e.type + "_" + kk] += 1.0
+		_boss_made[e.type] = true
 		return true
 	if HAND_DRAWN.has(e.type):
 		return true                    # (the user's own frames, in Defs.SPRITES: nothing to grow)
@@ -2348,6 +2476,7 @@ func _draw_all() -> void:
 			_folk_mark(v2)
 
 	_draw_carcasses()
+	_draw_dying()
 	_draw_wisplights()
 	# a deep ocean world's mystery: the pillars' glyphs, and what F would do in reach
 	if game.mystery != null and not game.mystery.data().is_empty():

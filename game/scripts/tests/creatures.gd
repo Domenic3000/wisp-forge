@@ -1296,6 +1296,10 @@ func _test_wardens() -> void:
 		_go(wn_at + wn_side * (float(wn_e.tether) + 60.0) + wn_at.normalized() * 10.0)
 		await _frames(30)
 		var wn_slept: bool = not wn_e.awake
+		# (30 Nov, the user's Fallen Keepers: kneeling asleep, rising as it wakes, its moves in its own frames, and its
+		# death played out where it fell)
+		var wn_kneel: String = g.overlay._boss_frame(wn_e).trim_prefix(wn_key + "_")
+		var wn_seen := {}
 		# in its hall it wakes and fights
 		_go(wn_at + wn_side * 26.0 + wn_at.normalized() * 10.0)
 		g.player.dead = false
@@ -1309,6 +1313,7 @@ func _test_wardens() -> void:
 				g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("warden_%d.png" % wn_i))
 			if wn_e.dead:
 				break
+			wn_seen[g.overlay._boss_frame(wn_e).trim_prefix(wn_key + "_").rstrip("0123456789")] = true
 			wn_walk += wn_e.pos.distance_to(wn_last)
 			wn_last = wn_e.pos
 			wn_out = maxf(wn_out, absf((wn_e.pos - wn_e.home).dot(wn_br)) - wn_e.tether)
@@ -1321,6 +1326,7 @@ func _test_wardens() -> void:
 				wn_before += 1
 		g._hurt_enemy(wn_e, 99999.0, 0.0, 0.0)
 		await _frames(4)
+		var wn_dies: bool = g.overlay._dying.any(func(dd): return String(dd["type"]) == wn_key)
 		var wn_after := 0
 		var wn_left := {}
 		for v2 in g.gpu.read_rect(int(wr["x0"]), int(wr["y0"]), int(wr["w"]), int(wr["h"]), int(wr["ax"]), int(wr["aw"]))["fg"]:
@@ -1333,11 +1339,13 @@ func _test_wardens() -> void:
 			print("[wardens] %s's ward: left %s" % [wn_l["name"], str(wn_left)])
 		var wn_dead: bool = (g.planet_state.get("bosses_dead", []) as Array).has(wn_key)
 		var wn_n: int = int(wr["w"]) * int(wr["h"])
-		var wn_fine: bool = wn_slept and wn_awake and wn_moves >= 1 and wn_dead and wn_before == wn_n and wn_after == 0 and wn_out < 14.0
+		var wn_art: bool = wn_kneel == "kneeling1" and wn_seen.has("rising") and wn_dies and wn_seen.keys().any(func(k): return not ["idle", "walk", "rising", "kneeling", "recover"].has(String(k)))
+		var wn_fine: bool = wn_slept and wn_awake and wn_moves >= 1 and wn_dead and wn_before == wn_n and wn_after == 0 and wn_out < 14.0 and wn_art
 		if wn_fine:
 			wn_ok += 1
-		wn_rows.append("%s%s, %s (%s): asleep from next door %s, awake %s, %d moves, moved %.0f, past its hall %.0f, ward %d/%d runestone then %d left" % [
-			"" if wn_fine else "(!) ", wn_wd["name"], wn_wd["title"], wn_wd["body"]["plan"], wn_slept, wn_awake, wn_moves, wn_walk, wn_out, wn_before, wn_n, wn_after])
+		wn_rows.append("%s%s, %s (%s, %s): asleep from next door %s (%s), awake %s, %d moves, moved %.0f, past its hall %.0f, ward %d/%d runestone then %d left; frames %s, its death played %s" % [
+			"" if wn_fine else "(!) ", wn_wd["name"], wn_wd["title"], wn_wd["body"]["plan"], wn_wd["body"].get("crypt", "-"), wn_slept, wn_kneel, wn_awake, wn_moves, wn_walk, wn_out, wn_before, wn_n, wn_after,
+			",".join(wn_seen.keys()), wn_dies])
 		# (its minions go too, so they don't follow you into the checks after this)
 		for wn_m in g.enemies:
 			if wn_m.summoner == wn_e or (wn_m.summoner == null and not wn_m.boss and wn_m.pos.distance_to(wn_at) < 150.0 and wn_m.guard_id < 0):

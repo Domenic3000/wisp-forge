@@ -4229,6 +4229,7 @@ func _warden_falls(e: Enemy) -> void:
 		dead_list.append(key)
 	planet_state["bosses_dead"] = dead_list
 	ui.toast("%s falls!" % bd["name"], bd["col"], 6.0)
+	overlay.keeper_falls(e)               # (its death plays out, its light leaving it: 30 Nov)
 	story.warden_fell(e.pos)               # (a keeper's tomb: a verse of the wisp's memory)
 	var loot: Dictionary = bd["loot"]
 	for mt in loot:

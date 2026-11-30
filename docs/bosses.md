@@ -145,6 +145,17 @@ Notes for development sessions on this part of the game. The rules that apply ev
   falls, relic), and a relic's mods in `gear`; pictures `heart_<kind>.png`.
 
 ## Wardens
+- The Fallen Keepers (30 Nov; the story says a warden is a fallen keeper, and the user chose "Fallen keepers" over
+  the old creature bodies): wardens.gd `make` picks one of the user's three builds by the dungeon's seed (the Knight,
+  sword and shield: charge, slam, summon, a howl enraged; the Sentinel, halberd: a lunging thrust, a far leap and
+  landing slam, a thrown spectral spear, "arrow", summon; the Seer, broken staff: a volley of the biome's shots, rain,
+  a veil (cloud in the accent's colour), summon), a crypt (bone, shade, rot, ember) and the biome's accent; bodies 14
+  x 30. keeper_sprites.gd (art/work/wardens/build_keepers.py from art/references/wardens/: palette slots as the
+  villagers') and keeper_art.gd colour each warden's frames (the accent by the user's rule). overlay `_keeper_frame`:
+  kneeling while asleep, rising as it wakes (24 ticks), its build's wind-ups and moves, walking, idle;
+  `keeper_falls` (main `_warden_falls`) plays its death where it fell (four frames, then a spark of the accent
+  rising out of it, the verse given back) and fades it (`_draw_dying`). Test "wardens" (kneeling asleep, rising, a
+  move's own frames, the death played).
 - Dungeon wardens: the reliquary's neighbour nearest the way in (never the entrance) is the warden's hall, as big
   as its slot allows (94 x 70), furnished as kind "warden" (pillars, braziers, no guards). The door between it and the
   reliquary is a ward of RUNESTONE (the reliquary's other doors keep its seal). `scripts/wardens.gd` `make(seed,
