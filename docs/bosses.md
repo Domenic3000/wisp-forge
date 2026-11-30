@@ -203,6 +203,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the wind-up and the leap, spread wide as she lands), spit (drawing in, mouth open), summon (the sac swelling, full),
   recover, asleep. Test "bogmother" (her `_test_guardians` run, then a fight and her states).
 
+- Rimefang (tundra): 72 x 44, overlay `_guardian_frame` (HAND_GUARDIANS), the picker for any guardian on four legs:
+  walk, wind-up, charge, a howl through its ice rain, a spit, a slam, a roar, recover, asleep, each where it has the
+  frames. Test "rimefang" (`_test_guardian_art`: its `_test_guardians` run, a fight, its states).
 - Brambelthorn (forest), renamed from Bramblehorn: the user's sheets, 88 x 92, normal and enraged (`brambelr`, below
   half health, `e.raged`), overlay `_brambel_frame`. His moves now (Defs.BOSSES "forest"): charge, erupt (root burst),
   slam, spit (his rose cannon: one "rosebolt"), spit2 (thorn spit: five "thorndart"s), cloud (petal storm: "petal", in

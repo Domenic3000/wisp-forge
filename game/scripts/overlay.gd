@@ -841,7 +841,10 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink",
 	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
 	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound",
-	"boss_marsh": "bogmother", "boss_forest": "brambel"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"boss_marsh": "bogmother", "boss_forest": "brambel", "boss_tundra": "rimefang"}     # foe type -> its picture standing (a carcass is drawn with it)
+## the hand-drawn guardians on four legs (and any drawn the same way): foe type -> the name its frames go by
+## (`_guardian_frame`)
+const HAND_GUARDIANS := {"boss_tundra": "rimefang"}
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -1047,6 +1050,49 @@ func _bogmother_frame(e) -> String:
 	if e.off_t > 1:
 		return n + ("_h2" if e.vy < 0.0 else "_h3")
 	return n + ("_i2" if (t / 27) % 2 == 1 else "")
+
+## A four-legged guardian's frame (30 Nov, the user's Rimefang; any drawn the same way: `<n>` idle 1, `<n>_i2`, `_w1..4`,
+## `_wu`, `_c1..4` the charge, and where it has them `_hw1..2` a howl (its rain), `_sp` a spit, `_sl1..2` a slam
+## (leaping, landing), `_ro` / `_ro1..2` a roar, then `_r`, `_s`; timings from its spec in ticks): asleep, curled up;
+## winding up, head low (the howl's first frame for a rain, the slam's leap for a slam, the roar's first for a roar);
+## charging, the gallop (6 ticks a frame); through a rain, howling; in a slam's leap, leaping; then just after each,
+## its own: the spit (10 ticks), the landing (14), the roar (24); else settling (16); walking; else idle (23).
+func _guardian_frame(e, n: String) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return n + "_s"
+	var mk: String = String(e.move).rstrip("0123456789")
+	var ro: String = n + ("_ro1" if tex.has(n + "_ro1") else "_ro")
+	if e.act == "windup":
+		if mk == "rain" and tex.has(n + "_hw1"):
+			return n + "_hw1"
+		if mk == "slam" and tex.has(n + "_sl1"):
+			return n + "_sl1"
+		if mk == "roar" and tex.has(ro):
+			return ro
+		return n + "_wu"
+	if e.act == "go":
+		if mk == "charge":
+			return n + "_c%d" % (1 + (t / 6) % 4)
+		if mk == "rain" and tex.has(n + "_hw2"):
+			return n + "_hw2"
+		if mk == "slam" and tex.has(n + "_sl1"):
+			return n + "_sl1"
+	if e.act == "recover":
+		var since: int = e.act_len - e.act_t
+		if mk == "spit" and since < 10 and tex.has(n + "_sp"):
+			return n + "_sp"
+		if mk == "slam" and since < 14 and tex.has(n + "_sl2"):
+			return n + "_sl2"
+		if mk == "roar" and since < 24 and tex.has(ro):
+			return n + ("_ro2" if tex.has(n + "_ro2") else "_ro")
+		if since < 16:
+			return n + "_r"
+	if e.leaping or e.air_on:
+		return n + "_c3"
+	if absf(e.vx) > 0.1:
+		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
+	return n + ("_i2" if (t / 23) % 2 == 1 else "")
 
 ## Brambelthorn's frame (30 Nov, the user's sheets, 88 x 92, normal and below half health enraged (`brambelr`), the same
 ## row, frame and moment; timings from its spec in ticks): asleep, rooted still; winding up each move in its own first
@@ -1327,6 +1373,8 @@ func _boss_frame(e) -> String:
 		return _bogmother_frame(e)
 	if e.type == "boss_forest":
 		return _brambel_frame(e)
+	if HAND_GUARDIANS.has(e.type):
+		return _guardian_frame(e, HAND_GUARDIANS[e.type])
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):

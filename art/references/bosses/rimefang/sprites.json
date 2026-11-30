@@ -1,0 +1,457 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "rect [x,y,w,h], origin in pixel-edge coordinates from top left",
+  "palette": {
+    "transparent_id": 0,
+    "opaque": {
+      "outline": "#263347",
+      "dark": "#3E526A",
+      "slate": "#627991",
+      "grey": "#8FA3B5",
+      "mist": "#B7C6D3",
+      "snow": "#DCE5EB",
+      "pearl": "#EEF2F2",
+      "white": "#FEFDF5",
+      "deepice": "#19587F",
+      "ice": "#208DB1",
+      "cyan": "#41C9DD",
+      "frost": "#98EDFA",
+      "light": "#DDFEFF",
+      "eye": "#00CDFF",
+      "mouth": "#473648",
+      "tongue": "#A17383"
+    }
+  },
+  "creatures": {
+    "rimefang": {
+      "name": "Rimefang",
+      "biome": "tundra",
+      "facing": "right",
+      "frame_size": [
+        72,
+        44
+      ],
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                72,
+                44
+              ],
+              "pose": "Watch",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                71,
+                44
+              ]
+            },
+            {
+              "file": "frames/idle_02.png",
+              "rect": [
+                72,
+                0,
+                72,
+                44
+              ],
+              "pose": "Breathe",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                71,
+                44
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            380,
+            380
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "frames/walk_01.png",
+              "rect": [
+                0,
+                44,
+                72,
+                44
+              ],
+              "pose": "Contact",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                71,
+                44
+              ]
+            },
+            {
+              "file": "frames/walk_02.png",
+              "rect": [
+                72,
+                44,
+                72,
+                44
+              ],
+              "pose": "Transfer",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                71,
+                44
+              ]
+            },
+            {
+              "file": "frames/walk_03.png",
+              "rect": [
+                144,
+                44,
+                72,
+                44
+              ],
+              "pose": "Opposite contact",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                71,
+                44
+              ]
+            },
+            {
+              "file": "frames/walk_04.png",
+              "rect": [
+                216,
+                44,
+                72,
+                44
+              ],
+              "pose": "Passing",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                71,
+                44
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            150,
+            150,
+            150
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "frames/wind_up_01.png",
+              "rect": [
+                0,
+                88,
+                72,
+                44
+              ],
+              "pose": "Lower head and brace",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                5,
+                70,
+                44
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            300
+          ]
+        },
+        "charge": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "frames/charge_01.png",
+              "rect": [
+                0,
+                132,
+                72,
+                44
+              ],
+              "pose": "Gathered suspension",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                71,
+                40
+              ]
+            },
+            {
+              "file": "frames/charge_02.png",
+              "rect": [
+                72,
+                132,
+                72,
+                44
+              ],
+              "pose": "Push off",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                71,
+                44
+              ]
+            },
+            {
+              "file": "frames/charge_03.png",
+              "rect": [
+                144,
+                132,
+                72,
+                44
+              ],
+              "pose": "Extended suspension",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                72,
+                35
+              ]
+            },
+            {
+              "file": "frames/charge_04.png",
+              "rect": [
+                216,
+                132,
+                72,
+                44
+              ],
+              "pose": "Forefoot catch",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                71,
+                44
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            90,
+            80,
+            100,
+            90
+          ]
+        },
+        "howl": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "frames/howl_01.png",
+              "rect": [
+                0,
+                176,
+                72,
+                44
+              ],
+              "pose": "Raise muzzle",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                70,
+                44
+              ]
+            },
+            {
+              "file": "frames/howl_02.png",
+              "rect": [
+                72,
+                176,
+                72,
+                44
+              ],
+              "pose": "Call ice rain",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                70,
+                44
+              ],
+              "game_event_hint_on_entry": "call_ice_rain"
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            240,
+            460
+          ]
+        },
+        "spit": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "frames/spit_01.png",
+              "rect": [
+                0,
+                220,
+                72,
+                44
+              ],
+              "pose": "Release ice",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                72,
+                44
+              ],
+              "game_event_hint_on_entry": "release_ice"
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            160
+          ]
+        },
+        "roar": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "frames/roar_01.png",
+              "rect": [
+                0,
+                264,
+                72,
+                44
+              ],
+              "pose": "Enraged roar",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                72,
+                44
+              ],
+              "game_event_hint_on_entry": "enraged_roar"
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            320
+          ]
+        },
+        "recover": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "frames/recover_01.png",
+              "rect": [
+                0,
+                308,
+                72,
+                44
+              ],
+              "pose": "Catch breath",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                4,
+                70,
+                44
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            240
+          ]
+        },
+        "asleep": {
+          "row": 8,
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "rect": [
+                0,
+                352,
+                72,
+                44
+              ],
+              "pose": "Curled asleep",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                6,
+                18,
+                60,
+                44
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            44
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            850
+          ]
+        }
+      }
+    }
+  },
+  "timing": "Adjustable preview durations. Game state selects poses and triggers ice rain, the ice projectile and the enraged roar."
+}

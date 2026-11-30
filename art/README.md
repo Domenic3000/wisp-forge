@@ -60,8 +60,9 @@ code).
 | Art | How it's made | Status |
 |---|---|---|
 | Brambelthorn (forest guardian, was Bramblehorn) | the user's own sheets, 88 x 92, normal and enraged (28 frames each: idle, walk, wind-up, charge, root burst, slam, roar, rose cannon, petal storm, thorn spit, recover, asleep) and his rose bolt, thorn dart and petal, kept as drawn (`art/work/bosses/brambelthorn/build_brambelthorn.py`); the code-drawn version (`art/work/brambelthorn/treant2.js`) set aside | done 30 Nov |
+| Rimefang (tundra guardian) | the user's own 72 x 44 sheet (idle 2, walk 4, wind-up, charge 4, howl 2, spit, roar, recover, asleep), kept as drawn (`art/work/bosses/rimefang/build_rimefang.py`) | done 30 Nov |
 | The Bog Mother (marsh guardian) | the user's own 64 x 48 sheet (idle 2, hop 3, slam 2, spit 2, summon 2, recover, asleep), kept as drawn (`art/work/bosses/bog_mother/build_bog_mother.py`) | done 30 Nov |
-| 15 other biome guardians (jungle, tundra, mountain, savanna, desert, grove, ashland, ocean, basalt, kelp, saltflats, mangrove, crystalfields, elder, meadow) | code-grown now; the user's own sheets in the row-per-state layout, as the creatures (user, 30 Nov: "we should do the gaurdians next before moving to the next planet") | to do |
+| 14 other biome guardians (jungle, mountain, savanna, desert, grove, ashland, ocean, basalt, kelp, saltflats, mangrove, crystalfields, elder, meadow) | code-grown now; the user's own sheets in the row-per-state layout, as the creatures (user, 30 Nov: "we should do the gaurdians next before moving to the next planet") | to do |
 | Vulkhar, the Ember Golem (the main villain, temperate worlds' heart) | the user's own two sheets, normal and enraged, 26 frames each (`art/work/vulkhar/build_vulkhar.py`) | done 28 Nov |
 | 10 other heart bosses (ocean, desert, marsh, frozen, wild, realm, abyss, giant, star, void) | code-grown now | to do |
 | Crypt wardens | code-grown from the guardians' plans | to do |
