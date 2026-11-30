@@ -48,7 +48,6 @@ func _ready() -> void:
 		tex[hk] = tex[HAND_DRAWN[hk]]
 		_gaps[hk] = _gaps[HAND_DRAWN[hk]]
 		_bounds[hk] = _bounds[HAND_DRAWN[hk]]
-	# (a bat asleep under a cave roof has its own frame now, bat_hang: the user's bat, 28 Nov)
 	tex["door_open_30"] = ImageTexture.create_from_image(_door_open_image(30))
 
 ## The summoned forge beside you (main `forge_at`, `forge_vis`): it rises out of the ground as it comes and
@@ -436,9 +435,8 @@ func _foe_frame(e) -> String:
 	var key: String = e.d["spr"]
 	match e.type:
 		"bat":
-			if e.pose == "hang":
-				return "bat_hang"
-			return "bat1" if int(e.phase * 2.0) % 2 == 0 else "bat2"
+			# (30 Nov, the user's redrawn bat)
+			return _bat_frame(e)
 		"slime":
 			# (28 Nov, the user's slime moving like their template: "yes that template motion looks good")
 			return _slime_frame(e)
@@ -669,40 +667,42 @@ func _draw_carcasses() -> void:
 		draw_texture(t, Vector2(-floorf(ts.x * 0.5), -floorf(ts.y - float(cc["h"]) - 3.0)), mod)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-## The slime's frame (28 Nov, the user's slime and template): it stretches tall as it springs up (slime_j1..3),
-## settles back round at the top of its hop and as it falls (j4..7), squashes flat when it lands and wobbles
-## back up (slime_s1..7, about 3 frames each), crouches in its first squash frames as it winds up to leap,
-## and sits there with a slow little wobble.
+## The slime's frame (30 Nov, the user's redrawn sheet: idle 2, crouch, hop 2, landing, wind-up 2, asleep 2; timings
+## from its spec in ticks): in the air, stretched tall rising and round falling; just landed, splatted flat (8 ticks);
+## winding up to leap at you, its two squashes (the second from halfway); about to hop after you (its hop timer nearly
+## run down), crouched; long sat with nothing about (5 s), dozing melted flat with a slow bubble (47 ticks a frame);
+## else its wobble (21 ticks a frame).
 func _slime_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
 	if e.off_t > 1:
-		if e.vy < -2.0:
-			return "slime_j%d" % mini(1 + e.off_t / 2, 3)
-		if e.vy < -0.6:
-			return "slime_j4"
-		if e.vy < 0.8:
-			return "slime_j5"
-		return "slime_j6" if e.vy < 2.0 else "slime_j7"
-	if e.ground_n < 21:
-		return "slime_s%d" % mini(1 + e.ground_n / 3, 7)
-	var tl: float = FoeAI.tell(e)
-	if tl > 0.0:
-		return "slime_s2" if tl > 0.6 else "slime_s1"
-	return "slime_s1" if int(e.anim * 3.0) % 2 == 1 else "slime"
+		return "slime_h1" if e.vy < 0.0 else "slime_h2"
+	if e.ground_n < 8:
+		return "slime_l"
+	if e.act == "windup":
+		return "slime_wu2" if float(e.act_t) <= float(e.act_len) * 0.5 else "slime_wu1"
+	if e.see and e.t <= 8.0:
+		return "slime_c"
+	if not e.see and e.alert_t <= 0 and e.ground_n > 300:
+		return "slime_s%d" % (1 + (t / 47) % 2)
+	return "slime_i2" if (t / 21) % 2 == 1 else "slime"
 
-## The skeleton swordsman's frame (28 Nov, the user's sheet): the sword raised as it winds up, swung out as it
-## strikes, down after it for the first half of its recovery; a 4-frame walk; and a slow 2-frame idle.
+## The skeleton swordsman's frame (30 Nov, the user's redrawn sheet: idle 2, walk 4, wind-up 2, slash 2, recover;
+## timings from its spec in ticks): winding up, the sword drawn back then raised (half the wind-up each); striking,
+## the slash then its follow-through (half its 12 ticks each); the first half of its recovery, the sword down; walking,
+## four by how far it's gone; else its idle (21 ticks a frame).
 func _skeleton_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
 	match e.act:
 		"windup":
-			return "skeleton_a1"
+			return "skeleton_wu1" if e.act_t > e.act_len / 2 else "skeleton_wu2"
 		"strike":
-			return "skeleton_a2"
+			return "skeleton_sl1" if e.act_t > 6 else "skeleton_sl2"
 		"recover":
 			if e.act_t > 12:
-				return "skeleton_a3"
+				return "skeleton_r"
 	if absf(e.vx) > 0.1 or not e.on_ground:
 		return "skeleton_w%d" % (1 + int(e.anim) % 4)
-	return "skeleton_i2" if int(e.anim) % 2 == 1 else "skeleton"
+	return "skeleton_i2" if (t / 21) % 2 == 1 else "skeleton"
 
 ## The imp's frame (28 Nov, the user's own: its flap, its cast and its blink): flapping (4 frames, 5 game frames
 ## each); through the wind-up the flame gathers in its hands and is raised high (imp_c1..4, a quarter each); thrown
@@ -784,14 +784,36 @@ func _draw_golem_fall() -> void:
 ## third of it each), the bow loosed for a moment after the arrow flies (the shot resets act_cd to the full
 ## cooldown), a 4-frame walk, a slow 2-frame idle.
 func _archer_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
 	if e.act == "windup":
 		var k := 1.0 - float(e.act_t) / maxf(float(e.act_len), 1.0)
 		return "archer_d%d" % mini(1 + int(k * 3.0), 3)
-	if e.act_cd > int(e.d["ai"]["ranged"]["cd"]) - 12:
+	# (just after the shot, the string let go; then, 30 Nov, the user's redrawn sheet, the bow lowered)
+	var since: int = int(e.d["ai"]["ranged"]["cd"]) - e.act_cd
+	if since < 7:
 		return "archer_shot"
+	if since < 19:
+		return "archer_r"
 	if absf(e.vx) > 0.1 or not e.on_ground:
 		return "archer_w%d" % (1 + int(e.anim) % 4)
-	return "archer_i2" if int(e.anim) % 2 == 1 else "archer"
+	return "archer_i2" if (t / 21) % 2 == 1 else "archer"
+
+## The cave bat's frame (30 Nov, the user's redrawn sheet, the birds' rows; timings from its spec in ticks): hanging
+## from the roof (main `_bat_roost`), awake and watching while you're near (30 ticks a frame), else asleep (47);
+## winding up a swoop, its two frames (half each); diving, its two (8 each); else its wingbeat (7 each).
+func _bat_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.pose == "hang":
+		if game.player.pos.distance_to(e.pos) < 110.0:
+			return "bat_p%d" % (1 + (t / 30) % 2)
+		return "bat_s%d" % (1 + (t / 47) % 2)
+	match e.act:
+		"windup":
+			return "bat_w1" if e.act_t > e.act_len / 2 else "bat_w2"
+		"dive":
+			return "bat_d%d" % (1 + (t / 8) % 2)
+	var fl := (t / 7) % 4
+	return "bat" if fl == 0 else "bat_f%d" % (fl + 1)
 
 ## The mimic's frame (28 Nov, the user's sheet): its teeth bared as it winds up to lunge, mouth wide and tongue
 ## out as it flies at you, closing as it comes down; mouth open on its ordinary hops; and sat shut on the ground,
@@ -2101,6 +2123,13 @@ func _draw_all() -> void:
 				_sprite_mid(bk, bp, e.facing < 0, e.flash > 0, tint, e)
 				_eco_marks(e)
 				continue
+		if e.type == "bat" and e.pose == "hang":
+			# (hanging from the roof, 30 Nov, the user's redrawn bat: its picture's top row, its grip, on the roof,
+			# which is h/2 + 1 over it: main `_bat_roost`, ecology `find_ceiling`)
+			var hk: String = _foe_frame(e)
+			_sprite_mid(hk, e.pos + e.pos.normalized() * (float(e.h) * 0.5 + 1.0 - floorf(tex[hk].get_size().y * 0.5)), e.facing < 0, e.flash > 0, tint, e)
+			_eco_marks(e)
+			continue
 		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e, e.cling)
 		if e.type == "imp":
 			_imp_blink_out(e, tint)

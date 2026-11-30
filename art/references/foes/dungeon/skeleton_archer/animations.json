@@ -1,0 +1,254 @@
+{
+  "name": "Skeleton Archer",
+  "frame_size": [
+    40,
+    32
+  ],
+  "facing": "right",
+  "sheet": "sheet.png",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "origin": [
+        16,
+        32
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        350,
+        350
+      ],
+      "frames": [
+        {
+          "file": "frames/idle_01.png",
+          "rect": [
+            0,
+            0,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            29,
+            32
+          ]
+        },
+        {
+          "file": "frames/idle_02.png",
+          "rect": [
+            40,
+            0,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            9,
+            29,
+            32
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "row": 1,
+      "origin": [
+        16,
+        32
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "frames": [
+        {
+          "file": "frames/walk_01.png",
+          "rect": [
+            0,
+            32,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            29,
+            32
+          ]
+        },
+        {
+          "file": "frames/walk_02.png",
+          "rect": [
+            40,
+            32,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            9,
+            29,
+            32
+          ]
+        },
+        {
+          "file": "frames/walk_03.png",
+          "rect": [
+            80,
+            32,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            29,
+            32
+          ]
+        },
+        {
+          "file": "frames/walk_04.png",
+          "rect": [
+            120,
+            32,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            9,
+            29,
+            32
+          ]
+        }
+      ]
+    },
+    "draw": {
+      "row": 2,
+      "origin": [
+        16,
+        32
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        150,
+        150,
+        150
+      ],
+      "frames": [
+        {
+          "file": "frames/draw_01.png",
+          "rect": [
+            0,
+            64,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            38,
+            32
+          ]
+        },
+        {
+          "file": "frames/draw_02.png",
+          "rect": [
+            40,
+            64,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            35,
+            32
+          ]
+        },
+        {
+          "file": "frames/draw_03.png",
+          "rect": [
+            80,
+            64,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    "shot": {
+      "row": 3,
+      "origin": [
+        16,
+        32
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        110
+      ],
+      "frames": [
+        {
+          "file": "frames/shot_01.png",
+          "rect": [
+            0,
+            96,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            28,
+            32
+          ]
+        }
+      ],
+      "event_on_entry": "arrow_release"
+    },
+    "recover": {
+      "row": 4,
+      "origin": [
+        16,
+        32
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        200
+      ],
+      "frames": [
+        {
+          "file": "frames/recover_01.png",
+          "rect": [
+            0,
+            128,
+            40,
+            32
+          ],
+          "occupied_bounds_xyxy": [
+            6,
+            9,
+            29,
+            32
+          ]
+        }
+      ]
+    }
+  },
+  "native_body_reference": [
+    17,
+    24
+  ],
+  "collider_source": "existing game actor",
+  "origin_kind": "art registration at feet"
+}

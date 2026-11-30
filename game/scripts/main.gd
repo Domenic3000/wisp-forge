@@ -3993,6 +3993,13 @@ func _bat_roost(e: Enemy) -> bool:
 		e.asleep = true
 		return true
 	e.phase += 0.12
+	if e.pos.distance_to(e.goal_p) < 9.0:
+		# (the last stretch straight up to it, 30 Nov: a flier's steering keeps it off the rock, so it hung in the air
+		# short of the roof, never roosting: ecology "roost" has the same)
+		e.pos = e.pos.move_toward(e.goal_p, 0.4)
+		e.vx = 0.0
+		e.vy = 0.0
+		return true
 	Ecology.fly_to(self, e, e.goal_p, 1.0, 0.1)
 	return true
 

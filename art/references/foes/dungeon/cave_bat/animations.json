@@ -1,0 +1,273 @@
+{
+  "name": "Cave Bat",
+  "frame_size": [
+    18,
+    12
+  ],
+  "facing": "right",
+  "sheet": "sheet.png",
+  "animations": {
+    "fly": {
+      "row": 0,
+      "origin": [
+        9,
+        6
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "frames": [
+        {
+          "file": "frames/fly_01.png",
+          "rect": [
+            0,
+            0,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            0,
+            18,
+            11
+          ]
+        },
+        {
+          "file": "frames/fly_02.png",
+          "rect": [
+            18,
+            0,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            2,
+            18,
+            11
+          ]
+        },
+        {
+          "file": "frames/fly_03.png",
+          "rect": [
+            36,
+            0,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            2,
+            2,
+            18,
+            12
+          ]
+        },
+        {
+          "file": "frames/fly_04.png",
+          "rect": [
+            54,
+            0,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            3,
+            2,
+            18,
+            11
+          ]
+        }
+      ]
+    },
+    "wind_up": {
+      "row": 1,
+      "origin": [
+        9,
+        6
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        180,
+        180
+      ],
+      "frames": [
+        {
+          "file": "frames/wind_up_01.png",
+          "rect": [
+            0,
+            12,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            4,
+            0,
+            18,
+            10
+          ]
+        },
+        {
+          "file": "frames/wind_up_02.png",
+          "rect": [
+            18,
+            12,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            5,
+            0,
+            18,
+            10
+          ]
+        }
+      ]
+    },
+    "dive": {
+      "row": 2,
+      "origin": [
+        9,
+        6
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        140,
+        140
+      ],
+      "frames": [
+        {
+          "file": "frames/dive_01.png",
+          "rect": [
+            0,
+            24,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            0,
+            18,
+            12
+          ]
+        },
+        {
+          "file": "frames/dive_02.png",
+          "rect": [
+            18,
+            24,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            2,
+            18,
+            12
+          ]
+        }
+      ]
+    },
+    "hanging": {
+      "row": 3,
+      "origin": [
+        9,
+        0
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        500,
+        500
+      ],
+      "frames": [
+        {
+          "file": "frames/hanging_01.png",
+          "rect": [
+            0,
+            36,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            3,
+            0,
+            14,
+            12
+          ]
+        },
+        {
+          "file": "frames/hanging_02.png",
+          "rect": [
+            18,
+            36,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            4,
+            0,
+            14,
+            12
+          ]
+        }
+      ],
+      "use": "Ceiling rest between attacks"
+    },
+    "asleep": {
+      "row": 4,
+      "origin": [
+        9,
+        0
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        780,
+        780
+      ],
+      "frames": [
+        {
+          "file": "frames/asleep_01.png",
+          "rect": [
+            0,
+            48,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            5,
+            0,
+            14,
+            12
+          ]
+        },
+        {
+          "file": "frames/asleep_02.png",
+          "rect": [
+            18,
+            48,
+            18,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            5,
+            0,
+            14,
+            12
+          ]
+        }
+      ]
+    }
+  },
+  "between_attacks": {
+    "state": "hanging",
+    "anchor_edge": [
+      9,
+      0
+    ],
+    "attachment": "ceiling",
+    "control": "game AI"
+  }
+}

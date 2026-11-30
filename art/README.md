@@ -68,10 +68,10 @@ code).
 ### Foes
 | Art | How it's made | Status |
 |---|---|---|
-| Slime | the user's six frames' look on their template's motion (`art/work/foes/slime2/wrap.py`, `build_slime.py`) | done 28 Nov |
-| Bat | the user's own pixel art, kept as drawn (`art/work/foes/bat2/build_bat.py`) | done 28 Nov |
-| Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
-| Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
+| Slime | redrawn 30 Nov in the row-per-state layout (idle 2, crouch, hop 2, landing, wind-up 2, asleep 2), kept as drawn (`art/work/foes/dungeon/build_dungeon.py`); first the user's six frames on their template's motion (`art/work/foes/slime2`, 28 Nov) | done 30 Nov |
+| Bat | redrawn 30 Nov in the birds' rows (fly 4, wind-up 2, dive 2, hanging awake 2, hanging asleep 2), kept as drawn (`art/work/foes/dungeon/build_dungeon.py`); first 2 wingbeats and a hanging frame (`art/work/foes/bat2`, 28 Nov) | done 30 Nov |
+| Skeleton swordsman | redrawn 30 Nov (idle 2, walk 4, wind-up 2, slash 2, recover), kept as drawn, cropped round its feet (`art/work/foes/dungeon/build_dungeon.py`); first sheet `art/work/foes/skel2` (28 Nov) | done 30 Nov |
+| Skeleton archer and its arrow | redrawn 30 Nov (idle 2, walk 4, draw 3, shot, recover), kept as drawn, cropped round its feet (`art/work/foes/dungeon/build_dungeon.py`); the arrow and first sheet `art/work/foes/arch2` (28 Nov) | done 30 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
 | Foliage, batch 2 (Thornvine Jungle, Mirecap Grove) | the user's own: 24 still plants and 6 animated (Snapjaw, Shyleaf, Rainlily, Puffcap, Lantern Cap, Moonbloom), 16 new colours, `art/references/foliage/thornvine_mirecap`, as cells (`art/work/foliage/build_batch2.py`; docs/generation.md "Drawn foliage") | done 29 Nov |
 | Foliage, batch 1 (the starting forest) | the user's own: 17 still plants and 3 animated (Daybloom, Dandelion, Glow Bellflower), 15 colours, `art/references/foliage`, as cells (`game/scripts/foliage.gd`; docs/generation.md "Drawn foliage") | done 29 Nov |

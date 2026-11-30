@@ -1,0 +1,247 @@
+{
+  "name": "Slime",
+  "frame_size": [
+    16,
+    12
+  ],
+  "facing": "right",
+  "sheet": "sheet.png",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "origin": [
+        8.0,
+        12
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        350,
+        350
+      ],
+      "frames": [
+        {
+          "file": "frames/idle_01.png",
+          "rect": [
+            0,
+            0,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            3,
+            15,
+            12
+          ]
+        },
+        {
+          "file": "frames/idle_02.png",
+          "rect": [
+            16,
+            0,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            2,
+            15,
+            12
+          ]
+        }
+      ]
+    },
+    "crouch": {
+      "row": 1,
+      "origin": [
+        8.0,
+        12
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        150
+      ],
+      "frames": [
+        {
+          "file": "frames/crouch_01.png",
+          "rect": [
+            0,
+            12,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            6,
+            16,
+            12
+          ]
+        }
+      ]
+    },
+    "hop": {
+      "row": 2,
+      "origin": [
+        8.0,
+        12
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        180,
+        180
+      ],
+      "frames": [
+        {
+          "file": "frames/hop_01.png",
+          "rect": [
+            0,
+            24,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            5,
+            0,
+            12,
+            11
+          ]
+        },
+        {
+          "file": "frames/hop_02.png",
+          "rect": [
+            16,
+            24,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            2,
+            2,
+            14,
+            10
+          ]
+        }
+      ],
+      "pose_selection": [
+        "rising",
+        "falling"
+      ]
+    },
+    "landing": {
+      "row": 3,
+      "origin": [
+        8.0,
+        12
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        140
+      ],
+      "frames": [
+        {
+          "file": "frames/landing_01.png",
+          "rect": [
+            0,
+            36,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            8,
+            16,
+            12
+          ]
+        }
+      ]
+    },
+    "wind_up": {
+      "row": 4,
+      "origin": [
+        8.0,
+        12
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        180,
+        180
+      ],
+      "frames": [
+        {
+          "file": "frames/wind_up_01.png",
+          "rect": [
+            0,
+            48,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            5,
+            15,
+            12
+          ]
+        },
+        {
+          "file": "frames/wind_up_02.png",
+          "rect": [
+            16,
+            48,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            7,
+            16,
+            12
+          ]
+        }
+      ]
+    },
+    "asleep": {
+      "row": 5,
+      "origin": [
+        8.0,
+        12
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        780,
+        780
+      ],
+      "frames": [
+        {
+          "file": "frames/asleep_01.png",
+          "rect": [
+            0,
+            60,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            8,
+            15,
+            12
+          ]
+        },
+        {
+          "file": "frames/asleep_02.png",
+          "rect": [
+            16,
+            60,
+            16,
+            12
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            6,
+            15,
+            12
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1070 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "pixel-edge from top left, rect [x,y,w,h]",
+  "palette": {
+    "transparent_id": 0,
+    "opaque": {
+      "ink": "#241C31",
+      "shadow": "#332843",
+      "plum": "#4B3659",
+      "violet": "#725275",
+      "rose": "#AA7388",
+      "blush": "#DEA2A1",
+      "umber": "#704C50",
+      "tawny": "#A57263",
+      "socket": "#302431",
+      "ivory": "#F3E4BB",
+      "bone": "#CABCA0",
+      "joint": "#928788",
+      "iron": "#3F465D",
+      "steel": "#707E91",
+      "glint": "#ADBDCA",
+      "edge": "#E3E9DA",
+      "wine": "#4D233B",
+      "crimson": "#813044",
+      "red": "#B54C54",
+      "coral": "#DA786D",
+      "wood": "#705146",
+      "bark": "#AA7954",
+      "gold": "#D6A56F",
+      "pink": "#FF79B4",
+      "gelrim": "#183F41",
+      "geldeep": "#175547",
+      "gelmid": "#277A49",
+      "leaf": "#51A346",
+      "lime": "#90CC54",
+      "zest": "#BBE978",
+      "gleam": "#EEFFD0",
+      "cream": "#FFF4BF"
+    }
+  },
+  "creatures": {
+    "cave_bat": {
+      "name": "Cave Bat",
+      "frame_size": [
+        18,
+        12
+      ],
+      "facing": "right",
+      "sheet": "sheet.png",
+      "animations": {
+        "fly": {
+          "row": 0,
+          "origin": [
+            9,
+            6
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "frames": [
+            {
+              "file": "frames/fly_01.png",
+              "rect": [
+                0,
+                0,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                18,
+                11
+              ]
+            },
+            {
+              "file": "frames/fly_02.png",
+              "rect": [
+                18,
+                0,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                18,
+                11
+              ]
+            },
+            {
+              "file": "frames/fly_03.png",
+              "rect": [
+                36,
+                0,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                2,
+                2,
+                18,
+                12
+              ]
+            },
+            {
+              "file": "frames/fly_04.png",
+              "rect": [
+                54,
+                0,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                3,
+                2,
+                18,
+                11
+              ]
+            }
+          ]
+        },
+        "wind_up": {
+          "row": 1,
+          "origin": [
+            9,
+            6
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            180
+          ],
+          "frames": [
+            {
+              "file": "frames/wind_up_01.png",
+              "rect": [
+                0,
+                12,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                4,
+                0,
+                18,
+                10
+              ]
+            },
+            {
+              "file": "frames/wind_up_02.png",
+              "rect": [
+                18,
+                12,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                5,
+                0,
+                18,
+                10
+              ]
+            }
+          ]
+        },
+        "dive": {
+          "row": 2,
+          "origin": [
+            9,
+            6
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            140,
+            140
+          ],
+          "frames": [
+            {
+              "file": "frames/dive_01.png",
+              "rect": [
+                0,
+                24,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                18,
+                12
+              ]
+            },
+            {
+              "file": "frames/dive_02.png",
+              "rect": [
+                18,
+                24,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                2,
+                18,
+                12
+              ]
+            }
+          ]
+        },
+        "hanging": {
+          "row": 3,
+          "origin": [
+            9,
+            0
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            500,
+            500
+          ],
+          "frames": [
+            {
+              "file": "frames/hanging_01.png",
+              "rect": [
+                0,
+                36,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                3,
+                0,
+                14,
+                12
+              ]
+            },
+            {
+              "file": "frames/hanging_02.png",
+              "rect": [
+                18,
+                36,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                4,
+                0,
+                14,
+                12
+              ]
+            }
+          ],
+          "use": "Ceiling rest between attacks"
+        },
+        "asleep": {
+          "row": 4,
+          "origin": [
+            9,
+            0
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            780,
+            780
+          ],
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "rect": [
+                0,
+                48,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                5,
+                0,
+                14,
+                12
+              ]
+            },
+            {
+              "file": "frames/asleep_02.png",
+              "rect": [
+                18,
+                48,
+                18,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                5,
+                0,
+                14,
+                12
+              ]
+            }
+          ]
+        }
+      },
+      "between_attacks": {
+        "state": "hanging",
+        "anchor_edge": [
+          9,
+          0
+        ],
+        "attachment": "ceiling",
+        "control": "game AI"
+      }
+    },
+    "slime": {
+      "name": "Slime",
+      "frame_size": [
+        16,
+        12
+      ],
+      "facing": "right",
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "origin": [
+            8.0,
+            12
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            350,
+            350
+          ],
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                3,
+                15,
+                12
+              ]
+            },
+            {
+              "file": "frames/idle_02.png",
+              "rect": [
+                16,
+                0,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                2,
+                15,
+                12
+              ]
+            }
+          ]
+        },
+        "crouch": {
+          "row": 1,
+          "origin": [
+            8.0,
+            12
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            150
+          ],
+          "frames": [
+            {
+              "file": "frames/crouch_01.png",
+              "rect": [
+                0,
+                12,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                6,
+                16,
+                12
+              ]
+            }
+          ]
+        },
+        "hop": {
+          "row": 2,
+          "origin": [
+            8.0,
+            12
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            180
+          ],
+          "frames": [
+            {
+              "file": "frames/hop_01.png",
+              "rect": [
+                0,
+                24,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                5,
+                0,
+                12,
+                11
+              ]
+            },
+            {
+              "file": "frames/hop_02.png",
+              "rect": [
+                16,
+                24,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                2,
+                2,
+                14,
+                10
+              ]
+            }
+          ],
+          "pose_selection": [
+            "rising",
+            "falling"
+          ]
+        },
+        "landing": {
+          "row": 3,
+          "origin": [
+            8.0,
+            12
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            140
+          ],
+          "frames": [
+            {
+              "file": "frames/landing_01.png",
+              "rect": [
+                0,
+                36,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                8,
+                16,
+                12
+              ]
+            }
+          ]
+        },
+        "wind_up": {
+          "row": 4,
+          "origin": [
+            8.0,
+            12
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            180
+          ],
+          "frames": [
+            {
+              "file": "frames/wind_up_01.png",
+              "rect": [
+                0,
+                48,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                5,
+                15,
+                12
+              ]
+            },
+            {
+              "file": "frames/wind_up_02.png",
+              "rect": [
+                16,
+                48,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                7,
+                16,
+                12
+              ]
+            }
+          ]
+        },
+        "asleep": {
+          "row": 5,
+          "origin": [
+            8.0,
+            12
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            780,
+            780
+          ],
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "rect": [
+                0,
+                60,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                8,
+                15,
+                12
+              ]
+            },
+            {
+              "file": "frames/asleep_02.png",
+              "rect": [
+                16,
+                60,
+                16,
+                12
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                6,
+                15,
+                12
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "skeleton_swordsman": {
+      "name": "Skeleton Swordsman",
+      "frame_size": [
+        40,
+        36
+      ],
+      "facing": "right",
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "origin": [
+            13,
+            36
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            350,
+            350
+          ],
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                12,
+                36,
+                36
+              ]
+            },
+            {
+              "file": "frames/idle_02.png",
+              "rect": [
+                40,
+                0,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                13,
+                36,
+                36
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "origin": [
+            13,
+            36
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            140,
+            140,
+            140,
+            140
+          ],
+          "frames": [
+            {
+              "file": "frames/walk_01.png",
+              "rect": [
+                0,
+                36,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                12,
+                36,
+                36
+              ]
+            },
+            {
+              "file": "frames/walk_02.png",
+              "rect": [
+                40,
+                36,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                1,
+                13,
+                35,
+                36
+              ]
+            },
+            {
+              "file": "frames/walk_03.png",
+              "rect": [
+                80,
+                36,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                12,
+                36,
+                36
+              ]
+            },
+            {
+              "file": "frames/walk_04.png",
+              "rect": [
+                120,
+                36,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                13,
+                36,
+                36
+              ]
+            }
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "origin": [
+            13,
+            36
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            180
+          ],
+          "frames": [
+            {
+              "file": "frames/wind_up_01.png",
+              "rect": [
+                0,
+                72,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                6,
+                20,
+                36
+              ]
+            },
+            {
+              "file": "frames/wind_up_02.png",
+              "rect": [
+                40,
+                72,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                10,
+                19,
+                36
+              ]
+            }
+          ]
+        },
+        "slash": {
+          "row": 3,
+          "origin": [
+            13,
+            36
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            100,
+            100
+          ],
+          "frames": [
+            {
+              "file": "frames/slash_01.png",
+              "rect": [
+                0,
+                108,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                9,
+                33,
+                36
+              ]
+            },
+            {
+              "file": "frames/slash_02.png",
+              "rect": [
+                40,
+                108,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                13,
+                39,
+                36
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "row": 4,
+          "origin": [
+            13,
+            36
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            200
+          ],
+          "frames": [
+            {
+              "file": "frames/recover_01.png",
+              "rect": [
+                0,
+                144,
+                40,
+                36
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                13,
+                34,
+                36
+              ]
+            }
+          ]
+        }
+      },
+      "native_body_reference": [
+        23,
+        24
+      ],
+      "collider_source": "existing game actor",
+      "origin_kind": "art registration at feet"
+    },
+    "skeleton_archer": {
+      "name": "Skeleton Archer",
+      "frame_size": [
+        40,
+        32
+      ],
+      "facing": "right",
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "origin": [
+            16,
+            32
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            350,
+            350
+          ],
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                29,
+                32
+              ]
+            },
+            {
+              "file": "frames/idle_02.png",
+              "rect": [
+                40,
+                0,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                9,
+                29,
+                32
+              ]
+            }
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "origin": [
+            16,
+            32
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            140,
+            140,
+            140,
+            140
+          ],
+          "frames": [
+            {
+              "file": "frames/walk_01.png",
+              "rect": [
+                0,
+                32,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                29,
+                32
+              ]
+            },
+            {
+              "file": "frames/walk_02.png",
+              "rect": [
+                40,
+                32,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                9,
+                29,
+                32
+              ]
+            },
+            {
+              "file": "frames/walk_03.png",
+              "rect": [
+                80,
+                32,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                29,
+                32
+              ]
+            },
+            {
+              "file": "frames/walk_04.png",
+              "rect": [
+                120,
+                32,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                9,
+                29,
+                32
+              ]
+            }
+          ]
+        },
+        "draw": {
+          "row": 2,
+          "origin": [
+            16,
+            32
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            150,
+            150,
+            150
+          ],
+          "frames": [
+            {
+              "file": "frames/draw_01.png",
+              "rect": [
+                0,
+                64,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                38,
+                32
+              ]
+            },
+            {
+              "file": "frames/draw_02.png",
+              "rect": [
+                40,
+                64,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                35,
+                32
+              ]
+            },
+            {
+              "file": "frames/draw_03.png",
+              "rect": [
+                80,
+                64,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                32,
+                32
+              ]
+            }
+          ]
+        },
+        "shot": {
+          "row": 3,
+          "origin": [
+            16,
+            32
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            110
+          ],
+          "frames": [
+            {
+              "file": "frames/shot_01.png",
+              "rect": [
+                0,
+                96,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                28,
+                32
+              ]
+            }
+          ],
+          "event_on_entry": "arrow_release"
+        },
+        "recover": {
+          "row": 4,
+          "origin": [
+            16,
+            32
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            200
+          ],
+          "frames": [
+            {
+              "file": "frames/recover_01.png",
+              "rect": [
+                0,
+                128,
+                40,
+                32
+              ],
+              "occupied_bounds_xyxy": [
+                6,
+                9,
+                29,
+                32
+              ]
+            }
+          ]
+        }
+      },
+      "native_body_reference": [
+        17,
+        24
+      ],
+      "collider_source": "existing game actor",
+      "origin_kind": "art registration at feet"
+    }
+  }
+}

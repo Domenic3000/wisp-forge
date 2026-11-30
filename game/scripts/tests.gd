@@ -255,6 +255,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_deepcaves()
+		elif only == "dungeon":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_dungeon()
 		elif only == "viper":
 			_go(g.player.pos)
 			await _frames(60)

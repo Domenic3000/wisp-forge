@@ -2571,6 +2571,110 @@ func _test_deepcaves() -> void:
 	_go(start_pos)
 
 
+## The early foes redrawn (30 Nov, the user's sheets in the row-per-state layout), in a stone room high over the ground
+## (as `_test_caves`): the cave bat roosts hanging from the roof (asleep while you're away, awake as you come near, its
+## picture's top row on the roof), then winds up and dives at you; the slime crouches, hops, lands, winds up its leap;
+## the skeleton swordsman walks, winds up, slashes and recovers; the archer draws, shoots and lowers its bow. Picture
+## dungeon.png. Run alone ("dungeon").
+func _test_dungeon() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var dg_a := atan2(g.player.pos.y, g.player.pos.x) + 0.12
+	var dg_up := Vector2(cos(dg_a), sin(dg_a))
+	var dg_c: Vector2i = Build.cell_of(dg_up * (g.gpu.surf_at(dg_a).x + 200.0))
+	var RW := 200
+	var RH := 44
+	var dg_d := PackedInt32Array()
+	dg_d.resize(RW * RH)
+	var dg_clear := PackedInt32Array()
+	dg_clear.resize(RW * RH)
+	dg_clear.fill(0xFFFF)
+	for rj in RH:
+		for ri in RW:
+			if rj < 4 or rj >= RH - 4 or ri < 3 or ri >= RW - 3:
+				dg_d[rj * RW + ri] = Defs.STONE | 0xFF00 | 0x20000
+				dg_clear[rj * RW + ri] = Defs.AIR | 0xFF00
+			else:
+				dg_d[rj * RW + ri] = Defs.AIR | 0xFF00
+	g.stamps.append({"x0": dg_c.x, "y0": dg_c.y, "w": RW, "h": RH, "data": dg_d, "ax": dg_c.x, "aw": RW})
+	await _frames(4)
+	var dg_at := func(ci: int, cj: int) -> Vector2:
+		return _cell_pos(dg_c.x + ci, dg_c.y + cj, dg_c.x, RW)
+	var rows := []
+	var all_ok := true
+	# ---- the bat: roosting away from you, then you come ----
+	_go(dg_at.call(15, RH - 8))
+	await _frames(20)
+	var bt = g.spawn_enemy("bat", dg_at.call(185, RH - 16))
+	var hung := false
+	for f in 400:
+		await _frames(1)
+		if bt.pose == "hang":
+			hung = true
+			break
+	await _frames(5)
+	var far_key: String = g.overlay._bat_frame(bt)
+	var top: Vector2 = bt.pos + bt.pos.normalized() * (float(bt.h) * 0.5 + 1.0)
+	var roof_ok: bool = Defs.KIND[g.type_at(top + top.normalized() * 0.5)] == Defs.K_SOLID and Defs.KIND[g.type_at(top - top.normalized() * 1.5)] == Defs.K_EMPTY
+	_go(dg_at.call(150, RH - 8))
+	await _frames(2)
+	var near_key: String = g.overlay._bat_frame(bt)
+	var bseen := {}
+	var shot := false
+	for f in 600:
+		var key: String = g.overlay._bat_frame(bt)
+		bseen[key] = true
+		if key.begins_with("bat_d") and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("dungeon.png"))
+		g.player.hp = g.player.max_hp
+		await _frames(1)
+	var bkeys := bseen.keys()
+	bkeys.sort()
+	var bat_ok: bool = hung and far_key.begins_with("bat_s") and near_key.begins_with("bat_p") and roof_ok and bseen.has("bat_w1") \
+		and bseen.has("bat_w2") and bkeys.any(func(k): return String(k).begins_with("bat_d")) and bkeys.any(func(k): return String(k).begins_with("bat_f"))
+	all_ok = all_ok and bat_ok
+	rows.append("%sbat: hung %s, away %s, near %s, top on the roof %s; then %s" % ["" if bat_ok else "(!) ", hung, far_key, near_key, roof_ok, ", ".join(bkeys)])
+	g.enemies.clear()
+	await _frames(2)
+	# ---- the fighters on the floor ----
+	for spec in [["slime", ["slime_h1", "slime_h2", "slime_l", "slime_wu1|slime_wu2"]],
+			["skeleton", ["skeleton_wu1", "skeleton_wu2", "skeleton_sl1", "skeleton_sl2", "skeleton_r", "skeleton_w"]],
+			["archer", ["archer_d1", "archer_d3", "archer_shot", "archer_r"]]]:
+		_go(dg_at.call(30, RH - 8))
+		await _frames(20)
+		var fe = g.spawn_enemy(spec[0], dg_at.call(110, RH - 10))
+		fe.provoked = true
+		var seen := {}
+		for f in 720:
+			var key: String = g.overlay._foe_frame(fe)
+			seen[key] = true
+			g.player.hp = g.player.max_hp
+			await _frames(1)
+		var keys := seen.keys()
+		keys.sort()
+		var ok := true
+		for w in spec[1]:
+			var any_of := false
+			for alt in String(w).split("|"):
+				for k in keys:
+					if String(k).begins_with(alt):
+						any_of = true
+			ok = ok and any_of
+		all_ok = all_ok and ok
+		rows.append("%s%s: %s" % ["" if ok else "(!) ", spec[0], ", ".join(keys)])
+		g.enemies.clear()
+		await _frames(2)
+	_ok("the cave bat, slime, skeleton swordsman and skeleton archer move, attack and rest in the user's redrawn frames", all_ok,
+		"; ".join(rows) + "; picture dungeon.png")
+	g.enemies.clear()
+	g.stamps.append({"x0": dg_c.x, "y0": dg_c.y, "w": RW, "h": RH, "data": dg_clear, "ax": dg_c.x, "aw": RW})
+	await _frames(4)
+	_go(start_pos)
+
+
 ## Vulkhar's own frames (28 Nov, the user's two sheets): he sleeps, wakes as you come near (rising, then moving),
 ## walks, crouches and leaps and lands, holds his fire back and throws it, calls imps, and below 40% health shows the
 ## enraged sheet; beaten, he crumbles where he fell (overlay `_golem_frame`, `_draw_golem_fall`). Pictures

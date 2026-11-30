@@ -106,6 +106,12 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the cloud go, deflates) and the Mycelite (a hopper, `_hopper_frame`, in the frogs' rows; its idle "croak" puffs its
   cap without the croak's sound, ecology.gd). The plant that was the Spore Puff is the Puffcap. Tests: "sporepuff",
   "frogs".
+- The early foes redrawn (30 Nov, the user's own sheets; user: "are there any ealier enemies that we did in the
+  beggining that could use a re-work to the new sprite configuration"): the cave bat (overlay `_bat_frame`: hanging
+  awake while you're within 110 cells, asleep otherwise, drawn with its grip on the roof; its wind-up, dive and
+  wingbeat), the slime (`_slime_frame`: hop by its rise and fall, landing, its leap's wind-up, crouched as its hop
+  timer runs down while it sees you, dozing after 5 s alone), the skeleton swordsman (`_skeleton_frame`: two wind-up
+  and two slash frames, a recover) and the archer (`_archer_frame`: the bow lowered after the shot). Test "dungeon".
 - The Frostvein Grottos' and the Smoldering Vaults' creatures (30 Nov, the user's own sheets): the Rime Crawler charges
   in the Cave Crawler's frames, the Ash Beetle charges and slams in the Rock Ram's; the Rime Bat roosts hanging from
   the roof as the Shard Bat does; the Cinder Slug is no longer a serpent swimming through the air: it crawls on the

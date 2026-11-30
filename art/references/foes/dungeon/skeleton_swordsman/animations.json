@@ -1,0 +1,253 @@
+{
+  "name": "Skeleton Swordsman",
+  "frame_size": [
+    40,
+    36
+  ],
+  "facing": "right",
+  "sheet": "sheet.png",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "origin": [
+        13,
+        36
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        350,
+        350
+      ],
+      "frames": [
+        {
+          "file": "frames/idle_01.png",
+          "rect": [
+            0,
+            0,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            12,
+            36,
+            36
+          ]
+        },
+        {
+          "file": "frames/idle_02.png",
+          "rect": [
+            40,
+            0,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            13,
+            36,
+            36
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "row": 1,
+      "origin": [
+        13,
+        36
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "frames": [
+        {
+          "file": "frames/walk_01.png",
+          "rect": [
+            0,
+            36,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            12,
+            36,
+            36
+          ]
+        },
+        {
+          "file": "frames/walk_02.png",
+          "rect": [
+            40,
+            36,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            1,
+            13,
+            35,
+            36
+          ]
+        },
+        {
+          "file": "frames/walk_03.png",
+          "rect": [
+            80,
+            36,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            12,
+            36,
+            36
+          ]
+        },
+        {
+          "file": "frames/walk_04.png",
+          "rect": [
+            120,
+            36,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            13,
+            36,
+            36
+          ]
+        }
+      ]
+    },
+    "wind_up": {
+      "row": 2,
+      "origin": [
+        13,
+        36
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        180,
+        180
+      ],
+      "frames": [
+        {
+          "file": "frames/wind_up_01.png",
+          "rect": [
+            0,
+            72,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            6,
+            20,
+            36
+          ]
+        },
+        {
+          "file": "frames/wind_up_02.png",
+          "rect": [
+            40,
+            72,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            10,
+            19,
+            36
+          ]
+        }
+      ]
+    },
+    "slash": {
+      "row": 3,
+      "origin": [
+        13,
+        36
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        100,
+        100
+      ],
+      "frames": [
+        {
+          "file": "frames/slash_01.png",
+          "rect": [
+            0,
+            108,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            9,
+            33,
+            36
+          ]
+        },
+        {
+          "file": "frames/slash_02.png",
+          "rect": [
+            40,
+            108,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            13,
+            39,
+            36
+          ]
+        }
+      ]
+    },
+    "recover": {
+      "row": 4,
+      "origin": [
+        13,
+        36
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        200
+      ],
+      "frames": [
+        {
+          "file": "frames/recover_01.png",
+          "rect": [
+            0,
+            144,
+            40,
+            36
+          ],
+          "occupied_bounds_xyxy": [
+            0,
+            13,
+            34,
+            36
+          ]
+        }
+      ]
+    }
+  },
+  "native_body_reference": [
+    23,
+    24
+  ],
+  "collider_source": "existing game actor",
+  "origin_kind": "art registration at feet"
+}
