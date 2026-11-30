@@ -28,9 +28,10 @@ Notes for development sessions on this part of the game. The rules that apply ev
   most of the bed is still there (`_home_pos`).
 - Collision grid background bits: 0x40 furniture, 0x80 built back wall, 0xC0 a tree (building over one would
   fell it, so build mode refuses; bushes are just covered).
-- Doors are 24 tall (buildings `DOOR`, build.gd `DOOR_H`; 30 till 23 Nov, user: "doors are actually a little big and
-  take up a lot of space"; GEN_VERSION not bumped, so a world already made keeps its 30-tall doors: door records
-  carry their own "h"). An open door's panel is drawn at a slant, `DOOR_PANEL_W` 6 wide (10 before), keyed by
+- Doors are 28 tall (buildings `DOOR`, build.gd `DOOR_H`; 30 till 23 Nov, user: "doors are actually a little big and
+  take up a lot of space"; 24 till 30 Nov, when the mage's redesign at about 25 tall would have stood higher than
+  them, user: "do you tnink the villagers, and door ways are a little short now?" ... "dont worry about keeping any
+  of the saves intact": GEN_VERSION 42. Door records carry their own "h"). An open door's panel is drawn at a slant, `DOOR_PANEL_W` 6 wide (10 before), keyed by
   height (`door_open_<h>`), and BEFORE the villagers (overlay `_draw_all`), so they walk past in front of it.
 - Doors (`WOODDOOR`): `_door` in buildings.gd fills a doorway with door cells whose colour variant is their
   part (row << 2 | column) and records it in `door_list`; main.gd keeps `doors` (saved in
