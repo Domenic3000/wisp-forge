@@ -187,7 +187,17 @@ Notes for development sessions on this part of the game. The rules that apply ev
   "set", "weight", "rows" from the top, the bottom row on the ground, and "pal" its letters' colours) and `SETS` (flora
   type -> set and density). All their colours share one palette (`palette()`, at most 63). `Foliage.glsl()` (in
   `Defs.glsl_prefix`) gives every shader FOL_PAL, FOL_DIM, FOL_PX (four palette indices a word), FOL_SET_* and FOL_ITEM.
-  Until the user's batch comes, placeholder plants of Claude's stand in (ids "ph_...").
+  Batch 1 (29 Nov, the user's "forest_foliage_batch_1", art/references/foliage, converted by
+  art/work/foliage/build_batch1.py with the weights there): 17 still plants (grasses, ferns, bushes, wildflowers,
+  mushrooms "still", a stump and a fallen log "still" + "wood") and 3 animated ones (Daybloom, Dandelion, Glow
+  Bellflower), 15 colours.
+- A "wood" plant's cells are FOLIWOOD (85: drawn wood, falls as TIMBER, collected as Wood); "still" ones keep height
+  0, so they never sway. An animated plant's cells are FOLIANIM (86) wherever any of its four frames has a pixel (the
+  fifth frame in FOL_PX), each keeping where in its picture it is: x (bits 16-19), mirrored (20), spent (21), y from
+  the top (22-25), which animated plant (26-29, FOL_ANIM). render.comp `folAnimPx` draws the frame of the moment;
+  plants.comp marks a dandelion spent (bit 21) once the mage is within 3.5 cells of its root (worked out from the cell's
+  place in the picture, so the whole plant turns at once). Every animated plant's frames together are one connected
+  piece, so it stands.
 - gen.comp `flora()`: for a flora type with a set, its undergrowth (in place of the old bushes and tufts) is the drawn
   plants, one or none per 6-cell slot (`FOL_SLOT`, density `FOL_SET_DENS`, picked by weight, `folSlot`), jittered,
   mirrored at random, every column of the picture on that column's own ground (it follows a slope; nothing hangs
@@ -195,8 +205,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the colour (0-5), the height above the plant's foot (6-9, up to 15) and which plant (10-13), 0xC000 a bush's. So in
   the background layer: bits 16-21 colour, 22-25 height, 26-29 plant, 30-31 = 3. `rootlets()` threads a root 1-4 cells
   down under each plant. The Worldsong's regrowth runs `flora()`, so a healed patch regrows the drawn plants.
-- plants.comp `plantId`: for FOLIAGE only bits 26-31 name the plant (| 0x10000, apart from every other id), so a plant's
-  cells hold each other up whatever their colours; knitting only gives a foliage cell another foliage plant's name and
-  keeps its colour and height. Burning, falling (LITTER) and digging (collected as Leaves, `collectAs`) are leaves'.
-- Worlds already made keep their old undergrowth (GEN_VERSION unchanged); new worlds, and patches the Worldsong heals,
-  have the drawn plants. Test: `_test_foliage` ("foliage", tests/world.gd).
+- plants.comp `plantId`: for FOLIAGE and FOLIWOOD only bits 26-31 name the plant (| 0x10000, apart from every other id;
+  FOLIANIM | 0x20000), so a plant's cells hold each other up whatever their colours; knitting only gives a drawn cell
+  another drawn plant's name, keeping its colour and height, and never touches an animated plant's cells. plants.comp
+  now has the params buffer (gpu_world `sets["plants"]`, binding 1) for the mage's place. Burning, falling (LITTER) and digging (collected as Leaves, `collectAs`) are leaves'.
+- GEN_VERSION 39 (29 Nov, with batch 1; user: "im not worried about save files alot is going to keep changing"): every
+  world made before regenerates with the drawn plants. Test: `_test_foliage` ("foliage", tests/world.gd).

@@ -1,0 +1,1080 @@
+{
+  "schema_version": 1,
+  "name": "Forest Foliage · Batch 1",
+  "asset_count": 20,
+  "still_count": 17,
+  "animated_count": 3,
+  "native_png_count": 29,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "forest_foliage_atlas.png",
+    "indexed_image": "indexed/forest_foliage_palette_ids.png",
+    "size": [
+      125,
+      41
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "coordinates": {
+    "rect": "x/y/w/h in atlas pixel units; x/y refer to the top-left pixel",
+    "ground_anchor_pixel": "x/y pixel indices in the native frame; the actual root pixel on the bottom row",
+    "ground_anchor_edge": "pixel-edge coordinates at the root pixel bottom center: [root_x+0.5, frame_height]"
+  },
+  "assets": [
+    {
+      "id": "grass_01",
+      "display_name": "Grass · small",
+      "kind": "cell_still",
+      "category": "grass",
+      "size": [
+        5,
+        3
+      ],
+      "frames": [
+        {
+          "id": "grass_01",
+          "file": "stills/grass_01.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            2,
+            2
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            3
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 5,
+            "h": 3
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        2,
+        2
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        3
+      ]
+    },
+    {
+      "id": "grass_02",
+      "display_name": "Grass · tall blades",
+      "kind": "cell_still",
+      "category": "grass",
+      "size": [
+        7,
+        5
+      ],
+      "frames": [
+        {
+          "id": "grass_02",
+          "file": "stills/grass_02.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            3,
+            4
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            5
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 9,
+            "y": 2,
+            "w": 7,
+            "h": 5
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        3,
+        4
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        5
+      ]
+    },
+    {
+      "id": "grass_03",
+      "display_name": "Grass · broad tuft",
+      "kind": "cell_still",
+      "category": "grass",
+      "size": [
+        9,
+        7
+      ],
+      "frames": [
+        {
+          "id": "grass_03",
+          "file": "stills/grass_03.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            4,
+            6
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            7
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 18,
+            "y": 2,
+            "w": 9,
+            "h": 7
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        6
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        7
+      ]
+    },
+    {
+      "id": "grass_04",
+      "display_name": "Grass · leaning tuft",
+      "kind": "cell_still",
+      "category": "grass",
+      "size": [
+        8,
+        6
+      ],
+      "frames": [
+        {
+          "id": "grass_04",
+          "file": "stills/grass_04.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            4,
+            5
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            6
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 29,
+            "y": 2,
+            "w": 8,
+            "h": 6
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        5
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        6
+      ]
+    },
+    {
+      "id": "fern_01",
+      "display_name": "Fern · fan fronds",
+      "kind": "cell_still",
+      "category": "fern",
+      "size": [
+        9,
+        7
+      ],
+      "frames": [
+        {
+          "id": "fern_01",
+          "file": "stills/fern_01.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            4,
+            6
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            7
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 39,
+            "y": 2,
+            "w": 9,
+            "h": 7
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        6
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        7
+      ]
+    },
+    {
+      "id": "fern_02",
+      "display_name": "Fern · arching fronds",
+      "kind": "cell_still",
+      "category": "fern",
+      "size": [
+        9,
+        7
+      ],
+      "frames": [
+        {
+          "id": "fern_02",
+          "file": "stills/fern_02.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            4,
+            6
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            7
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 50,
+            "y": 2,
+            "w": 9,
+            "h": 7
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        6
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        7
+      ]
+    },
+    {
+      "id": "bush_small",
+      "display_name": "Bush · small",
+      "kind": "cell_still",
+      "category": "bush",
+      "size": [
+        9,
+        6
+      ],
+      "frames": [
+        {
+          "id": "bush_small",
+          "file": "stills/bush_small.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            4,
+            5
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            6
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 61,
+            "y": 2,
+            "w": 9,
+            "h": 6
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        5
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        6
+      ]
+    },
+    {
+      "id": "bush_medium",
+      "display_name": "Bush · medium",
+      "kind": "cell_still",
+      "category": "bush",
+      "size": [
+        13,
+        9
+      ],
+      "frames": [
+        {
+          "id": "bush_medium",
+          "file": "stills/bush_medium.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            6,
+            8
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            9
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 72,
+            "y": 2,
+            "w": 13,
+            "h": 9
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        6,
+        8
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        9
+      ]
+    },
+    {
+      "id": "bush_large",
+      "display_name": "Bush · large",
+      "kind": "cell_still",
+      "category": "bush",
+      "size": [
+        17,
+        11
+      ],
+      "frames": [
+        {
+          "id": "bush_large",
+          "file": "stills/bush_large.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            8,
+            10
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            11
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 87,
+            "y": 2,
+            "w": 17,
+            "h": 11
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        8,
+        10
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        11
+      ]
+    },
+    {
+      "id": "wildflower_white",
+      "display_name": "Wildflower · white",
+      "kind": "cell_still",
+      "category": "wildflower",
+      "size": [
+        3,
+        5
+      ],
+      "frames": [
+        {
+          "id": "wildflower_white",
+          "file": "stills/wildflower_white.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            1,
+            4
+          ],
+          "ground_anchor_edge": [
+            1.5,
+            5
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 106,
+            "y": 2,
+            "w": 3,
+            "h": 5
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        1,
+        4
+      ],
+      "ground_anchor_edge": [
+        1.5,
+        5
+      ]
+    },
+    {
+      "id": "wildflower_blue",
+      "display_name": "Wildflower · blue",
+      "kind": "cell_still",
+      "category": "wildflower",
+      "size": [
+        5,
+        6
+      ],
+      "frames": [
+        {
+          "id": "wildflower_blue",
+          "file": "stills/wildflower_blue.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            2,
+            5
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            6
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 111,
+            "y": 2,
+            "w": 5,
+            "h": 6
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        2,
+        5
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        6
+      ]
+    },
+    {
+      "id": "wildflower_coral",
+      "display_name": "Wildflower · coral",
+      "kind": "cell_still",
+      "category": "wildflower",
+      "size": [
+        5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "wildflower_coral",
+          "file": "stills/wildflower_coral.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            2,
+            6
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            7
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 118,
+            "y": 2,
+            "w": 5,
+            "h": 7
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        2,
+        6
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        7
+      ]
+    },
+    {
+      "id": "wildflower_purple",
+      "display_name": "Wildflower · purple",
+      "kind": "cell_still",
+      "category": "wildflower",
+      "size": [
+        4,
+        6
+      ],
+      "frames": [
+        {
+          "id": "wildflower_purple",
+          "file": "stills/wildflower_purple.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            2,
+            5
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            6
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 2,
+            "y": 15,
+            "w": 4,
+            "h": 6
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        2,
+        5
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        6
+      ]
+    },
+    {
+      "id": "mushroom_01",
+      "display_name": "Mushroom · coral cap",
+      "kind": "cell_still",
+      "category": "mushroom",
+      "size": [
+        4,
+        4
+      ],
+      "frames": [
+        {
+          "id": "mushroom_01",
+          "file": "stills/mushroom_01.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            2,
+            3
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            4
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 8,
+            "y": 15,
+            "w": 4,
+            "h": 4
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        2,
+        3
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        4
+      ]
+    },
+    {
+      "id": "mushroom_02",
+      "display_name": "Mushroom · tan cap",
+      "kind": "cell_still",
+      "category": "mushroom",
+      "size": [
+        4,
+        4
+      ],
+      "frames": [
+        {
+          "id": "mushroom_02",
+          "file": "stills/mushroom_02.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            2,
+            3
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            4
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 14,
+            "y": 15,
+            "w": 4,
+            "h": 4
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        2,
+        3
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        4
+      ]
+    },
+    {
+      "id": "stump",
+      "display_name": "Cut stump",
+      "kind": "cell_still",
+      "category": "wood",
+      "size": [
+        9,
+        7
+      ],
+      "frames": [
+        {
+          "id": "stump",
+          "file": "stills/stump.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            4,
+            6
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            7
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 20,
+            "y": 15,
+            "w": 9,
+            "h": 7
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        6
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        7
+      ]
+    },
+    {
+      "id": "fallen_log",
+      "display_name": "Fallen log · moss",
+      "kind": "cell_still",
+      "category": "wood",
+      "size": [
+        15,
+        7
+      ],
+      "frames": [
+        {
+          "id": "fallen_log",
+          "file": "stills/fallen_log.png",
+          "phase": "Still",
+          "ground_anchor_pixel": [
+            7,
+            6
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            7
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 31,
+            "y": 15,
+            "w": 15,
+            "h": 7
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        7,
+        6
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        7
+      ]
+    },
+    {
+      "id": "daybloom",
+      "display_name": "Daybloom",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        9,
+        9
+      ],
+      "frames": [
+        {
+          "id": "daybloom_01",
+          "file": "animations/daybloom/daybloom_01.png",
+          "phase": "Closed bud",
+          "ground_anchor_pixel": [
+            4,
+            8
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            9
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 48,
+            "y": 15,
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "id": "daybloom_02",
+          "file": "animations/daybloom/daybloom_02.png",
+          "phase": "Part open",
+          "ground_anchor_pixel": [
+            4,
+            8
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            9
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 59,
+            "y": 15,
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "id": "daybloom_03",
+          "file": "animations/daybloom/daybloom_03.png",
+          "phase": "Nearly open",
+          "ground_anchor_pixel": [
+            4,
+            8
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            9
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 70,
+            "y": 15,
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "id": "daybloom_04",
+          "file": "animations/daybloom/daybloom_04.png",
+          "phase": "Fully open",
+          "ground_anchor_pixel": [
+            4,
+            8
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            9
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 81,
+            "y": 15,
+            "w": 9,
+            "h": 9
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        8
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        9
+      ],
+      "strip": "strips/daybloom.png"
+    },
+    {
+      "id": "dandelion",
+      "display_name": "Dandelion",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        13,
+        13
+      ],
+      "frames": [
+        {
+          "id": "dandelion_01",
+          "file": "animations/dandelion/dandelion_01.png",
+          "phase": "Full puff",
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 2,
+            "y": 26,
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "id": "dandelion_02",
+          "file": "animations/dandelion/dandelion_02.png",
+          "phase": "Release begins",
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_seed_components": [
+            [
+              [
+                10,
+                1
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                10,
+                2
+              ]
+            ],
+            [
+              [
+                10,
+                5
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          ],
+          "rect": {
+            "x": 17,
+            "y": 26,
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "id": "dandelion_03",
+          "file": "animations/dandelion/dandelion_03.png",
+          "phase": "Seeds spread",
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_seed_components": [
+            [
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            [
+              [
+                11,
+                1
+              ],
+              [
+                12,
+                1
+              ],
+              [
+                11,
+                2
+              ]
+            ],
+            [
+              [
+                10,
+                5
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                6
+              ]
+            ]
+          ],
+          "rect": {
+            "x": 32,
+            "y": 26,
+            "w": 13,
+            "h": 13
+          }
+        },
+        {
+          "id": "dandelion_04",
+          "file": "animations/dandelion/dandelion_04.png",
+          "phase": "Spent head",
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 47,
+            "y": 26,
+            "w": 13,
+            "h": 13
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        6,
+        12
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        13
+      ],
+      "strip": "strips/dandelion.png"
+    },
+    {
+      "id": "glow_bellflower",
+      "display_name": "Glow Bellflower",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        9,
+        11
+      ],
+      "frames": [
+        {
+          "id": "glow_bellflower_01",
+          "file": "animations/glow_bellflower/glow_bellflower_01.png",
+          "phase": "Low",
+          "ground_anchor_pixel": [
+            4,
+            10
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            11
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 62,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "id": "glow_bellflower_02",
+          "file": "animations/glow_bellflower/glow_bellflower_02.png",
+          "phase": "Medium rising",
+          "ground_anchor_pixel": [
+            4,
+            10
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            11
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 73,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "id": "glow_bellflower_03",
+          "file": "animations/glow_bellflower/glow_bellflower_03.png",
+          "phase": "Bright",
+          "ground_anchor_pixel": [
+            4,
+            10
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            11
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 84,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "id": "glow_bellflower_04",
+          "file": "animations/glow_bellflower/glow_bellflower_04.png",
+          "phase": "Medium falling",
+          "ground_anchor_pixel": [
+            4,
+            10
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            11
+          ],
+          "intentional_seed_components": [],
+          "rect": {
+            "x": 95,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          }
+        }
+      ],
+      "ground_anchor_pixel": [
+        4,
+        10
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        11
+      ],
+      "strip": "strips/glow_bellflower.png"
+    }
+  ]
+}

@@ -73,6 +73,7 @@ code).
 | Skeleton swordsman | the user's own pixel sheet, kept as drawn, mirrored to face left (`art/work/foes/skel2/build_skel.py`) | done 28 Nov |
 | Skeleton archer and its arrow | the user's own pixel sheet and arrow, kept as drawn, mirrored to face left (`art/work/foes/arch2/build_archer.py`) | done 28 Nov |
 | Thornback Boar | the user's own 22 x 17 sheet (idle 2, walk 4, charge 6, sleep 2, graze 4), kept as drawn (`art/work/foes/boar/build_boar.py`) | done 28 Nov |
+| Foliage, batch 1 (the starting forest) | the user's own: 17 still plants and 3 animated (Daybloom, Dandelion, Glow Bellflower), 15 colours, `art/references/foliage`, as cells (`game/scripts/foliage.gd`; docs/generation.md "Drawn foliage") | done 29 Nov |
 | Rock Ram | the user's own 26 x 20 sheet (idle 2, walk 4, graze 2, wind-up 2, charge 4, slam 2: rearing then the crash, recover, rest 2), kept as drawn (`art/work/foes/ram/build_ram.py`) | done 29 Nov |
 | Crag Hawk | the user's own 20 x 15 sheet (the Greenwing's rows, and two glide frames it soars on while circling, one wingbeat every 3 s), kept as drawn (`art/work/foes/hawk/build_hawk.py`) | done 29 Nov |
 | Snow Owl | the user's own 20 x 15 sheet (the Greenwing's rows: fly 4, wind-up 2, dive 2, perched 2, asleep 2), kept as drawn (`art/work/foes/owl/build_owl.py`) | done 29 Nov |

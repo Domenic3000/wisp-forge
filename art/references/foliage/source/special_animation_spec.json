@@ -1,0 +1,321 @@
+{
+  "schema": "wisp-forge-foliage-specials/1",
+  "source": "draw_specials.py",
+  "palette_source": "Shared SLOTS and PALETTE exports; 15 opaque colors plus index 0 transparent.",
+  "coordinate_convention": "root_pixel and ground_anchor_pixel are native pixel indices. ground_anchor_edge is [root_x+0.5,height] in pixel-edge coordinates.",
+  "animations": {
+    "daybloom": {
+      "display_name": "Daybloom",
+      "size": [
+        9,
+        9
+      ],
+      "frame_count": 4,
+      "phase_names": [
+        "Closed bud",
+        "Part open",
+        "Nearly open",
+        "Fully open"
+      ],
+      "playback": "reversible_endpoint_hold",
+      "root_pixel": [
+        4,
+        8
+      ],
+      "ground_anchor_pixel": [
+        4,
+        8
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        9
+      ],
+      "preview_durations_ms": [
+        300,
+        250,
+        250,
+        300
+      ],
+      "preview_timing_source": "chosen_adjustable_inspection_default",
+      "loop": false,
+      "forward_context": "dawn",
+      "reverse_context": "dusk",
+      "endpoint_hold_frames": [
+        0,
+        3
+      ],
+      "runtime_note": "The game controls day progression. Forward opening and reverse closing hold their endpoints; neither transition is a continuous runtime loop.",
+      "detached_components_allowed_frames": [],
+      "frames": [
+        "animations/daybloom/daybloom_01.png",
+        "animations/daybloom/daybloom_02.png",
+        "animations/daybloom/daybloom_03.png",
+        "animations/daybloom/daybloom_04.png"
+      ],
+      "strip": "strips/daybloom.png",
+      "strip_size": [
+        36,
+        9
+      ],
+      "preview": "previews/daybloom.gif"
+    },
+    "dandelion": {
+      "display_name": "Dandelion",
+      "size": [
+        13,
+        13
+      ],
+      "frame_count": 4,
+      "phase_names": [
+        "Full puff",
+        "Release begins",
+        "Seeds spread",
+        "Spent head"
+      ],
+      "playback": "triggered_once_hold_last",
+      "root_pixel": [
+        6,
+        12
+      ],
+      "ground_anchor_pixel": [
+        6,
+        12
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        13
+      ],
+      "preview_durations_ms": [
+        500,
+        160,
+        240,
+        500
+      ],
+      "preview_timing_source": "chosen_adjustable_inspection_default",
+      "loop": false,
+      "hold_last": true,
+      "runtime_note": "A game trigger starts one release. Hold the spent head afterward; regrowth is externally controlled.",
+      "detached_components_allowed_frames": [
+        1,
+        2
+      ],
+      "frames": [
+        "animations/dandelion/dandelion_01.png",
+        "animations/dandelion/dandelion_02.png",
+        "animations/dandelion/dandelion_03.png",
+        "animations/dandelion/dandelion_04.png"
+      ],
+      "strip": "strips/dandelion.png",
+      "strip_size": [
+        52,
+        13
+      ],
+      "preview": "previews/dandelion.gif"
+    },
+    "glow_bellflower": {
+      "display_name": "Glow Bellflower",
+      "size": [
+        9,
+        11
+      ],
+      "frame_count": 4,
+      "phase_names": [
+        "Low",
+        "Medium rising",
+        "Bright",
+        "Medium falling"
+      ],
+      "playback": "pulse_loop_external_enable",
+      "root_pixel": [
+        4,
+        10
+      ],
+      "ground_anchor_pixel": [
+        4,
+        10
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        11
+      ],
+      "preview_durations_ms": [
+        400,
+        400,
+        400,
+        400
+      ],
+      "preview_timing_source": "chosen_adjustable_inspection_default",
+      "loop": true,
+      "runtime_note": "The game enables the pulse at night. Native frames use daylight palette colors and a stable plant silhouette; no blurred glow or night overlay is baked in.",
+      "detached_components_allowed_frames": [],
+      "frames": [
+        "animations/glow_bellflower/glow_bellflower_01.png",
+        "animations/glow_bellflower/glow_bellflower_02.png",
+        "animations/glow_bellflower/glow_bellflower_03.png",
+        "animations/glow_bellflower/glow_bellflower_04.png"
+      ],
+      "strip": "strips/glow_bellflower.png",
+      "strip_size": [
+        36,
+        11
+      ],
+      "preview": "previews/glow_bellflower.gif"
+    }
+  },
+  "intentional_detached_components": {
+    "dandelion": {
+      "0": [],
+      "1": [
+        [
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            10,
+            2
+          ]
+        ],
+        [
+          [
+            10,
+            5
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ]
+        ]
+      ],
+      "2": [
+        [
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            11,
+            2
+          ]
+        ],
+        [
+          [
+            10,
+            5
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ]
+        ]
+      ],
+      "3": []
+    }
+  },
+  "seed_cluster_convention": "Each listed component is three orthogonally connected pixels: the first two are cream tuft pixels and the third is a tan stalk. No other detached components are permitted.",
+  "geometry_checks": {
+    "daybloom": [
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 29
+      },
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 33
+      },
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 39
+      },
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 35
+      }
+    ],
+    "dandelion": [
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 63
+      },
+      {
+        "components": 3,
+        "seed_clusters": 2,
+        "plant_pixels": 53
+      },
+      {
+        "components": 4,
+        "seed_clusters": 3,
+        "plant_pixels": 41
+      },
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 33
+      }
+    ],
+    "glow_bellflower": [
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 42
+      },
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 42
+      },
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 42
+      },
+      {
+        "components": 1,
+        "seed_clusters": 0,
+        "plant_pixels": 42
+      }
+    ]
+  },
+  "runtime_integration": false,
+  "timing_note": "All preview_durations_ms values are chosen adjustable inspection defaults, not prescribed game clocks. The game controls dawn/dusk progress, release triggers/regrowth and night pulse enablement.",
+  "visual_notes": {
+    "daybloom_open": "Fully open pose splays the petals seven pixels across with an exposed cream center; stem, leaves and root stay fixed.",
+    "bellflower": "The hanging flower narrows at its neck and flares at the lower rim, with a pale clapper. All four pulse frames share exactly the same mask.",
+    "bellflower_preview": "400 ms per pose; 1600 ms per adjustable inspection cycle."
+  }
+}

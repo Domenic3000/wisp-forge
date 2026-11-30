@@ -5,7 +5,7 @@ const Foliage := preload("res://scripts/foliage.gd")
 ## Materials are defined once here; the GPU shaders get the same tables
 ## through glsl_prefix(), so CPU and GPU always agree.
 
-const NM := 85
+const NM := 87
 const K_EMPTY := 0
 const K_SOLID := 1
 const K_POWDER := 2
@@ -111,6 +111,8 @@ const THREAD := 82        # Spellthread (Still): what you wear to move, breathe 
 const SETTING := 83       # Star Setting (Smelter): the mount a world's heart is set in (core gear)
 const FOLIAGE := 84       # drawn plants (foliage.gd): background cells in the art's own colours (29 Nov). Only ever in
                           # the background, so above 64 is fine (the collision grid never holds it); collected as Leaves
+const FOLIWOOD := 85      # drawn wood (foliage.gd "wood": a stump, a log): FOLIAGE's colours, wood's ways; never sways
+const FOLIANIM := 86      # an animated drawn plant's cell: which plant, where in its picture (render.comp draws the frame)
 ## The GPU's counters, CNT per player: one per material (what the staff collected this frame) below
 ## C_HARD, then the rest. (They used to start at 50, so star iron counted as "too hard".)
 const CNT := 128
@@ -140,7 +142,7 @@ const MAT_NAMES := {
 	51: "FIREOPAL", 52: "ABYSSPEARL", 53: "SUNSTONE", 54: "BOGIRON", 55: "RIMECRYSTAL", 56: "AMBER", 57: "SILVER", 58: "COPPERBAR", 59: "WISPBAR", 60: "HULL", 61: "XENITE", 62: "WISPCELL", 63: "VOIDESS",
 	64: "EMBERCORE", 65: "TIDECORE", 66: "SUNCORE", 67: "MIRECORE", 68: "RIMECORE", 69: "WILDCORE", 70: "CROWNCORE", 71: "ABYSSCORE",
 	72: "PHOENIXASH", 73: "SIRENSCALE", 74: "MIRAGEGLASS", 75: "BOGLOTUS", 76: "EVERFROST", 77: "HEARTSAP", 78: "KINGSGILT", 79: "LEVIINK",
-	80: "LENS", 81: "FRAME", 82: "THREAD", 83: "SETTING", 84: "FOLIAGE",
+	80: "LENS", 81: "FRAME", 82: "THREAD", 83: "SETTING", 84: "FOLIAGE", 85: "FOLIWOOD", 86: "FOLIANIM",
 }
 
 # ---- planet geometry: rings ("shells") of cells, set per planet by set_geometry(radius) ----
@@ -330,6 +332,10 @@ func _init() -> void:
 	# (drawn foliage: leaves in every way but its look, which is each cell's own colour from foliage.gd)
 	_def(FOLIAGE, "Foliage", K_SOLID, ["#2f7a32", "#37883a", "#29702c", "#3f9442"], {"fuel": 14, "ign": 0.09})
 	PLACE[FOLIAGE] = 0
+	_def(FOLIWOOD, "Drawn wood", K_SOLID, ["#75543b", "#6b4c35", "#7d5a40", "#704f38"], {"fuel": 70, "ign": 0.02})
+	PLACE[FOLIWOOD] = 0
+	_def(FOLIANIM, "Drawn flower", K_SOLID, ["#2f7a32", "#37883a", "#29702c", "#3f9442"], {"fuel": 14, "ign": 0.09})
+	PLACE[FOLIANIM] = 0
 	PLACE[TIMBER] = 0
 	PLACE[LITTER] = 0
 	PLACE[TREASURE] = 0
@@ -338,15 +344,15 @@ func _init() -> void:
 	# resting on something holds the whole chest, and with nothing under it, it drops whole)
 	# resting on the ground before it breaks loose. Stacking straight up is always fine.
 	for kv in [[STONE, 40], [DEEPSTONE, 48], [MAGMAROCK, 56], [OBSIDIAN, 60], [CORE, 63], [DIRT, 10], [GRASS, 10],
-			[ICE, 14], [FROST, 24], [WOOD, 16], [LEAF, 4], [FOLIAGE, 4], [PLANK, 12], [BRICK, 24], [GLASS, 6], [CACTUS, 8],
+			[ICE, 14], [FROST, 24], [WOOD, 16], [LEAF, 4], [FOLIAGE, 4], [FOLIANIM, 4], [FOLIWOOD, 16], [PLANK, 12], [BRICK, 24], [GLASS, 6], [CACTUS, 8],
 			[SHROOM, 6], [CAP, 6], [STALK, 14], [MYCELIUM, 10], [DRYGRASS, 10], [MASONRY, 28], [MOSSBLOCK, 22], [SANDSTONE, 20], [TILE, 14], [TREASURE, 14], [TORCH, 4],
 			[STARIRON, 40], [FIREOPAL, 30], [ABYSSPEARL, 20], [SUNSTONE, 30], [BOGIRON, 24], [RIMECRYSTAL, 26], [AMBER, 18], [SILVER, 40]]:
 		SPAN[kv[0]] = kv[1]
 	for kv in [[STONE, GRAVEL], [DEEPSTONE, GRAVEL], [MAGMAROCK, GRAVEL], [BRICK, GRAVEL], [MASONRY, GRAVEL],
-			[MOSSBLOCK, GRAVEL], [TILE, GRAVEL], [SANDSTONE, SAND], [WOOD, TIMBER], [PLANK, TIMBER], [LEAF, LITTER], [FOLIAGE, LITTER],
+			[MOSSBLOCK, GRAVEL], [TILE, GRAVEL], [SANDSTONE, SAND], [WOOD, TIMBER], [PLANK, TIMBER], [LEAF, LITTER], [FOLIAGE, LITTER], [FOLIANIM, LITTER], [FOLIWOOD, TIMBER],
 			[CACTUS, LITTER], [ICE, SNOW], [GLASS, AIR], [TORCH, AIR], [MYCELIUM, DIRT], [DRYGRASS, DIRT]]:
 		DEBRIS[kv[0]] = kv[1]
-	for kv in [[WOOD, TIMBER], [PLANK, TIMBER], [LEAF, LITTER], [FOLIAGE, LITTER], [CACTUS, LITTER], [SHROOM, LITTER], [CAP, LITTER], [STALK, TIMBER], [DRYGRASS, LITTER], [CRYSTAL, GRAVEL],
+	for kv in [[WOOD, TIMBER], [PLANK, TIMBER], [LEAF, LITTER], [FOLIAGE, LITTER], [FOLIANIM, LITTER], [FOLIWOOD, TIMBER], [CACTUS, LITTER], [SHROOM, LITTER], [CAP, LITTER], [STALK, TIMBER], [DRYGRASS, LITTER], [CRYSTAL, GRAVEL],
 			[ICE, SNOW], [EMBER, GRAVEL], [MASONRY, GRAVEL], [MOSSBLOCK, GRAVEL], [BRICK, GRAVEL], [STONE, GRAVEL],
 			[SANDSTONE, SAND], [TILE, GRAVEL], [OBSIDIAN, GRAVEL]]:
 		BGDEBRIS[kv[0]] = kv[1]

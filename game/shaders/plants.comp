@@ -7,6 +7,7 @@
 // (mode 1: knitting, once as a planet is made; see below)
 #include "common"
 #include "world"
+#include "params"
 #include "bglayer"
 layout(local_size_x = 16, local_size_y = 16) in;
 
@@ -16,7 +17,13 @@ uint cellC(ivec3 q) { return q.x < 0 ? 0u : world.cells[cellIdx(q.x, q.y, q.z)];
 // where its crown touches a neighbour's.
 // (drawn foliage, foliage.gd: its bits 16-21 are each cell's own colour and 22-25 its height above the plant's foot, so
 // only bits 26-31 name the plant; the 0x10000 keeps that apart from every other plant's id)
-uint plantId(uint a) { return (a & 0x80000000u) == 0u ? 0u : ((a & 255u) == M_FOLIAGE ? (0x10000u | (a >> 26)) : (a >> 16)); }
+// (FOLIWOOD the same; FOLIANIM's 26-29 are which animated plant, so 0x20000 keeps those apart again)
+bool drawnM(uint m) { return m == M_FOLIAGE || m == M_FOLIWOOD; }
+uint plantId(uint a) {
+	if ((a & 0x80000000u) == 0u) return 0u;
+	uint m = a & 255u;
+	return drawnM(m) ? (0x10000u | (a >> 26)) : (m == M_FOLIANIM ? (0x20000u | (a >> 26)) : (a >> 16));
+}
 // support of a neighbour of the same plant (62 = none)
 uint supAt(ivec3 q, uint id) {
 	if (q.x < 0) return 62u;
@@ -38,6 +45,24 @@ void main() {
 	uint c = world.cells[i];
 	uint t = c & 255u;
 	uint fr = uint(pc.b.y);
+	// a dandelion (foliage.gd "brush") lets its seeds go once the mage comes within a few cells of its root, and holds
+	// its spent head after (bit 21; render.comp `folAnimPx` draws it). Every cell of it works out the same root
+	// (its place in the picture: x 16-19, mirrored 20, y 22-25), so the whole plant turns at once
+	if (bgm == M_FOLIANIM && (ab & 0x200000u) == 0u) {
+		int fpl = FOL_ANIM[(ab >> 26) & 15u];
+		uint ffl = FOL_FLAG[fpl];
+		if (((ffl >> 3) & 3u) == 1u) {
+			int fh = int((FOL_DIM[fpl] >> 8) & 255u);
+			int fix = int((ab >> 16) & 15u), fiy = int((ab >> 22) & 15u);
+			int fdx = (int((ffl >> 8) & 255u) - fix) * ((ab & 0x100000u) != 0u ? -1 : 1);
+			vec2 root = cellCenter(s, y + (fh - 1 - fiy), wrapc(x + fdx, SH_N(s)));
+			vec2 mp = P.p[6].zw;
+			vec2 nu = mp / max(length(mp), 1.0);
+			vec2 dd = root - mp;
+			float fup = dot(dd, nu);
+			if (length(dd - nu * fup) < 3.5 && abs(fup) < 12.0) { ab |= 0x200000u; aux.a[i] = ab; }
+		}
+	}
 	if (bgm != 0u && (ab & BG_WALL) == 0u && (t == 0u || KIND[t] == K_GAS || KIND[t] == K_LIQUID)) {
 		ivec3 qU = stepC(s, y, x, 0), qD = stepC(s, y, x, 1), qL = stepC(s, y, x, 2), qR = stepC(s, y, x, 3);
 		uint cU = cellC(qU), cD = cellC(qD), cL = cellC(qL), cR = cellC(qR);
@@ -90,8 +115,10 @@ void main() {
 					if (s2 < bestS) { bestS = s2; bestA = na; }
 				}
 				if (bestA != 0u) {
-					if (bgm == M_FOLIAGE) { if ((bestA & 255u) == M_FOLIAGE) { ab = (ab & 0x03FFFFFFu) | (bestA & 0xFC000000u); ns = bestS + 1u; } }
-					else if ((bestA & 255u) != M_FOLIAGE) { ab = (ab & 0xFFFFu) | (bestA & 0xFFFF0000u); ns = bestS + 1u; }
+					// (drawn plants only take on another drawn plant's name, keeping their colour and height; an
+					// animated one keeps its own, its picture's place)
+					if (drawnM(bgm)) { if (drawnM(bestA & 255u)) { ab = (ab & 0x03FFFFFFu) | (bestA & 0xFC000000u); ns = bestS + 1u; } }
+					else if (bgm != M_FOLIANIM && !drawnM(bestA & 255u) && (bestA & 255u) != M_FOLIANIM) { ab = (ab & 0xFFFFu) | (bestA & 0xFFFF0000u); ns = bestS + 1u; }
 				}
 			}
 		}

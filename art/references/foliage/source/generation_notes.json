@@ -1,0 +1,20 @@
+{
+  "batch": "forest_foliage_batch_1",
+  "native_deliverables": {
+    "cell_plants": 17,
+    "animated_plants": 3,
+    "frames_per_animated_plant": 4,
+    "native_pose_images": 29
+  },
+  "design_reference": {
+    "mode": "built-in image generation",
+    "prompts": [
+      "Use case: stylized-concept.\nAsset type: one cohesive pixel-art foliage reference sheet for a tiny native-resolution side-view forest game.\nCreate a tidy transparent-background sheet of starting-forest plants, organized into seven separated horizontal rows with plenty of clear transparent gutter. Every plant grows upward from its own aligned base; do not draw dirt, ground tiles, boxes, labels, text or scenery. Clean, connected, purposeful square pixel clusters, deliberately extremely low-resolution silhouettes, simple daylight shading. No gradients, blur, antialiasing, floating speckles or decorative particles except the expressly requested dandelion seeds.\nUse one shared restrained daylight palette: deep forest outline #1e2b22; greens #31543a #4f7a44 #7fa653 #b5cd78; woods #493b2d #75543b #a67b50 #d2ad79; cream #f3e8ca; coral #b94d55 #ee8b80; blue #699ed0; purple #73558e #b296cd.\nRow1: FOUR distinct grass tufts designed for only5×3,7×5,9×7,8×6 logical pixels: sparse short blades, upright sprout, broad arcing tuft, bent meadow tuft. Attached roots.\nRow2: TWO ferns with paired leaflets along curved attached fronds, each about9×7 logical pixels; then THREE bushes, small9×6, medium13×9, large17×11, with varied rounded asymmetric leaf clusters.\nRow3: FOUR tiny wildflowers, white, blue, coral, purple, each3–5×4–7 logical pixels and a leafy stem; then TWO tiny forest-floor mushrooms each4×4, one cream-capped and one coral-capped.\nRow4: ONE upright stump9×7 with a readable cut top and roots; ONE fallen log15×7 with bark, a cut end and a small connected moss patch.\nRow5: FOUR sequential stages of the SAME coral daybloom at9×9 each: closed bud, opening, almost open, fully open. Keep roots, stem and leaves identical.\nRow6: FOUR sequential stages of the SAME cream dandelion puff at13×13 each: full seed head, release starting, a few seeds traveling outward, spent head on intact stem. Only the middle two frames have a few separate seed clusters. Root and rosette stay fixed.\nRow7: FOUR frames of the SAME blue bellflower9×11 with a delicate hanging bell: soft low glow, medium, brighter pale centre, medium with a subtly shifted highlight. Maintain identical attached outline, stem and base. Convey glow by flat pale palette pixels, without a blurred halo.\nThis sheet is a design reference for native game exports. Keep everything in a coherent hand-placed pixel-art style and fully inside its allotted area. True transparent background.",
+      "Edit the supplied foliage sheet. Keep every plant, plant silhouette, arrangement and animation pose unchanged. Remove ALL of the surrounding coloured haze, dark vignette, atmospheric colour, ground shadows, glows outside the plant pixels, and background. Everything between the plant silhouettes must be fully transparent alpha 0. Plant interior pixels must be solid opaque, crisp flat pixel-art colours. Keep the pale highlights within the bellflower, but remove its external glow halo. Do not replace the background with any colour or checkerboard. True clean cutout sheet on transparency, with no haze or soft alpha edges."
+    ],
+    "included_in_game_asset_pack": false
+  },
+  "native_export_method": "Explicit palette-indexed pixel maps at each requested game resolution; the large illustrative reference is not downsampled into the native assets.",
+  "colour_policy": "15 shared opaque RGB colours plus transparent index 0. Native RGBA images use alpha 0 or 255; enlarged inspection backgrounds and labels are not game art.",
+  "animation_policy": "Daybloom opening poses are reversible and endpoint-held. Dandelion burst is one-shot with a held spent state. Bellflower pulse loops. Game code supplies day/night selection, contact triggers, burning, digging, wind, regrowth and physics."
+}

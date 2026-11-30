@@ -1,0 +1,183 @@
+{
+  "name": "Forest foliage daylight palette",
+  "transparent_id": 0,
+  "opaque_color_count": 15,
+  "indexed_image_mode": "L",
+  "entries": [
+    {
+      "id": 0,
+      "name": "transparent",
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "name": "outline",
+      "hex": "#1e2b22",
+      "rgba": [
+        30,
+        43,
+        34,
+        255
+      ]
+    },
+    {
+      "id": 2,
+      "name": "leaf_dark",
+      "hex": "#31543a",
+      "rgba": [
+        49,
+        84,
+        58,
+        255
+      ]
+    },
+    {
+      "id": 3,
+      "name": "leaf_mid",
+      "hex": "#4f7a44",
+      "rgba": [
+        79,
+        122,
+        68,
+        255
+      ]
+    },
+    {
+      "id": 4,
+      "name": "leaf_light",
+      "hex": "#7fa653",
+      "rgba": [
+        127,
+        166,
+        83,
+        255
+      ]
+    },
+    {
+      "id": 5,
+      "name": "leaf_sun",
+      "hex": "#b5cd78",
+      "rgba": [
+        181,
+        205,
+        120,
+        255
+      ]
+    },
+    {
+      "id": 6,
+      "name": "bark_dark",
+      "hex": "#493b2d",
+      "rgba": [
+        73,
+        59,
+        45,
+        255
+      ]
+    },
+    {
+      "id": 7,
+      "name": "bark_mid",
+      "hex": "#75543b",
+      "rgba": [
+        117,
+        84,
+        59,
+        255
+      ]
+    },
+    {
+      "id": 8,
+      "name": "bark_light",
+      "hex": "#a67b50",
+      "rgba": [
+        166,
+        123,
+        80,
+        255
+      ]
+    },
+    {
+      "id": 9,
+      "name": "tan",
+      "hex": "#d2ad79",
+      "rgba": [
+        210,
+        173,
+        121,
+        255
+      ]
+    },
+    {
+      "id": 10,
+      "name": "cream",
+      "hex": "#f3e8ca",
+      "rgba": [
+        243,
+        232,
+        202,
+        255
+      ]
+    },
+    {
+      "id": 11,
+      "name": "coral_dark",
+      "hex": "#b94d55",
+      "rgba": [
+        185,
+        77,
+        85,
+        255
+      ]
+    },
+    {
+      "id": 12,
+      "name": "coral",
+      "hex": "#ee8b80",
+      "rgba": [
+        238,
+        139,
+        128,
+        255
+      ]
+    },
+    {
+      "id": 13,
+      "name": "blue",
+      "hex": "#699ed0",
+      "rgba": [
+        105,
+        158,
+        208,
+        255
+      ]
+    },
+    {
+      "id": 14,
+      "name": "purple_dark",
+      "hex": "#73558e",
+      "rgba": [
+        115,
+        85,
+        142,
+        255
+      ]
+    },
+    {
+      "id": 15,
+      "name": "lavender",
+      "hex": "#b296cd",
+      "rgba": [
+        178,
+        150,
+        205,
+        255
+      ]
+    }
+  ]
+}

@@ -15,53 +15,315 @@ const SETS := {
 	1: {"set": "forest", "dens": 0.55},
 }
 
-## (placeholder plants until the user's batch 1 art: drawn by Claude, 29 Nov, only so the system can be built and
-## tested; the user's own replace them)
+## Batch 1 (29 Nov): the user's "forest_foliage_batch_1" (art/references/foliage; art/work/foliage/build_batch1.py
+## writes these). A still plant: "still" holds it still (no sway), "wood" makes it FOLIWOOD (a stump, a log: wood when
+## dug or burnt). An animated plant: "frames" (four, the same size), "anim" how it plays (render.comp `folAnimPx`:
+## "day" opens with the daylight, "brush" lets its seeds go as the mage comes by and holds the spent head, "loop"
+## pulses), "ticks" a frame for "loop", "root" its root's column; it grows as FOLIANIM cells over every pixel any
+## frame uses, each cell keeping where in the picture it is, and draws the frame of the moment.
 const PLANTS := [
-	{"id": "ph_tuft_a", "set": "forest", "weight": 3, "pal": {"g": "#3f8a35", "h": "#5aa843", "d": "#2c6528"}, "rows": [
-		"..h..h.",
-		"h.g.hg.",
-		"g.gdg.h",
-		".dgdgg.",
+	{"id": "grass_01", "set": "forest", "weight": 4, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653"}, "rows": [
+		"..c..",
+		"b.d.c",
+		".bcb.",
 	]},
-	{"id": "ph_tuft_b", "set": "forest", "weight": 3, "pal": {"g": "#3f8a35", "h": "#5aa843", "d": "#2c6528"}, "rows": [
-		"...h...",
-		".h.g..h",
-		".g.gh.g",
-		"hgdgg.g",
-		"dgdgdgd",
+	{"id": "grass_02", "set": "forest", "weight": 4, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653"}, "rows": [
+		".....d.",
+		"..c..c.",
+		"b.d.dc.",
+		".bdccb.",
+		"..bcb..",
 	]},
-	{"id": "ph_tuft_tall", "set": "forest", "weight": 2, "pal": {"g": "#3f8a35", "h": "#5aa843", "d": "#2c6528"}, "rows": [
-		"....h..",
-		"..h.g..",
-		"..g.g.h",
-		"h.g.gdg",
-		"g.gdg.g",
-		".dgdgg.",
-		"..dgd..",
+	{"id": "grass_03", "set": "forest", "weight": 3, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653"}, "rows": [
+		"....d....",
+		".c..c..d.",
+		".d..cd.c.",
+		"..c.cc.c.",
+		"b.cdccdc.",
+		".bbcccb..",
+		"...bcb...",
 	]},
-	{"id": "ph_flower_red", "set": "forest", "weight": 1, "pal": {"r": "#d8443a", "y": "#f2c94c", "g": "#3f8a35", "d": "#2c6528"}, "rows": [
-		".r.",
-		"ryr",
-		".r.",
-		".g.",
-		"dg.",
-		".gd",
+	{"id": "grass_04", "set": "forest", "weight": 3, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653"}, "rows": [
+		"......dd",
+		"...dccc.",
+		".d.cc.cd",
+		".cdccdc.",
+		"bbcccb..",
+		"..bcb...",
 	]},
-	{"id": "ph_flower_white", "set": "forest", "weight": 1, "pal": {"w": "#ece9e0", "y": "#f2c94c", "g": "#3f8a35", "d": "#2c6528"}, "rows": [
-		"w.w",
-		".y.",
-		"w.w",
-		".g.",
-		".gd",
+	{"id": "fern_01", "set": "forest", "weight": 2, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653"}, "rows": [
+		"..dd..dd.",
+		".dcb.dc.d",
+		"dc.cdc.cb",
+		"b..dcd..b",
+		"..bcdcb..",
+		"...bcb...",
+		"....b....",
 	]},
-	{"id": "ph_bush", "set": "forest", "weight": 2, "pal": {"g": "#3f8a35", "h": "#5aa843", "d": "#2c6528", "k": "#1f4a1e"}, "rows": [
-		"...hhgh...",
-		"..hgghgg..",
-		".hggdgghg.",
-		"hggdggdgdg",
-		"gdgkdgkdgd",
-		".dkdkdkdk.",
+	{"id": "fern_02", "set": "forest", "weight": 2, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653"}, "rows": [
+		"......dd.",
+		"....dcd..",
+		"..ddc....",
+		".dc.c.d..",
+		".c.dcdd..",
+		"bbcbcbccb",
+		"....b....",
+	]},
+	{"id": "bush_small", "set": "forest", "weight": 2, "pal": {"a": "#1e2b22", "b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "e": "#b5cd78"}, "rows": [
+		"...ccc...",
+		".bcdddcb.",
+		"bcdeeddcb",
+		"bccddcccb",
+		".bbcccb..",
+		"...bab...",
+	]},
+	{"id": "bush_medium", "set": "forest", "weight": 1.5, "pal": {"a": "#1e2b22", "b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "e": "#b5cd78"}, "rows": [
+		"....bcc......",
+		"..bcdddc.....",
+		".bcdeeddcb...",
+		"bcddddcccccb.",
+		"bccddccddddcb",
+		"bbccccdeeddcb",
+		".bbccccddccb.",
+		"...bbcccb....",
+		".....bab.....",
+	]},
+	{"id": "bush_large", "set": "forest", "weight": 0.8, "pal": {"a": "#1e2b22", "b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "e": "#b5cd78"}, "rows": [
+		"......bcc........",
+		"....bcdddc.......",
+		"..bcddeeddc.bcc..",
+		".bcdeeddddcbcddc.",
+		"bcddddcccccdeedcb",
+		"bccddcccdddddddcb",
+		"bbcccccdeedddcccb",
+		".bbcccddddcccccb.",
+		"..bbcccccccccb...",
+		"....bbbcccbbb....",
+		".......bab.......",
+	]},
+	{"id": "wildflower_white", "set": "forest", "weight": 1, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "i": "#d2ad79", "j": "#f3e8ca"}, "rows": [
+		".j.",
+		"jij",
+		".c.",
+		"dcb",
+		".b.",
+	]},
+	{"id": "wildflower_blue", "set": "forest", "weight": 1, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "j": "#f3e8ca", "m": "#699ed0"}, "rows": [
+		"..m..",
+		".mjm.",
+		"..m..",
+		"d.c.d",
+		".ccb.",
+		"..b..",
+	]},
+	{"id": "wildflower_coral", "set": "forest", "weight": 1, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "j": "#f3e8ca", "k": "#b94d55", "l": "#ee8b80"}, "rows": [
+		".lkl.",
+		"kljlk",
+		".klk.",
+		"..c..",
+		".dcb.",
+		"..cd.",
+		"..b..",
+	]},
+	{"id": "wildflower_purple", "set": "forest", "weight": 1, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "j": "#f3e8ca", "n": "#73558e", "o": "#b296cd"}, "rows": [
+		".oo.",
+		"nojn",
+		".nn.",
+		"..c.",
+		"dccd",
+		"..b.",
+	]},
+	{"id": "mushroom_01", "set": "forest", "weight": 0.8, "still": true, "pal": {"i": "#d2ad79", "j": "#f3e8ca", "k": "#b94d55", "l": "#ee8b80"}, "rows": [
+		".ll.",
+		"kljl",
+		"..j.",
+		".ij.",
+	]},
+	{"id": "mushroom_02", "set": "forest", "weight": 0.8, "still": true, "pal": {"h": "#a67b50", "i": "#d2ad79", "j": "#f3e8ca"}, "rows": [
+		".ii.",
+		"hihi",
+		".jj.",
+		"..i.",
+	]},
+	{"id": "stump", "set": "forest", "weight": 0.4, "still": true, "wood": true, "pal": {"f": "#493b2d", "g": "#75543b", "h": "#a67b50", "i": "#d2ad79"}, "rows": [
+		"..hhhh...",
+		".hiiiih..",
+		"hiihhiihf",
+		".fghhgf..",
+		".fgfhgf..",
+		".fgfhgf..",
+		"fg.fgf.gf",
+	]},
+	{"id": "fallen_log", "set": "forest", "weight": 0.3, "still": true, "wood": true, "pal": {"b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "f": "#493b2d", "g": "#75543b", "h": "#a67b50", "i": "#d2ad79"}, "rows": [
+		"...bcdd........",
+		"..bccdhhhhhhh..",
+		".fghbccggghiih.",
+		"fghhggghgghihih",
+		"fggfggggfghiiih",
+		".ffgggfggg.hhh.",
+		"...ffggggff....",
+	]},
+	{"id": "daybloom", "set": "forest", "weight": 0.7, "anim": "day", "ticks": 15, "root": 4, "pal": {"a": "#1e2b22", "b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "j": "#f3e8ca", "k": "#b94d55", "l": "#ee8b80"}, "frames": [
+		[
+			"....a....",
+			"...ala...",
+			"...kll...",
+			"...klk...",
+			"...bcb...",
+			"....c....",
+			".acbcdca.",
+			"..acbca..",
+			"...aba...",
+		],
+		[
+			"....a....",
+			"...ala...",
+			"..allla..",
+			"..aklka..",
+			"...bcb...",
+			"....c....",
+			".acbcdca.",
+			"..acbca..",
+			"...aba...",
+		],
+		[
+			"...ala...",
+			"..allla..",
+			".alljlla.",
+			"..kljlk..",
+			"...bcb...",
+			"....c....",
+			".acbcdca.",
+			"..acbca..",
+			"...aba...",
+		],
+		[
+			".........",
+			".al...la.",
+			".lljjjll.",
+			"..lljll..",
+			"...klk...",
+			"....c....",
+			".acbcdca.",
+			"..acbca..",
+			"...aba...",
+		],
+	]},
+	{"id": "dandelion", "set": "forest", "weight": 0.7, "anim": "brush", "ticks": 30, "root": 6, "pal": {"a": "#1e2b22", "b": "#31543a", "c": "#4f7a44", "d": "#7fa653", "f": "#493b2d", "h": "#a67b50", "i": "#d2ad79", "j": "#f3e8ca"}, "frames": [
+		[
+			".....iii.....",
+			"....ijjji....",
+			"...ijjjjji...",
+			"...jjijijj...",
+			"...ijjijji...",
+			"....ijiji....",
+			".....ihi.....",
+			"......c......",
+			"......c......",
+			"..b...c...b..",
+			".abcbcbcdcba.",
+			"...acdbdca...",
+			".....aba.....",
+		],
+		[
+			".....ii......",
+			"....ijjj..jj.",
+			"...ijjji..i..",
+			"...jjji......",
+			"...ijjii.....",
+			"....ijih..jj.",
+			".....ihi...i.",
+			"......c......",
+			"......c......",
+			"..b...c...b..",
+			".abcbcbcdcba.",
+			"...acdbdca...",
+			".....aba.....",
+		],
+		[
+			".......jj....",
+			".......i...jj",
+			"....ij.....i.",
+			"...ijji......",
+			"...ijihi.....",
+			"....ihi...jj.",
+			"......h....i.",
+			"......c......",
+			"......c......",
+			"..b...c...b..",
+			".abcbcbcdcba.",
+			"...acdbdca...",
+			".....aba.....",
+		],
+		[
+			".............",
+			".............",
+			".............",
+			".............",
+			".....ihi.....",
+			".....hfi.....",
+			"......h......",
+			"......c......",
+			"......c......",
+			"..b...c...b..",
+			".abcbcbcdcba.",
+			"...acdbdca...",
+			".....aba.....",
+		],
+	]},
+	{"id": "glow_bellflower", "set": "forest", "weight": 0.6, "anim": "loop", "ticks": 24, "root": 4, "pal": {"a": "#1e2b22", "b": "#31543a", "c": "#4f7a44", "j": "#f3e8ca", "m": "#699ed0", "n": "#73558e", "o": "#b296cd"}, "frames": [
+		[
+			".........",
+			"...bcc...",
+			"..bc.bc..",
+			"..c...n..",
+			"..c..nmn.",
+			"..c..mom.",
+			"..c.nmmmn",
+			"..c.nomon",
+			".bccb.j..",
+			"..acbca..",
+			"...aba...",
+		],
+		[
+			".........",
+			"...bcc...",
+			"..bc.bc..",
+			"..c...n..",
+			"..c..non.",
+			"..c..mjm.",
+			"..c.nommn",
+			"..c.nooon",
+			".bccb.j..",
+			"..acbca..",
+			"...aba...",
+		],
+		[
+			".........",
+			"...bcc...",
+			"..bc.bc..",
+			"..c...n..",
+			"..c..non.",
+			"..c..mjm.",
+			"..c.njmjn",
+			"..c.nooon",
+			".bccb.j..",
+			"..acbca..",
+			"...aba...",
+		],
+		[
+			".........",
+			"...bcc...",
+			"..bc.bc..",
+			"..c...n..",
+			"..c..nmn.",
+			"..c..mom.",
+			"..c.nmmjn",
+			"..c.nooon",
+			".bccb.j..",
+			"..acbca..",
+			"...aba...",
+		],
 	]},
 ]
 
@@ -85,7 +347,10 @@ static func _index_of(hx: String, pal: Array) -> int:
 	return 0
 
 ## GLSL for every shader (Defs.glsl_prefix): FOL_PAL (64 colours), FOL_N plants with FOL_DIM (w | h << 8 | the first
-## pixel's place in FOL_PX << 16), FOL_PX (four palette indices a word, row by row from the top), and the sets:
+## pixel's place in FOL_PX << 16), FOL_FLAG (1 still, 2 wood, 4 animated, its play << 3 (0 day, 1 brush, 2 loop), its
+## root's column << 8, ticks a frame << 16), FOL_ANIM (the animated plants, by their number in a FOLIANIM cell),
+## FOL_PX (four palette indices a word, row by row from the top; an animated plant's four frames then their union), and
+## the sets:
 ## FOL_SET_N, FOL_SET_FT (the flora type), FOL_SET_DENS, FOL_SET_A / FOL_SET_B (its plants: from, to in FOL_ITEM),
 ## FOL_ITEM (plant | its cumulative weight in 1/255ths << 8)
 static func glsl() -> String:
@@ -97,17 +362,35 @@ static func glsl() -> String:
 		pc.append("vec3(%.4f, %.4f, %.4f)" % [c.r, c.g, c.b])
 	s += "const vec3 FOL_PAL[64] = vec3[64](%s);\n" % ", ".join(pc)
 	var dims := []
+	var flags := []
+	var anims := []
 	var px := []
-	for p in PLANTS:
-		var rows: Array = p["rows"]
-		var h := rows.size()
-		var w := String(rows[0]).length()
+	for pi in PLANTS.size():
+		var p: Dictionary = PLANTS[pi]
+		var frames: Array = p["frames"] if p.has("frames") else [p["rows"]]
+		var h: int = (frames[0] as Array).size()
+		var w := String(frames[0][0]).length()
 		dims.append(str(w | (h << 8) | (px.size() << 16)) + "u")
-		for y in h:
-			var r: String = rows[y]
-			for x in w:
-				var ch := r.substr(x, 1)
-				px.append(0 if ch == "." or not p["pal"].has(ch) else _index_of(String(p["pal"][ch]), pal))
+		var fl := (1 if p.get("still", false) else 0) | (2 if p.get("wood", false) else 0)
+		if p.has("frames"):
+			fl |= 4 | ({"day": 0, "brush": 1, "loop": 2}[String(p["anim"])] << 3) | (int(p.get("root", w / 2)) << 8) | (int(p.get("ticks", 24)) << 16)
+			anims.append(str(pi))
+		flags.append(str(fl) + "u")
+		# every frame, row by row from the top; an animated plant's fifth is where any frame has a pixel (its cells)
+		var union := []
+		union.resize(w * h)
+		union.fill(0)
+		for fr in frames:
+			for y in h:
+				var r: String = fr[y]
+				for x in w:
+					var ch := r.substr(x, 1)
+					var v := 0 if ch == "." or not p["pal"].has(ch) else _index_of(String(p["pal"][ch]), pal)
+					px.append(v)
+					if v != 0:
+						union[y * w + x] = v
+		if p.has("frames"):
+			px.append_array(union)
 	var words := []
 	for i in range(0, px.size(), 4):
 		var v := 0
@@ -119,6 +402,9 @@ static func glsl() -> String:
 		words.append("0u")
 	s += "#define FOL_N %d\n" % PLANTS.size()
 	s += "const uint FOL_DIM[%d] = uint[%d](%s);\n" % [maxi(dims.size(), 1), maxi(dims.size(), 1), ", ".join(dims) if not dims.is_empty() else "0u"]
+	s += "const uint FOL_FLAG[%d] = uint[%d](%s);\n" % [maxi(flags.size(), 1), maxi(flags.size(), 1), ", ".join(flags) if not flags.is_empty() else "0u"]
+	s += "#define FOL_ANIM_N %d\n" % anims.size()
+	s += "const int FOL_ANIM[%d] = int[%d](%s);\n" % [maxi(anims.size(), 1), maxi(anims.size(), 1), ", ".join(anims) if not anims.is_empty() else "0"]
 	s += "const uint FOL_PX[%d] = uint[%d](%s);\n" % [words.size(), words.size(), ", ".join(words)]
 	var fts := []
 	var dens := []

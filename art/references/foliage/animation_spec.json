@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "daybloom": {
+      "asset_id": "daybloom",
+      "frame_count": 4,
+      "timing_source": "adjustable_inspection_default",
+      "playback": "reversible",
+      "forward_sequence": [
+        "daybloom_01",
+        "daybloom_02",
+        "daybloom_03",
+        "daybloom_04"
+      ],
+      "reverse_sequence": [
+        "daybloom_04",
+        "daybloom_03",
+        "daybloom_02",
+        "daybloom_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false,
+      "inspection_durations_ms": [
+        300,
+        250,
+        250,
+        300
+      ],
+      "gif": {
+        "sequence_indices": [
+          0,
+          1,
+          2,
+          3,
+          2,
+          1
+        ],
+        "durations_ms": [
+          300,
+          250,
+          250,
+          300,
+          250,
+          250
+        ],
+        "loop": true
+      },
+      "notes": "Open and Close move through the same four poses in opposite directions and hold the endpoint. The game chooses when to start."
+    },
+    "dandelion": {
+      "asset_id": "dandelion",
+      "frame_count": 4,
+      "timing_source": "adjustable_inspection_default",
+      "playback": "one_shot",
+      "sequence": [
+        "dandelion_01",
+        "dandelion_02",
+        "dandelion_03",
+        "dandelion_04"
+      ],
+      "hold_last": true,
+      "automatic_regrowth": false,
+      "inspection_durations_ms": [
+        500,
+        160,
+        240,
+        500
+      ],
+      "gif": {
+        "sequence_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "durations_ms": [
+          500,
+          160,
+          240,
+          500
+        ],
+        "loop": false
+      },
+      "notes": "Release plays once and holds the spent head. Replay is an inspection control; it does not imply automatic regrowth."
+    },
+    "glow_bellflower": {
+      "asset_id": "glow_bellflower",
+      "frame_count": 4,
+      "timing_source": "adjustable_inspection_default",
+      "playback": "loop",
+      "sequence": [
+        "glow_bellflower_01",
+        "glow_bellflower_02",
+        "glow_bellflower_03",
+        "glow_bellflower_04"
+      ],
+      "inspection_durations_ms": [
+        400,
+        400,
+        400,
+        400
+      ],
+      "gif": {
+        "sequence_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "durations_ms": [
+          400,
+          400,
+          400,
+          400
+        ],
+        "loop": true
+      },
+      "notes": "Four-pose bell pulse loop in daylight colors."
+    }
+  },
+  "notes": "Artwork playback only. Timings are adjustable inspection defaults. No automatic day/night state, regrowth, physics or game integration is supplied."
+}

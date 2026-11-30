@@ -905,6 +905,8 @@ func _test_foliage() -> void:
 	var heights := {}
 	var colours := {}
 	var plants := {}
+	var wood := 0
+	var anim := 0
 	for k in 30:
 		var c: int = pc.x - 300 + k * 20
 		var gr: int = bs.ground_row(c)
@@ -912,7 +914,14 @@ func _test_foliage() -> void:
 		var bgs: PackedInt32Array = rr["bg"]
 		for i in bgs.size():
 			var v: int = bgs[i]
-			if (v & 255) != Defs.FOLIAGE:
+			if (v & 255) == Defs.FOLIANIM:
+				anim += 1
+				if ((v >> 30) & 3) != 3 or (v >> 26) & 15 >= Defs.Foliage.PLANTS.filter(func(pp): return pp.has("frames")).size():
+					bad.append("an animated cell's plant %d" % ((v >> 26) & 15))
+				continue
+			if (v & 255) == Defs.FOLIWOOD:
+				wood += 1
+			elif (v & 255) != Defs.FOLIAGE:
 				continue
 			cells += 1
 			var ci := (v >> 16) & 63
@@ -926,7 +935,8 @@ func _test_foliage() -> void:
 			colours[ci] = true
 			plants["%d:%d" % [int((c + i % 20) / 6), (v >> 26) & 15]] = true
 	var wind_ok: bool = absf(float(g.gpu.params[5 * 4 + 2]) - float(g.wind)) < 0.001
-	var leaf_ok: bool = Defs.BGDEBRIS[Defs.FOLIAGE] == Defs.LITTER and Defs.DEBRIS[Defs.FOLIAGE] == Defs.LITTER and Defs.PLACE[Defs.FOLIAGE] == 0
+	var leaf_ok: bool = Defs.BGDEBRIS[Defs.FOLIAGE] == Defs.LITTER and Defs.DEBRIS[Defs.FOLIAGE] == Defs.LITTER and Defs.PLACE[Defs.FOLIAGE] == 0 \
+		and Defs.BGDEBRIS[Defs.FOLIWOOD] == Defs.TIMBER and Defs.BGDEBRIS[Defs.FOLIANIM] == Defs.LITTER
 	# the sway: a gale one way, then the other (main `wind`, eased back each frame toward the climate's), a picture of
 	# each; the ground's plants away from the mage lean, so the two differ there
 	var shots := []
@@ -951,5 +961,5 @@ func _test_foliage() -> void:
 	var sway_ok := moved > 20
 	var ok: bool = cells >= 40 and plants.size() >= 6 and heights.size() >= 3 and colours.size() >= 3 and bad.is_empty() and loose * 20 <= cells and wind_ok and leaf_ok and sway_ok
 	_ok("drawn foliage grows in the starting forest: its own colours, heights and plants, standing, and swaying in the wind", ok,
-		"%d cells, about %d plants, %d colours, heights %s, %d loose%s; wind passed %s; leaves %s; %d sample pixels changed leaning left then right; pictures foliage.png, foliage2.png" % [cells,
+		"%d cells (%d of them wood), %d of animated plants, about %d plants, %d colours, heights %s, %d loose%s; wind passed %s; leaves %s; %d sample pixels changed leaning left then right; pictures foliage.png, foliage2.png" % [cells, wood, anim,
 		plants.size(), colours.size(), str(heights.keys()), loose, ("; " + ", ".join(bad.slice(0, 5))) if not bad.is_empty() else "", wind_ok, leaf_ok, moved])

@@ -105,7 +105,12 @@ Notes for development sessions on this part of the game. The rules that apply ev
   water.png).
 
 ## Drawn foliage's look and sway (29 Nov, render.comp; generation.md "Drawn foliage")
-- `plantColor`: a FOLIAGE cell is its own colour, FOL_PAL[bits 16-21], lit like any plant.
+- `plantColor`: a FOLIAGE or FOLIWOOD cell is its own colour, FOL_PAL[bits 16-21], lit like any plant.
+- `folAnimPx`: an animated plant's (FOLIANIM) pixel in the frame of the moment, drawn as a still foliage pixel (or
+  nothing where that frame is empty). "day" (Daybloom): closed at night, open by day, by the daylight at the cell
+  (`dot(up, sunDir)`, fully open from 0.8). "loop" (Glow Bellflower): a frame every `ticks` (24, the user's 400 ms),
+  each plant on its own beat. "brush" (Dandelion): the puff loosens (frame 2) with the mage within 9 cells of its root;
+  spent, its seeds fly (frame 3) while the mage is within 7, then it holds the spent head (frame 4).
 - `folShift`: each foliage cell leans -1, 0 or 1 picture pixels: the wind (main `wind`, sent as P.p[5].z, + toward
   screen right) and gusts running along the ground (two sines, about 3.7 s and 10 s), times its height above the
   plant's foot / 4, so the bottom two rows hold still and tall stems sway even in calm weather; and away from the mage

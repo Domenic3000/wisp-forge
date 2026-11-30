@@ -272,12 +272,46 @@ int folShift(uint a, vec2 cp, vec2 pr) {
 	return lean >= 0.5 ? 1 : (lean <= -0.5 ? -1 : 0);
 }
 
+// An animated drawn plant's pixel now (foliage.gd: Daybloom, Dandelion, Glow Bellflower): the cell keeps where in its
+// picture it is (x 16-19, mirrored 20, spent 21, y 22-25, which plant 26-29); the frame is the moment's: "day" opens
+// with the daylight at the cell, "loop" pulses (`ticks` a frame, each plant on its own beat), "brush" (the dandelion)
+// loosens as the mage comes near, lets its seeds fly while the mage is close once spent (plants.comp marks it), then
+// holds its spent head. 0 where this frame has nothing.
+uint folAnimPx(uint a, ivec2 cw, vec2 cp) {
+	int pl = FOL_ANIM[(a >> 26) & 15u];
+	uint fl = FOL_FLAG[pl], dim = FOL_DIM[pl];
+	int w = int(dim & 255u), h = int((dim >> 8) & 255u);
+	int ix = int((a >> 16) & 15u), iy = int((a >> 22) & 15u);
+	int dx = (int((fl >> 8) & 255u) - ix) * ((a & 0x100000u) != 0u ? -1 : 1);
+	uint kind = (fl >> 3) & 3u;
+	int f = 0;
+	if (kind == 0u) {
+		float day = clamp(dot(normalize(cp), sunDir()) * 1.6 + 0.15, 0.0, 1.0);
+		f = int(clamp((day - 0.2) * 5.0, 0.0, 3.0));
+	} else if (kind == 2u) {
+		f = int(floor(TIME / float(max((fl >> 16) & 255u, 1u)) + float(hashu(uint(cw.x + dx) * 2654435761u) & 3u))) & 3;
+	} else {
+		// the root, in the world, and how near the mage is to it
+		vec2 root = cp + (float(h - 1 - iy)) * -normalize(cp) + float(dx) * vec2(-cp.y, cp.x) / max(length(cp), 1.0);
+		vec2 mp = P.p[6].zw;
+		vec2 nu = mp / max(length(mp), 1.0);
+		vec2 dd = root - mp;
+		float up = dot(dd, nu);
+		float near = length(dd - nu * up);
+		bool by = abs(up) < 14.0;
+		if ((a & 0x200000u) != 0u) f = (by && near < 7.0) ? 2 : 3;
+		else f = (by && near < 9.0) ? 1 : 0;
+	}
+	int idx = int(dim >> 16) + f * w * h + iy * w + ix;
+	return (FOL_PX[idx >> 2] >> (8 * (idx & 3))) & 255u;
+}
+
 // Trees, bushes and cacti, shaded from their shape: light from the upper left, so top and left
 // edges catch it and the right side and undersides fall into shadow. Leaves clump, bark has
 // grooves and knots, cacti have ribs, spines and the odd flower on top, charred wood glints.
 vec3 plantColor(uint b, uint ab, ivec2 w, uint bu, uint bd, uint bl, uint br) {
 	// (drawn foliage, foliage.gd: each cell its own colour from the art)
-	if (b == M_FOLIAGE) return FOL_PAL[(ab >> 16) & 63u];
+	if (b == M_FOLIAGE || b == M_FOLIWOOD) return FOL_PAL[(ab >> 16) & 63u];
 	uint hs = hashu(uint(w.x) * 2654435761u ^ uint(w.y) * 40503u ^ 0x77u);
 	float hr = float(hs & 1023u) / 1024.0;
 	int l = 1;
@@ -699,6 +733,13 @@ void main() {
 		if (!opaque) {
 			// drawn foliage sways (`folShift`): this pixel shows the foliage cell leaning onto it from beside it, and a
 			// foliage cell that leans away shows what's behind it
+			// an animated drawn plant shows the moment's frame: its pixel there, or nothing (then it's drawn as a still,
+			// with no height, so it holds still)
+			if (b == M_FOLIANIM && (ab & BG_WALL) == 0u) {
+				uint ci = folAnimPx(ab, w, pos);
+				if (ci == 0u) { b = 0u; ab = 0u; }
+				else { b = M_FOLIAGE; ab = 0xC0000000u | (ci << 16) | (ab & 0xFF00u) | M_FOLIAGE; }
+			}
 			if (b == M_FOLIAGE || b == 0u) {
 				vec2 pr = screenToWorld(px + vec2(1.0, 0.0)) - pos;
 				uint sab = 0u;
@@ -715,7 +756,7 @@ void main() {
 			}
 			if (b != 0u) {
 				uint bu = 0u, bd = 0u, bl = 0u, br = 0u;
-				bool plant = (b == M_LEAF || b == M_WOOD || b == M_ROOT || b == M_CACTUS || b == M_COAL || b == M_CAP || b == M_STALK || b == M_DRYGRASS || b == M_FOLIAGE) && (ab & BG_WALL) == 0u;
+				bool plant = (b == M_LEAF || b == M_WOOD || b == M_ROOT || b == M_CACTUS || b == M_COAL || b == M_CAP || b == M_STALK || b == M_DRYGRASS || b == M_FOLIAGE || b == M_FOLIWOOD) && (ab & BG_WALL) == 0u;
 				if (plant) {
 					bu = bgAtPos(screenToWorld(px + vec2(0.0, -1.0))); bd = bgAtPos(screenToWorld(px + vec2(0.0, 1.0)));
 					bl = bgAtPos(screenToWorld(px + vec2(-1.0, 0.0))); br = bgAtPos(screenToWorld(px + vec2(1.0, 0.0)));

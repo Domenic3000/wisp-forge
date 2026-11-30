@@ -769,11 +769,17 @@ int folPick(int set, float h) {
 	for (int k = FOL_SET_A[set]; k < FOL_SET_B[set]; k++) if (((FOL_ITEM[k] >> 8) & 255u) >= want) return int(FOL_ITEM[k] & 255u);
 	return int(FOL_ITEM[FOL_SET_B[set] - 1] & 255u);
 }
-// the palette index of a plant's pixel (x from the left, y from the top; 0 empty)
-uint folPx(uint dim, int x, int y) {
-	int w = int(dim & 255u);
-	int idx = int(dim >> 16) + y * w + x;
+// the palette index of a plant's pixel (x from the left, y from the top; 0 empty) in frame f (an animated plant's
+// fifth, 4, is where any frame has a pixel)
+uint folPxF(uint dim, int f, int x, int y) {
+	int w = int(dim & 255u), h = int((dim >> 8) & 255u);
+	int idx = int(dim >> 16) + f * w * h + y * w + x;
 	return (FOL_PX[idx >> 2] >> (8 * (idx & 3))) & 255u;
+}
+// an animated plant's number among them (FOL_ANIM), which its cells keep
+uint folAnimOf(int pl) {
+	for (int k = 0; k < FOL_ANIM_N; k++) if (FOL_ANIM[k] == pl) return uint(k);
+	return 0u;
 }
 // the slot's plant, if it has one: where its middle stands
 bool folSlot(int set, int bb, out int pl, out float cx) {
@@ -991,15 +997,26 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			int pl; float cx;
 			if (!folSlot(fset, fb + k, pl, cx)) continue;
 			uint dim = FOL_DIM[pl];
+			uint fl = FOL_FLAG[pl];
 			int w = int(dim & 255u), h = int((dim >> 8) & 255u);
 			if (up >= h) continue;
 			int ix = int(floor(arc - cx + float(w) * 0.5));
 			if (ix < 0 || ix >= w) continue;
-			if (h2(ivec2(fb + k, 734), SEED) < 0.5) ix = w - 1 - ix;
-			uint ci = folPx(dim, ix, h - 1 - up);
+			bool flip = h2(ivec2(fb + k, 734), SEED) < 0.5;
+			if (flip) ix = w - 1 - ix;
+			int iy = h - 1 - up;
+			if ((fl & 4u) != 0u) {
+				// an animated plant: a cell wherever any frame has a pixel, keeping where in the picture it is (x, mirrored,
+				// y from the top, which animated plant); render.comp draws the frame of the moment
+				if (folPxF(dim, 4, ix, iy) == 0u) continue;
+				floraId = 0xC000u | uint(ix) | (flip ? 16u : 0u) | (uint(iy) << 6) | (folAnimOf(pl) << 10);
+				return M_FOLIANIM;
+			}
+			uint ci = folPxF(dim, 0, ix, iy);
 			if (ci == 0u) continue;
-			floraId = 0xC000u | ci | (uint(min(up, 15)) << 6) | ((uint(fb + k) & 15u) << 10);
-			return M_FOLIAGE;
+			// (a still plant, "still" or "wood", keeps height 0, so it never sways; wood is FOLIWOOD)
+			floraId = 0xC000u | ci | (((fl & 1u) != 0u ? 0u : uint(min(up, 15))) << 6) | ((uint(fb + k) & 15u) << 10);
+			return (fl & 2u) != 0u ? M_FOLIWOOD : M_FOLIAGE;
 		}
 		floraId = 0u;
 		return 0u;

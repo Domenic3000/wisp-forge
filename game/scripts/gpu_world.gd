@@ -226,7 +226,7 @@ func _make_static_sets() -> void:
 	sets["move"] = _mkset("move", [[0, world_buf]])
 	sets["boundary"] = _mkset("boundary", [[0, world_buf]])
 	sets["support"] = _mkset("support", [[0, world_buf], [8, aux_buf]])
-	sets["plants"] = _mkset("plants", [[0, world_buf], [8, aux_buf]])
+	sets["plants"] = _mkset("plants", [[0, world_buf], [1, params_buf], [8, aux_buf]])   # (params: the mage, for a dandelion)
 	sets["topple"] = _mkset("topple", [[0, world_buf]])
 	sets["brush"] = _mkset("brush", [[0, world_buf], [1, params_buf], [3, counts_buf], [8, aux_buf]])
 
