@@ -1,0 +1,1231 @@
+{
+  "schema": "authored-pixel-maps/1",
+  "symbols": "0123456789abcdef",
+  "frames": [
+    {
+      "id": "spore_puff_idle_01",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "....1111....",
+        "...144441...",
+        "..16644331..",
+        ".1466433331.",
+        ".1344333631.",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "idle",
+      "pose": "Rest",
+      "frame": 1,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 550,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_idle_02",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "...111111...",
+        "..14444431..",
+        "..16644331..",
+        ".1466433331.",
+        ".1344333631.",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "idle",
+      "pose": "Breath",
+      "frame": 2,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 550,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_walk_01",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "....1111....",
+        "...144441...",
+        "..16644331..",
+        ".1466433331.",
+        ".1344333631.",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        "...77...71..",
+        "........76.."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "walk",
+      "pose": "Near foot forward",
+      "frame": 1,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 220,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "lifted forward return starts",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              10
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "forward contact",
+          "pixels": [
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_walk_02",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "....1111....",
+        "...166441...",
+        "..16643331..",
+        ".1344333631.",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        "....7771....",
+        "......76...."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "walk",
+      "pose": "Near foot planted",
+      "frame": 2,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 220,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "lifted forward return",
+          "pixels": [
+            [
+              4,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted rearward sweep",
+          "pixels": [
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              7,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_walk_03",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "....1111....",
+        "...144441...",
+        "..16644331..",
+        ".1466433331.",
+        ".1344333631.",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        "....76.71...",
+        ".......77..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "walk",
+      "pose": "Far foot forward",
+      "frame": 3,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 220,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "forward contact",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "lifted forward return starts",
+          "pixels": [
+            [
+              4,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_walk_04",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "....1111....",
+        "...166441...",
+        "..16643331..",
+        ".1344333631.",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        ".....7176...",
+        ".....77....."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "walk",
+      "pose": "Far foot planted",
+      "frame": 4,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 220,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted rearward sweep",
+          "pixels": [
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "lifted forward return",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              8,
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_windup_01",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "....1111....",
+        "...144441...",
+        "..14664431..",
+        ".1466643331.",
+        ".1444433331.",
+        ".1344333631.",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "windup",
+      "pose": "Swelling",
+      "frame": 1,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 280,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_windup_02",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "....1111....",
+        "..11444411..",
+        ".1446644331.",
+        ".1466643331.",
+        "144443333331",
+        "143333336331",
+        "133333333331",
+        ".1366339191.",
+        ".1237338181.",
+        "..12333321..",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "windup",
+      "pose": "Fully swollen",
+      "frame": 2,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 280,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_burst_01",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "......5.....",
+        "......65....",
+        "...56....55.",
+        "...5......6.",
+        "............",
+        "...111111...",
+        "..14666431..",
+        ".1366339191.",
+        "..123338181.",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "burst",
+      "pose": "Release spores",
+      "frame": 1,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 140,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ],
+      "detached_components": [
+        {
+          "name": "left released spore clump",
+          "pixels": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "name": "upper released spore clump",
+          "pixels": [
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ]
+          ]
+        },
+        {
+          "name": "right released spore clump",
+          "pixels": [
+            [
+              9,
+              3
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_burst_02",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "......5.....",
+        "......65....",
+        ".56.......55",
+        ".5.........6",
+        "............",
+        "............",
+        "....1111....",
+        "..11446611..",
+        ".1366339191.",
+        "..123338181.",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "burst",
+      "pose": "Cloud expands",
+      "frame": 2,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 180,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ],
+      "detached_components": [
+        {
+          "name": "left outward spore clump",
+          "pixels": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "name": "upper outward spore clump",
+          "pixels": [
+            [
+              6,
+              0
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "right outward spore clump",
+          "pixels": [
+            [
+              10,
+              2
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_recover_01",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "....1111....",
+        "..11446611..",
+        ".1366339191.",
+        "..123338181.",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "recover",
+      "pose": "Deflated",
+      "frame": 1,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 450,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_sleep_01",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "....1111....",
+        "...144441...",
+        "..16644331..",
+        ".1466433331.",
+        ".1344333631.",
+        ".1366611311.",
+        "..12333321..",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "sleep",
+      "pose": "Sleep",
+      "frame": 1,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 850,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_puff_sleep_02",
+      "size": [
+        12,
+        12
+      ],
+      "rows": [
+        "............",
+        "............",
+        "....1111....",
+        "...144441...",
+        "...144441...",
+        "..16644331..",
+        ".1466433331.",
+        ".1344333631.",
+        ".1366611311.",
+        "..12333321..",
+        "...71..71...",
+        "...77..76..."
+      ],
+      "grounded": true,
+      "creature": "spore_puff",
+      "animation": "sleep",
+      "pose": "Slow breath",
+      "frame": 2,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "preview_ms": 850,
+      "foot_clusters": [
+        {
+          "name": "far foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        },
+        {
+          "name": "near foot",
+          "phase": "planted",
+          "pixels": [
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mycelite_idle_01",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "..........",
+        "...cccc...",
+        "..caeeac..",
+        ".ca899aac.",
+        "caa89aa89c",
+        ".cbbbbacc.",
+        "..cc766d1.",
+        "...1766d1.",
+        "...176611.",
+        "...177661.",
+        "..177.1661"
+      ],
+      "grounded": true,
+      "creature": "mycelite",
+      "animation": "idle",
+      "pose": "Stand"
+    },
+    {
+      "id": "mycelite_idle_02",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "..........",
+        "..........",
+        "...cccc...",
+        "..caeeac..",
+        ".ca899aac.",
+        "caa89aa89c",
+        ".cbbbbacc.",
+        "..cc766d1.",
+        "...1766d1.",
+        "...177611.",
+        "..177.1661"
+      ],
+      "grounded": true,
+      "creature": "mycelite",
+      "animation": "idle",
+      "pose": "Breathe"
+    },
+    {
+      "id": "mycelite_croak_01",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "...cccc...",
+        "..caaaac..",
+        ".caeeaaac.",
+        "caa899aaac",
+        "caa89aa89c",
+        "cbbbbbaabc",
+        ".cbbbbacc.",
+        "..cc766d1.",
+        "...1766d1.",
+        "...176611.",
+        "...177661.",
+        "..177.1661"
+      ],
+      "grounded": true,
+      "creature": "mycelite",
+      "animation": "croak",
+      "pose": "Cap puffed"
+    },
+    {
+      "id": "mycelite_croak_02",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "...cccc...",
+        "..caeeac..",
+        ".ca899aac.",
+        "caa89aa89c",
+        "cbbbbbaabc",
+        ".cbbbbacc.",
+        "..cc766d1.",
+        "...1766d1.",
+        "...176611.",
+        "...177661.",
+        "..177.1661"
+      ],
+      "grounded": true,
+      "creature": "mycelite",
+      "animation": "croak",
+      "pose": "Cap relaxes"
+    },
+    {
+      "id": "mycelite_crouch_01",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "..cccccc..",
+        ".ca899a9c.",
+        "cbbbbba8ac",
+        ".cc1766d1.",
+        "...177611.",
+        "..177.1661"
+      ],
+      "grounded": true,
+      "creature": "mycelite",
+      "animation": "crouch",
+      "pose": "Squashed low"
+    },
+    {
+      "id": "mycelite_hop_01",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "...cccc...",
+        "..caeeac..",
+        ".ca899aac.",
+        "caa89aa89c",
+        ".cbbbbacc.",
+        "..cc766d1.",
+        "...1766d1.",
+        "...176611.",
+        "..177661..",
+        ".177.166..",
+        ".........."
+      ],
+      "grounded": false,
+      "creature": "mycelite",
+      "animation": "hop",
+      "pose": "Rising"
+    },
+    {
+      "id": "mycelite_hop_02",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "..........",
+        "...cccc...",
+        "..caeeac..",
+        ".ca899aac.",
+        "caa89aa89c",
+        ".cbbbbacc.",
+        "..cc766d1.",
+        "...1766d1.",
+        "...176611.",
+        "..171.161.",
+        ".177..1661"
+      ],
+      "grounded": false,
+      "creature": "mycelite",
+      "animation": "hop",
+      "pose": "Falling"
+    },
+    {
+      "id": "mycelite_mouth_open_01",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "..........",
+        "...cccc...",
+        "..caeeac..",
+        ".ca899aac.",
+        "caa89aa89c",
+        ".cbbbbacc.",
+        "..cc766d1.",
+        "...1766111",
+        "...1766111",
+        "...1776671",
+        "..177.1661"
+      ],
+      "grounded": true,
+      "creature": "mycelite",
+      "animation": "mouth_open",
+      "pose": "Mouth open",
+      "mouth_anchor": [
+        10,
+        9
+      ],
+      "mouth_anchor_coordinate_system": "pixel-edge",
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "mouth_offset_from_origin": [
+        5,
+        -3
+      ]
+    },
+    {
+      "id": "mycelite_sleep_01",
+      "size": [
+        10,
+        12
+      ],
+      "rows": [
+        "..........",
+        "..........",
+        "..........",
+        "..........",
+        "...cccc...",
+        "..caeeac..",
+        ".ca899aac.",
+        "caa89aa89c",
+        ".cbbbbacc.",
+        "..cc761161",
+        "...177661.",
+        "..177.1661"
+      ],
+      "grounded": true,
+      "creature": "mycelite",
+      "animation": "sleep",
+      "pose": "Eyes shut"
+    }
+  ]
+}

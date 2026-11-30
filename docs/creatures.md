@@ -101,6 +101,11 @@ Notes for development sessions on this part of the game. The rules that apply ev
 - A tongue shows only while a frog flicks at a fly or lashes at you (`Ecology.tick` clears it otherwise: one roused
   mid-flick kept it standing up). Carcasses fall to the ground or rise to the top of water (`update_world`: "rest",
   re-checked every 30 frames). Mire Leech rad 2.3, Sand Viper rad 2.4, Glow Worm 1.9 (user: the small worms were tiny).
+- Mirecap Grove's creatures (30 Nov, the user's own sheets; user: "Alright whats next for creatures and enemies? Lets do
+  some more of those"): the Spore Puff (overlay `_puffer_frame`: swells through its cloud's wind-up, bursts as it lets
+  the cloud go, deflates) and the Mycelite (a hopper, `_hopper_frame`, in the frogs' rows; its idle "croak" puffs its
+  cap without the croak's sound, ecology.gd). The plant that was the Spore Puff is the Puffcap. Tests: "sporepuff",
+  "frogs".
 - Prey creatures: hare (forest, savanna, mountain), snowhare, deer (a herd of 3), skink, reedfrog. Test: `_test_ecology`
   ("ecology").
 - Sizes true to life (user, 21 Nov: "accurate to size compared to the player"): a cell is about 10 cm (the mage's

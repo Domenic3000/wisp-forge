@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "native_frame_count": 22,
+  "exact_maps_and_pngs": true,
+  "creatures": {
+    "spore_puff": {
+      "frame_size": [
+        12,
+        12
+      ],
+      "frames": 13,
+      "sheet_size": [
+        48,
+        72
+      ],
+      "unused_cells": 11,
+      "native_sheet_crops_exact": true,
+      "unused_cells_transparent": true,
+      "actual_opaque_colors": 9
+    },
+    "mycelite": {
+      "frame_size": [
+        10,
+        12
+      ],
+      "frames": 9,
+      "sheet_size": [
+        20,
+        72
+      ],
+      "unused_cells": 3,
+      "native_sheet_crops_exact": true,
+      "unused_cells_transparent": true,
+      "actual_opaque_colors": 10
+    }
+  },
+  "existing_foliage_preserved": true
+}

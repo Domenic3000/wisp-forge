@@ -1,0 +1,317 @@
+{
+  "palette": [
+    {
+      "id": 1,
+      "role": "outline",
+      "hex": "#35273f"
+    },
+    {
+      "id": 2,
+      "role": "violet_shadow",
+      "hex": "#523657"
+    },
+    {
+      "id": 3,
+      "role": "violet_body",
+      "hex": "#85507d"
+    },
+    {
+      "id": 4,
+      "role": "violet_light",
+      "hex": "#b77fa2"
+    },
+    {
+      "id": 5,
+      "role": "lavender",
+      "hex": "#b296cd"
+    },
+    {
+      "id": 6,
+      "role": "cream",
+      "hex": "#f3e8ca"
+    },
+    {
+      "id": 7,
+      "role": "cream_shadow",
+      "hex": "#d2ad79"
+    },
+    {
+      "id": 8,
+      "role": "teal_mid",
+      "hex": "#3b9b91"
+    },
+    {
+      "id": 9,
+      "role": "teal_glow",
+      "hex": "#83e6cb"
+    },
+    {
+      "id": 10,
+      "role": "blue_body",
+      "hex": "#699ed0"
+    },
+    {
+      "id": 11,
+      "role": "blue_shadow",
+      "hex": "#3e6d9e"
+    },
+    {
+      "id": 12,
+      "role": "blue_dark",
+      "hex": "#284260"
+    },
+    {
+      "id": 13,
+      "role": "yellow_eye",
+      "hex": "#ffd23a"
+    },
+    {
+      "id": 14,
+      "role": "blue_light",
+      "hex": "#add5e7"
+    },
+    {
+      "id": 15,
+      "role": "teal_dark",
+      "hex": "#205350"
+    }
+  ],
+  "pixel_symbols": "0123456789abcdef",
+  "transparent_symbol": ".",
+  "max_opaque_colours": 15,
+  "facing": "right",
+  "notes": "NEW CREATURES, preserve existing static Spore Puff plant. Author exact pixel maps; nativeframes transparent alpha0/255. Fixed logical bottom-center origin; grounded states bottomrow. Hops allow airborne feet. Only intentional Spore Puff burst cloud can be detached. Creamspots/tealeyes must stay attached to body; stubby feet contain visible colored clusters rather than isolated outlinepixels. Choose all poses deliberately. Reference-image sheets are morphology only.",
+  "creatures": {
+    "spore_puff": {
+      "name": "Spore Puff",
+      "description": "Slow walking purple puffball creature, cream spots, glowing teal eyes, tiny stubby feet. Peaceful unless disturbed. Swells then bursts a spore cloud and deflates.",
+      "size": [
+        12,
+        12
+      ],
+      "origin_edge": [
+        6,
+        12
+      ],
+      "sheet_columns": 4,
+      "allowed_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            550,
+            550
+          ],
+          "poses": [
+            "Rest",
+            "Breath"
+          ]
+        },
+        {
+          "id": "walk",
+          "name": "Walk",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            220,
+            220,
+            220,
+            220
+          ],
+          "poses": [
+            "Near foot forward",
+            "Near foot planted",
+            "Far foot forward",
+            "Far foot planted"
+          ]
+        },
+        {
+          "id": "windup",
+          "name": "Wind-up",
+          "count": 2,
+          "mode": "external",
+          "preview_ms": [
+            280,
+            280
+          ],
+          "poses": [
+            "Swelling",
+            "Fully swollen"
+          ]
+        },
+        {
+          "id": "burst",
+          "name": "Burst",
+          "count": 2,
+          "mode": "external",
+          "preview_ms": [
+            140,
+            180
+          ],
+          "poses": [
+            "Release spores",
+            "Cloud expands"
+          ]
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            450
+          ],
+          "poses": [
+            "Deflated"
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            850,
+            850
+          ],
+          "poses": [
+            "Sleep",
+            "Slow breath"
+          ]
+        }
+      ]
+    },
+    "mycelite": {
+      "name": "Mycelite",
+      "description": "Small blue mushroom creature, teal-spotted cap, cream stalk-body, yellow eyes. Right-facing side view, hopping defender which spits spores. Cap puffs up for croak.",
+      "size": [
+        10,
+        12
+      ],
+      "origin_edge": [
+        5,
+        12
+      ],
+      "sheet_columns": 2,
+      "frog_row_order": [
+        "idle",
+        "croak",
+        "crouch",
+        "hop",
+        "mouth_open",
+        "sleep"
+      ],
+      "aliases": {
+        "spit": "mouth_open",
+        "asleep": "sleep"
+      },
+      "allowed_palette_ids": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            500,
+            500
+          ],
+          "poses": [
+            "Stand",
+            "Breathe"
+          ]
+        },
+        {
+          "id": "croak",
+          "name": "Croak",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            240,
+            240
+          ],
+          "poses": [
+            "Cap puffed",
+            "Cap relaxes"
+          ]
+        },
+        {
+          "id": "crouch",
+          "name": "Crouch",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            220
+          ],
+          "poses": [
+            "Squashed low"
+          ]
+        },
+        {
+          "id": "hop",
+          "name": "Hop",
+          "count": 2,
+          "mode": "external",
+          "preview_ms": [
+            180,
+            180
+          ],
+          "poses": [
+            "Rising",
+            "Falling"
+          ]
+        },
+        {
+          "id": "mouth_open",
+          "name": "Spit",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            170
+          ],
+          "poses": [
+            "Mouth open"
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            1000
+          ],
+          "poses": [
+            "Eyes shut"
+          ]
+        }
+      ]
+    }
+  }
+}

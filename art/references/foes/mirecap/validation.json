@@ -1,0 +1,565 @@
+{
+  "status": "pass",
+  "schema": "native-pixel-assets/1",
+  "name": "mirecap-creatures",
+  "frame_count": 22,
+  "animation_count": 12,
+  "declared_palette_count": 15,
+  "actual_opaque_color_count": 14,
+  "max_opaque_colours": 15,
+  "frames": {
+    "spore_puff_idle_01": {
+      "file": "native/spore_puff_idle_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 74,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        74
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "611659d014ba321706f89f24facc4cae50cc958c05cc8ac822ec93e37449ffd5"
+    },
+    "spore_puff_idle_02": {
+      "file": "native/spore_puff_idle_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 78,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        78
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "36ecc301d7a1a35075cf7545071ad8c94d8e1c4842faef35cd7673956374b551"
+    },
+    "spore_puff_walk_01": {
+      "file": "native/spore_puff_walk_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 72,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        72
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "dc3153331e7d10f04767578fcc66b08613c0c821f5c461eecaf4828136bdc4de"
+    },
+    "spore_puff_walk_02": {
+      "file": "native/spore_puff_walk_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 62,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        62
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "2b64cc6b801c8918f22fbad89e1d3e8c11359a192baa1f600e5c366ebd75b8c5"
+    },
+    "spore_puff_walk_03": {
+      "file": "native/spore_puff_walk_03.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 72,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        72
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "5a787fd1a1ec3a2d7c96452b1310394210b181b857c8c777a684f2f4f9dd1ab8"
+    },
+    "spore_puff_walk_04": {
+      "file": "native/spore_puff_walk_04.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 62,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        62
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "0c7240fe177e10ad6d250f0804e8b7df19ab31b9779c844ab934eb5d3338c65b"
+    },
+    "spore_puff_windup_01": {
+      "file": "native/spore_puff_windup_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 84,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        84
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "03335b132c1e21e730193a06e698ad8ac57100a365b796b8715a21789d8797c7"
+    },
+    "spore_puff_windup_02": {
+      "file": "native/spore_puff_windup_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 104,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        104
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a7fcd8b772bc631b86216e050c0beb24c3fb0344b192cedd8a2ed616010337ee"
+    },
+    "spore_puff_burst_01": {
+      "file": "native/spore_puff_burst_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 50,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        41,
+        3,
+        3,
+        3
+      ],
+      "declared_detached_components": 3,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "6a18d262e195587a66dc69d329bf14a7131386a4ca55ea37d687c14e469130b5"
+    },
+    "spore_puff_burst_02": {
+      "file": "native/spore_puff_burst_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 48,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        39,
+        3,
+        3,
+        3
+      ],
+      "declared_detached_components": 3,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "fc827df090c1d5397517fb23be7062b566a054010a454903e82a13abe7c836f3"
+    },
+    "spore_puff_recover_01": {
+      "file": "native/spore_puff_recover_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 39,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        39
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "6086e3d8ea384c47236787f79d4e742aee2390a034c1be6ec26092a7fa6d51c5"
+    },
+    "spore_puff_sleep_01": {
+      "file": "native/spore_puff_sleep_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 64,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        64
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "bd5e90d391f4c523b4a3aa8448979552dec74101c44ec8ac5626b8cbec17ca7b"
+    },
+    "spore_puff_sleep_02": {
+      "file": "native/spore_puff_sleep_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 70,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        70
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "515c3d6f0bb8912c8b037dfe0bc40e8c3352bf0712c323c7e66e46643679aa81"
+    },
+    "mycelite_idle_01": {
+      "file": "native/mycelite_idle_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 68,
+      "opaque_color_count": 10,
+      "component_sizes": [
+        68
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "b93ffca56f1bd327b3f4669e59fcd4c8d740726932e5252ca12dd4713622dbd4"
+    },
+    "mycelite_idle_02": {
+      "file": "native/mycelite_idle_02.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 62,
+      "opaque_color_count": 10,
+      "component_sizes": [
+        62
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "5c8cd52c14f8bcbdb135712c72e28ad85756f01e8a318a386d5bc7cde3e48f4e"
+    },
+    "mycelite_croak_01": {
+      "file": "native/mycelite_croak_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 88,
+      "opaque_color_count": 10,
+      "component_sizes": [
+        88
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "2e0e593e8c86d854c8a65dabcee6db414597f81aa7bd146b736d37bee7a55806"
+    },
+    "mycelite_croak_02": {
+      "file": "native/mycelite_croak_02.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 78,
+      "opaque_color_count": 10,
+      "component_sizes": [
+        78
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "4dc4dc0724506b817dd7131a35ba0a4c979869dc1800db23b288b293293ef77f"
+    },
+    "mycelite_crouch_01": {
+      "file": "native/mycelite_crouch_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 45,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        45
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "49430b936da8f477cb512c3cc8550313dbe7bb335a2334a7d7c165397abb4dfd"
+    },
+    "mycelite_hop_01": {
+      "file": "native/mycelite_hop_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 67,
+      "opaque_color_count": 10,
+      "component_sizes": [
+        67
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "e955704bf9004984e9439308f84b06b1dbf0f12dc9712757e8bdcf4c0d58f0ce"
+    },
+    "mycelite_hop_02": {
+      "file": "native/mycelite_hop_02.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 68,
+      "opaque_color_count": 10,
+      "component_sizes": [
+        68
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "0aaaf2fb90fe0dbe210fe23329df5618ad1b6e00eef61385d5b3882a928fac1c"
+    },
+    "mycelite_mouth_open_01": {
+      "file": "native/mycelite_mouth_open_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 71,
+      "opaque_color_count": 10,
+      "component_sizes": [
+        71
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "633b87bfe8cb37d488157297dafc2ac59f21b52d74f6245de8a53966b1d4eb3f"
+    },
+    "mycelite_sleep_01": {
+      "file": "native/mycelite_sleep_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 57,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        57
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "d94b5eadc1c7f8dd25d60d3bd375c051e6476f2a27f589754bd26afaaa6a57c3"
+    }
+  },
+  "animations": {
+    "spore_puff_idle": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        12,
+        12
+      ],
+      "preview_total_ms": 1100,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "spore_puff_walk": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        12,
+        12
+      ],
+      "preview_total_ms": 880,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "spore_puff_windup": {
+      "mode": "external",
+      "exposures": 2,
+      "canvas": [
+        12,
+        12
+      ],
+      "preview_total_ms": 560,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "spore_puff_burst": {
+      "mode": "external",
+      "exposures": 2,
+      "canvas": [
+        12,
+        12
+      ],
+      "preview_total_ms": 320,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "spore_puff_recover": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        12,
+        12
+      ],
+      "preview_total_ms": 450,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "spore_puff_sleep": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        12,
+        12
+      ],
+      "preview_total_ms": 1700,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mycelite_idle": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        10,
+        12
+      ],
+      "preview_total_ms": 1000,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mycelite_croak": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        10,
+        12
+      ],
+      "preview_total_ms": 480,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mycelite_crouch": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        10,
+        12
+      ],
+      "preview_total_ms": 220,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mycelite_hop": {
+      "mode": "external",
+      "exposures": 2,
+      "canvas": [
+        10,
+        12
+      ],
+      "preview_total_ms": 360,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mycelite_mouth_open": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        10,
+        12
+      ],
+      "preview_total_ms": 170,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mycelite_sleep": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        10,
+        12
+      ],
+      "preview_total_ms": 1000,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    }
+  },
+  "duplicate_images": [],
+  "source_files_checked": [
+    "pixel_maps.json",
+    "contract.json",
+    "render_native.py",
+    "generation_prompts.json",
+    "SOURCE_README.txt"
+  ],
+  "source_bounds_note": "Provided bounds were checked for containment; a PNG alone cannot establish genuine pre-crop evidence.",
+  "export_checks": {
+    "canonical_pngs_exact": true,
+    "atlas_rectangles_exact": true,
+    "composed_cells_and_strips_exact": true,
+    "gif_exposures_and_colours_exact": true,
+    "viewer_embedded_data_exact": true,
+    "explicit_source_copies_exact": true
+  }
+}

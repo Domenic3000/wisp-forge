@@ -1779,11 +1779,14 @@ func _test_frogs() -> void:
 	var rows := []
 	var all_ok := true
 	var frogs := []
-	var kinds := ["reedfrog", "redfrog", "bogtoad", "stonetoad"]
+	# (and the Mycelite, 30 Nov: the user's sheet in the frogs' rows; its croak puffs its cap)
+	var kinds := ["reedfrog", "redfrog", "bogtoad", "stonetoad", "mycelite"]
 	for i in kinds.size():
 		var fa: float = float(st.x + 40 + i * 18) / float(Defs.NS) * TAU
 		frogs.append(g.spawn_enemy("c_" + kinds[i], Vector2(cos(fa), sin(fa)) * (g.gpu.surf_at(fa).x + 4.0)))
-	var seen := [{}, {}, {}, {}]
+	var seen := []
+	for i in kinds.size():
+		seen.append({})
 	for f in 300:
 		for i in kinds.size():
 			seen[i][g.overlay._hopper_frame(frogs[i], kinds[i])] = true
@@ -1839,9 +1842,75 @@ func _test_frogs() -> void:
 		var ok: bool = bad.is_empty() and keys.size() >= 2
 		all_ok = all_ok and ok
 		rows.append("%s%s: on its own %s%s" % ["" if ok else "(!) ", n, ", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
-	_ok("the reed frog, ember frog, bog toad and stone toad sit, croak, crouch, hop, open their mouths and sleep, in the user's frames",
+	_ok("the reed frog, ember frog, bog toad, stone toad and mycelite sit, croak, crouch, hop, open their mouths and sleep, in the user's frames",
 		all_ok, "; ".join(rows) + "; picture frogs.png")
 	g.test_calm = false
+	g.enemies.clear()
+	_go(start_pos)
+
+
+## The Spore Puff (30 Nov, the user's sheet): it walks up to you, swells, bursts into its spore cloud and deflates, and
+## sleeps breathing, in the user's frames (overlay `_puffer_frame`): a real fight, then each state set up and its frame
+## read. Picture sporepuff.png. Run alone ("sporepuff").
+func _test_sporepuff() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var n := "sporepuff"
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 100, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var sp_a: float = float(st.x + 40) / float(Defs.NS) * TAU
+	var sp = g.spawn_enemy("c_" + n, Vector2(cos(sp_a), sin(sp_a)) * (g.gpu.surf_at(sp_a).x + 4.0))
+	sp.awake = true
+	sp.provoked = true
+	var clouds0: int = g.boss_clouds.size()
+	var clouds := 0
+	var seen := {}
+	var shot := false
+	for f in 1200:
+		var key: String = g.overlay._puffer_frame(sp, n)
+		seen[key] = true
+		if key == n + "_b2" and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("sporepuff.png"))
+		clouds = maxi(clouds, g.boss_clouds.size() - clouds0)
+		g.player.hp = g.player.max_hp
+		sp.provoked = true
+		await _frames(1)
+	var keys := seen.keys()
+	keys.sort()
+	var want := {}
+	sp.act = "windup"
+	sp.move = "cloud"
+	sp.act_len = 30
+	sp.act_t = 28
+	want["swelling"] = [g.overlay._puffer_frame(sp, n), n + "_wu1"]
+	sp.act_t = 4
+	want["about to burst"] = [g.overlay._puffer_frame(sp, n), n + "_wu2"]
+	sp.act = "recover"
+	sp.act_len = 24
+	sp.act_t = 22
+	want["bursting"] = [g.overlay._puffer_frame(sp, n), n + "_b1"]
+	sp.act_t = 12
+	want["spores flying"] = [g.overlay._puffer_frame(sp, n), n + "_b2"]
+	sp.act_t = 2
+	want["deflated"] = [g.overlay._puffer_frame(sp, n), n + "_r"]
+	sp.act = ""
+	sp.move = ""
+	sp.vx = 0.0
+	sp.asleep = true
+	want["asleep"] = [g.overlay._puffer_frame(sp, n).left(len(n) + 2), n + "_s"]
+	sp.asleep = false
+	var bad := []
+	for k in want:
+		if want[k][0] != want[k][1]:
+			bad.append("%s showed %s" % [k, want[k][0]])
+	var walk_ok: bool = keys.filter(func(k): return String(k).begins_with(n + "_w") and not String(k).begins_with(n + "_wu")).size() >= 3
+	var ok: bool = bad.is_empty() and walk_ok and seen.has(n + "_wu2") and seen.has(n + "_b1") and clouds > 0
+	_ok("the spore puff walks up, swells, bursts into its spore cloud, deflates and sleeps, in the user's frames", ok,
+		"in a fight %s, %d clouds%s; picture sporepuff.png" % [", ".join(keys), clouds, ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
 	g.enemies.clear()
 	_go(start_pos)
 

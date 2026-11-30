@@ -1,0 +1,1694 @@
+{
+  "schema": "native-pixel-assets/export/1",
+  "name": "mirecap-creatures",
+  "palette_count": 15,
+  "preview_checker": [
+    "#30353b",
+    "#383d44"
+  ],
+  "atlas": {
+    "file": "atlas.png",
+    "indexed_file": "indexed/atlas_ids.png",
+    "size": [
+      100,
+      44
+    ],
+    "gutter": 2
+  },
+  "coordinates": {
+    "rect": "x/y/w/h in atlas pixels; top-left is 0,0",
+    "anchor_pixel": "zero-based occupied pixel indices in the original native frame",
+    "origin_edge": "pixel-edge coordinates in the original native frame",
+    "offset": "integer x/y placement of original top-left in the animation canvas"
+  },
+  "frames": [
+    {
+      "id": "spore_puff_idle_01",
+      "display_name": "Spore Puff · Idle 1",
+      "file": "native/spore_puff_idle_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_idle_02",
+      "display_name": "Spore Puff · Idle 2",
+      "file": "native/spore_puff_idle_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 16,
+        "y": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_walk_01",
+      "display_name": "Spore Puff · Walk 1",
+      "file": "native/spore_puff_walk_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 30,
+        "y": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_walk_02",
+      "display_name": "Spore Puff · Walk 2",
+      "file": "native/spore_puff_walk_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        3,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 44,
+        "y": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_walk_03",
+      "display_name": "Spore Puff · Walk 3",
+      "file": "native/spore_puff_walk_03.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 58,
+        "y": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_walk_04",
+      "display_name": "Spore Puff · Walk 4",
+      "file": "native/spore_puff_walk_04.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        3,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 72,
+        "y": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_windup_01",
+      "display_name": "Spore Puff · Wind-up 1",
+      "file": "native/spore_puff_windup_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 86,
+        "y": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_windup_02",
+      "display_name": "Spore Puff · Wind-up 2",
+      "file": "native/spore_puff_windup_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 2,
+        "y": 16,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_burst_01",
+      "display_name": "Spore Puff · Burst 1",
+      "file": "native/spore_puff_burst_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        11,
+        12
+      ],
+      "detached_components": [
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        [
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        [
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ]
+        ]
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_burst_02",
+      "display_name": "Spore Puff · Burst 2",
+      "file": "native/spore_puff_burst_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        12,
+        12
+      ],
+      "detached_components": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        [
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            11,
+            3
+          ]
+        ]
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 30,
+        "y": 16,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_recover_01",
+      "display_name": "Spore Puff · Recover 1",
+      "file": "native/spore_puff_recover_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        6,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 44,
+        "y": 16,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_sleep_01",
+      "display_name": "Spore Puff · Asleep 1",
+      "file": "native/spore_puff_sleep_01.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        3,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 58,
+        "y": 16,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "spore_puff_sleep_02",
+      "display_name": "Spore Puff · Asleep 2",
+      "file": "native/spore_puff_sleep_02.png",
+      "size": [
+        12,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        6,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 72,
+        "y": 16,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_idle_01",
+      "display_name": "Mycelite · Idle 1",
+      "file": "native/mycelite_idle_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        10,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 86,
+        "y": 16,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_idle_02",
+      "display_name": "Mycelite · Idle 2",
+      "file": "native/mycelite_idle_02.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        3,
+        10,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 2,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_croak_01",
+      "display_name": "Mycelite · Croak 1",
+      "file": "native/mycelite_croak_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        10,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 14,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_croak_02",
+      "display_name": "Mycelite · Croak 2",
+      "file": "native/mycelite_croak_02.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        10,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 26,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_crouch_01",
+      "display_name": "Mycelite · Crouch 1",
+      "file": "native/mycelite_crouch_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        6,
+        10,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 38,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_hop_01",
+      "display_name": "Mycelite · Hop 1",
+      "file": "native/mycelite_hop_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": false,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        10,
+        11
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 50,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_hop_02",
+      "display_name": "Mycelite · Hop 2",
+      "file": "native/mycelite_hop_02.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": false,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        10,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 62,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_mouth_open_01",
+      "display_name": "Mycelite · Spit 1",
+      "file": "native/mycelite_mouth_open_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        10,
+        12
+      ],
+      "mouth_emit_edge": [
+        10,
+        9
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "mouth_offset_from_origin": [
+        5,
+        -3
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 74,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "mycelite_sleep_01",
+      "display_name": "Mycelite · Asleep 1",
+      "file": "native/mycelite_sleep_01.png",
+      "size": [
+        10,
+        12
+      ],
+      "grounded": true,
+      "origin_edge": [
+        5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        4,
+        10,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 86,
+        "y": 30,
+        "w": 10,
+        "h": 12
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "spore_puff_idle",
+      "display_name": "Spore Puff · Idle",
+      "frames": [
+        "spore_puff_idle_01",
+        "spore_puff_idle_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        550,
+        550
+      ],
+      "canvas": [
+        12,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "playback_type": "state_loop"
+      },
+      "notes": "Idle · Rest, Breath.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/spore_puff_idle/001.png",
+          "source_frame": "spore_puff_idle_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/spore_puff_idle/002.png",
+          "source_frame": "spore_puff_idle_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/spore_puff_idle.png",
+      "gif": {
+        "file": "previews/spore_puff_idle.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          550,
+          550
+        ],
+        "source_exact_ms_fractions": [
+          "550",
+          "550"
+        ],
+        "gif_durations_ms": [
+          550,
+          550
+        ],
+        "source_total_ms_fraction": "1100",
+        "gif_total_ms": 1100,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "spore_puff_walk",
+      "display_name": "Spore Puff · Walk",
+      "frames": [
+        "spore_puff_walk_01",
+        "spore_puff_walk_02",
+        "spore_puff_walk_03",
+        "spore_puff_walk_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        220,
+        220,
+        220,
+        220
+      ],
+      "canvas": [
+        12,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "playback_type": "movement_cycle",
+        "phase_source": "distance_travelled_or_actor_walk_timer"
+      },
+      "notes": "Walk · Near foot forward, Near foot planted, Far foot forward, Far foot planted.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/spore_puff_walk/001.png",
+          "source_frame": "spore_puff_walk_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/spore_puff_walk/002.png",
+          "source_frame": "spore_puff_walk_02",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/spore_puff_walk/003.png",
+          "source_frame": "spore_puff_walk_03",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/spore_puff_walk/004.png",
+          "source_frame": "spore_puff_walk_04",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/spore_puff_walk.png",
+      "gif": {
+        "file": "previews/spore_puff_walk.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          220,
+          220,
+          220,
+          220
+        ],
+        "source_exact_ms_fractions": [
+          "220",
+          "220",
+          "220",
+          "220"
+        ],
+        "gif_durations_ms": [
+          220,
+          220,
+          220,
+          220
+        ],
+        "source_total_ms_fraction": "880",
+        "gif_total_ms": 880,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "spore_puff_windup",
+      "display_name": "Spore Puff · Wind-up",
+      "frames": [
+        "spore_puff_windup_01",
+        "spore_puff_windup_02"
+      ],
+      "mode": "external",
+      "preview_ms": [
+        280,
+        280
+      ],
+      "canvas": [
+        12,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "playback_type": "external_phases",
+        "loop": false
+      },
+      "notes": "Wind-up · Swelling, Fully swollen.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/spore_puff_windup/001.png",
+          "source_frame": "spore_puff_windup_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/spore_puff_windup/002.png",
+          "source_frame": "spore_puff_windup_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/spore_puff_windup.png",
+      "gif": {
+        "file": "previews/spore_puff_windup.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          280,
+          280
+        ],
+        "source_exact_ms_fractions": [
+          "280",
+          "280"
+        ],
+        "gif_durations_ms": [
+          280,
+          280
+        ],
+        "source_total_ms_fraction": "560",
+        "gif_total_ms": 560,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "spore_puff_burst",
+      "display_name": "Spore Puff · Burst",
+      "frames": [
+        "spore_puff_burst_01",
+        "spore_puff_burst_02"
+      ],
+      "mode": "external",
+      "preview_ms": [
+        140,
+        180
+      ],
+      "canvas": [
+        12,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "playback_type": "external_phases",
+        "loop": false
+      },
+      "notes": "Burst · Release spores, Cloud expands. Small intentional spore clusters are included inside the native canvas.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/spore_puff_burst/001.png",
+          "source_frame": "spore_puff_burst_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/spore_puff_burst/002.png",
+          "source_frame": "spore_puff_burst_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/spore_puff_burst.png",
+      "gif": {
+        "file": "previews/spore_puff_burst.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          140,
+          180
+        ],
+        "source_exact_ms_fractions": [
+          "140",
+          "180"
+        ],
+        "gif_durations_ms": [
+          140,
+          180
+        ],
+        "source_total_ms_fraction": "320",
+        "gif_total_ms": 320,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "spore_puff_recover",
+      "display_name": "Spore Puff · Recover",
+      "frames": [
+        "spore_puff_recover_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        450
+      ],
+      "canvas": [
+        12,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "durations_ticks": [
+          null
+        ],
+        "playback_type": "state_hold",
+        "loop": false
+      },
+      "notes": "Recover · Deflated.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/spore_puff_recover/001.png",
+          "source_frame": "spore_puff_recover_01",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/spore_puff_recover.png",
+      "gif": {
+        "file": "previews/spore_puff_recover.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          450
+        ],
+        "source_exact_ms_fractions": [
+          "450"
+        ],
+        "gif_durations_ms": [
+          450
+        ],
+        "source_total_ms_fraction": "450",
+        "gif_total_ms": 450,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "spore_puff_sleep",
+      "display_name": "Spore Puff · Asleep",
+      "frames": [
+        "spore_puff_sleep_01",
+        "spore_puff_sleep_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        850,
+        850
+      ],
+      "canvas": [
+        12,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "playback_type": "state_loop"
+      },
+      "notes": "Asleep · Sleep, Slow breath.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/spore_puff_sleep/001.png",
+          "source_frame": "spore_puff_sleep_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/spore_puff_sleep/002.png",
+          "source_frame": "spore_puff_sleep_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/spore_puff_sleep.png",
+      "gif": {
+        "file": "previews/spore_puff_sleep.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          850,
+          850
+        ],
+        "source_exact_ms_fractions": [
+          "850",
+          "850"
+        ],
+        "gif_durations_ms": [
+          850,
+          850
+        ],
+        "source_total_ms_fraction": "1700",
+        "gif_total_ms": 1700,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mycelite_idle",
+      "display_name": "Mycelite · Idle",
+      "frames": [
+        "mycelite_idle_01",
+        "mycelite_idle_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        500,
+        500
+      ],
+      "canvas": [
+        10,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "playback_type": "state_loop"
+      },
+      "notes": "Idle · Stand, Breathe.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mycelite_idle/001.png",
+          "source_frame": "mycelite_idle_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mycelite_idle/002.png",
+          "source_frame": "mycelite_idle_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mycelite_idle.png",
+      "gif": {
+        "file": "previews/mycelite_idle.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          500,
+          500
+        ],
+        "source_exact_ms_fractions": [
+          "500",
+          "500"
+        ],
+        "gif_durations_ms": [
+          500,
+          500
+        ],
+        "source_total_ms_fraction": "1000",
+        "gif_total_ms": 1000,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mycelite_croak",
+      "display_name": "Mycelite · Croak",
+      "frames": [
+        "mycelite_croak_01",
+        "mycelite_croak_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        240,
+        240
+      ],
+      "canvas": [
+        10,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "playback_type": "state_loop"
+      },
+      "notes": "Croak · Cap puffed, Cap relaxes.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mycelite_croak/001.png",
+          "source_frame": "mycelite_croak_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mycelite_croak/002.png",
+          "source_frame": "mycelite_croak_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mycelite_croak.png",
+      "gif": {
+        "file": "previews/mycelite_croak.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          240,
+          240
+        ],
+        "source_exact_ms_fractions": [
+          "240",
+          "240"
+        ],
+        "gif_durations_ms": [
+          240,
+          240
+        ],
+        "source_total_ms_fraction": "480",
+        "gif_total_ms": 480,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mycelite_crouch",
+      "display_name": "Mycelite · Crouch",
+      "frames": [
+        "mycelite_crouch_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        220
+      ],
+      "canvas": [
+        10,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "durations_ticks": [
+          null
+        ],
+        "playback_type": "state_hold",
+        "loop": false
+      },
+      "notes": "Crouch · Squashed low.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mycelite_crouch/001.png",
+          "source_frame": "mycelite_crouch_01",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mycelite_crouch.png",
+      "gif": {
+        "file": "previews/mycelite_crouch.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          220
+        ],
+        "source_exact_ms_fractions": [
+          "220"
+        ],
+        "gif_durations_ms": [
+          220
+        ],
+        "source_total_ms_fraction": "220",
+        "gif_total_ms": 220,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mycelite_hop",
+      "display_name": "Mycelite · Hop",
+      "frames": [
+        "mycelite_hop_01",
+        "mycelite_hop_02"
+      ],
+      "mode": "external",
+      "preview_ms": [
+        180,
+        180
+      ],
+      "canvas": [
+        10,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "playback_type": "game_motion_state",
+        "motion_pose_map": {
+          "rising": "mycelite_hop_01",
+          "falling": "mycelite_hop_02"
+        },
+        "loop": false
+      },
+      "notes": "Hop · Rising, Falling. Rising/falling are chosen by game motion; this is not a timed runtime loop.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mycelite_hop/001.png",
+          "source_frame": "mycelite_hop_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mycelite_hop/002.png",
+          "source_frame": "mycelite_hop_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mycelite_hop.png",
+      "gif": {
+        "file": "previews/mycelite_hop.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          180,
+          180
+        ],
+        "source_exact_ms_fractions": [
+          "180",
+          "180"
+        ],
+        "gif_durations_ms": [
+          180,
+          180
+        ],
+        "source_total_ms_fraction": "360",
+        "gif_total_ms": 360,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mycelite_mouth_open",
+      "display_name": "Mycelite · Spit",
+      "frames": [
+        "mycelite_mouth_open_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        170
+      ],
+      "canvas": [
+        10,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "durations_ticks": [
+          null
+        ],
+        "playback_type": "state_hold",
+        "loop": false
+      },
+      "notes": "Spit · Mouth open. Emit spores from the mouth attachment; the projectile is separate.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mycelite_mouth_open/001.png",
+          "source_frame": "mycelite_mouth_open_01",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mycelite_mouth_open.png",
+      "gif": {
+        "file": "previews/mycelite_mouth_open.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          170
+        ],
+        "source_exact_ms_fractions": [
+          "170"
+        ],
+        "gif_durations_ms": [
+          170
+        ],
+        "source_total_ms_fraction": "170",
+        "gif_total_ms": 170,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mycelite_sleep",
+      "display_name": "Mycelite · Asleep",
+      "frames": [
+        "mycelite_sleep_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        1000
+      ],
+      "canvas": [
+        10,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Game controls state changes and durations. preview_ms values are chosen adjustable inspection timings.",
+        "durations_ticks": [
+          null
+        ],
+        "playback_type": "state_hold",
+        "loop": false
+      },
+      "notes": "Asleep · Eyes shut.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mycelite_sleep/001.png",
+          "source_frame": "mycelite_sleep_01",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mycelite_sleep.png",
+      "gif": {
+        "file": "previews/mycelite_sleep.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          1000
+        ],
+        "source_exact_ms_fractions": [
+          "1000"
+        ],
+        "gif_durations_ms": [
+          1000
+        ],
+        "source_total_ms_fraction": "1000",
+        "gif_total_ms": 1000,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    }
+  ],
+  "display_name": "Mirecap Creatures · Spore Puff & Mycelite",
+  "notes": "22 native creature frames: Spore Puff13 at12x12 and Mycelite9 at10x12. Right-facing. Mycelite preserves the frog row layout. Native creatures are separate from the previously delivered foliage.",
+  "creature_spec": "animation_spec.json"
+}

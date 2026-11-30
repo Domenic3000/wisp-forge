@@ -652,7 +652,8 @@ static func _life(g, e, tgt, dist: float, gacc: float, spd: float, go: String) -
 		"croak":
 			e.vx *= 0.6
 			e.pose = "croak" if (e.doing_t / 14) % 2 == 0 else ""
-			if e.doing_t % 28 == 0:
+			# (a Mycelite puffs its cap the same way, without a sound: it's a mushroom)
+			if e.doing_t % 28 == 0 and String(e.d["def"]["body"]["plan"]) == "toad":
 				g.audio.play("croak", e.pos, 0.6, 1.25 if e.h < 9.0 else 0.85)
 		"flick":
 			# its tongue out at a fly above it, and back

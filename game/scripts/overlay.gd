@@ -815,9 +815,12 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
 	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
 	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf", "c_snowowl": "snowowl",
-	"c_craghawk": "craghawk", "c_ram": "ram"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
-const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad"}
+const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
+	"c_mycelite": "mycelite"}
+## the hand-drawn walkers that burst into a cloud: foe type -> the name its frames go by (`_puffer_frame`)
+const HAND_PUFFERS := {"c_sporepuff": "sporepuff"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
 const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
@@ -973,6 +976,28 @@ func _hopper_frame(e, n: String) -> String:
 		return n + ("_k2" if (e.doing_t / 14) % 2 == 0 else "_k1")
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")
 
+## A puffer's frame (30 Nov, the user's Spore Puff; any walker drawn the same way: `<n>` idle 1, `<n>_i2`, `_w1..4`
+## walking, `_wu1..2` the wind-up (swelling), `_b1..2` the burst, `_r` deflated, `_s1..2` asleep; timings from its
+## spec in ticks): asleep or resting, breathing (51 ticks a frame); winding up its cloud, swelling (the second frame
+## from halfway); just after it lets the cloud go, the burst (8 ticks, then 11), then deflated for the rest of its
+## recovery; walking, four by how far it's gone; still, the two idle frames, 33 ticks each.
+func _puffer_frame(e, n: String) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return n + "_s%d" % (1 + (t / 51) % 2)
+	if e.act == "windup" or (e.act == "" and e.pose == "wind"):
+		return n + ("_wu2" if e.act == "windup" and float(e.act_t) <= float(e.act_len) * 0.5 else "_wu1")
+	if e.act == "recover":
+		var since: int = e.act_len - e.act_t
+		if since < 8:
+			return n + "_b1"
+		if since < 19:
+			return n + "_b2"
+		return n + "_r"
+	if absf(e.vx) > 0.1:
+		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
+	return n + ("_i2" if (t / 33) % 2 == 1 else "")
+
 ## The Rootcrawler's frame (29 Nov, the user's sheet, 22 x 8, legs down; drawn flipped while it clings to a roof:
 ## `_draw_foes`; timings from its spec in ticks): asleep or resting, flat with its glow dimmed; winding up (over you,
 ## about to let go), curled with its fangs open; falling, curled in a C; for 6 ticks from a bite, the bite; for the
@@ -1039,6 +1064,8 @@ func _boss_frame(e) -> String:
 		return _charger_frame(e, HAND_CHARGERS[e.type])
 	if HAND_HOPPERS.has(e.type):
 		return _hopper_frame(e, HAND_HOPPERS[e.type])
+	if HAND_PUFFERS.has(e.type):
+		return _puffer_frame(e, HAND_PUFFERS[e.type])
 	if HAND_BIRDS.has(e.type):
 		return _bird_frame(e, HAND_BIRDS[e.type])
 	var plan: String = e.d["def"]["body"]["plan"]
