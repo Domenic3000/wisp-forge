@@ -1,0 +1,172 @@
+{
+  "name": "Mire Leech",
+  "creature_id": "mire_leech",
+  "description": "Fat glossy right-facing leech with dark brown-black body, reddish-brown belly, red sucker ring and small orange-red eye. No legs. Inchworm on land; traveling body wave in water.",
+  "size": [
+    14,
+    10
+  ],
+  "origin_edge": [
+    7,
+    10
+  ],
+  "facing": "right",
+  "sheet_columns": 4,
+  "pixel_symbols": "012345",
+  "transparent_symbol": ".",
+  "palette": [
+    {
+      "id": 1,
+      "role": "outline",
+      "hex": "#1a1410"
+    },
+    {
+      "id": 2,
+      "role": "body",
+      "hex": "#3a3028"
+    },
+    {
+      "id": 3,
+      "role": "belly",
+      "hex": "#8a5a4a"
+    },
+    {
+      "id": 4,
+      "role": "mouth_ring",
+      "hex": "#c83a3a"
+    },
+    {
+      "id": 5,
+      "role": "eye",
+      "hex": "#ff6a3a"
+    }
+  ],
+  "max_opaque_colours": 5,
+  "preview_checker": [
+    "#b8c2bf",
+    "#c4cdca"
+  ],
+  "animations": [
+    {
+      "id": "idle",
+      "name": "Idle",
+      "count": 2,
+      "mode": "loop",
+      "preview_ms": [
+        650,
+        650
+      ],
+      "poses": [
+        "Rest",
+        "Slow pulse"
+      ],
+      "grounded": true
+    },
+    {
+      "id": "crawl",
+      "name": "Crawl",
+      "count": 4,
+      "mode": "movement",
+      "preview_ms": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "poses": [
+        "Stretched",
+        "Humping",
+        "Humped",
+        "Stretching"
+      ],
+      "grounded": true
+    },
+    {
+      "id": "swim",
+      "name": "Swim",
+      "count": 4,
+      "mode": "movement",
+      "preview_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "poses": [
+        "Wave 1",
+        "Wave 2",
+        "Wave 3",
+        "Wave 4"
+      ],
+      "grounded": false
+    },
+    {
+      "id": "windup",
+      "name": "Wind-up",
+      "count": 2,
+      "mode": "external",
+      "preview_ms": [
+        260,
+        260
+      ],
+      "poses": [
+        "Rearing back",
+        "Sucker opens"
+      ],
+      "grounded": true
+    },
+    {
+      "id": "lunge",
+      "name": "Lunge",
+      "count": 2,
+      "mode": "external",
+      "preview_ms": [
+        140,
+        650
+      ],
+      "poses": [
+        "Full stretch",
+        "Latched / clamped"
+      ],
+      "grounded": false
+    },
+    {
+      "id": "recover",
+      "name": "Recover",
+      "count": 1,
+      "mode": "hold",
+      "preview_ms": [
+        400
+      ],
+      "poses": [
+        "Pulling back"
+      ],
+      "grounded": true
+    },
+    {
+      "id": "sleep",
+      "name": "Asleep",
+      "count": 1,
+      "mode": "hold",
+      "preview_ms": [
+        1000
+      ],
+      "poses": [
+        "Curled up"
+      ],
+      "grounded": true
+    }
+  ],
+  "notes": "Exactly 16 distinct authored 14x10 PNG frames. Land poses contact bottom pixel row 9; swim and lunge are unanchored, while the logical origin stays [7, 10]. There is no required fixed occupied foot pixel. Every pose is a single connected animal without appendages or particles. Keep body shading continuous, avoiding black cross-bands that visually divide the body. Shine uses only the supplied five colors. A small orange-red eye sits near the front; the red ring encloses a dark sucker opening. The four-frame crawl visibly arches above a transparent gap. The four-frame swim propagates a wave from head toward tail instead of merely bobbing or rotating the whole animal. Wind-up rears back and then opens the mouth. Lunge 01 spans all 14 pixels; lunge 02 has a clamped sucker at the right edge. Authored mouth_attach_edge points use pixel-edge coordinates, especially for lunge 02 attachment. Sleep is curled with the eye closed. Preview pacing is chosen and adjustable; runtime motion, timing and AI remain external. Source symbols 0 and dot both mean transparent; only opaque IDs 1 through 5 are allowed. The primary sheet has one animation per row: four columns by seven rows, 56x70 pixels, with 12 transparent unused cells.",
+  "transparent_id": 0,
+  "sheet_rows": 7,
+  "sheet_row_order": [
+    "idle",
+    "crawl",
+    "swim",
+    "windup",
+    "lunge",
+    "recover",
+    "sleep"
+  ]
+}

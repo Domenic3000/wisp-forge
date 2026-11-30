@@ -1,0 +1,397 @@
+{
+  "status": "pass",
+  "schema": "native-pixel-assets/1",
+  "name": "mire-leech",
+  "frame_count": 16,
+  "animation_count": 7,
+  "declared_palette_count": 5,
+  "actual_opaque_color_count": 5,
+  "max_opaque_colours": 5,
+  "frames": {
+    "mire_leech_idle_01": {
+      "file": "native/mire_leech_idle_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 56,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        56
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "b42f2a0a26ebcaf4131f75de3f860a79bd4a5b0e8ec976ed89f4638d58932ed1"
+    },
+    "mire_leech_idle_02": {
+      "file": "native/mire_leech_idle_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 61,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        61
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "0fd81043b3e0b91525c10bcc05fb9c88f93c0d93223fa0b2451340ec3e0bfbde"
+    },
+    "mire_leech_crawl_01": {
+      "file": "native/mire_leech_crawl_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 53,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        53
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3624b8dc74f05d10daf322eea72c2f3e8cef797913ba5e767dc74c5009284355"
+    },
+    "mire_leech_crawl_02": {
+      "file": "native/mire_leech_crawl_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 53,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        53
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "63d291025f428a4553cafa8f4eac7e014a025bddb90c396d20592cbeba318abd"
+    },
+    "mire_leech_crawl_03": {
+      "file": "native/mire_leech_crawl_03.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 50,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        50
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "fc78392b8db8e2067cf5a6fb68a5997d55178ce4ea7afacf0c1b5b0c77031680"
+    },
+    "mire_leech_crawl_04": {
+      "file": "native/mire_leech_crawl_04.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 54,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        54
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "e1b095328e9046c1bc5a9e47424e0b80d552b6b5dc319309cb34f0bd76d26ef8"
+    },
+    "mire_leech_swim_01": {
+      "file": "native/mire_leech_swim_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 56,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        56
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "cb49a60ce312199a405e5c05b40dc1ed8cb31897fa8bb81fc6af427cfb51ba06"
+    },
+    "mire_leech_swim_02": {
+      "file": "native/mire_leech_swim_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 56,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        56
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "397c93f0869cdb37f97ab5fbc61945bba709bb7d1daacab3ac3a5bc7ab732f09"
+    },
+    "mire_leech_swim_03": {
+      "file": "native/mire_leech_swim_03.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 56,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        56
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "7c3d31d0a8f6a5ee653cb740d32324f5fd60ce148dd19028903585ba320622a5"
+    },
+    "mire_leech_swim_04": {
+      "file": "native/mire_leech_swim_04.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 56,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        56
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a746bce3501971995b803867c26fdc7ab519375fc93c4b1eee04d7b677ad06b6"
+    },
+    "mire_leech_windup_01": {
+      "file": "native/mire_leech_windup_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 49,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        49
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "66b9f2d2a121fc6ec5a06c94e9ebfb1d586cf70570dea4c841ae0fa2899f40b2"
+    },
+    "mire_leech_windup_02": {
+      "file": "native/mire_leech_windup_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 48,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        48
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "e31cd44dd40e3299f269adf358f9743eb85e2581299475e0bd69bff02ffb4f5a"
+    },
+    "mire_leech_lunge_01": {
+      "file": "native/mire_leech_lunge_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 55,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        55
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "93973cb6aad48526ebebfbf7ba466468b61de55316868f590606f4aa490c153f"
+    },
+    "mire_leech_lunge_02": {
+      "file": "native/mire_leech_lunge_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 49,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        49
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "8f06535cb6001613d5e41b75ef31a2dd36a622f70ceeb2dbeaae004b682622c6"
+    },
+    "mire_leech_recover_01": {
+      "file": "native/mire_leech_recover_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 49,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        49
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "04700c6929cd38e7a6f7f2aa7da43d7f9f8a8149a66e8caad2d41516ea62817f"
+    },
+    "mire_leech_sleep_01": {
+      "file": "native/mire_leech_sleep_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 49,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        49
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "b67974f3552e3477c0ae62c2da9483638270cf06caa15edbb3d74f1eeed6353d"
+    }
+  },
+  "animations": {
+    "mire_leech_idle": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        14,
+        10
+      ],
+      "preview_total_ms": 1300,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mire_leech_crawl": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        14,
+        10
+      ],
+      "preview_total_ms": 800,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mire_leech_swim": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        14,
+        10
+      ],
+      "preview_total_ms": 560,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mire_leech_windup": {
+      "mode": "external",
+      "exposures": 2,
+      "canvas": [
+        14,
+        10
+      ],
+      "preview_total_ms": 520,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mire_leech_lunge": {
+      "mode": "external",
+      "exposures": 2,
+      "canvas": [
+        14,
+        10
+      ],
+      "preview_total_ms": 790,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mire_leech_recover": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        14,
+        10
+      ],
+      "preview_total_ms": 400,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "mire_leech_sleep": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        14,
+        10
+      ],
+      "preview_total_ms": 1000,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    }
+  },
+  "duplicate_images": [],
+  "source_files_checked": [
+    "pixel_maps.json",
+    "contract.json",
+    "render_native.py",
+    "SOURCE_README.txt",
+    "generation_prompts.json",
+    "ART_NOTES.txt"
+  ],
+  "source_bounds_note": "Provided bounds were checked for containment; a PNG alone cannot establish genuine pre-crop evidence.",
+  "export_checks": {
+    "canonical_pngs_exact": true,
+    "atlas_rectangles_exact": true,
+    "composed_cells_and_strips_exact": true,
+    "gif_exposures_and_colours_exact": true,
+    "viewer_embedded_data_exact": true,
+    "explicit_source_copies_exact": true
+  }
+}

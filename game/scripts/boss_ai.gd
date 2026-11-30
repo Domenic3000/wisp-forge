@@ -801,6 +801,7 @@ static func _going(g, e, tgt, dx: float, dy: float, k: String, pr: Dictionary, s
 		"lunge":
 			if not e.hit_done and _touching(g, e, tgt, 3.0):
 				e.hit_done = true
+				e.bite_f = g.frame                     # (the Mire Leech latches on: its clamped frame)
 				g.hurt(tgt, float(e.d["dmg"]) * 1.4, Vector2(signf(e.vx) * 3.0, -2.0), true)
 			if (e.on_ground and e.act_t < 56) or e.act_t <= 0:
 				e.leaping = false

@@ -1,0 +1,45 @@
+MIRE LEECH — NATIVE ART NOTES
+
+Design and source
+The generated morphology reference was visually inspected for the fat glossy
+wedge, tapered tail, reddish belly, small orange-red eye and red sucker ring.
+The delivered artwork is authored at native 14 x 10 resolution as explicit
+semantic indexed rows in pixel_maps.json. render_native.py reproduces the PNGs,
+metadata and review images directly from those rows. Five supplied opaque
+colors are used across the set; the sleeping frame uses four, with its eye
+closed. Warm sheen pixels reuse the supplied belly color.
+
+Frames and origin
+There are 16 distinct frames: idle 2, crawl 4, swim 4, windup 2, lunge 2,
+recover 1 and sleep 1. Every canvas is 14 x 10, facing right, with fixed logical
+origin [7, 10] in pixel-edge coordinates. Grounded states contact pixel row 9.
+Swim and lunge are ungrounded poses. Canvas origin and visible contact points
+are separate concepts; occupied bounds vary as the animal deforms.
+
+Motion and shape
+Idle pulses through its upper silhouette. Its sheen remains at x=4,5 and lifts
+from y=6 to y=5. Crawl stretches, raises an underside gap, contracts into a
+higher shorter arch, and reaches forward again. Swim carries a dorsal crest
+from the front/right through the middle and rear/left toward the tail, then
+wraps into the next cycle. Its head and eye follow the deforming front body.
+Windup rears on the grounded rear mass, then opens the dark sucker cavity.
+Lunge 01 occupies the complete 14-pixel width. Lunge 02 compresses the sucker
+into a flatter contact pad. Recover pulls the body back. Sleep curls nose and
+tail together with a dark horizontal closed eye and a tucked red rim.
+
+Attachment coordinates
+mouth_attach_edge values in pixel_maps.json and frame_metadata.json use
+pixel-edge coordinates: x increases right and y increases down. They locate
+the outer leading sucker rim. Both lunge frames use [14, 5.5], allowing the
+open-to-clamped change to preserve the same mouth attachment point. For the
+fixed origin [7, 10], this is a local offset of [7, -4.5] pixels. The sleeping
+pose omits an attachment because the mouth is partly occluded by the curl.
+
+Review
+All 16 native PNGs have binary alpha, the exact supplied palette, unique pixel
+content, and one connected animal. Every grounded pose touches row 9. The
+exact maps establish the intended canvas bounds. Enlarged and native-size
+contacts were visually inspected, and independent review confirmed the crawl
+arch, traveling swim wave, clamped sucker and curled closed-eye sleep.
+Preview timings are adjustable examples; gameplay movement, attachment,
+collision, damage, AI and state transitions remain externally controlled.

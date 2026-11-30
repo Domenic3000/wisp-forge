@@ -2107,6 +2107,67 @@ func _test_viper() -> void:
 	_go(start_pos)
 
 
+## The Mire Leech (30 Nov, the user's sheet: a crawler on the ground and the water now, not a serpent in the air): it
+## inches along the ground to you, rears and opens its sucker, lunges and latches on, and pulls back, in the user's
+## frames; in water it swims with its body wave, asleep it curls up, and with a frog just caught it's clamped (overlay
+## `_leech_frame`, boss_ai "lunge"). Picture leech.png. Run alone ("leech").
+func _test_leech() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 120, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var lc_a: float = float(st.x + 60) / float(Defs.NS) * TAU
+	var lc = g.spawn_enemy("c_leech", Vector2(cos(lc_a), sin(lc_a)) * (g.gpu.surf_at(lc_a).x + 4.0))
+	lc.awake = true
+	lc.provoked = true
+	var seen := {}
+	var grounded := 0
+	var shot := false
+	for f in 900:
+		var key: String = g.overlay._leech_frame(lc)
+		seen[key] = true
+		if lc.on_ground or lc.leaping or lc.act == "go":
+			grounded += 1
+		if key == "leech_l2" and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("leech.png"))
+		g.player.hp = g.player.max_hp
+		lc.provoked = true
+		await _frames(1)
+	var keys := seen.keys()
+	keys.sort()
+	var crawl_ok: bool = keys.filter(func(k): return String(k).begins_with("leech_c")).size() >= 3
+	var wind_ok: bool = seen.has("leech_wu1") and seen.has("leech_wu2")
+	var strike_ok: bool = seen.has("leech_l1") and seen.has("leech_l2")
+	var ground_ok: bool = grounded >= 800
+	var want := {}
+	lc.act = ""
+	lc.move = ""
+	lc.asleep = true
+	want["asleep"] = [g.overlay._leech_frame(lc), "leech_s"]
+	lc.asleep = false
+	var was_in: bool = lc.in_liquid
+	lc.in_liquid = true
+	want["swimming"] = [g.overlay._leech_frame(lc).left(8), "leech_sw"]
+	lc.in_liquid = was_in
+	lc.eat_t = 360
+	want["a frog just caught"] = [g.overlay._leech_frame(lc), "leech_l2"]
+	lc.eat_t = 0
+	var bad := []
+	for k in want:
+		if want[k][0] != want[k][1]:
+			bad.append("%s showed %s" % [k, want[k][0]])
+	_ok("the mire leech inches along the ground, rears, lunges and latches on, swims, curls up asleep, in the user's frames",
+		crawl_ok and wind_ok and strike_ok and ground_ok and bad.is_empty(),
+		"frames shown: %s; on the ground %d of 900 frames%s; picture leech.png" % [", ".join(keys), grounded,
+		("; " + ", ".join(bad)) if not bad.is_empty() else ""])
+	g.enemies.clear()
+	_go(start_pos)
+
+
 ## Vulkhar's own frames (28 Nov, the user's two sheets): he sleeps, wakes as you come near (rising, then moving),
 ## walks, crouches and leaps and lands, holds his fire back and throws it, calls imps, and below 40% health shows the
 ## enraged sheet; beaten, he crumbles where he fell (overlay `_golem_frame`, `_draw_golem_fall`). Pictures

@@ -815,7 +815,7 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
 	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
 	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf", "c_snowowl": "snowowl",
-	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite", "c_leech": "leech"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -889,6 +889,31 @@ func _viper_frame(e) -> String:
 	if absf(e.vx) > 0.1:
 		return "viper_c%d" % (1 + int(e.anim * 0.6) % 4)
 	return "viper_i2" if (t / 20) % 2 == 1 else "viper"
+
+## The Mire Leech's frame (30 Nov, the user's sheet, 14 x 10; timings from its spec in ticks): asleep or resting,
+## curled up; winding up, rearing back then its sucker opening (half the wind-up each); lunging, stretched full length
+## until it bites, then latched, and still latched for the first 6 ticks of its recovery after a bite (or with a frog
+## just caught), then pulling back; in water, the body wave (8 ticks a frame); in the air, stretched out; crawling,
+## the inchworm by how far it's gone; still, its slow pulse (39 ticks a frame).
+func _leech_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return "leech_s"
+	if e.act == "windup":
+		return "leech_wu1" if e.act_t > e.act_len / 2 else "leech_wu2"
+	if e.act == "go" and e.move.begins_with("lunge"):
+		return "leech_l2" if e.hit_done else "leech_l1"
+	if e.act == "recover" and e.act_len - e.act_t < 10:
+		return "leech_l2" if e.act_len - e.act_t < 6 and game.frame - e.bite_f < 40 else "leech_r"
+	if e.eat_t > 330:
+		return "leech_l2"                  # (a frog just caught: ecology.gd sets 360 as it's caught)
+	if e.in_liquid:
+		return "leech_sw%d" % (1 + (t / 8) % 4)
+	if e.leaping or e.air_on:
+		return "leech_l1"
+	if absf(e.vx) > 0.1:
+		return "leech_c%d" % (1 + int(e.anim * 0.5) % 4)
+	return "leech_i2" if (t / 39) % 2 == 1 else "leech"
 
 ## A grazer's frame (29 Nov, the user's Meadow Hare and Glade Deer sheets; the Snow Hare the hare in its colours; any
 ## grazer drawn the same way: `<n>` idle 1, `<n>_i2`, `_h1..4` the bound or run, `_w1..4` a walk if it has one, `_g1..2`
@@ -1056,6 +1081,8 @@ func _boss_frame(e) -> String:
 		return _boar_frame(e)
 	if e.type == "c_viper":
 		return _viper_frame(e)
+	if e.type == "c_leech":
+		return _leech_frame(e)
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):

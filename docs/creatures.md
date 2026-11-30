@@ -106,6 +106,10 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the cloud go, deflates) and the Mycelite (a hopper, `_hopper_frame`, in the frogs' rows; its idle "croak" puffs its
   cap without the croak's sound, ecology.gd). The plant that was the Spore Puff is the Puffcap. Tests: "sporepuff",
   "frogs".
+- The Mire Leech (30 Nov, the user's own sheet): no longer a serpent weaving through the air (go "slither"); it walks
+  (inches) along the ground, floats and swims at the top of the water (`_fall`: habitat "water"), and lunges to latch
+  on as the Vine Viper does (boss_ai "lunge", which now marks `bite_f` when it bites). overlay `_leech_frame`. Test
+  "leech".
 - Prey creatures: hare (forest, savanna, mountain), snowhare, deer (a herd of 3), skink, reedfrog. Test: `_test_ecology`
   ("ecology").
 - Sizes true to life (user, 21 Nov: "accurate to size compared to the player"): a cell is about 10 cm (the mage's

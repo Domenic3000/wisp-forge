@@ -1,0 +1,77 @@
+{
+  "transparent_id": 0,
+  "max_opaque_colours": 5,
+  "palette_roles": {
+    "outline": 1,
+    "body": 2,
+    "belly": 3,
+    "mouth_ring": 4,
+    "eye": 5
+  },
+  "entries": [
+    {
+      "id": 0,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "hex": "#1a1410",
+      "rgba": [
+        26,
+        20,
+        16,
+        255
+      ],
+      "name": "outline"
+    },
+    {
+      "id": 2,
+      "hex": "#3a3028",
+      "rgba": [
+        58,
+        48,
+        40,
+        255
+      ],
+      "name": "body"
+    },
+    {
+      "id": 3,
+      "hex": "#8a5a4a",
+      "rgba": [
+        138,
+        90,
+        74,
+        255
+      ],
+      "name": "belly"
+    },
+    {
+      "id": 4,
+      "hex": "#c83a3a",
+      "rgba": [
+        200,
+        58,
+        58,
+        255
+      ],
+      "name": "mouth_ring"
+    },
+    {
+      "id": 5,
+      "hex": "#ff6a3a",
+      "rgba": [
+        255,
+        106,
+        58,
+        255
+      ],
+      "name": "eye"
+    }
+  ]
+}

@@ -1,0 +1,1644 @@
+{
+  "schema": "native-pixel-assets/export/1",
+  "name": "mire-leech",
+  "palette_count": 5,
+  "preview_checker": [
+    "#b8c2bf",
+    "#c4cdca"
+  ],
+  "atlas": {
+    "file": "atlas.png",
+    "indexed_file": "indexed/atlas_ids.png",
+    "size": [
+      82,
+      50
+    ],
+    "gutter": 2
+  },
+  "coordinates": {
+    "rect": "x/y/w/h in atlas pixels; top-left is 0,0",
+    "anchor_pixel": "zero-based occupied pixel indices in the original native frame",
+    "origin_edge": "pixel-edge coordinates in the original native frame",
+    "offset": "integer x/y placement of original top-left in the animation canvas",
+    "mouth_attach_edge": "Authored pixel-edge point, inclusive x in [0,14] and y in [0,10]; x=14 is valid.",
+    "mouth_offset_from_origin": "mouth_attach_edge minus [7, 10]; no pixel-index clamping or +0.5 conversion",
+    "row_atlas_rect": "x/y/w/h in mire_leech_sheet_56x70.png; zero margins and spacing"
+  },
+  "frames": [
+    {
+      "id": "mire_leech_idle_01",
+      "display_name": "Idle 1 · Rest",
+      "file": "native/mire_leech_idle_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        1,
+        4,
+        14,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "idle",
+      "pose": "Rest",
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -2.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 0
+      }
+    },
+    {
+      "id": "mire_leech_idle_02",
+      "display_name": "Idle 2 · Slow pulse",
+      "file": "native/mire_leech_idle_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        1,
+        4,
+        14,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "idle",
+      "pose": "Slow pulse",
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -2.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 18,
+        "y": 2,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 14,
+        "y": 0,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 1
+      }
+    },
+    {
+      "id": "mire_leech_crawl_01",
+      "display_name": "Crawl 1 · Stretched",
+      "file": "native/mire_leech_crawl_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        1,
+        5,
+        14,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "crawl",
+      "pose": "Stretched",
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -2.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 34,
+        "y": 2,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 10,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 0
+      }
+    },
+    {
+      "id": "mire_leech_crawl_02",
+      "display_name": "Crawl 2 · Humping",
+      "file": "native/mire_leech_crawl_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        2,
+        3,
+        14,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "crawl",
+      "pose": "Humping",
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -2.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 50,
+        "y": 2,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 14,
+        "y": 10,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 1
+      }
+    },
+    {
+      "id": "mire_leech_crawl_03",
+      "display_name": "Crawl 3 · Humped",
+      "file": "native/mire_leech_crawl_03.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        4,
+        2,
+        13,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "crawl",
+      "pose": "Humped",
+      "mouth_attach_edge": [
+        13,
+        8.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        6,
+        -1.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 66,
+        "y": 2,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 28,
+        "y": 10,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "mire_leech_crawl_04",
+      "display_name": "Crawl 4 · Stretching",
+      "file": "native/mire_leech_crawl_04.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        2,
+        3,
+        14,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "crawl",
+      "pose": "Stretching",
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -2.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 2,
+        "y": 14,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 42,
+        "y": 10,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 3
+      }
+    },
+    {
+      "id": "mire_leech_swim_01",
+      "display_name": "Swim 1 · Wave 1",
+      "file": "native/mire_leech_swim_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        0,
+        1,
+        14,
+        9
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "swim",
+      "pose": "Wave 1",
+      "mouth_attach_edge": [
+        14,
+        4.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -5.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 18,
+        "y": 14,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 20,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 0
+      }
+    },
+    {
+      "id": "mire_leech_swim_02",
+      "display_name": "Swim 2 · Wave 2",
+      "file": "native/mire_leech_swim_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        0,
+        1,
+        14,
+        9
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "swim",
+      "pose": "Wave 2",
+      "mouth_attach_edge": [
+        14,
+        6.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -3.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 34,
+        "y": 14,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 14,
+        "y": 20,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 1
+      }
+    },
+    {
+      "id": "mire_leech_swim_03",
+      "display_name": "Swim 3 · Wave 3",
+      "file": "native/mire_leech_swim_03.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        0,
+        1,
+        14,
+        9
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "swim",
+      "pose": "Wave 3",
+      "mouth_attach_edge": [
+        14,
+        5.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -4.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 50,
+        "y": 14,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 28,
+        "y": 20,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 2
+      }
+    },
+    {
+      "id": "mire_leech_swim_04",
+      "display_name": "Swim 4 · Wave 4",
+      "file": "native/mire_leech_swim_04.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        0,
+        1,
+        14,
+        9
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "swim",
+      "pose": "Wave 4",
+      "mouth_attach_edge": [
+        14,
+        3.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -6.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 66,
+        "y": 14,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 42,
+        "y": 20,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "mire_leech_windup_01",
+      "display_name": "Wind-up 1 · Rearing back",
+      "file": "native/mire_leech_windup_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        2,
+        1,
+        12,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "windup",
+      "pose": "Rearing back",
+      "mouth_attach_edge": [
+        12,
+        3.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        5,
+        -6.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 2,
+        "y": 26,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 30,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 0
+      }
+    },
+    {
+      "id": "mire_leech_windup_02",
+      "display_name": "Wind-up 2 · Sucker opens",
+      "file": "native/mire_leech_windup_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        3,
+        1,
+        12,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "windup",
+      "pose": "Sucker opens",
+      "mouth_attach_edge": [
+        12,
+        3
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        5,
+        -7
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 18,
+        "y": 26,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 14,
+        "y": 30,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 1
+      }
+    },
+    {
+      "id": "mire_leech_lunge_01",
+      "display_name": "Lunge 1 · Full stretch",
+      "file": "native/mire_leech_lunge_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        0,
+        3,
+        14,
+        8
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "lunge",
+      "pose": "Full stretch",
+      "mouth_attach_edge": [
+        14,
+        5.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -4.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 34,
+        "y": 26,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 40,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 4,
+        "column": 0
+      }
+    },
+    {
+      "id": "mire_leech_lunge_02",
+      "display_name": "Lunge 2 · Latched / clamped",
+      "file": "native/mire_leech_lunge_02.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        1,
+        3,
+        14,
+        8
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "lunge",
+      "pose": "Latched / clamped",
+      "mouth_attach_edge": [
+        14,
+        5.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        7,
+        -4.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 50,
+        "y": 26,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 14,
+        "y": 40,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 4,
+        "column": 1
+      }
+    },
+    {
+      "id": "mire_leech_recover_01",
+      "display_name": "Recover 1 · Pulling back",
+      "file": "native/mire_leech_recover_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        2,
+        3,
+        13,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "recover",
+      "pose": "Pulling back",
+      "mouth_attach_edge": [
+        13,
+        6.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        6,
+        -3.5
+      ],
+      "mouth_direction": [
+        1,
+        0
+      ],
+      "allow_empty": false,
+      "rect": {
+        "x": 66,
+        "y": 26,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 50,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 5,
+        "column": 0
+      }
+    },
+    {
+      "id": "mire_leech_sleep_01",
+      "display_name": "Asleep 1 · Curled up",
+      "file": "native/mire_leech_sleep_01.png",
+      "size": [
+        14,
+        10
+      ],
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "connectivity": 8,
+      "detached_components": [],
+      "source_bounds": [
+        3,
+        3,
+        12,
+        10
+      ],
+      "source_bounds_evidence": "Exact 14-column by 10-row authored indexed pixel map; checked against every native RGBA pixel.",
+      "animation": "sleep",
+      "pose": "Curled up",
+      "allow_empty": false,
+      "rect": {
+        "x": 2,
+        "y": 38,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 60,
+        "w": 14,
+        "h": 10
+      },
+      "row_atlas_cell": {
+        "row": 6,
+        "column": 0
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "mire_leech_idle",
+      "display_name": "Mire Leech · Idle",
+      "frames": [
+        "mire_leech_idle_01",
+        "mire_leech_idle_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        650,
+        650
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        14,
+        10
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "The game chooses phase durations, state changes and world movement. preview_ms values are chosen adjustable review timings only.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_idle_timer"
+      },
+      "notes": "Idle: Rest → Slow pulse. Preview pacing is chosen for review and remains adjustable.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mire_leech_idle/001.png",
+          "source_frame": "mire_leech_idle_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_idle/002.png",
+          "source_frame": "mire_leech_idle_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mire_leech_idle.png",
+      "gif": {
+        "file": "previews/mire_leech_idle.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          650,
+          650
+        ],
+        "source_exact_ms_fractions": [
+          "650",
+          "650"
+        ],
+        "gif_durations_ms": [
+          650,
+          650
+        ],
+        "source_total_ms_fraction": "1300",
+        "gif_total_ms": 1300,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mire_leech_crawl",
+      "display_name": "Mire Leech · Crawl",
+      "frames": [
+        "mire_leech_crawl_01",
+        "mire_leech_crawl_02",
+        "mire_leech_crawl_03",
+        "mire_leech_crawl_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        14,
+        10
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "The game chooses phase durations, state changes and world movement. preview_ms values are chosen adjustable review timings only.",
+        "playback_type": "movement_cycle",
+        "phase_source": "distance_travelled_or_actor_movement_timer",
+        "loop": true,
+        "phase_order": [
+          "mire_leech_crawl_01",
+          "mire_leech_crawl_02",
+          "mire_leech_crawl_03",
+          "mire_leech_crawl_04"
+        ]
+      },
+      "notes": "Crawl: Stretched → Humping → Humped → Stretching. Inchworm cycle; the game controls travel and cycle phase. Preview pacing is chosen for review and remains adjustable.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mire_leech_crawl/001.png",
+          "source_frame": "mire_leech_crawl_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_crawl/002.png",
+          "source_frame": "mire_leech_crawl_02",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_crawl/003.png",
+          "source_frame": "mire_leech_crawl_03",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_crawl/004.png",
+          "source_frame": "mire_leech_crawl_04",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mire_leech_crawl.png",
+      "gif": {
+        "file": "previews/mire_leech_crawl.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "source_exact_ms_fractions": [
+          "200",
+          "200",
+          "200",
+          "200"
+        ],
+        "gif_durations_ms": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "source_total_ms_fraction": "800",
+        "gif_total_ms": 800,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mire_leech_swim",
+      "display_name": "Mire Leech · Swim",
+      "frames": [
+        "mire_leech_swim_01",
+        "mire_leech_swim_02",
+        "mire_leech_swim_03",
+        "mire_leech_swim_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        14,
+        10
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "The game chooses phase durations, state changes and world movement. preview_ms values are chosen adjustable review timings only.",
+        "playback_type": "movement_cycle",
+        "phase_source": "distance_travelled_or_actor_movement_timer",
+        "loop": true,
+        "phase_order": [
+          "mire_leech_swim_01",
+          "mire_leech_swim_02",
+          "mire_leech_swim_03",
+          "mire_leech_swim_04"
+        ]
+      },
+      "notes": "Swim: Wave 1 → Wave 2 → Wave 3 → Wave 4. Traveling body wave; the game controls water movement and cycle phase. Preview pacing is chosen for review and remains adjustable.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mire_leech_swim/001.png",
+          "source_frame": "mire_leech_swim_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_swim/002.png",
+          "source_frame": "mire_leech_swim_02",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_swim/003.png",
+          "source_frame": "mire_leech_swim_03",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_swim/004.png",
+          "source_frame": "mire_leech_swim_04",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mire_leech_swim.png",
+      "gif": {
+        "file": "previews/mire_leech_swim.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          140,
+          140,
+          140,
+          140
+        ],
+        "source_exact_ms_fractions": [
+          "140",
+          "140",
+          "140",
+          "140"
+        ],
+        "gif_durations_ms": [
+          140,
+          140,
+          140,
+          140
+        ],
+        "source_total_ms_fraction": "560",
+        "gif_total_ms": 560,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mire_leech_windup",
+      "display_name": "Mire Leech · Wind-up",
+      "frames": [
+        "mire_leech_windup_01",
+        "mire_leech_windup_02"
+      ],
+      "mode": "external",
+      "preview_ms": [
+        260,
+        260
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        14,
+        10
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "The game chooses phase durations, state changes and world movement. preview_ms values are chosen adjustable review timings only.",
+        "playback_type": "external_phases",
+        "loop": false,
+        "phase_order": [
+          "mire_leech_windup_01",
+          "mire_leech_windup_02"
+        ],
+        "phase_selection": "The game selects rearing back, then sucker opens.",
+        "hold_last_until": "external_lunge_or_other_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Wind-up: Rearing back → Sucker opens. Inspect the ordered phases once, then hold. The game selects the attack state. Preview pacing is chosen for review and remains adjustable.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mire_leech_windup/001.png",
+          "source_frame": "mire_leech_windup_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_windup/002.png",
+          "source_frame": "mire_leech_windup_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mire_leech_windup.png",
+      "gif": {
+        "file": "previews/mire_leech_windup.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          260,
+          260
+        ],
+        "source_exact_ms_fractions": [
+          "260",
+          "260"
+        ],
+        "gif_durations_ms": [
+          260,
+          260
+        ],
+        "source_total_ms_fraction": "520",
+        "gif_total_ms": 520,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mire_leech_lunge",
+      "display_name": "Mire Leech · Lunge",
+      "frames": [
+        "mire_leech_lunge_01",
+        "mire_leech_lunge_02"
+      ],
+      "mode": "external",
+      "preview_ms": [
+        140,
+        650
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        14,
+        10
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "The game chooses phase durations, state changes and world movement. preview_ms values are chosen adjustable review timings only.",
+        "playback_type": "external_phases",
+        "loop": false,
+        "phase_order": [
+          "mire_leech_lunge_01",
+          "mire_leech_lunge_02"
+        ],
+        "phase_map": {
+          "full_stretch": "mire_leech_lunge_01",
+          "latched": "mire_leech_lunge_02"
+        },
+        "phase_selection": "Use full stretch while lunging; hold the latched/clamped pose while attached.",
+        "latched_frame": "mire_leech_lunge_02",
+        "attachment_point_field": "mouth_attach_edge",
+        "hold_last_until": "external_detach_or_recover",
+        "automatic_state_transition": false
+      },
+      "notes": "Lunge: Full stretch → Latched / clamped. Full stretch first, latched/clamped second. The latched pose stays held until the game detaches or recovers; no automatic loop. Preview pacing is chosen for review and remains adjustable.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mire_leech_lunge/001.png",
+          "source_frame": "mire_leech_lunge_01",
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "file": "animations/mire_leech_lunge/002.png",
+          "source_frame": "mire_leech_lunge_02",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mire_leech_lunge.png",
+      "gif": {
+        "file": "previews/mire_leech_lunge.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          140,
+          650
+        ],
+        "source_exact_ms_fractions": [
+          "140",
+          "650"
+        ],
+        "gif_durations_ms": [
+          140,
+          650
+        ],
+        "source_total_ms_fraction": "790",
+        "gif_total_ms": 790,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mire_leech_recover",
+      "display_name": "Mire Leech · Recover",
+      "frames": [
+        "mire_leech_recover_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        400
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        14,
+        10
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "The game chooses phase durations, state changes and world movement. preview_ms values are chosen adjustable review timings only.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Recover: Pulling back. Hold until the game chooses another state. Preview pacing is chosen for review and remains adjustable.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mire_leech_recover/001.png",
+          "source_frame": "mire_leech_recover_01",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mire_leech_recover.png",
+      "gif": {
+        "file": "previews/mire_leech_recover.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          400
+        ],
+        "source_exact_ms_fractions": [
+          "400"
+        ],
+        "gif_durations_ms": [
+          400
+        ],
+        "source_total_ms_fraction": "400",
+        "gif_total_ms": 400,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    {
+      "id": "mire_leech_sleep",
+      "display_name": "Mire Leech · Asleep",
+      "frames": [
+        "mire_leech_sleep_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        1000
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        14,
+        10
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "The game chooses phase durations, state changes and world movement. preview_ms values are chosen adjustable review timings only.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Asleep: Curled up. Hold until the game chooses another state. Preview pacing is chosen for review and remains adjustable.",
+      "stable_alpha": false,
+      "stable_points": [],
+      "cells": [
+        {
+          "file": "animations/mire_leech_sleep/001.png",
+          "source_frame": "mire_leech_sleep_01",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ],
+      "strip": "strips/mire_leech_sleep.png",
+      "gif": {
+        "file": "previews/mire_leech_sleep.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          1000
+        ],
+        "source_exact_ms_fractions": [
+          "1000"
+        ],
+        "gif_durations_ms": [
+          1000
+        ],
+        "source_total_ms_fraction": "1000",
+        "gif_total_ms": 1000,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    }
+  ],
+  "display_name": "Mire Leech",
+  "notes": "16 distinct right-facing 14x10 native poses. Five opaque palette colors plus transparency. Stable [7, 10] logical origin. Single connected animal in every pose. Crawl/swim movement and wind-up/lunge/held states remain game-controlled.",
+  "creature_spec": "animation_spec.json",
+  "row_atlas": {
+    "image": "mire_leech_sheet_56x70.png",
+    "indexed_image": "indexed/mire_leech_palette_ids_56x70.png",
+    "size": [
+      56,
+      70
+    ],
+    "cell_size": [
+      14,
+      10
+    ],
+    "columns": 4,
+    "rows": 7,
+    "margin": 0,
+    "spacing": 0,
+    "unused_cells": [
+      {
+        "row": 0,
+        "column": 2
+      },
+      {
+        "row": 0,
+        "column": 3
+      },
+      {
+        "row": 3,
+        "column": 2
+      },
+      {
+        "row": 3,
+        "column": 3
+      },
+      {
+        "row": 4,
+        "column": 2
+      },
+      {
+        "row": 4,
+        "column": 3
+      },
+      {
+        "row": 5,
+        "column": 1
+      },
+      {
+        "row": 5,
+        "column": 2
+      },
+      {
+        "row": 5,
+        "column": 3
+      },
+      {
+        "row": 6,
+        "column": 1
+      },
+      {
+        "row": 6,
+        "column": 2
+      },
+      {
+        "row": 6,
+        "column": 3
+      }
+    ]
+  }
+}

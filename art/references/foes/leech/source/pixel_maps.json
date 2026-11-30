@@ -1,0 +1,547 @@
+{
+  "schema": "authored-pixel-maps/1",
+  "name": "Mire Leech",
+  "creature_id": "mire_leech",
+  "size": [
+    14,
+    10
+  ],
+  "origin_edge": [
+    7,
+    10
+  ],
+  "facing": "right",
+  "transparent_symbols": [
+    ".",
+    "0"
+  ],
+  "palette": [
+    {
+      "id": 1,
+      "role": "outline",
+      "hex": "#1a1410"
+    },
+    {
+      "id": 2,
+      "role": "body",
+      "hex": "#3a3028"
+    },
+    {
+      "id": 3,
+      "role": "belly",
+      "hex": "#8a5a4a"
+    },
+    {
+      "id": 4,
+      "role": "mouth_ring",
+      "hex": "#c83a3a"
+    },
+    {
+      "id": 5,
+      "role": "eye",
+      "hex": "#ff6a3a"
+    }
+  ],
+  "frames": [
+    {
+      "id": "mire_leech_idle_01",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        ".....1111.....",
+        "...11222211...",
+        "..12332222514.",
+        ".1222222222414",
+        "..13333333314.",
+        "...111111111.."
+      ],
+      "creature": "mire_leech",
+      "animation": "idle",
+      "pose": "Rest",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ]
+    },
+    {
+      "id": "mire_leech_idle_02",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "....111111....",
+        "..1133222221..",
+        ".122222222514.",
+        ".1222222222414",
+        "..13333333314.",
+        "...111111111.."
+      ],
+      "creature": "mire_leech",
+      "animation": "idle",
+      "pose": "Slow pulse",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ]
+    },
+    {
+      "id": "mire_leech_crawl_01",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "....1111111...",
+        "..11223322514.",
+        ".1222222222414",
+        ".133333333314.",
+        "..1111111111.."
+      ],
+      "creature": "mire_leech",
+      "animation": "crawl",
+      "pose": "Stretched",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ]
+    },
+    {
+      "id": "mire_leech_crawl_02",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        "......111.....",
+        ".....12221....",
+        "....1233221...",
+        "...1222232514.",
+        "..122331223414",
+        "..1331..13314.",
+        "..111...1111.."
+      ],
+      "creature": "mire_leech",
+      "animation": "crawl",
+      "pose": "Humping",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ]
+    },
+    {
+      "id": "mire_leech_crawl_03",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "......111.....",
+        ".....12221....",
+        "....1233221...",
+        "....12222221..",
+        "....12311321..",
+        "....133..154..",
+        "....131..1414.",
+        "....111..114.."
+      ],
+      "creature": "mire_leech",
+      "animation": "crawl",
+      "pose": "Humped",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        13,
+        8.5
+      ]
+    },
+    {
+      "id": "mire_leech_crawl_04",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        ".......111....",
+        ".....112221...",
+        "....12332221..",
+        "...1222222514.",
+        "..122333122414",
+        "..1331..13314.",
+        "...111...111.."
+      ],
+      "creature": "mire_leech",
+      "animation": "crawl",
+      "pose": "Stretching",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        7.5
+      ]
+    },
+    {
+      "id": "mire_leech_swim_01",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        ".......111....",
+        "......12221...",
+        "....113222514.",
+        "..112323332414",
+        "1122223111214.",
+        ".222331...1...",
+        ".13311........",
+        "..11..........",
+        ".............."
+      ],
+      "creature": "mire_leech",
+      "animation": "swim",
+      "pose": "Wave 1",
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        4.5
+      ]
+    },
+    {
+      "id": "mire_leech_swim_02",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "....111.......",
+        "...123311.....",
+        "..12222221....",
+        "..223332221...",
+        ".123111332514.",
+        "1231...1132414",
+        ".11......1214.",
+        "..........1...",
+        ".............."
+      ],
+      "creature": "mire_leech",
+      "animation": "swim",
+      "pose": "Wave 2",
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        6.5
+      ]
+    },
+    {
+      "id": "mire_leech_swim_03",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..11..........",
+        ".12211........",
+        ".222231...1...",
+        "1133223111514.",
+        "..113322222414",
+        "....113222214.",
+        "......13331...",
+        ".......111....",
+        ".............."
+      ],
+      "creature": "mire_leech",
+      "animation": "swim",
+      "pose": "Wave 3",
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        5.5
+      ]
+    },
+    {
+      "id": "mire_leech_swim_04",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..........1...",
+        "..1......1514.",
+        "1121...1122414",
+        ".222111222214.",
+        ".1322332231...",
+        "..13222331....",
+        "...133311.....",
+        "....111.......",
+        ".............."
+      ],
+      "creature": "mire_leech",
+      "animation": "swim",
+      "pose": "Wave 4",
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        3.5
+      ]
+    },
+    {
+      "id": "mire_leech_windup_01",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        ".......111....",
+        "......12514...",
+        ".....1222414..",
+        ".....123314...",
+        "....12321.....",
+        "...122221.....",
+        "..1232221.....",
+        "..133331......",
+        "...1111......."
+      ],
+      "creature": "mire_leech",
+      "animation": "windup",
+      "pose": "Rearing back",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        12,
+        3.5
+      ]
+    },
+    {
+      "id": "mire_leech_windup_02",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        ".......1114...",
+        "......125414..",
+        ".....1222414..",
+        ".....123314...",
+        ".....1231.....",
+        "....12221.....",
+        "...122221.....",
+        "...133331.....",
+        "....1111......"
+      ],
+      "creature": "mire_leech",
+      "animation": "windup",
+      "pose": "Sucker opens",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "mire_leech_lunge_01",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        "....11111111..",
+        "..11223322514.",
+        "12222222222414",
+        ".133333333314.",
+        "..1111111111..",
+        "..............",
+        ".............."
+      ],
+      "creature": "mire_leech",
+      "animation": "lunge",
+      "pose": "Full stretch",
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        5.5
+      ]
+    },
+    {
+      "id": "mire_leech_lunge_02",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        "........1111..",
+        "...11122222544",
+        ".1122332222214",
+        "..133333333344",
+        "...111111111..",
+        "..............",
+        ".............."
+      ],
+      "creature": "mire_leech",
+      "animation": "lunge",
+      "pose": "Latched / clamped",
+      "grounded": false,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        14,
+        5.5
+      ]
+    },
+    {
+      "id": "mire_leech_recover_01",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        ".....111......",
+        "....122211....",
+        "...123322514..",
+        "..12222222414.",
+        "..1233331314..",
+        "..133331......",
+        "...1111......."
+      ],
+      "creature": "mire_leech",
+      "animation": "recover",
+      "pose": "Pulling back",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ],
+      "mouth_attach_edge": [
+        13,
+        6.5
+      ]
+    },
+    {
+      "id": "mire_leech_sleep_01",
+      "size": [
+        14,
+        10
+      ],
+      "rows": [
+        "..............",
+        "..............",
+        "..............",
+        ".....1111.....",
+        "....1222211...",
+        "...123322221..",
+        "...1221..111..",
+        "...1221.1224..",
+        "....13333341..",
+        ".....111111..."
+      ],
+      "creature": "mire_leech",
+      "animation": "sleep",
+      "pose": "Curled up",
+      "grounded": true,
+      "origin_edge": [
+        7,
+        10
+      ]
+    }
+  ],
+  "art_notes": [
+    "All rows are authored at native resolution; no resampling is used for native exports.",
+    "The brown reflection is palette role 3; there are no additional sheen colors.",
+    "Sucker openings use outline color 1 enclosed by mouth-ring color 4.",
+    "Swim wave crest propagates from right/front toward left/tail across the four frames.",
+    "Mouth attachment coordinates are pixel-edge coordinates at the leading rim. Sleep omits its occluded attachment."
+  ],
+  "symbols": "012345"
+}
