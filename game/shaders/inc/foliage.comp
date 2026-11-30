@@ -14,7 +14,7 @@ ivec2 cellCoord(vec2 p) {
 // mirrored 20, spent 21, y 22-25, which plant 26-29); the frame is the moment's:
 // - "day" opens with the daylight at the cell (the Daybloom); "night" is the other way round (the Moonbloom)
 // - "loop" pulses (`ticks` a frame, each plant on its own beat: the Glow Bellflower, the Lantern Cap)
-// - "brush" (the Dandelion, the Spore Puff) loosens as the mage comes near, lets go while the mage is close once spent
+// - "brush" (the Dandelion, the Puffcap) loosens as the mage comes near, lets go while the mage is close once spent
 //   (plants.comp marks it), then holds its spent look
 // - "near" (batch 2, the Snapjaw and the Shyleaf) closes a frame at a time as the mage comes within 8, 5 and 3 cells
 //   of its root, and opens again as they go

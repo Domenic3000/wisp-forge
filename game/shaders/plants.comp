@@ -45,7 +45,7 @@ void main() {
 	uint c = world.cells[i];
 	uint t = c & 255u;
 	uint fr = uint(pc.b.y);
-	// a dandelion or a spore puff (foliage.gd "brush") lets its seeds go once the mage comes within a few cells of its root, and holds
+	// a dandelion or a puffcap (foliage.gd "brush") lets its seeds go once the mage comes within a few cells of its root, and holds
 	// its spent head after (bit 21; render.comp `folAnimPx` draws it). Every cell of it works out the same root
 	// (its place in the picture: x 16-19, mirrored 20, y 22-25), so the whole plant turns at once
 	if (bgm == M_FOLIANIM && (ab & 0x200000u) == 0u) {

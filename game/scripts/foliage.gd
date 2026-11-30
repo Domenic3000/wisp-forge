@@ -750,7 +750,7 @@ const PLANTS := [
 			".....q.....",
 		],
 	]},
-	{"id": "spore_puff", "set": "grove", "weight": 0.6, "anim": "brush", "ticks": 30, "root": 8, "pal": {"j": "#f3e8ca", "o": "#b296cd", "y": "#523657", "B": "#d9c4df"}, "frames": [
+	{"id": "puffcap", "set": "grove", "weight": 0.6, "anim": "brush", "ticks": 30, "root": 8, "pal": {"j": "#f3e8ca", "o": "#b296cd", "y": "#523657", "B": "#d9c4df"}, "frames": [
 		[
 			"................",
 			"................",

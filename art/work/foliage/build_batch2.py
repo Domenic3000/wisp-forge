@@ -29,10 +29,13 @@ STILL = {
     'rotten_stub': ('grove', 0.5, 'wood', []), 'moss_log': ('grove', 0.5, 'wood', []),
 }
 # id: (set, weight, trigger (render.comp `folAnimPx`), ticks a frame for "loop", glowing palette ids)
+# (30 Nov: the user's spore_puff drawing is the Puffcap in the game, so it doesn't share the Spore Puff creature's
+# name; user: "Ok yea make the plant puffcap")
+SRC = {'puffcap': 'spore_puff'}
 ANIM = {
     'snapjaw': ('jungle', 0.6, 'near', 24, []), 'shyleaf': ('jungle', 0.7, 'near', 24, []),
     'rainlily': ('jungle', 0.7, 'rain', 24, []),
-    'spore_puff': ('grove', 0.6, 'brush', 30, []), 'lantern_cap': ('grove', 0.7, 'loop', 24, [30, 31, 10]),
+    'puffcap': ('grove', 0.6, 'brush', 30, []), 'lantern_cap': ('grove', 0.7, 'loop', 24, [30, 31, 10]),
     'moonbloom': ('grove', 0.7, 'night', 24, [28, 10, 5]),
 }
 
@@ -53,11 +56,11 @@ for pid, (st, wt, flag, glow) in STILL.items():
     extra += ', "wood": true' if flag == 'wood' else ''
     out += head(pid, st, wt, used, extra, glow) + '"rows": [\n' + ''.join('\t\t"%s",\n' % r for r in rows) + '\t]},\n'
 for pid, (st, wt, kind, ticks, glow) in ANIM.items():
-    frames = [rows_of('animations/%s/%03d.png' % (pid, f + 1)) for f in range(4)]
+    frames = [rows_of('animations/%s/%03d.png' % (SRC.get(pid, pid), f + 1)) for f in range(4)]
     assert all(len(fr) == len(frames[0]) and len(fr[0]) == len(frames[0][0]) for fr in frames), pid
     assert len(frames[0]) <= 16 and len(frames[0][0]) <= 16, pid
     used = sorted({c for fr in frames for r in fr for c in r if c != '.'}, key=CH.index)
-    root = assets[pid]['ground_anchor_pixel'][0]
+    root = assets[SRC.get(pid, pid)]['ground_anchor_pixel'][0]
     out += head(pid, st, wt, used, ', "anim": "%s", "ticks": %d, "root": %d' % (kind, ticks, root), glow) + '"frames": [\n'
     for fr in frames:
         out += '\t\t[\n' + ''.join('\t\t\t"%s",\n' % r for r in fr) + '\t\t],\n'

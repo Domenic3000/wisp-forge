@@ -972,7 +972,7 @@ func _test_foliage() -> void:
 			kinds[String(pp["anim"])] = true
 	var tables_ok: bool = kinds.has("near") and kinds.has("rain") and kinds.has("night") and not glsl.contains("FOL_GLOW_S = uvec2(0u, 0u)") \
 		and Defs.Foliage.palette().size() <= 64 and kinds.size() == Defs.Foliage.ANIM_KINDS.size()
-	# every pixel of every animated plant's frames has a cell, and the cells are one piece (30 Nov: the Spore Puff's
+	# every pixel of every animated plant's frames has a cell, and the cells are one piece (30 Nov: the Puffcap's
 	# flying spores, bridged by unseen cells)
 	var bridged := 0
 	for pp in Defs.Foliage.PLANTS:

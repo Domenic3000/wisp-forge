@@ -196,9 +196,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   converted by art/work/foliage/build_batch2.py): the undergrowth of the two biomes either side of the start, Thornvine
   Jungle (set "jungle", flora 7, density 0.75) and Mirecap Grove (set "grove", flora 9, density 0.6), 12 still plants
   and 3 animated ones each, 16 new colours (31 in all). New in this batch: the "near" (Snapjaw, Shyleaf), "rain"
-  (Rainlily) and "night" (Moonbloom) triggers (`ANIM_KINDS`, FOL_FLAG bits 3-5) and "glow", a plant's colours that shine
+  (Rainlily) and "night" (Moonbloom) triggers (the user's `spore_puff` drawing is the Puffcap, 30 Nov, so it doesn't share the Spore Puff creature's name: "Ok yea make the plant puffcap") (`ANIM_KINDS`, FOL_FLAG bits 3-5) and "glow", a plant's colours that shine
   in the dark (Teal Tendrils, Lantern Cap, Moonbloom: FOL_GLOW_S for still plants, FOL_GLOW_A per animated one; see
-  rendering.md). A piece of an animated plant that no frame joins to the rest (the Spore Puff's highest spores, flying in
+  rendering.md). A piece of an animated plant that no frame joins to the rest (the Puffcap's highest spores, flying in
   its burst frame) is bridged to the nearest joined pixel by a line of cells no frame draws (`_rooted`, 30 Nov; user:
   "Is there a way to fix the missing spore pixels?"), so it has cells to be drawn in and still nothing hangs loose.
 - A "wood" plant's cells are FOLIWOOD (85: drawn wood, falls as TIMBER, collected as Wood); "still" ones keep height
@@ -207,7 +207,7 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the top (22-25), which animated plant (26-29, FOL_ANIM). render.comp `folAnimPx` draws the frame of the moment;
   plants.comp marks a dandelion spent (bit 21) once the mage is within 3.5 cells of its root (worked out from the cell's
   place in the picture, so the whole plant turns at once). Every animated plant's frames together are one connected
-  piece, so it stands (a spore puff is marked spent the same way).
+  piece, so it stands (a puffcap is marked spent the same way).
 - gen.comp `flora()`: for a flora type with a set, its undergrowth (in place of the old bushes and tufts) is the drawn
   plants, one or none per 6-cell slot (`FOL_SLOT`, density `FOL_SET_DENS`, picked by weight, `folSlot`), jittered,
   mirrored at random, every column of the picture on that column's own ground (it follows a slope; nothing hangs
