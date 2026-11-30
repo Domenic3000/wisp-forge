@@ -26,6 +26,14 @@ Notes for development sessions on this part of the game. The rules that apply ev
   his reaching hand. The title screen holds mage_castup (staff to the sky); story_art's camp draws his layers and
   staff. Test: "art" (`_test_art`: every frame 32 x 32 with its front layer, eyes, the staff drawn and aiming, each
   move's frame). Previews made before: `/home/claude/mage_redo/` (not in the repo).
+- Zero gravity (30 Nov, the user's frames from the derelict pack: `art/work/derelict/mage_zg_defs.txt` and
+  `mage_zg_anchors.txt`, built by `build_derelict_art.py`): mage_zg_drift1..4, mage_zg_thrust1..3, mage_zg_brake1..2,
+  mage_zg_cast1..2, each with its `_f`, 64 x 48 with "origin" [24, 40] in `MAGE_ANCHORS` (where his feet are; overlay
+  `_draw_mage` places any frame by its origin, (15, 30) for the 32 x 32 ones). space.gd `zero_g` is true on foot in open
+  space or in a station's dead room (`_station_move`: not powered), false aboard the skiff or on the ground. overlay
+  `_mage_zg_frame`: a cast (cast1 3 ticks, then cast2), the jet (`space.jetting`, thrust 7 ticks a frame), braking 15
+  ticks after the jet stops if he's still moving (`rig.zg_jet`/`zg_brake`), else drifting (13 ticks a frame). The
+  staff holds the frame's angle while thrusting or braking. Test: "art" checks these frames are 64 x 48.
 - (Everything below is the 16 x 24 mage before 30 Nov, kept for history.)
 - The look (28 Nov, later): the hooded mage of the user's last reference (`art/references/mage/1_hooded.png`: a
   violet hood with its point flopping back and a gold rim round a dark opening, two violet eyes, an amethyst brooch,

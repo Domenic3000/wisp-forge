@@ -1,0 +1,292 @@
+{
+  "id": "cutter_drone",
+  "sheet": "enemies/cutter_drone.png",
+  "frame_size": [
+    31,
+    23
+  ],
+  "pivot": [
+    14,
+    11
+  ],
+  "hitbox": [
+    7,
+    6,
+    14,
+    8
+  ],
+  "facing": "right",
+  "movement": "hover",
+  "accent": "mint optic / amber cutting wheel",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "loop": true,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            31,
+            23
+          ],
+          "duration_ms": 330
+        },
+        {
+          "rect": [
+            31,
+            0,
+            31,
+            23
+          ],
+          "duration_ms": 330
+        }
+      ]
+    },
+    "move": {
+      "row": 1,
+      "loop": true,
+      "frames": [
+        {
+          "rect": [
+            0,
+            23,
+            31,
+            23
+          ],
+          "duration_ms": 110
+        },
+        {
+          "rect": [
+            31,
+            23,
+            31,
+            23
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            62,
+            23,
+            31,
+            23
+          ],
+          "duration_ms": 110
+        },
+        {
+          "rect": [
+            93,
+            23,
+            31,
+            23
+          ],
+          "duration_ms": 100
+        }
+      ]
+    },
+    "windup": {
+      "row": 2,
+      "loop": false,
+      "frames": [
+        {
+          "rect": [
+            0,
+            46,
+            31,
+            23
+          ],
+          "duration_ms": 180
+        },
+        {
+          "rect": [
+            31,
+            46,
+            31,
+            23
+          ],
+          "duration_ms": 160
+        }
+      ]
+    },
+    "attack": {
+      "row": 3,
+      "loop": false,
+      "frames": [
+        {
+          "rect": [
+            0,
+            69,
+            31,
+            23
+          ],
+          "duration_ms": 85,
+          "cue": "attack_release",
+          "attack_hitbox": [
+            22,
+            8,
+            8,
+            7
+          ]
+        },
+        {
+          "rect": [
+            31,
+            69,
+            31,
+            23
+          ],
+          "duration_ms": 130,
+          "attack_hitbox": [
+            23,
+            11,
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    "recover": {
+      "row": 4,
+      "loop": false,
+      "frames": [
+        {
+          "rect": [
+            0,
+            92,
+            31,
+            23
+          ],
+          "duration_ms": 200
+        }
+      ]
+    },
+    "death": {
+      "row": 5,
+      "loop": false,
+      "frames": [
+        {
+          "rect": [
+            0,
+            115,
+            31,
+            23
+          ],
+          "duration_ms": 130
+        },
+        {
+          "rect": [
+            31,
+            115,
+            31,
+            23
+          ],
+          "duration_ms": 180
+        },
+        {
+          "rect": [
+            62,
+            115,
+            31,
+            23
+          ],
+          "duration_ms": 300
+        }
+      ]
+    },
+    "zero_g_drift": {
+      "row": 6,
+      "loop": true,
+      "frames": [
+        {
+          "rect": [
+            0,
+            138,
+            31,
+            23
+          ],
+          "duration_ms": 190
+        },
+        {
+          "rect": [
+            31,
+            138,
+            31,
+            23
+          ],
+          "duration_ms": 220
+        },
+        {
+          "rect": [
+            62,
+            138,
+            31,
+            23
+          ],
+          "duration_ms": 200
+        }
+      ]
+    },
+    "zero_g_turn": {
+      "row": 7,
+      "loop": false,
+      "frames": [
+        {
+          "rect": [
+            0,
+            161,
+            31,
+            23
+          ],
+          "duration_ms": 130
+        },
+        {
+          "rect": [
+            31,
+            161,
+            31,
+            23
+          ],
+          "duration_ms": 155
+        }
+      ]
+    },
+    "zero_g_attack": {
+      "row": 8,
+      "loop": false,
+      "frames": [
+        {
+          "rect": [
+            0,
+            184,
+            31,
+            23
+          ],
+          "duration_ms": 95,
+          "cue": "attack_release",
+          "attack_hitbox": [
+            22,
+            7,
+            8,
+            7
+          ]
+        },
+        {
+          "rect": [
+            31,
+            184,
+            31,
+            23
+          ],
+          "duration_ms": 140,
+          "attack_hitbox": [
+            23,
+            10,
+            8,
+            7
+          ]
+        }
+      ]
+    }
+  }
+}

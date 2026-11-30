@@ -1,0 +1,1384 @@
+{
+  "airlock": {
+    "id": "airlock",
+    "name": "Transfer lock",
+    "file": "rooms/airlock.png",
+    "size": [
+      160,
+      128
+    ],
+    "unpowered_file": "rooms/airlock_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        160,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        160,
+        16
+      ],
+      [
+        0,
+        112,
+        160,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "utility",
+          "storage"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          124,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "utility",
+          "storage"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      40,
+      74
+    ],
+    "enemy_spawn": [
+      80,
+      112
+    ]
+  },
+  "bunks": {
+    "id": "bunks",
+    "name": "Crew berths",
+    "file": "rooms/bunks.png",
+    "size": [
+      192,
+      128
+    ],
+    "unpowered_file": "rooms/bunks_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        192,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        192,
+        16
+      ],
+      [
+        0,
+        112,
+        192,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "crew",
+          "storage"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          156,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "crew",
+          "storage"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      72,
+      74
+    ],
+    "enemy_spawn": [
+      96,
+      112
+    ]
+  },
+  "medbay": {
+    "id": "medbay",
+    "name": "Sickbay",
+    "file": "rooms/medbay.png",
+    "size": [
+      192,
+      128
+    ],
+    "unpowered_file": "rooms/medbay_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        192,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        192,
+        16
+      ],
+      [
+        0,
+        112,
+        192,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "medical",
+          "crew"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          156,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "medical",
+          "crew"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      72,
+      74
+    ],
+    "enemy_spawn": [
+      96,
+      112
+    ]
+  },
+  "cargo": {
+    "id": "cargo",
+    "name": "Freight hold",
+    "file": "rooms/cargo.png",
+    "size": [
+      256,
+      128
+    ],
+    "unpowered_file": "rooms/cargo_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        256,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        256,
+        16
+      ],
+      [
+        0,
+        112,
+        256,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "cargo",
+          "storage"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          220,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "cargo",
+          "storage"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      136,
+      74
+    ],
+    "enemy_spawn": [
+      128,
+      112
+    ]
+  },
+  "reactor": {
+    "id": "reactor",
+    "name": "Reactor hall",
+    "file": "rooms/reactor.png",
+    "size": [
+      256,
+      128
+    ],
+    "unpowered_file": "rooms/reactor_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        256,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        256,
+        16
+      ],
+      [
+        0,
+        112,
+        256,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "reactor",
+          "utility"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          220,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "reactor",
+          "utility"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      136,
+      74
+    ],
+    "enemy_spawn": [
+      128,
+      112
+    ]
+  },
+  "bridge": {
+    "id": "bridge",
+    "name": "Command bridge",
+    "file": "rooms/bridge.png",
+    "size": [
+      224,
+      128
+    ],
+    "unpowered_file": "rooms/bridge_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        224,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        224,
+        16
+      ],
+      [
+        0,
+        112,
+        224,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "bridge",
+          "console"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          188,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "bridge",
+          "console"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      104,
+      74
+    ],
+    "enemy_spawn": [
+      112,
+      112
+    ]
+  },
+  "engineering": {
+    "id": "engineering",
+    "name": "Engine shop",
+    "file": "rooms/engineering.png",
+    "size": [
+      224,
+      128
+    ],
+    "unpowered_file": "rooms/engineering_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        224,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        224,
+        16
+      ],
+      [
+        0,
+        112,
+        224,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "engineering",
+          "utility"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          188,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "engineering",
+          "utility"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      104,
+      74
+    ],
+    "enemy_spawn": [
+      112,
+      112
+    ]
+  },
+  "containment": {
+    "id": "containment",
+    "name": "Specimen vault",
+    "file": "rooms/containment.png",
+    "size": [
+      224,
+      128
+    ],
+    "unpowered_file": "rooms/containment_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        224,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        224,
+        16
+      ],
+      [
+        0,
+        112,
+        224,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "containment",
+          "medical"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          188,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "containment",
+          "medical"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      104,
+      74
+    ],
+    "enemy_spawn": [
+      112,
+      112
+    ]
+  },
+  "junction": {
+    "id": "junction",
+    "name": "Transfer junction",
+    "file": "rooms/junction.png",
+    "size": [
+      160,
+      128
+    ],
+    "unpowered_file": "rooms/junction_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        160,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        0,
+        160,
+        16
+      ],
+      [
+        0,
+        112,
+        160,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "utility",
+          "console"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          124,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "utility",
+          "console"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      40,
+      74
+    ],
+    "enemy_spawn": [
+      80,
+      112
+    ]
+  },
+  "engine_nacelle": {
+    "id": "engine_nacelle",
+    "name": "Aft engine nacelle",
+    "file": "rooms/engine_nacelle.png",
+    "size": [
+      224,
+      128
+    ],
+    "unpowered_file": "rooms/engine_nacelle_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        224,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        38,
+        16,
+        9
+      ],
+      [
+        16,
+        30,
+        16,
+        9
+      ],
+      [
+        32,
+        23,
+        16,
+        9
+      ],
+      [
+        48,
+        18,
+        16,
+        9
+      ],
+      [
+        64,
+        13,
+        16,
+        9
+      ],
+      [
+        80,
+        10,
+        16,
+        9
+      ],
+      [
+        96,
+        8,
+        24,
+        9
+      ],
+      [
+        120,
+        7,
+        24,
+        9
+      ],
+      [
+        144,
+        5,
+        24,
+        9
+      ],
+      [
+        168,
+        3,
+        24,
+        9
+      ],
+      [
+        192,
+        0,
+        16,
+        9
+      ],
+      [
+        208,
+        0,
+        16,
+        9
+      ],
+      [
+        0,
+        112,
+        224,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "engineering",
+          "utility"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          188,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "engineering",
+          "utility"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      104,
+      74
+    ],
+    "enemy_spawn": [
+      112,
+      112
+    ]
+  },
+  "service_well": {
+    "id": "service_well",
+    "name": "Split-level service well",
+    "file": "rooms/service_well.png",
+    "size": [
+      224,
+      128
+    ],
+    "unpowered_file": "rooms/service_well_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        224,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        29,
+        16,
+        9
+      ],
+      [
+        16,
+        21,
+        16,
+        9
+      ],
+      [
+        32,
+        13,
+        16,
+        9
+      ],
+      [
+        48,
+        6,
+        16,
+        9
+      ],
+      [
+        64,
+        0,
+        96,
+        9
+      ],
+      [
+        160,
+        6,
+        16,
+        9
+      ],
+      [
+        176,
+        13,
+        16,
+        9
+      ],
+      [
+        192,
+        21,
+        16,
+        9
+      ],
+      [
+        208,
+        29,
+        16,
+        9
+      ],
+      [
+        0,
+        112,
+        224,
+        16
+      ],
+      [
+        12,
+        52,
+        50,
+        6
+      ],
+      [
+        162,
+        52,
+        50,
+        6
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "cargo",
+          "storage"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          188,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "cargo",
+          "storage"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      104,
+      74
+    ],
+    "enemy_spawn": [
+      112,
+      112
+    ]
+  },
+  "observatory": {
+    "id": "observatory",
+    "name": "Observation cupola",
+    "file": "rooms/observatory.png",
+    "size": [
+      240,
+      128
+    ],
+    "unpowered_file": "rooms/observatory_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        240,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        46,
+        8,
+        9
+      ],
+      [
+        8,
+        39,
+        8,
+        9
+      ],
+      [
+        16,
+        32,
+        8,
+        9
+      ],
+      [
+        24,
+        26,
+        8,
+        9
+      ],
+      [
+        32,
+        21,
+        8,
+        9
+      ],
+      [
+        40,
+        17,
+        8,
+        9
+      ],
+      [
+        48,
+        13,
+        8,
+        9
+      ],
+      [
+        56,
+        10,
+        8,
+        9
+      ],
+      [
+        64,
+        7,
+        8,
+        9
+      ],
+      [
+        72,
+        5,
+        8,
+        9
+      ],
+      [
+        80,
+        3,
+        8,
+        9
+      ],
+      [
+        88,
+        1,
+        8,
+        9
+      ],
+      [
+        96,
+        0,
+        48,
+        9
+      ],
+      [
+        144,
+        1,
+        8,
+        9
+      ],
+      [
+        152,
+        3,
+        8,
+        9
+      ],
+      [
+        160,
+        5,
+        8,
+        9
+      ],
+      [
+        168,
+        7,
+        8,
+        9
+      ],
+      [
+        176,
+        10,
+        8,
+        9
+      ],
+      [
+        184,
+        13,
+        8,
+        9
+      ],
+      [
+        192,
+        17,
+        8,
+        9
+      ],
+      [
+        200,
+        21,
+        8,
+        9
+      ],
+      [
+        208,
+        26,
+        8,
+        9
+      ],
+      [
+        216,
+        32,
+        8,
+        9
+      ],
+      [
+        224,
+        39,
+        8,
+        9
+      ],
+      [
+        232,
+        46,
+        8,
+        9
+      ],
+      [
+        0,
+        112,
+        240,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "bridge",
+          "console"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          204,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "bridge",
+          "console"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      120,
+      74
+    ],
+    "enemy_spawn": [
+      120,
+      112
+    ]
+  },
+  "boss_arena": {
+    "id": "boss_arena",
+    "name": "Breached launch hangar",
+    "file": "rooms/boss_arena.png",
+    "size": [
+      384,
+      128
+    ],
+    "unpowered_file": "rooms/boss_arena_unpowered.png",
+    "ports": {
+      "west": [
+        0,
+        64,
+        0,
+        48
+      ],
+      "east": [
+        384,
+        64,
+        0,
+        48
+      ]
+    },
+    "solids": [
+      [
+        0,
+        42,
+        16,
+        9
+      ],
+      [
+        16,
+        33,
+        16,
+        9
+      ],
+      [
+        32,
+        25,
+        16,
+        9
+      ],
+      [
+        48,
+        17,
+        16,
+        9
+      ],
+      [
+        64,
+        9,
+        16,
+        9
+      ],
+      [
+        80,
+        3,
+        16,
+        9
+      ],
+      [
+        96,
+        0,
+        192,
+        9
+      ],
+      [
+        288,
+        3,
+        16,
+        9
+      ],
+      [
+        304,
+        9,
+        16,
+        9
+      ],
+      [
+        320,
+        17,
+        16,
+        9
+      ],
+      [
+        336,
+        25,
+        16,
+        9
+      ],
+      [
+        352,
+        33,
+        16,
+        9
+      ],
+      [
+        368,
+        42,
+        16,
+        9
+      ],
+      [
+        0,
+        112,
+        384,
+        16
+      ]
+    ],
+    "furniture_sockets": [
+      {
+        "id": "port",
+        "xy": [
+          36,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "cargo",
+          "containment"
+        ]
+      },
+      {
+        "id": "starboard",
+        "xy": [
+          348,
+          112
+        ],
+        "max_size": [
+          42,
+          44
+        ],
+        "tags": [
+          "cargo",
+          "containment"
+        ]
+      }
+    ],
+    "enemy_zone": [
+      60,
+      38,
+      264,
+      74
+    ],
+    "enemy_spawn": [
+      192,
+      112
+    ]
+  }
+}

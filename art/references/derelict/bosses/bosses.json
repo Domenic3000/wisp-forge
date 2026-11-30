@@ -1,0 +1,821 @@
+{
+  "hull_reaver": {
+    "id": "hull_reaver",
+    "sheet": "bosses/hull_reaver.png",
+    "frame_size": [
+      72,
+      48
+    ],
+    "pivot": [
+      34,
+      47
+    ],
+    "facing": "right",
+    "hitbox": [
+      9,
+      13,
+      43,
+      24
+    ],
+    "movement": "ground",
+    "arena": "repair bay",
+    "attack_name": "scythe sweep",
+    "attack_tell": "The forward raptorial limb folds over the head, then snaps outward.",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              0,
+              72,
+              48
+            ],
+            "duration_ms": 360
+          },
+          {
+            "rect": [
+              72,
+              0,
+              72,
+              48
+            ],
+            "duration_ms": 400
+          }
+        ]
+      },
+      "move": {
+        "row": 1,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              48,
+              72,
+              48
+            ],
+            "duration_ms": 150
+          },
+          {
+            "rect": [
+              72,
+              48,
+              72,
+              48
+            ],
+            "duration_ms": 130
+          },
+          {
+            "rect": [
+              144,
+              48,
+              72,
+              48
+            ],
+            "duration_ms": 150
+          },
+          {
+            "rect": [
+              216,
+              48,
+              72,
+              48
+            ],
+            "duration_ms": 130
+          }
+        ]
+      },
+      "windup": {
+        "row": 2,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              96,
+              72,
+              48
+            ],
+            "duration_ms": 260
+          },
+          {
+            "rect": [
+              72,
+              96,
+              72,
+              48
+            ],
+            "duration_ms": 210
+          }
+        ]
+      },
+      "attack": {
+        "row": 3,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              144,
+              72,
+              48
+            ],
+            "duration_ms": 110,
+            "attack_hitbox": [
+              51,
+              5,
+              15,
+              13
+            ]
+          },
+          {
+            "rect": [
+              72,
+              144,
+              72,
+              48
+            ],
+            "duration_ms": 90,
+            "attack_hitbox": [
+              51,
+              15,
+              20,
+              12
+            ],
+            "cue": "attack_release"
+          },
+          {
+            "rect": [
+              144,
+              144,
+              72,
+              48
+            ],
+            "duration_ms": 170,
+            "attack_hitbox": [
+              51,
+              25,
+              18,
+              13
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "row": 4,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              192,
+              72,
+              48
+            ],
+            "duration_ms": 300
+          }
+        ]
+      },
+      "death": {
+        "row": 5,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              240,
+              72,
+              48
+            ],
+            "duration_ms": 170
+          },
+          {
+            "rect": [
+              72,
+              240,
+              72,
+              48
+            ],
+            "duration_ms": 210
+          },
+          {
+            "rect": [
+              144,
+              240,
+              72,
+              48
+            ],
+            "duration_ms": 550
+          }
+        ]
+      },
+      "zero_g_drift": {
+        "row": 6,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              288,
+              72,
+              48
+            ],
+            "duration_ms": 230
+          },
+          {
+            "rect": [
+              72,
+              288,
+              72,
+              48
+            ],
+            "duration_ms": 230
+          },
+          {
+            "rect": [
+              144,
+              288,
+              72,
+              48
+            ],
+            "duration_ms": 230
+          }
+        ]
+      },
+      "zero_g_turn": {
+        "row": 7,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              336,
+              72,
+              48
+            ],
+            "duration_ms": 180
+          },
+          {
+            "rect": [
+              72,
+              336,
+              72,
+              48
+            ],
+            "duration_ms": 200
+          }
+        ],
+        "on_complete": "flip facing to travel direction; enter zero_g_drift"
+      }
+    }
+  },
+  "siphon_matron": {
+    "id": "siphon_matron",
+    "sheet": "bosses/siphon_matron.png",
+    "frame_size": [
+      72,
+      56
+    ],
+    "pivot": [
+      34,
+      28
+    ],
+    "facing": "right",
+    "hitbox": [
+      8,
+      7,
+      38,
+      30
+    ],
+    "movement": "hover",
+    "arena": "containment bay",
+    "attack_name": "grasping arms",
+    "attack_tell": "The mantle swells and all six arms curl in before they unfurl forward.",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              0,
+              72,
+              56
+            ],
+            "duration_ms": 360
+          },
+          {
+            "rect": [
+              72,
+              0,
+              72,
+              56
+            ],
+            "duration_ms": 400
+          }
+        ]
+      },
+      "move": {
+        "row": 1,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              56,
+              72,
+              56
+            ],
+            "duration_ms": 150
+          },
+          {
+            "rect": [
+              72,
+              56,
+              72,
+              56
+            ],
+            "duration_ms": 130
+          },
+          {
+            "rect": [
+              144,
+              56,
+              72,
+              56
+            ],
+            "duration_ms": 150
+          },
+          {
+            "rect": [
+              216,
+              56,
+              72,
+              56
+            ],
+            "duration_ms": 130
+          }
+        ]
+      },
+      "windup": {
+        "row": 2,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              112,
+              72,
+              56
+            ],
+            "duration_ms": 260
+          },
+          {
+            "rect": [
+              72,
+              112,
+              72,
+              56
+            ],
+            "duration_ms": 210
+          }
+        ]
+      },
+      "attack": {
+        "row": 3,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              168,
+              72,
+              56
+            ],
+            "duration_ms": 110,
+            "attack_hitbox": [
+              44,
+              20,
+              20,
+              24
+            ]
+          },
+          {
+            "rect": [
+              72,
+              168,
+              72,
+              56
+            ],
+            "duration_ms": 90,
+            "attack_hitbox": [
+              49,
+              22,
+              18,
+              25
+            ],
+            "cue": "attack_release"
+          },
+          {
+            "rect": [
+              144,
+              168,
+              72,
+              56
+            ],
+            "duration_ms": 170,
+            "attack_hitbox": [
+              49,
+              23,
+              22,
+              28
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "row": 4,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              224,
+              72,
+              56
+            ],
+            "duration_ms": 300
+          }
+        ]
+      },
+      "death": {
+        "row": 5,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              280,
+              72,
+              56
+            ],
+            "duration_ms": 170
+          },
+          {
+            "rect": [
+              72,
+              280,
+              72,
+              56
+            ],
+            "duration_ms": 210
+          },
+          {
+            "rect": [
+              144,
+              280,
+              72,
+              56
+            ],
+            "duration_ms": 550
+          }
+        ]
+      },
+      "zero_g_drift": {
+        "row": 6,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              336,
+              72,
+              56
+            ],
+            "duration_ms": 230
+          },
+          {
+            "rect": [
+              72,
+              336,
+              72,
+              56
+            ],
+            "duration_ms": 230
+          },
+          {
+            "rect": [
+              144,
+              336,
+              72,
+              56
+            ],
+            "duration_ms": 230
+          }
+        ]
+      },
+      "zero_g_turn": {
+        "row": 7,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              392,
+              72,
+              56
+            ],
+            "duration_ms": 180
+          },
+          {
+            "rect": [
+              72,
+              392,
+              72,
+              56
+            ],
+            "duration_ms": 200
+          }
+        ],
+        "on_complete": "flip facing to travel direction; enter zero_g_drift"
+      }
+    }
+  },
+  "choir_bloom": {
+    "id": "choir_bloom",
+    "sheet": "bosses/choir_bloom.png",
+    "frame_size": [
+      64,
+      58
+    ],
+    "pivot": [
+      31,
+      57
+    ],
+    "facing": "right",
+    "hitbox": [
+      14,
+      12,
+      34,
+      34
+    ],
+    "movement": "ground",
+    "arena": "hydroponics bay",
+    "attack_name": "barbed tongue",
+    "attack_tell": "The crown closes around a brightening throat before it opens for the lash.",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              0,
+              64,
+              58
+            ],
+            "duration_ms": 360
+          },
+          {
+            "rect": [
+              64,
+              0,
+              64,
+              58
+            ],
+            "duration_ms": 400
+          }
+        ]
+      },
+      "move": {
+        "row": 1,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              58,
+              64,
+              58
+            ],
+            "duration_ms": 150
+          },
+          {
+            "rect": [
+              64,
+              58,
+              64,
+              58
+            ],
+            "duration_ms": 130
+          },
+          {
+            "rect": [
+              128,
+              58,
+              64,
+              58
+            ],
+            "duration_ms": 150
+          },
+          {
+            "rect": [
+              192,
+              58,
+              64,
+              58
+            ],
+            "duration_ms": 130
+          }
+        ]
+      },
+      "windup": {
+        "row": 2,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              116,
+              64,
+              58
+            ],
+            "duration_ms": 260
+          },
+          {
+            "rect": [
+              64,
+              116,
+              64,
+              58
+            ],
+            "duration_ms": 210
+          }
+        ]
+      },
+      "attack": {
+        "row": 3,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              174,
+              64,
+              58
+            ],
+            "duration_ms": 110,
+            "attack_hitbox": [
+              30,
+              15,
+              14,
+              12
+            ]
+          },
+          {
+            "rect": [
+              64,
+              174,
+              64,
+              58
+            ],
+            "duration_ms": 90,
+            "attack_hitbox": [
+              32,
+              16,
+              28,
+              12
+            ],
+            "cue": "attack_release"
+          },
+          {
+            "rect": [
+              128,
+              174,
+              64,
+              58
+            ],
+            "duration_ms": 170,
+            "attack_hitbox": [
+              32,
+              24,
+              22,
+              13
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "row": 4,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              232,
+              64,
+              58
+            ],
+            "duration_ms": 300
+          }
+        ]
+      },
+      "death": {
+        "row": 5,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              290,
+              64,
+              58
+            ],
+            "duration_ms": 170
+          },
+          {
+            "rect": [
+              64,
+              290,
+              64,
+              58
+            ],
+            "duration_ms": 210
+          },
+          {
+            "rect": [
+              128,
+              290,
+              64,
+              58
+            ],
+            "duration_ms": 550
+          }
+        ]
+      },
+      "zero_g_drift": {
+        "row": 6,
+        "loop": true,
+        "frames": [
+          {
+            "rect": [
+              0,
+              348,
+              64,
+              58
+            ],
+            "duration_ms": 230
+          },
+          {
+            "rect": [
+              64,
+              348,
+              64,
+              58
+            ],
+            "duration_ms": 230
+          },
+          {
+            "rect": [
+              128,
+              348,
+              64,
+              58
+            ],
+            "duration_ms": 230
+          }
+        ]
+      },
+      "zero_g_turn": {
+        "row": 7,
+        "loop": false,
+        "frames": [
+          {
+            "rect": [
+              0,
+              406,
+              64,
+              58
+            ],
+            "duration_ms": 180
+          },
+          {
+            "rect": [
+              64,
+              406,
+              64,
+              58
+            ],
+            "duration_ms": 200
+          }
+        ],
+        "on_complete": "flip facing to travel direction; enter zero_g_drift"
+      }
+    }
+  }
+}

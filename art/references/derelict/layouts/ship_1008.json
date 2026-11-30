@@ -1,0 +1,1033 @@
+{
+  "version": 2,
+  "seed": 1008,
+  "tile_size": 16,
+  "rooms": [
+    {
+      "id": "main_00",
+      "asset": "airlock",
+      "deck": "main",
+      "x": 0,
+      "y": 0,
+      "size": [
+        160,
+        128
+      ],
+      "bounds": [
+        0,
+        0,
+        160,
+        128
+      ],
+      "cutouts": [],
+      "power": "powered",
+      "gravity": 1,
+      "power_zone": 0,
+      "background": "rooms/airlock.png"
+    },
+    {
+      "id": "main_01",
+      "asset": "junction",
+      "deck": "main",
+      "x": 160,
+      "y": 0,
+      "size": [
+        160,
+        128
+      ],
+      "bounds": [
+        160,
+        0,
+        160,
+        128
+      ],
+      "cutouts": [],
+      "power": "powered",
+      "gravity": 1,
+      "power_zone": 0,
+      "background": "rooms/junction.png"
+    },
+    {
+      "id": "main_02",
+      "asset": "medbay",
+      "deck": "main",
+      "x": 320,
+      "y": 0,
+      "size": [
+        192,
+        128
+      ],
+      "bounds": [
+        320,
+        0,
+        192,
+        128
+      ],
+      "cutouts": [],
+      "power": "powered",
+      "gravity": 1,
+      "power_zone": 0,
+      "background": "rooms/medbay.png"
+    },
+    {
+      "id": "main_03",
+      "asset": "reactor",
+      "deck": "main",
+      "x": 512,
+      "y": 0,
+      "size": [
+        256,
+        128
+      ],
+      "bounds": [
+        512,
+        0,
+        256,
+        128
+      ],
+      "cutouts": [],
+      "power": "powered",
+      "gravity": 1,
+      "power_zone": 0,
+      "background": "rooms/reactor.png"
+    },
+    {
+      "id": "main_04",
+      "asset": "engine_nacelle",
+      "deck": "main",
+      "x": 768,
+      "y": 0,
+      "size": [
+        224,
+        128
+      ],
+      "bounds": [
+        768,
+        0,
+        224,
+        128
+      ],
+      "cutouts": [],
+      "power": "powered",
+      "gravity": 1,
+      "power_zone": 0,
+      "background": "rooms/engine_nacelle.png"
+    },
+    {
+      "id": "main_05",
+      "asset": "engineering",
+      "deck": "main",
+      "x": 992,
+      "y": 0,
+      "size": [
+        224,
+        128
+      ],
+      "bounds": [
+        992,
+        0,
+        224,
+        128
+      ],
+      "cutouts": [],
+      "power": "unpowered",
+      "gravity": 0,
+      "power_zone": 1,
+      "background": "rooms/engineering_unpowered.png"
+    },
+    {
+      "id": "main_06",
+      "asset": "containment",
+      "deck": "main",
+      "x": 1216,
+      "y": 0,
+      "size": [
+        224,
+        128
+      ],
+      "bounds": [
+        1216,
+        0,
+        224,
+        128
+      ],
+      "cutouts": [],
+      "power": "unpowered",
+      "gravity": 0,
+      "power_zone": 1,
+      "background": "rooms/containment_unpowered.png"
+    },
+    {
+      "id": "main_07",
+      "asset": "boss_arena",
+      "deck": "main",
+      "x": 1440,
+      "y": 0,
+      "size": [
+        384,
+        128
+      ],
+      "bounds": [
+        1440,
+        0,
+        384,
+        128
+      ],
+      "cutouts": [],
+      "power": "powered",
+      "gravity": 1,
+      "power_zone": 2,
+      "background": "rooms/boss_arena.png"
+    },
+    {
+      "id": "main_08",
+      "asset": "bridge",
+      "deck": "main",
+      "x": 1824,
+      "y": 0,
+      "size": [
+        224,
+        128
+      ],
+      "bounds": [
+        1824,
+        0,
+        224,
+        128
+      ],
+      "cutouts": [],
+      "power": "powered",
+      "gravity": 1,
+      "power_zone": 2,
+      "background": "rooms/bridge.png"
+    }
+  ],
+  "props": [
+    {
+      "asset": "suit_rack",
+      "room": "main_00",
+      "x": 124,
+      "y": 112
+    },
+    {
+      "asset": "broken_monitor",
+      "room": "main_00",
+      "x": 134,
+      "y": 35
+    },
+    {
+      "asset": "locker",
+      "room": "main_01",
+      "x": 284,
+      "y": 112
+    },
+    {
+      "asset": "dangling_cable",
+      "room": "main_01",
+      "x": 187,
+      "y": 44
+    },
+    {
+      "asset": "instrument_cart",
+      "room": "main_02",
+      "x": 356,
+      "y": 112
+    },
+    {
+      "asset": "medpod",
+      "room": "main_02",
+      "x": 476,
+      "y": 112
+    },
+    {
+      "asset": "warning_lamp",
+      "room": "main_02",
+      "x": 486,
+      "y": 26
+    },
+    {
+      "asset": "oxygen_rack",
+      "room": "main_03",
+      "x": 548,
+      "y": 112
+    },
+    {
+      "asset": "coolant_pump",
+      "room": "main_03",
+      "x": 732,
+      "y": 112
+    },
+    {
+      "asset": "dangling_cable",
+      "room": "main_03",
+      "x": 742,
+      "y": 44
+    },
+    {
+      "asset": "supply_case",
+      "room": "main_04",
+      "x": 804,
+      "y": 112
+    },
+    {
+      "asset": "coolant_pump",
+      "room": "main_04",
+      "x": 956,
+      "y": 112
+    },
+    {
+      "asset": "broken_monitor",
+      "room": "main_04",
+      "x": 795,
+      "y": 58
+    },
+    {
+      "asset": "coolant_pump",
+      "room": "main_05",
+      "x": 1028,
+      "y": 112
+    },
+    {
+      "asset": "diagnostic_console",
+      "room": "main_05",
+      "x": 1180,
+      "y": 112
+    },
+    {
+      "asset": "broken_monitor",
+      "room": "main_05",
+      "x": 1019,
+      "y": 35
+    },
+    {
+      "asset": "quarantine_tank",
+      "room": "main_06",
+      "x": 1252,
+      "y": 112
+    },
+    {
+      "asset": "diagnostic_console",
+      "room": "main_06",
+      "x": 1404,
+      "y": 112
+    },
+    {
+      "asset": "warning_lamp",
+      "room": "main_06",
+      "x": 1414,
+      "y": 26
+    },
+    {
+      "asset": "oxygen_rack",
+      "room": "main_07",
+      "x": 1476,
+      "y": 112
+    },
+    {
+      "asset": "cargo_crate",
+      "room": "main_07",
+      "x": 1788,
+      "y": 112
+    },
+    {
+      "asset": "pilot_seat",
+      "room": "main_08",
+      "x": 1860,
+      "y": 112
+    },
+    {
+      "asset": "dangling_cable",
+      "room": "main_08",
+      "x": 1851,
+      "y": 44
+    }
+  ],
+  "fixtures": [
+    {
+      "asset": "control_box",
+      "x": 105,
+      "y": 75,
+      "room": "main_00",
+      "state": "powered",
+      "off_state": "emergency"
+    },
+    {
+      "asset": "strip_light",
+      "x": 265,
+      "y": 49,
+      "room": "main_01",
+      "state": "powered",
+      "off_state": "emergency"
+    },
+    {
+      "asset": "salvage_relay",
+      "x": 196,
+      "y": 112,
+      "room": "main_01",
+      "state": "powered",
+      "off_state": "emergency"
+    },
+    {
+      "asset": "strip_light",
+      "x": 457,
+      "y": 49,
+      "room": "main_02",
+      "state": "powered",
+      "off_state": "emergency"
+    },
+    {
+      "asset": "strip_light",
+      "x": 713,
+      "y": 49,
+      "room": "main_03",
+      "state": "powered",
+      "off_state": "unpowered"
+    },
+    {
+      "asset": "strip_light",
+      "x": 937,
+      "y": 49,
+      "room": "main_04",
+      "state": "powered",
+      "off_state": "unpowered"
+    },
+    {
+      "asset": "strip_light",
+      "x": 1161,
+      "y": 49,
+      "room": "main_05",
+      "state": "unpowered",
+      "off_state": "unpowered"
+    },
+    {
+      "asset": "strip_light",
+      "x": 1385,
+      "y": 49,
+      "room": "main_06",
+      "state": "unpowered",
+      "off_state": "unpowered"
+    },
+    {
+      "asset": "control_box",
+      "x": 1769,
+      "y": 75,
+      "room": "main_07",
+      "state": "powered",
+      "off_state": "emergency"
+    },
+    {
+      "asset": "strip_light",
+      "x": 1993,
+      "y": 49,
+      "room": "main_08",
+      "state": "powered",
+      "off_state": "unpowered"
+    }
+  ],
+  "enemies": [
+    {
+      "asset": "cable_crawler",
+      "room": "main_02",
+      "x": 424,
+      "y": 112,
+      "initial_action": "idle",
+      "boss": false,
+      "facing": "left"
+    },
+    {
+      "asset": "cutter_drone",
+      "room": "main_03",
+      "x": 644,
+      "y": 68,
+      "initial_action": "idle",
+      "boss": false,
+      "facing": "right"
+    },
+    {
+      "asset": "ribbon_eel",
+      "room": "main_04",
+      "x": 880,
+      "y": 62,
+      "initial_action": "idle",
+      "boss": false,
+      "facing": "left"
+    },
+    {
+      "asset": "hull_mite",
+      "room": "main_05",
+      "x": 1116,
+      "y": 86,
+      "initial_action": "zero_g_drift",
+      "boss": false,
+      "facing": "left"
+    },
+    {
+      "asset": "vacuum_jelly",
+      "room": "main_06",
+      "x": 1340,
+      "y": 65,
+      "initial_action": "zero_g_drift",
+      "boss": false,
+      "facing": "right"
+    },
+    {
+      "asset": "siphon_matron",
+      "room": "main_07",
+      "x": 1636,
+      "y": 50,
+      "initial_action": "idle",
+      "boss": true,
+      "facing": "right"
+    },
+    {
+      "asset": "hollow_eva",
+      "room": "main_08",
+      "x": 1932,
+      "y": 112,
+      "initial_action": "idle",
+      "boss": false,
+      "facing": "right"
+    }
+  ],
+  "connectors": [
+    {
+      "asset": "join_strut",
+      "x": 766,
+      "y": 15
+    },
+    {
+      "asset": "join_strut",
+      "x": 766,
+      "y": 23
+    },
+    {
+      "asset": "join_strut",
+      "x": 766,
+      "y": 31
+    },
+    {
+      "asset": "join_strut",
+      "x": 766,
+      "y": 39
+    },
+    {
+      "asset": "join_strut",
+      "x": 990,
+      "y": 8
+    },
+    {
+      "asset": "join_strut",
+      "x": 1438,
+      "y": 15
+    },
+    {
+      "asset": "join_strut",
+      "x": 1438,
+      "y": 23
+    },
+    {
+      "asset": "join_strut",
+      "x": 1438,
+      "y": 31
+    },
+    {
+      "asset": "join_strut",
+      "x": 1438,
+      "y": 39
+    },
+    {
+      "asset": "join_strut",
+      "x": 1438,
+      "y": 47
+    },
+    {
+      "asset": "join_strut",
+      "x": 1822,
+      "y": 15
+    },
+    {
+      "asset": "join_strut",
+      "x": 1822,
+      "y": 23
+    },
+    {
+      "asset": "join_strut",
+      "x": 1822,
+      "y": 31
+    },
+    {
+      "asset": "join_strut",
+      "x": 1822,
+      "y": 39
+    },
+    {
+      "asset": "join_strut",
+      "x": 1822,
+      "y": 47
+    },
+    {
+      "asset": "cap_west",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "asset": "cap_east",
+      "x": 2040,
+      "y": 16
+    }
+  ],
+  "solids": [
+    [
+      766,
+      15,
+      4,
+      8
+    ],
+    [
+      766,
+      23,
+      4,
+      8
+    ],
+    [
+      766,
+      31,
+      4,
+      8
+    ],
+    [
+      766,
+      39,
+      4,
+      8
+    ],
+    [
+      990,
+      8,
+      4,
+      8
+    ],
+    [
+      1438,
+      15,
+      4,
+      8
+    ],
+    [
+      1438,
+      23,
+      4,
+      8
+    ],
+    [
+      1438,
+      31,
+      4,
+      8
+    ],
+    [
+      1438,
+      39,
+      4,
+      8
+    ],
+    [
+      1438,
+      47,
+      4,
+      8
+    ],
+    [
+      1822,
+      15,
+      4,
+      8
+    ],
+    [
+      1822,
+      23,
+      4,
+      8
+    ],
+    [
+      1822,
+      31,
+      4,
+      8
+    ],
+    [
+      1822,
+      39,
+      4,
+      8
+    ],
+    [
+      1822,
+      47,
+      4,
+      8
+    ],
+    [
+      0,
+      16,
+      8,
+      96
+    ],
+    [
+      2040,
+      16,
+      8,
+      96
+    ],
+    [
+      0,
+      0,
+      160,
+      16
+    ],
+    [
+      0,
+      112,
+      160,
+      16
+    ],
+    [
+      160,
+      0,
+      160,
+      16
+    ],
+    [
+      160,
+      112,
+      160,
+      16
+    ],
+    [
+      320,
+      0,
+      192,
+      16
+    ],
+    [
+      320,
+      112,
+      192,
+      16
+    ],
+    [
+      512,
+      0,
+      256,
+      16
+    ],
+    [
+      512,
+      112,
+      256,
+      16
+    ],
+    [
+      768,
+      38,
+      16,
+      9
+    ],
+    [
+      784,
+      30,
+      16,
+      9
+    ],
+    [
+      800,
+      23,
+      16,
+      9
+    ],
+    [
+      816,
+      18,
+      16,
+      9
+    ],
+    [
+      832,
+      13,
+      16,
+      9
+    ],
+    [
+      848,
+      10,
+      16,
+      9
+    ],
+    [
+      864,
+      8,
+      24,
+      9
+    ],
+    [
+      888,
+      7,
+      24,
+      9
+    ],
+    [
+      912,
+      5,
+      24,
+      9
+    ],
+    [
+      936,
+      3,
+      24,
+      9
+    ],
+    [
+      960,
+      0,
+      16,
+      9
+    ],
+    [
+      976,
+      0,
+      16,
+      9
+    ],
+    [
+      768,
+      112,
+      224,
+      16
+    ],
+    [
+      992,
+      0,
+      224,
+      16
+    ],
+    [
+      992,
+      112,
+      224,
+      16
+    ],
+    [
+      1216,
+      0,
+      224,
+      16
+    ],
+    [
+      1216,
+      112,
+      224,
+      16
+    ],
+    [
+      1440,
+      42,
+      16,
+      9
+    ],
+    [
+      1456,
+      33,
+      16,
+      9
+    ],
+    [
+      1472,
+      25,
+      16,
+      9
+    ],
+    [
+      1488,
+      17,
+      16,
+      9
+    ],
+    [
+      1504,
+      9,
+      16,
+      9
+    ],
+    [
+      1520,
+      3,
+      16,
+      9
+    ],
+    [
+      1536,
+      0,
+      192,
+      9
+    ],
+    [
+      1728,
+      3,
+      16,
+      9
+    ],
+    [
+      1744,
+      9,
+      16,
+      9
+    ],
+    [
+      1760,
+      17,
+      16,
+      9
+    ],
+    [
+      1776,
+      25,
+      16,
+      9
+    ],
+    [
+      1792,
+      33,
+      16,
+      9
+    ],
+    [
+      1808,
+      42,
+      16,
+      9
+    ],
+    [
+      1440,
+      112,
+      384,
+      16
+    ],
+    [
+      1824,
+      0,
+      224,
+      16
+    ],
+    [
+      1824,
+      112,
+      224,
+      16
+    ]
+  ],
+  "ladders": [],
+  "ports": [
+    {
+      "a": "main_00",
+      "b": "main_01",
+      "kind": "walk",
+      "rect": [
+        160,
+        64,
+        0,
+        48
+      ]
+    },
+    {
+      "a": "main_01",
+      "b": "main_02",
+      "kind": "walk",
+      "rect": [
+        320,
+        64,
+        0,
+        48
+      ]
+    },
+    {
+      "a": "main_02",
+      "b": "main_03",
+      "kind": "walk",
+      "rect": [
+        512,
+        64,
+        0,
+        48
+      ]
+    },
+    {
+      "a": "main_03",
+      "b": "main_04",
+      "kind": "walk",
+      "rect": [
+        768,
+        64,
+        0,
+        48
+      ]
+    },
+    {
+      "a": "main_04",
+      "b": "main_05",
+      "kind": "walk",
+      "rect": [
+        992,
+        64,
+        0,
+        48
+      ]
+    },
+    {
+      "a": "main_05",
+      "b": "main_06",
+      "kind": "walk",
+      "rect": [
+        1216,
+        64,
+        0,
+        48
+      ]
+    },
+    {
+      "a": "main_06",
+      "b": "main_07",
+      "kind": "walk",
+      "rect": [
+        1440,
+        64,
+        0,
+        48
+      ]
+    },
+    {
+      "a": "main_07",
+      "b": "main_08",
+      "kind": "walk",
+      "rect": [
+        1824,
+        64,
+        0,
+        48
+      ]
+    }
+  ],
+  "units": "native pixels, x right, y down",
+  "size": [
+    2048,
+    128
+  ],
+  "player_spawn": [
+    22,
+    112
+  ],
+  "exit": [
+    2024,
+    112
+  ]
+}

@@ -1969,8 +1969,10 @@ func _test_art() -> void:
 				ar_bad.append(ar_l + " missing")
 				continue
 			var ar_rows: Array = Defs.SPRITES[ar_l]["rows"]
-			if ar_rows.size() != 32 or String(ar_rows[0]).length() != 32:
-				ar_bad.append(ar_l + " not 32 x 32")
+			# (the zero-g frames, from the derelict pack, are 64 x 48 with his feet at their "origin")
+			var ar_sz := Vector2i(64, 48) if Defs.MAGE_ANCHORS[ar_k].has("origin") else Vector2i(32, 32)
+			if ar_rows.size() != ar_sz.y or String(ar_rows[0]).length() != ar_sz.x:
+				ar_bad.append("%s not %d x %d" % [ar_l, ar_sz.x, ar_sz.y])
 	var ar_rig = MageRigT.new()
 	ar_rig.update("mage", Vector2.ZERO, Vector2.ZERO)
 	var ar_eyes: int = ar_rig.eyes().size()

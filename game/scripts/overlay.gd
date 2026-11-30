@@ -426,6 +426,8 @@ func _mage_frame(m) -> String:
 				m.rig.stop_t = 17
 	if m.iframes > 28 and m.iframes <= 40:
 		return "mage_hurt"            # just hit (a hit gives 40 frames of grace)
+	if m == game.player and game.space.active and game.space.zero_g and not m.on_ground:
+		return _mage_zg_frame(m)
 	var since: int = game.frame - m.cast_frame
 	if since < 12:
 		var up := _aim_from_up(m)
@@ -461,6 +463,29 @@ func _mage_frame(m) -> String:
 		return "mage_look"
 	var ik: int = int(game.frame / 23) % 4
 	return "mage" if ik == 0 else "mage_idle%d" % (ik + 1)
+
+## In zero gravity (30 Nov, the user's own frames from the derelict pack; out in space on foot, or a station's dead
+## room): a spell cast, the staff drawn back then the release; the jet pushing him, thrusting (6-7 ticks a frame); just
+## after it, while he's still moving, braking (6 then 9 ticks); else drifting, four frames of 13 ticks.
+func _mage_zg_frame(m) -> String:
+	var since: int = game.frame - m.cast_frame
+	var jet: bool = game.space.jetting
+	if m.rig != null:
+		if jet:
+			m.rig.zg_jet = true
+		elif m.rig.zg_jet:
+			m.rig.zg_jet = false
+			if Vector2(m.vx, m.vy).length() > 0.6:
+				m.rig.zg_brake = 15
+	if since < 12 and not jet:
+		return "mage_zg_cast1" if since < 3 else "mage_zg_cast2"
+	if jet:
+		var tk: int = int(game.frame / 7) % 3
+		return "mage_zg_thrust%d" % (tk + 1)
+	if m.rig != null and m.rig.zg_brake > 0:
+		m.rig.zg_brake -= 1
+		return "mage_zg_brake1" if m.rig.zg_brake > 9 else "mage_zg_brake2"
+	return "mage_zg_drift%d" % (1 + int(game.frame / 13) % 4)
 
 ## how far from straight up he aims (0 up, PI down), in his own frame
 func _aim_from_up(m) -> float:
@@ -2075,14 +2100,16 @@ func _draw_mage(m, aim_w: Vector2, gem: Color, visible_now: bool, place: Array =
 	mod.a = 1.0                                  # (a mage is always seen)
 	mod = mod.lerp(Color(0.86, 0.88, 0.95), clampf(m.fog, 0.0, 1.0) * 0.55)   # misted over inside a cloud
 	var ts := t.get_size()
-	# (the user's frames carry their own outline, its lowest row a pixel into the ground as every own-outlined sprite's)
-	var origin := Vector2(-floorf(ts.x * 0.5) + 1.0, -ts.y + 3.0)
+	# (the user's frames carry their own outline, its lowest row a pixel into the ground as every own-outlined sprite's;
+	# a frame can say where his feet are in it, "origin": the zero-g frames, 64 x 48 with him at (24, 40))
+	var fo: Array = Defs.MAGE_ANCHORS.get(key, {}).get("origin", [floorf((ts.x - 2.0) * 0.5), ts.y - 2.0])
+	var origin := Vector2(-float(fo[0]), -float(fo[1]) + 1.0)
 	# (28 Nov, the shading kit: a soft shadow on the ground under his feet, as the reference sheets have)
 	if m.on_ground and place.is_empty() and Defs.kit_sprites:
 		_ground_shadow(Vector2(0.5, 0.0), 6.0, mod.a)
 	# (30 Nov, the user's own frames: his back layer, the staff, his front layer; what he carries over him)
 	var gem_c := _gem_now(m, gem)
-	var tl := Vector2(-floorf(ts.x * 0.5), -ts.y + 2.0)
+	var tl := origin - Vector2.ONE
 	draw_texture(t, tl, mod)
 	MageRig.draw_pixels(self, m.rig.staff_pixels(gem_c), origin, 1.0, mod, {}, false)
 	if tex.has(key + "_f"):

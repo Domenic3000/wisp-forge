@@ -259,9 +259,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   winds up and leaps; in a dead room kicks after you), drifter (floats at 80, `alien_spit` acid when `alien_sees` you),
   brute (powered rooms: plods, rears up 36 ticks (its tell), charges; flounders without gravity), brood (the
   Broodmother: hovers over you in the nest, volleys of 3 (5 enraged), `alien_lay` skitters, at most 4). Touching you
-  bites (`spec()["dmg"]`, knock in the station's frame). `acid` ([pos, vel, ticks, dmg]: `_update_acid`). Art grown
-  in code (`frames`: skitter 4, drifter 4, brute 4, brood 3; outlined; violet chitin, green glow), drawn by
-  `_draw_aliens` on `_top` (walkers by their feet; a hull bar when hurt; "The Broodmother" over hers). XENITE (material
+  bites (`spec()["dmg"]`, knock in the station's frame). `acid` ([pos, vel, ticks, dmg]: `_update_acid`). Art: the
+  user's derelict pack since 30 Nov (below); the old code-grown `frames` (skitter 4, drifter 4, brute 4, brood 3) are
+  kept as the fallback, drawn by `_draw_aliens` on `_top` (walkers by their feet; a hull bar when hurt; "The Broodmother" over hers). XENITE (material
   61, NM 62): their glowing chitin; outposts buy it. The vault's cache: coins, star iron, wisp ingots, Xenite, a
   chart, a recipe, a draught and a Scanner Lens (`items["part_scanner"]`) -> the WISP SCANNER (recipe "scanner",
   Travel: `_scan` sees 3x as far and charts 1.6x as far; `_scanner_marks` marks the nearest wreck and station in the 7
@@ -339,3 +339,22 @@ Notes for development sessions on this part of the game. The rules that apply ev
   station_art's wall tiles (`_tile`): two threads could fill one array or dictionary at once. Both are filled under a
   Mutex now (the table built into new arrays and put in place whole). (Also possible: Windows' Sticky Keys prompt
   after five Shift presses; the Starsail's key can be rebound in Settings, Controls.)
+
+## The user's derelict pack (30 Nov; user: "use whatever you can from the derelict pack without changing the cells or how the game behaves")
+- From `Derelict_Spaceships_1.zip` (copied to `art/references/derelict/`), `art/work/derelict/build_derelict_art.py`
+  makes game/scripts/alien_art.gd: each creature's sheet as a base64 PNG (`SHEETS`, `image(k)`), its frames
+  (`ANIMS`: action -> [x, y, w, h, ms]) and its pivot (`PIVOT`, the feet or the middle). Actions: idle 2, move 4,
+  windup 2, attack 2 (the Matron 3), recover 1, death 3, zero_g_drift 3, zero_g_turn 2, zero_g_attack 2 (not the Matron).
+- Only the look changed: the bodies (`hw`/`hh`), behaviour and acts are as before. Which looks like which
+  (`alien.gd` `ART`, `art_kind()`): skitter -> Hull Mite; drifter -> Ribbon Eel (even id) or Vacuum Jelly (odd); brute
+  -> Hollow EVA; brood (the Broodmother) -> Siphon Matron.
+- `art_frame(dead_age)` picks the frame by its act, in the user's timings (ms x 0.06 ticks; `_pick`): windup and
+  attack (leap, spit; zero_g_attack in a dead room) played once through their act; a charge runs the move frames at
+  double speed; recover; a walker in a dead room drifts (zero_g_drift); a skitter in the air holds its leap; moving
+  -> move; else idle. Textures cached once per kind (`_art_tex`).
+- space.gd `_draw_aliens`: drawn by the pivot (walkers' feet on their body's floor, flyers by their middle), the
+  same tints (hurt flash, dark). `_kill_alien` puts the fallen on `_dying_aliens`: its three death frames play where
+  it fell, then it fades (90 ticks).
+- The art is drawn bigger than the bodies it stands for (a Hull Mite about 21 x 11 over a 10 x 6 skitter): the user
+  was told and can choose to match them later (that would change the cells, so it waits for them).
+- Not used yet: the pack's power fixtures and parallax layers (they'd change how stations are built or drawn).

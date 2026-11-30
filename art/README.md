@@ -418,3 +418,8 @@ folk_art `art_role` gives a guard one by its seed (`(fseed >> 3) % 2`), coloured
 attack's times (160/90/90/150 ms) are towns.gd `SWING_HIT` 10 and `SWING_END` 29 ticks: the swing starts in reach,
 the blow lands on the thrust (frame 2), and overlay `_folk_frame` shows "attack0".."attack3" by `swing_t`.
 
+## The derelict pack (30 Nov)
+The user's `Derelict_Spaceships_1.zip` (`art/references/derelict/`): five aliens and a zero-gravity mage. 
+`art/work/derelict/build_derelict_art.py` makes alien_art.gd (the aliens' sheets, frames, pivots) and the mage's
+zero-g sprites and anchors. Only the looks went in ("without changing the cells or how the game behaves"):
+docs/space-places.md and docs/player.md say how. The pack's power fixtures and parallax are not used yet.

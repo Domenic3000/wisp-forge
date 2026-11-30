@@ -1,0 +1,60 @@
+{
+  "states": [
+    "unpowered",
+    "emergency",
+    "powered"
+  ],
+  "props": {
+    "strip_light": {
+      "size": [
+        28,
+        7
+      ],
+      "anchor": [
+        14,
+        7
+      ],
+      "socket": "wall",
+      "collision": [],
+      "states": {
+        "unpowered": "power_art/strip_light_unpowered.png",
+        "emergency": "power_art/strip_light_emergency.png",
+        "powered": "power_art/strip_light_powered.png"
+      }
+    },
+    "control_box": {
+      "size": [
+        16,
+        20
+      ],
+      "anchor": [
+        8,
+        20
+      ],
+      "socket": "wall",
+      "collision": [],
+      "states": {
+        "unpowered": "power_art/control_box_unpowered.png",
+        "emergency": "power_art/control_box_emergency.png",
+        "powered": "power_art/control_box_powered.png"
+      }
+    },
+    "salvage_relay": {
+      "size": [
+        20,
+        26
+      ],
+      "anchor": [
+        10,
+        26
+      ],
+      "socket": "floor",
+      "collision": [],
+      "states": {
+        "unpowered": "power_art/salvage_relay_unpowered.png",
+        "emergency": "power_art/salvage_relay_emergency.png",
+        "powered": "power_art/salvage_relay_powered.png"
+      }
+    }
+  }
+}

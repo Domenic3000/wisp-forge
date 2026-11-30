@@ -32,6 +32,8 @@ var air_t := 0                        # frames in the air (overlay's _mage_frame
 var land_t := 0
 var dead_t := 0                       # frames since he fell (his death animation)
 var stop_t := 0                       # ticks left of his stop (overlay's _mage_frame), after walking forward
+var zg_jet := false                   # (zero gravity: the jet was pushing him last frame; then braking a moment)
+var zg_brake := 0
 var was_walk := false
 var _placed := false
 ## What he carries ({} = nothing; else {"kind": "solid" | "powder" | "liquid" | "torch" | "door" | "piece" | "plan",
@@ -59,7 +61,8 @@ func update(pose: String, vel: Vector2, aim: Vector2, wind := Vector2.ZERO, cast
 	var acc := (vel - _prev_v).limit_length(3.0)
 	_prev_v = vel
 	var target := deg_to_rad(float(_anch.get("deg", 0.0)))
-	var held := pose.begins_with("mage_die") or pose.begins_with("mage_dig") or pose.begins_with("mage_swim")
+	var held := pose.begins_with("mage_die") or pose.begins_with("mage_dig") or pose.begins_with("mage_swim") \
+		or pose.begins_with("mage_zg_thrust") or pose.begins_with("mage_zg_brake")
 	if casting and aim != Vector2.ZERO and not held:
 		target = clampf(atan2(aim.x, -aim.y), -0.35, 2.9)      # (it points where he casts)
 	elif pose.begins_with("mage_walk"):

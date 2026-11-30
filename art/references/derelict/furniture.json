@@ -1,0 +1,405 @@
+{
+  "props": {
+    "bunk": {
+      "file": "furniture/bunk.png",
+      "size": [
+        36,
+        28
+      ],
+      "anchor": [
+        18,
+        28
+      ],
+      "bounds": [
+        0,
+        1,
+        35,
+        27
+      ],
+      "socket": "floor",
+      "group": "berth",
+      "collision": []
+    },
+    "medpod": {
+      "file": "furniture/medpod.png",
+      "size": [
+        32,
+        18
+      ],
+      "anchor": [
+        16,
+        18
+      ],
+      "bounds": [
+        0,
+        1,
+        32,
+        17
+      ],
+      "socket": "floor",
+      "group": "medical",
+      "collision": []
+    },
+    "cargo_crate": {
+      "file": "furniture/cargo_crate.png",
+      "size": [
+        24,
+        16
+      ],
+      "anchor": [
+        12,
+        16
+      ],
+      "bounds": [
+        0,
+        1,
+        24,
+        15
+      ],
+      "socket": "floor",
+      "group": "case",
+      "collision": []
+    },
+    "low_crate": {
+      "file": "furniture/low_crate.png",
+      "size": [
+        24,
+        16
+      ],
+      "anchor": [
+        12,
+        16
+      ],
+      "bounds": [
+        0,
+        1,
+        24,
+        15
+      ],
+      "socket": "floor",
+      "group": "case",
+      "collision": []
+    },
+    "supply_case": {
+      "file": "furniture/supply_case.png",
+      "size": [
+        24,
+        16
+      ],
+      "anchor": [
+        12,
+        16
+      ],
+      "bounds": [
+        0,
+        1,
+        24,
+        15
+      ],
+      "socket": "floor",
+      "group": "case",
+      "collision": []
+    },
+    "locker": {
+      "file": "furniture/locker.png",
+      "size": [
+        18,
+        32
+      ],
+      "anchor": [
+        9,
+        32
+      ],
+      "bounds": [
+        1,
+        0,
+        16,
+        32
+      ],
+      "socket": "floor",
+      "group": "tall_storage",
+      "collision": []
+    },
+    "suit_rack": {
+      "file": "furniture/suit_rack.png",
+      "size": [
+        18,
+        32
+      ],
+      "anchor": [
+        9,
+        32
+      ],
+      "bounds": [
+        1,
+        0,
+        16,
+        32
+      ],
+      "socket": "floor",
+      "group": "tall_storage",
+      "collision": []
+    },
+    "pilot_seat": {
+      "file": "furniture/pilot_seat.png",
+      "size": [
+        20,
+        28
+      ],
+      "anchor": [
+        10,
+        28
+      ],
+      "bounds": [
+        2,
+        0,
+        17,
+        28
+      ],
+      "socket": "floor",
+      "group": "seat",
+      "collision": []
+    },
+    "helm_console": {
+      "file": "furniture/helm_console.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "bounds": [
+        0,
+        2,
+        24,
+        22
+      ],
+      "socket": "floor",
+      "group": "console",
+      "collision": []
+    },
+    "diagnostic_console": {
+      "file": "furniture/diagnostic_console.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "bounds": [
+        0,
+        2,
+        24,
+        22
+      ],
+      "socket": "floor",
+      "group": "console",
+      "collision": []
+    },
+    "coolant_pump": {
+      "file": "furniture/coolant_pump.png",
+      "size": [
+        28,
+        24
+      ],
+      "anchor": [
+        14,
+        24
+      ],
+      "bounds": [
+        0,
+        1,
+        28,
+        23
+      ],
+      "socket": "floor",
+      "group": "machinery",
+      "collision": []
+    },
+    "reactor_coil": {
+      "file": "furniture/reactor_coil.png",
+      "size": [
+        24,
+        32
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "bounds": [
+        1,
+        1,
+        22,
+        31
+      ],
+      "socket": "floor",
+      "group": "tall_machine",
+      "collision": []
+    },
+    "specimen_tank": {
+      "file": "furniture/specimen_tank.png",
+      "size": [
+        24,
+        32
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "bounds": [
+        1,
+        0,
+        22,
+        32
+      ],
+      "socket": "floor",
+      "group": "tall_machine",
+      "collision": []
+    },
+    "quarantine_tank": {
+      "file": "furniture/quarantine_tank.png",
+      "size": [
+        24,
+        32
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "bounds": [
+        1,
+        0,
+        22,
+        32
+      ],
+      "socket": "floor",
+      "group": "tall_machine",
+      "collision": []
+    },
+    "oxygen_rack": {
+      "file": "furniture/oxygen_rack.png",
+      "size": [
+        24,
+        28
+      ],
+      "anchor": [
+        12,
+        28
+      ],
+      "bounds": [
+        1,
+        1,
+        22,
+        27
+      ],
+      "socket": "floor",
+      "group": "gas_rack",
+      "collision": []
+    },
+    "workbench": {
+      "file": "furniture/workbench.png",
+      "size": [
+        30,
+        22
+      ],
+      "anchor": [
+        15,
+        22
+      ],
+      "bounds": [
+        0,
+        2,
+        29,
+        20
+      ],
+      "socket": "floor",
+      "group": "bench",
+      "collision": []
+    },
+    "instrument_cart": {
+      "file": "furniture/instrument_cart.png",
+      "size": [
+        20,
+        22
+      ],
+      "anchor": [
+        10,
+        22
+      ],
+      "bounds": [
+        3,
+        1,
+        15,
+        21
+      ],
+      "socket": "floor",
+      "group": "medical_cart",
+      "collision": []
+    },
+    "dangling_cable": {
+      "file": "furniture/dangling_cable.png",
+      "size": [
+        16,
+        28
+      ],
+      "anchor": [
+        8,
+        28
+      ],
+      "bounds": [
+        2,
+        0,
+        11,
+        27
+      ],
+      "socket": "ceiling",
+      "group": "hanging",
+      "collision": []
+    },
+    "warning_lamp": {
+      "file": "furniture/warning_lamp.png",
+      "size": [
+        15,
+        10
+      ],
+      "anchor": [
+        7,
+        10
+      ],
+      "bounds": [
+        1,
+        2,
+        13,
+        8
+      ],
+      "socket": "wall",
+      "group": "indicator",
+      "collision": []
+    },
+    "broken_monitor": {
+      "file": "furniture/broken_monitor.png",
+      "size": [
+        22,
+        19
+      ],
+      "anchor": [
+        11,
+        19
+      ],
+      "bounds": [
+        0,
+        0,
+        22,
+        19
+      ],
+      "socket": "wall",
+      "group": "screen",
+      "collision": []
+    }
+  },
+  "placement": "All anchors are bottom-center in edge coordinates. For ceiling placement set the anchor y to ceiling y plus sprite height. Furnishings draw behind actors."
+}

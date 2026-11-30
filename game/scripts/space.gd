@@ -131,6 +131,8 @@ var zoom_i := 0                 # the zoom you chose out here (ZOOMS; never chan
 var easing := false             # back on the planet: the zoom eases back to the chosen view
 var vel := Vector2.ZERO         # the mage's velocity out here (world units a tick)
 var jetting := false
+var _dying_aliens := []         # [alien, the frame it died] (its death playing, `_draw_aliens`)
+var zero_g := false              # (the local mage is out of gravity: on foot in open space, or in a station's dead room; overlay's zero-g frames)
 var cooldown := 0               # (just back from space: a moment before you can leave again)
 var pictures := {}              # planet index -> {"tex", "zoom", "angle", "edge"}: how each planet looked as you left
 var bodies := []                # this system's planets: {"index", "pos", "top", "space", "name", "tex"}
@@ -324,6 +326,7 @@ func try_enter() -> void:
 	live = true
 	easing = false
 	jetting = false
+	zero_g = false
 	zoom_i = 0                      # (you come out as close as on the ground; zoom out yourself)
 	if sk != null:
 		game.ui.toast("Space. Fly with WASD (or hold cast toward the cursor)%s; head back down to land. M: the galaxy chart." % (", hold Shift for the Starsail" if game.items.has("sail") else ""), Color(0.75, 0.9, 1.0), 4.5)
@@ -490,6 +493,7 @@ func _tick() -> void:
 	near_folk = null
 	beam_to = null
 	_dock_check(sk)
+	zero_g = false
 	if m.aboard != null:
 		vel = sk.vel
 		if sk.pilot() == m and m.input.dig and game.items.has("beam") and not m.dead:
@@ -501,6 +505,7 @@ func _tick() -> void:
 		return
 	var up: Vector2 = (m.pos - centre).normalized()
 	jetting = false
+	zero_g = true
 	var a := up.angle()
 	if in_station != null and not m.dead:
 		_station_move(m, in_station)
@@ -3882,6 +3887,7 @@ func _station_move(m, st) -> void:
 		bv *= ST_DRAG
 		bv = bv.limit_length(4.5)
 		m.floating = true
+	zero_g = not pw
 	var was_ground: bool = m.on_ground
 	var r: Array = st.move_box(b, bv, hw, hh, pw, 5 if (pw and m.on_ground) else 0, _drop_t > 0)
 	b = r[0]
@@ -4115,6 +4121,7 @@ func _hurt_alien(al, dmg: float, p: Vector2, kb: float) -> void:
 
 func _kill_alien(al) -> void:
 	al.dead = true
+	_dying_aliens.append([al, game.frame])          # (its death plays out: `_draw_aliens`)
 	var wp: Vector2 = al.world()
 	var xr: Array = al.spec()["xen"]
 	var n := randi_range(int(xr[0]), int(xr[1]))
@@ -4352,6 +4359,8 @@ func _draw_aliens(xf: Transform2D) -> void:
 		var th := float(t.get_height())
 		var ang: float = xf.basis_xform(al.st.axis_x()).angle()
 		_mid.draw_set_transform(sp.floor(), ang, Vector2(float(al.facing), 1.0) / zs)
+		# (30 Nov, the user's derelict pack: its look by its pivot, feet on its body's floor or its middle afloat)
+		var af: Array = al.art_frame()
 		var mod := Color.WHITE
 		if al.hit_t > 0:
 			mod = Color(2.0, 2.0, 2.0)
@@ -4360,8 +4369,32 @@ func _draw_aliens(xf: Transform2D) -> void:
 		elif al.slow > 0:
 			mod = Color(0.75, 0.9, 1.3)
 		var top: float = -th * 0.5 if al.flies() else al.hh + 1.0 - th
-		_mid.draw_texture(t, Vector2(-tw * 0.5, top), mod)
+		if af.is_empty():
+			_mid.draw_texture(t, Vector2(-tw * 0.5, top), mod)
+		else:
+			var pv: Vector2 = af[1]
+			_mid.draw_texture(af[0], Vector2(-pv.x, -pv.y if al.flies() else al.hh + 1.0 - pv.y), mod)
 		_mid.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# the fallen, their death playing out where they fell, then fading (the user's three frames)
+	var keep := []
+	for dd in _dying_aliens:
+		var dal = dd[0]
+		var age: int = game.frame - int(dd[1])
+		if age > 90 or dal.st == null:
+			continue
+		keep.append(dd)
+		var dsp: Vector2 = xf * dal.world()
+		if dsp.x < -60.0 or dsp.y < -60.0 or dsp.x > scr.x + 60.0 or dsp.y > scr.y + 60.0:
+			continue
+		var df: Array = dal.art_frame(age)
+		if df.is_empty():
+			continue
+		var dang: float = xf.basis_xform(dal.st.axis_x()).angle()
+		var dpv: Vector2 = df[1]
+		_mid.draw_set_transform(dsp.floor(), dang, Vector2(float(dal.facing), 1.0) / zs)
+		_mid.draw_texture(df[0], Vector2(-dpv.x, -dpv.y if dal.flies() else dal.hh + 1.0 - dpv.y), Color(1, 1, 1, clampf(float(90 - age) / 40.0, 0.0, 1.0)))
+		_mid.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	_dying_aliens = keep
 
 ## the aliens' health bars and their acid, over everything (`_top`)
 func _draw_alien_marks(xf: Transform2D) -> void:

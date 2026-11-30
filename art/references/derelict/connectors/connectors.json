@@ -1,0 +1,68 @@
+{
+  "cap_west": {
+    "file": "connectors/cap_west.png",
+    "size": [
+      8,
+      96
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "cap_east": {
+    "file": "connectors/cap_east.png",
+    "size": [
+      8,
+      96
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "join_strut": {
+    "file": "connectors/join_strut.png",
+    "size": [
+      4,
+      8
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "ladder": {
+    "file": "connectors/ladder.png",
+    "size": [
+      48,
+      16
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "hatch_lip": {
+    "file": "connectors/hatch_lip.png",
+    "size": [
+      48,
+      16
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "hatch_header": {
+    "file": "connectors/hatch_header.png",
+    "size": [
+      48,
+      16
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  }
+}

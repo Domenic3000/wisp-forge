@@ -1,0 +1,24 @@
+{
+  "size": [
+    512,
+    192
+  ],
+  "repeat_x": true,
+  "repeat_y": false,
+  "y_for_128px_room": -32,
+  "x_rule": "tile at -floor(camera_x * factor) + offset_x, wrapping every 512 native pixels",
+  "layers": [
+    {
+      "id": "distant_space",
+      "file": "parallax/starfield.png",
+      "factor": 0.09,
+      "offset_x": 0
+    },
+    {
+      "id": "orbital_wreckage",
+      "file": "parallax/wreckage.png",
+      "factor": 0.24,
+      "offset_x": 0
+    }
+  ]
+}

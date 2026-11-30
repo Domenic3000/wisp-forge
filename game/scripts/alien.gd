@@ -50,6 +50,84 @@ var wob := 0.0
 
 static var _frames := {}
 
+## (30 Nov, the user's derelict pack: their looks, alien_art.gd; the bodies and behaviour as before)
+const AlienArt := preload("res://scripts/alien_art.gd")
+const ART := {"skitter": "hull_mite", "brute": "hollow_eva", "brood": "siphon_matron"}
+static var _art_tex := {}             # art kind -> action -> [ImageTexture]
+
+## which of the user's creatures it looks like (a drifter is a Ribbon Eel or a Vacuum Jelly, by its id)
+func art_kind() -> String:
+	if kind == "drifter":
+		return "ribbon_eel" if id % 2 == 0 else "vacuum_jelly"
+	return String(ART.get(kind, ""))
+
+static func _art(ak: String) -> Dictionary:
+	if _art_tex.has(ak):
+		return _art_tex[ak]
+	var sheet: Image = AlienArt.image(ak)
+	var out := {}
+	for act in AlienArt.ANIMS[ak]:
+		var lst := []
+		for f in AlienArt.ANIMS[ak][act]:
+			lst.append(ImageTexture.create_from_image(sheet.get_region(Rect2i(int(f[0]), int(f[1]), int(f[2]), int(f[3])))))
+		out[act] = lst
+	_art_tex[ak] = out
+	return out
+
+## the frame of `act` at `tick` ticks into it, by the user's timings (looping, or held on its last frame)
+static func _pick(ak: String, act: String, tick: int, loop: bool) -> int:
+	var fs: Array = AlienArt.ANIMS[ak][act]
+	var total := 0
+	for f in fs:
+		total += maxi(1, int(float(f[4]) * 0.06))
+	var t := posmod(tick, total) if loop else mini(tick, total - 1)
+	for i in fs.size():
+		t -= maxi(1, int(float(fs[i][4]) * 0.06))
+		if t < 0:
+			return i
+	return fs.size() - 1
+
+## [texture, pivot] of its look this frame (dead_age: ticks since it died, its death playing; -1 alive), or [] if
+## it has no drawn look
+func art_frame(dead_age := -1) -> Array:
+	var ak := art_kind()
+	if ak == "":
+		return []
+	var fr: Dictionary = _art(ak)
+	var piv := Vector2(float(AlienArt.PIVOT[ak][0]), float(AlienArt.PIVOT[ak][1]))
+	var tick := int(anim / 0.15)
+	var zg: bool = not st.powered_at(b)
+	var ac := "idle"
+	var at := tick
+	var loop := true
+	if dead_age >= 0:
+		ac = "death"
+		at = dead_age
+		loop = false
+	elif act == "windup":
+		ac = "windup"
+		at = (36 if kind == "brute" else 14) - act_t
+		loop = false
+	elif act == "leap" or act == "spit":
+		ac = "zero_g_attack" if zg and fr.has("zero_g_attack") else "attack"
+		at = (40 if act == "leap" else (28 if kind == "brood" else 22)) - act_t
+		loop = false
+	elif act == "charge":
+		ac = "move"
+		at = tick * 2
+	elif act == "recover":
+		ac = "recover"
+	elif zg and not flies():
+		ac = "zero_g_drift"
+	elif kind == "skitter" and not on_ground:
+		ac = "attack"
+		at = 99
+		loop = false
+	elif absf(v.x) > 0.2 or (flies() and v.length() > 0.3):
+		ac = "move"
+	var lst: Array = fr[ac]
+	return [lst[_pick(ak, ac, at, loop)], piv]
+
 static func make(kd: String, station, at: Vector2, aid: int, room: int):
 	var a = load("res://scripts/alien.gd").new()
 	var k: Dictionary = KINDS[kd]
