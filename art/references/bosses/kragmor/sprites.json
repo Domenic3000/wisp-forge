@@ -1,0 +1,539 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "rect [x,y,w,h]; origin uses pixel edges from top left",
+  "creatures": {
+    "kragmor": {
+      "name": "Kragmor",
+      "title": "The Cinder Beast",
+      "biome": "Ashland",
+      "facing": "right",
+      "frame_size": [
+        72,
+        48
+      ],
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                72,
+                48
+              ],
+              "pose": "Embers bank",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                11,
+                68,
+                48
+              ]
+            },
+            {
+              "file": "frames/idle_02.png",
+              "rect": [
+                72,
+                0,
+                72,
+                48
+              ],
+              "pose": "Inhale and glow",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                8,
+                68,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            400,
+            400
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "frames/walk_01.png",
+              "rect": [
+                0,
+                48,
+                72,
+                48
+              ],
+              "pose": "Contact",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                11,
+                67,
+                48
+              ]
+            },
+            {
+              "file": "frames/walk_02.png",
+              "rect": [
+                72,
+                48,
+                72,
+                48
+              ],
+              "pose": "Transfer weight",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                3,
+                9,
+                68,
+                48
+              ]
+            },
+            {
+              "file": "frames/walk_03.png",
+              "rect": [
+                144,
+                48,
+                72,
+                48
+              ],
+              "pose": "Opposite contact",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                4,
+                11,
+                68,
+                48
+              ]
+            },
+            {
+              "file": "frames/walk_04.png",
+              "rect": [
+                216,
+                48,
+                72,
+                48
+              ],
+              "pose": "Pass",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                3,
+                12,
+                67,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            160,
+            145,
+            160,
+            145
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "frames/wind_up_01.png",
+              "rect": [
+                0,
+                96,
+                72,
+                48
+              ],
+              "pose": "Brace behind the horns",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                3,
+                14,
+                66,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            330
+          ]
+        },
+        "charge": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "frames/charge_01.png",
+              "rect": [
+                0,
+                144,
+                72,
+                48
+              ],
+              "pose": "Extended reach",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                2,
+                13,
+                70,
+                47
+              ]
+            },
+            {
+              "file": "frames/charge_02.png",
+              "rect": [
+                72,
+                144,
+                72,
+                48
+              ],
+              "pose": "Forefoot catch",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                14,
+                68,
+                48
+              ]
+            },
+            {
+              "file": "frames/charge_03.png",
+              "rect": [
+                144,
+                144,
+                72,
+                48
+              ],
+              "pose": "Gathered tuck",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                1,
+                12,
+                67,
+                46
+              ]
+            },
+            {
+              "file": "frames/charge_04.png",
+              "rect": [
+                216,
+                144,
+                72,
+                48
+              ],
+              "pose": "Hind-leg drive",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                10,
+                66,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            95,
+            85,
+            90,
+            80
+          ]
+        },
+        "erupt": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "frames/erupt_01.png",
+              "rect": [
+                0,
+                192,
+                72,
+                48
+              ],
+              "pose": "Rear",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                1,
+                60,
+                48
+              ]
+            },
+            {
+              "file": "frames/erupt_02.png",
+              "rect": [
+                72,
+                192,
+                72,
+                48
+              ],
+              "pose": "Hammer both forefeet down",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                4,
+                13,
+                66,
+                48
+              ],
+              "game_event_hint_on_entry": "magma_burst",
+              "event_target": "target_position"
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            300,
+            230
+          ]
+        },
+        "spit": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "frames/spit_01.png",
+              "rect": [
+                0,
+                240,
+                72,
+                48
+              ],
+              "pose": "Draw breath",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                4,
+                65,
+                48
+              ]
+            },
+            {
+              "file": "frames/spit_02.png",
+              "rect": [
+                72,
+                240,
+                72,
+                48
+              ],
+              "pose": "Belch fire",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                3,
+                11,
+                69,
+                48
+              ],
+              "game_event_hint_on_entry": "release_fire_bolts",
+              "event_target": "mouth",
+              "bolt_count": 3,
+              "emitter_pixel": [
+                67,
+                29
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            185
+          ]
+        },
+        "fire_rain": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "frames/fire_rain_01.png",
+              "rect": [
+                0,
+                288,
+                72,
+                48
+              ],
+              "pose": "Rear and lift muzzle",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                0,
+                59,
+                48
+              ]
+            },
+            {
+              "file": "frames/fire_rain_02.png",
+              "rect": [
+                72,
+                288,
+                72,
+                48
+              ],
+              "pose": "Roar skyward",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                0,
+                63,
+                48
+              ],
+              "game_event_hint_on_entry": "call_fire_rain",
+              "event_target": "overhead"
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            290,
+            380
+          ]
+        },
+        "recover": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "frames/recover_01.png",
+              "rect": [
+                0,
+                336,
+                72,
+                48
+              ],
+              "pose": "Settle and vent smoke",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                5,
+                68,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            300
+          ]
+        },
+        "asleep": {
+          "row": 8,
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "rect": [
+                0,
+                384,
+                72,
+                48
+              ],
+              "pose": "Curl up with banked embers",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                12,
+                22,
+                68,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            850
+          ]
+        }
+      }
+    }
+  },
+  "projectiles": {
+    "fire_bolt": {
+      "name": "Kragmor fire bolt",
+      "sheet": "bolt/strip.png",
+      "frame_size": [
+        8,
+        6
+      ],
+      "facing": "right",
+      "origin": [
+        4,
+        3
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        90,
+        90
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            8,
+            6
+          ]
+        },
+        {
+          "rect": [
+            8,
+            0,
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  "palette": {
+    "transparent_id": 0,
+    "opaque": {
+      "ink": "#211c29",
+      "far": "#362831",
+      "dark": "#48303a",
+      "red": "#693a39",
+      "clay": "#895044",
+      "ash": "#a07159",
+      "scute": "#6c5350",
+      "edge": "#a18470",
+      "horn": "#9b7b62",
+      "ivory": "#d3b38d",
+      "scar": "#853d37",
+      "fire": "#ef6733",
+      "hot": "#ffb348",
+      "gold": "#ffe48e",
+      "smoke": "#666071"
+    }
+  },
+  "timing": "Preview timings are adjustable. The game controls attack selection, displacement, bolt spread, ground bursts and fire rain."
+}

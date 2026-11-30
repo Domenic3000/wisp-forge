@@ -4373,7 +4373,7 @@ func _draw_aliens(xf: Transform2D) -> void:
 			_mid.draw_texture(t, Vector2(-tw * 0.5, top), mod)
 		else:
 			var pv: Vector2 = af[1]
-			_mid.draw_texture(af[0], Vector2(-pv.x, -pv.y if al.flies() else al.hh + 1.0 - pv.y), mod)
+			_mid.draw_texture(af[0], al.art_offset(pv), mod)
 		_mid.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# the fallen, their death playing out where they fell, then fading (the user's three frames)
 	var keep := []
@@ -4392,7 +4392,7 @@ func _draw_aliens(xf: Transform2D) -> void:
 		var dang: float = xf.basis_xform(dal.st.axis_x()).angle()
 		var dpv: Vector2 = df[1]
 		_mid.draw_set_transform(dsp.floor(), dang, Vector2(float(dal.facing), 1.0) / zs)
-		_mid.draw_texture(df[0], Vector2(-dpv.x, -dpv.y if dal.flies() else dal.hh + 1.0 - dpv.y), Color(1, 1, 1, clampf(float(90 - age) / 40.0, 0.0, 1.0)))
+		_mid.draw_texture(df[0], dal.art_offset(dpv), Color(1, 1, 1, clampf(float(90 - age) / 40.0, 0.0, 1.0)))
 		_mid.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_dying_aliens = keep
 

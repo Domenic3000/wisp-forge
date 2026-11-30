@@ -14,11 +14,13 @@
 ## Art is grown in code (`frames`), facing +x, outlined, cached per kind.
 extends RefCounted
 
+## (sizes: their bodies match the user's art since 30 Nov, user: "can you fix the hitboxes"; before, 10 x 6, 11 x 13,
+## 14 x 22, 38 x 26. A drifter's is its look's, `half()`)
 const KINDS := {
-	"skitter": {"name": "Skitter", "w": 10, "h": 6, "hp": 22.0, "dmg": 7.0, "speed": 1.35, "xen": [1, 2]},
-	"drifter": {"name": "Drifter", "w": 11, "h": 13, "hp": 30.0, "dmg": 5.0, "speed": 0.9, "xen": [2, 3]},
-	"brute": {"name": "Brute", "w": 14, "h": 22, "hp": 85.0, "dmg": 16.0, "speed": 0.75, "xen": [4, 6]},
-	"brood": {"name": "the Broodmother", "w": 38, "h": 26, "hp": 420.0, "dmg": 14.0, "speed": 0.8, "xen": [18, 24]},
+	"skitter": {"name": "Skitter", "w": 27, "h": 15, "hp": 22.0, "dmg": 7.0, "speed": 1.35, "xen": [1, 2]},
+	"drifter": {"name": "Drifter", "w": 31, "h": 19, "hp": 30.0, "dmg": 5.0, "speed": 0.9, "xen": [2, 3]},
+	"brute": {"name": "Brute", "w": 16, "h": 27, "hp": 85.0, "dmg": 16.0, "speed": 0.75, "xen": [4, 6]},
+	"brood": {"name": "the Broodmother", "w": 46, "h": 46, "hp": 420.0, "dmg": 14.0, "speed": 0.8, "xen": [18, 24]},
 }
 const G := 0.17            # a powered room's pull (as on a planet's surface)
 
@@ -54,6 +56,29 @@ static var _frames := {}
 const AlienArt := preload("res://scripts/alien_art.gd")
 const ART := {"skitter": "hull_mite", "brute": "hollow_eva", "brood": "siphon_matron"}
 static var _art_tex := {}             # art kind -> action -> [ImageTexture]
+## each look's body: its idle frames' drawn pixels about its pivot, [x0, y0, x1, y1] (x1, y1 past the last); the body is
+## this box, and the look is drawn with the box on the body (`art_offset`)
+const ART_BOX := {
+	"hull_mite": [-14, -16, 13, -1], "ribbon_eel": [-15, -7, 16, 5], "vacuum_jelly": [-9, -9, 12, 10],
+	"hollow_eva": [-7, -27, 9, 0], "siphon_matron": [-30, -25, 16, 21],
+}
+
+## its half size: its look's box (a drifter by its id: a Ribbon Eel or a Vacuum Jelly); station.gd places them by it
+static func half(kd: String, aid: int) -> Vector2:
+	var ak := ""
+	if kd == "drifter":
+		ak = "ribbon_eel" if aid % 2 == 0 else "vacuum_jelly"
+	else:
+		ak = String(ART.get(kd, ""))
+	if ART_BOX.has(ak):
+		var bx: Array = ART_BOX[ak]
+		return Vector2(float(int(bx[2]) - int(bx[0])), float(int(bx[3]) - int(bx[1]))) * 0.5
+	return Vector2(float(KINDS[kd]["w"]), float(KINDS[kd]["h"])) * 0.5
+
+## where its frame's top-left goes from the middle of its body (pivot `piv`), so the look's box sits on the body
+func art_offset(piv: Vector2) -> Vector2:
+	var bx: Array = ART_BOX[art_kind()]
+	return -piv - Vector2(float(int(bx[0]) + int(bx[2])), float(int(bx[1]) + int(bx[3]))) * 0.5
 
 ## which of the user's creatures it looks like (a drifter is a Ribbon Eel or a Vacuum Jelly, by its id)
 func art_kind() -> String:
@@ -136,8 +161,9 @@ static func make(kd: String, station, at: Vector2, aid: int, room: int):
 	a.b = at
 	a.id = aid
 	a.home = room
-	a.hw = float(k["w"]) * 0.5
-	a.hh = float(k["h"]) * 0.5
+	var hf: Vector2 = half(kd, aid)
+	a.hw = hf.x
+	a.hh = hf.y
 	a.hp = float(k["hp"])
 	a.hp_max = a.hp
 	a.wob = randf() * TAU

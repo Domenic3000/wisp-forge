@@ -279,6 +279,13 @@ func run() -> void:
 			await _test_guardian_art("savanna", "sunmane", [["charge wind-up", "charge", "windup", 20, "_wu"], ["charging", "charge", "go", 20, "_c"],
 				["slam wind-up", "slam", "windup", 20, "_sl1"], ["the slam's leap", "slam", "go", 20, "_sl1"], ["the landing", "slam", "recover", 2, "_sl2"],
 				["roar wind-up", "roar", "windup", 20, "_ro1"], ["the roar", "roar", "recover", 2, "_ro2"]])
+		elif only == "kragmor":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_guardian_art("ashland", "kragmor", [["charge wind-up", "charge", "windup", 20, "_wu"], ["charging", "charge", "go", 20, "_c"],
+				["erupt wind-up", "erupt", "windup", 20, "_gb1"], ["the eruption", "erupt", "go", 20, "_gb2"],
+				["spit wind-up", "spit", "windup", 20, "_sp1"], ["the spit", "spit", "recover", 2, "_sp2"],
+				["fire rain wind-up", "rain", "windup", 20, "_hw1"], ["the fire rain", "rain", "go", 20, "_hw2"]])
 		elif only == "mycelord":
 			_go(g.player.pos)
 			await _frames(60)

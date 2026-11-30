@@ -19,6 +19,7 @@
 extends "res://scripts/wreck.gd"
 
 const Art := preload("res://scripts/station_art.gd")
+const Alien := preload("res://scripts/alien.gd")
 
 const MW := 112           # a room's inside: width, height (cells; user, 23 Nov: "they didnt have very much room
 const MH := 64            # for the player or enemies to move around": 80 x 44 before)
@@ -685,7 +686,7 @@ func _plan_aliens(rng: RandomNumberGenerator) -> void:
 				list.append("skitter")
 		for kd in list:
 			# (its half size, as alien.gd has it: walkers stand on the floor, clear of crates and troughs)
-			var half: Vector2 = {"skitter": Vector2(5, 3), "drifter": Vector2(5.5, 6.5), "brute": Vector2(7, 10), "brood": Vector2(19, 13)}[kd]
+			var half: Vector2 = Alien.half(kd, id)
 			var x := float(rng.randi_range(int(md["x0"]) + 14, int(md["x1"]) - 14))
 			var y := float(int(md["y1"])) - half.y - 1.0
 			if kd == "drifter":
@@ -1840,7 +1841,7 @@ func _plan_aliens_level(rng: RandomNumberGenerator) -> void:
 				else:
 					list.append("drifter" if rng.randf() < 0.55 else "skitter")
 		for kd in list:
-			var half: Vector2 = {"skitter": Vector2(5, 3), "drifter": Vector2(5.5, 6.5), "brute": Vector2(7, 10), "brood": Vector2(19, 13)}[kd]
+			var half: Vector2 = Alien.half(kd, id)
 			var x0: int = md["x0"]
 			var x1: int = md["x1"]
 			var y1: int = md["y1"]

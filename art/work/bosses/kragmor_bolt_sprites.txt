@@ -1,0 +1,19 @@
+	# Kragmor's fire bolt, the user's own (30 Nov: 8 x 6, two flickers, facing right; Defs.PROJ "efire")
+	"fx_efire1": {"own_outline": true, "gap": 0, "rows": [
+			".b......",
+			"..cbbaa.",
+			"a..cddcb",
+			".bcdeeed",
+			"...bcdca",
+			"..ba....",
+		],
+		"pal": {"a": "#672927", "b": "#b83e24", "c": "#f97020", "d": "#ffb136", "e": "#ffed9f"}},
+	"fx_efire2": {"own_outline": true, "gap": 0, "rows": [
+			"...ab...",
+			".abccba.",
+			"..bcddcb",
+			".ccdeeed",
+			"bc.bcdca",
+			"....ba..",
+		],
+		"pal": {"a": "#672927", "b": "#b83e24", "c": "#f97020", "d": "#ffb136", "e": "#ffed9f"}},

@@ -355,6 +355,8 @@ Notes for development sessions on this part of the game. The rules that apply ev
 - space.gd `_draw_aliens`: drawn by the pivot (walkers' feet on their body's floor, flyers by their middle), the
   same tints (hurt flash, dark). `_kill_alien` puts the fallen on `_dying_aliens`: its three death frames play where
   it fell, then it fades (90 ticks).
-- The art is drawn bigger than the bodies it stands for (a Hull Mite about 21 x 11 over a 10 x 6 skitter): the user
-  was told and can choose to match them later (that would change the cells, so it waits for them).
+- Their bodies match the art (user, 30 Nov: "can you fix the hitboxes"): alien.gd `ART_BOX`, each look's idle frames'
+  drawn pixels about its pivot; `half(kind, id)` is the body (skitter 27 x 15, Ribbon Eel 31 x 12, Vacuum Jelly 21 x 19,
+  brute 16 x 27, Broodmother 46 x 46; before, 10 x 6, 11 x 13, 14 x 22, 38 x 26) and station.gd places them by it;
+  `art_offset` draws the look with that box on the body. Doors are 34 high, so all but the Broodmother pass.
 - Not used yet: the pack's power fixtures and parallax layers (they'd change how stations are built or drawn).

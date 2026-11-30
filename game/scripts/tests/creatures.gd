@@ -2823,9 +2823,11 @@ func _test_brambelthorn() -> void:
 ## last part), and each of the states in `checks` ([what, move, act, ticks since it began (recover) or left (windup),
 ## the frame's ending, and optionally a dictionary of more of its state to set for that one]) set up and its frame read
 ## (overlay `_boss_frame`). It must be seen moving in the fight: a frame whose name begins with one of `moving_keys`.
-## Picture <name>.png. Run alone ("rimefang", "sunmane", "mycelord", "skarn", "ssirra", "dunewyrm").
+## Picture <name>.png. Run alone ("rimefang", "sunmane", "mycelord", "skarn", "ssirra", "dunewyrm", "kragmor").
 func _test_guardian_art(bio: String, n: String, checks: Array, moving_keys := ["_w", "_f", "_g"]) -> void:
-	await _test_guardians([bio])
+	# (called at an altar only where its biome is on this planet: the test planet has no ashland, 30 Nov)
+	if g.summoning.callable_biomes().has(bio):
+		await _test_guardians([bio])
 	g.test_god = true
 	g.test_calm = false
 	g.enemies.clear()

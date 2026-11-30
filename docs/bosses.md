@@ -244,6 +244,13 @@ Notes for development sessions on this part of the game. The rules that apply ev
   gust and rock drop, else `_bird_frame` (BIRD_TICKS "skarn"). The sheets are turned into sprites by
   art/work/bosses/build_guardian_sheet.py. Tests "sunmane", "mycelord", "skarn" (`_test_guardian_art` now reads
   `_boss_frame` and takes each guardian's own states to check).
+- Kragmor (ashland, 72 x 48, 30 Nov: the user's own sheet) goes through `_guardian_frame` (overlay HAND_GUARDIANS
+  "boss_ashland"): charge `_wu` then `_c1..4`, erupt `_gb1` (rear) then `_gb2` (the foreleg's blow, the burst), spit
+  `_sp1` (inhale) then `_sp2` (the release), fire rain (enraged) `_hw1` then `_hw2`, `_r`, asleep `_s`. Its spit leaves
+  the lip pixel of the user's spit frame ("mouth": [31, 19] in Defs.BOSSES "ashland", from its feet facing right).
+  Its "efire" bolts (anyone's: Basalthor's rain, the fire foes') are the user's 8 x 6 bolt, two flickers turned along
+  their flight (Defs.PROJ "spr"), over their glow. Test "kragmor" (its altar check only where the planet has ashland;
+  the test planet hasn't).
 - Brambelthorn (forest), renamed from Bramblehorn: the user's sheets, 88 x 92, normal and enraged (`brambelr`, below
   half health, `e.raged`), overlay `_brambel_frame`. His moves now (Defs.BOSSES "forest"): charge, erupt (root burst),
   slam, spit (his rose cannon: one "rosebolt"), spit2 (thorn spit: five "thorndart"s), cloud (petal storm: "petal", in
