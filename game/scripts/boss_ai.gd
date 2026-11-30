@@ -32,6 +32,10 @@ const SLAM_H := 34.0
 const LUNGE_H := 5.0            # (a snake's lunge: how high its low leap goes)
 const HOP_H := 20.0
 const BREACH_H := 50.0
+## a burrower drawn whole rising out of the sand instead (30 Nov, the Dune Wyrm): ticks out, and the tick its sand
+## spray leaves it (as its spraying frames begin: overlay `_wyrm_frame`)
+const RISE := 108
+const RISE_SPRAY := 60
 const CLIMB := 24.0            # the tallest thing it jumps over; anything taller it smashes through
 # breaking in (see `tick`): kept from you this many frames within BREACH_R, it smashes through
 const BREACH_AFTER := 75
@@ -88,6 +92,14 @@ static func tick(g, e, tgt, dist: float, dx: float, dy: float, gacc: float, slow
 		return
 	if e.boss:
 		e.see = true
+	# (30 Nov, the Dune Wyrm: dug out of its sand it lies stranded on the open ground a while, thrashing, as a wild
+	# burrower is, `Ecology.keep_under`, `_stranded`)
+	if e.boss and go == "burrow" and bool(bd.get("strands", false)):
+		if e.under and e.act != "go":
+			Ecology.keep_under(g, e)
+		if e.stranded_t > 0:
+			Ecology._stranded(g, e, tgt, gacc)
+			return
 	if e.boss and not e.raged and e.hp < e.max_hp * 0.5:
 		e.raged = true
 		g.ui.toast("%s is enraged!" % bd["name"], bd["col"], 3.0)
@@ -437,7 +449,7 @@ static func _rumble(g, e) -> void:
 ## a serpent's segments follow its head, each a fixed step behind the one before
 static func _trail(e) -> void:
 	# (a burrower drawn whole, the user's Sand Viper, 30 Nov, has no segments to follow it)
-	if String(e.d["def"]["body"]["plan"]) != "serpent":
+	if String(e.d["def"]["body"]["plan"]) != "serpent" or e.d["def"]["body"].get("whole", false):
 		if not e.trail.is_empty():
 			e.trail.clear()
 		return
@@ -558,7 +570,7 @@ static func _suits(e, k: String, dx: float, dy: float, dist: float) -> bool:
 			return dist < 34.0 and absf(dy) < 18.0
 		"lunge":
 			# (a snake's strike: a low leap at you from close by, on its own level; never from a roof)
-			return e.on_ground and not e.cling and absf(dy) < 14.0 and absf(dx) > 6.0 and absf(dx) < 64.0 and e.unreach_t <= 60
+			return e.on_ground and not e.cling and absf(dy) < 14.0 and absf(dx) > 6.0 and absf(dx) < (110.0 if e.boss else 64.0) and e.unreach_t <= 60
 		"drop":
 			# (29 Nov, the Rootcrawler: on the roof right over you, and you below in the open: it lets go)
 			return e.cling and absf(dx) < 12.0 and dy > 8.0 and dy < 110.0 and e.see
@@ -732,15 +744,25 @@ static func _strike(g, e, tgt, dx: float, dy: float, dist: float, k: String, pr:
 			if tgt.pos.distance_to(ground) < 20.0:
 				g.hurt(tgt, float(e.d["dmg"]) * 1.3, Vector2(signf(dx) * 2.0, -3.8), true)
 			e.under = false
-			# a lunge: a guardian's high, a creature's low, toward you and down past you
-			var gs: float = 0.17 * float(g.gravity_at(e.pos))
-			var vy0 := sqrt(2.0 * gs * BREACH_H * (1.0 if e.boss else 0.3))
-			var air: float = 2.0 * vy0 / maxf(gs, 0.01)
-			var br2: Vector2 = g.basis_r(atan2(ground.y, ground.x))
-			var lim := 2.2 if e.boss else 1.6
-			e.gvel = gup * vy0 + br2 * clampf((tgt.pos - ground).dot(br2) * 1.3 / air, -lim, lim)
-			FoeAI.start(e, "go", 120)
 			e.hit_done = false
+			if pr.get("rise", false):
+				# (30 Nov, the Dune Wyrm drawn whole: it rises straight up where it broke the sand, its feet on the
+				# surface, and stays there through its frames, `_going` "breach")
+				e.pos = ground + gup * (e.h * 0.5)
+				e.gvel = Vector2.ZERO
+				e.vx = 0.0
+				e.vy = 0.0
+				e.facing = -1 if dx < 0 else 1
+				FoeAI.start(e, "go", RISE)
+			else:
+				# a lunge: a guardian's high, a creature's low, toward you and down past you
+				var gs: float = 0.17 * float(g.gravity_at(e.pos))
+				var vy0 := sqrt(2.0 * gs * BREACH_H * (1.0 if e.boss else 0.3))
+				var air: float = 2.0 * vy0 / maxf(gs, 0.01)
+				var br2: Vector2 = g.basis_r(atan2(ground.y, ground.x))
+				var lim := 2.2 if e.boss else 1.6
+				e.gvel = gup * vy0 + br2 * clampf((tgt.pos - ground).dot(br2) * 1.3 / air, -lim, lim)
+				FoeAI.start(e, "go", 120)
 		"tongue":
 			# a frog's tongue: out at you and back
 			e.aim = (tgt.pos - Ecology._mouth(g, e)).normalized()
@@ -845,6 +867,22 @@ static func _going(g, e, tgt, dx: float, dy: float, k: String, pr: Dictionary, s
 					_burst(g, e.pos + g.basis_d(a) * (e.h * 0.5), 7.0, 1, Color(0.7, 0.6, 0.45), e.boss)
 				FoeAI.start(e, "recover", 36)
 		"breach":
+			if pr.get("rise", false):
+				# (risen out of the sand, `_strike`: reared, it sprays sand at you as its spraying frames begin
+				# (RISE_SPRAY ticks in), and sinks back in when its sinking frames are done)
+				e.vx = 0.0
+				e.vy = 0.0
+				if e.act_len - e.act_t == RISE_SPRAY:
+					var n2: int = int(pr.get("n", 5)) + (2 if e.raged else 0)
+					FoeAI.shoot(g, e, tgt, String(pr.get("proj", "sandball")), n2, float(pr.get("spread", 0.3)), 0.7)
+				if not e.hit_done and _touching(g, e, tgt, 2.0):
+					e.hit_done = true
+					g.hurt(tgt, float(e.d["dmg"]), Vector2(signf(dx) * 3.0, -3.0), true)
+				if e.act_t <= 0:
+					_burst(g, e.spot, 6.0, 1, Color(0.9, 0.78, 0.5), false)
+					Ecology.dig_in(g, e)
+					FoeAI.start(e, "recover", 40)
+				return
 			# flung up out of the ground, then down and back in
 			e.gvel -= e.pos.normalized() * 0.17 * g.gravity_at(e.pos)
 			e.pos += e.gvel

@@ -855,8 +855,10 @@ static func keep_under(g, e) -> void:
 	if _ground(g.type_at(e.pos)):
 		e.was_in = true
 		return
-	if e.was_in and not e.boss:
+	if e.was_in and (not e.boss or bool(e.d["def"].get("strands", false))):
 		unearth(g, e)                      # (its ground dug away round it: it's flushed out, not gone)
+		if e.boss:
+			e.stranded_t = STRANDED + 90   # (a guardian lies out longer: your reward for digging it out)
 		return
 	var dpt := depth(e)
 	var s := surface_under(g, e.pos, 6.0, 120.0)
@@ -879,6 +881,7 @@ static func unearth(g, e) -> void:
 	e.under = false
 	e.was_in = false
 	e.act = ""
+	e.move = ""
 	e.stranded_t = STRANDED
 	e.goal_p = Vector2.ZERO
 	var up: Vector2 = e.pos.normalized()

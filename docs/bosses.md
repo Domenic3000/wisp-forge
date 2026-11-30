@@ -206,6 +206,18 @@ Notes for development sessions on this part of the game. The rules that apply ev
 - Rimefang (tundra): 72 x 44, overlay `_guardian_frame` (HAND_GUARDIANS), the picker for any guardian on four legs:
   walk, wind-up, charge, a howl through its ice rain, a spit, a slam, a roar, recover, asleep, each where it has the
   frames. Test "rimefang" (`_test_guardian_art`: its `_test_guardians` run, a fight, its states).
+- Ssirra and the Dune Wyrm drawn whole (30 Nov; the user, of the serpents of segments: "is there a way to do it so it
+  isnt segments. it doesnt really look like the same level of the other sprites anymore"). Their "body" keeps
+  `"whole": true` (no trail, `_trail`, `_draw_serpent` skip it; the body stays for their statues). Ssirra walks now
+  ("go" walk, 26 x 14), strikes with a lunge (boss reach 110) and spits from its raised head (a def's "mouth", from its
+  feet facing right, foe_ai `eye`); overlay `_guardian_frame` (`_st1`/`_st2`). The Dune Wyrm travels hidden under the
+  sand (its mound shows) and its breach "rise"s: straight up where it breaks the sand, held there RISE ticks through
+  emerging, reared, spraying (the sandballs leave its mouth at RISE_SPRAY) and sinking, then back in (boss_ai
+  `_strike`/`_going` "breach"; overlay `_wyrm_frame`, `_draw_wyrm`); resting, its head half buried over it. Dug out of
+  its sand ("strands": ecology `keep_under` now unearths it too, boss_ai runs `_stranded` for it) it lies out on the
+  open ground thrashing (`dunewyrm_x1`/`2`) for STRANDED + 90 ticks, then burrows back. Tests "ssirra", "dunewyrm"
+  (the dug-out check blasts the ground round it). (`_test_guardian_art`'s states: ticks left for a wind-up, ticks
+  since it began otherwise, of a 120-tick act.)
 - Sunmane (savanna, 72 x 48) and the Mycelord (grove, 56 x 72) go through `_guardian_frame` too (its spore cloud
   `_cl1..2`, ground burst `_gb1..2` and two-frame spit `_sp1..2`); Skarn (mountain, 72 x 48) through `_skarn_frame`: its
   gust and rock drop, else `_bird_frame` (BIRD_TICKS "skarn"). The sheets are turned into sprites by

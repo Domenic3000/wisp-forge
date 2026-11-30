@@ -12,6 +12,7 @@ const FolkArt := preload("res://scripts/folk_art.gd")
 const PixelFont := preload("res://scripts/pixel_font.gd")
 const Speech := preload("res://scripts/speech.gd")
 const Ecology := preload("res://scripts/ecology.gd")
+const BossAI := preload("res://scripts/boss_ai.gd")
 
 var _art_jobs := {}         # foe type -> [worker task, {"fr", "gaps"}] (`_boss_art`)
 var _gaps := {}             # empty rows under each sprite frame's feet (`_gap_under`)
@@ -842,10 +843,10 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
 	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound",
 	"boss_marsh": "bogmother", "boss_forest": "brambel", "boss_tundra": "rimefang", "boss_grove": "mycelord",
-	"boss_savanna": "sunmane", "boss_mountain": "skarn"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"boss_savanna": "sunmane", "boss_mountain": "skarn", "boss_jungle": "ssirra", "boss_desert": "dunewyrm"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn guardians on four legs (and any drawn the same way): foe type -> the name its frames go by
 ## (`_guardian_frame`)
-const HAND_GUARDIANS := {"boss_tundra": "rimefang", "boss_savanna": "sunmane", "boss_grove": "mycelord"}
+const HAND_GUARDIANS := {"boss_tundra": "rimefang", "boss_savanna": "sunmane", "boss_grove": "mycelord", "boss_jungle": "ssirra"}
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -1088,6 +1089,9 @@ func _guardian_frame(e, n: String) -> String:
 			return n + "_hw2"
 		if mk == "slam" and tex.has(n + "_sl1"):
 			return n + "_sl1"
+		if mk == "lunge" and tex.has(n + "_st1"):
+			# (Ssirra's strike: the launch, then its full reach: 90 and 140 ms in its spec)
+			return n + ("_st1" if e.act_len - e.act_t < 5 else "_st2")
 	if e.act == "recover":
 		var since: int = e.act_len - e.act_t
 		if mk == "spit" and since < 10 and tex.has(n + "_sp2"):
@@ -1098,6 +1102,8 @@ func _guardian_frame(e, n: String) -> String:
 			return n + "_cl2"
 		if mk == "erupt" and since < 20 and tex.has(n + "_gb2"):
 			return n + "_gb2"
+		if mk == "lunge" and since < 10 and tex.has(n + "_st2"):
+			return n + "_st2"
 		if mk == "slam" and since < 14 and tex.has(n + "_sl2"):
 			return n + "_sl2"
 		if mk == "roar" and since < 24 and tex.has(ro):
@@ -1109,6 +1115,53 @@ func _guardian_frame(e, n: String) -> String:
 	if absf(e.vx) > 0.1:
 		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
 	return n + ("_i2" if (t / 23) % 2 == 1 else "")
+
+## The Dune Wyrm's frame (30 Nov, the user's whole-body sheets; timings from its spec, the reared head held longer so
+## you can hit it): dug out of its sand, thrashing on the open ground (`dunewyrm_x1`/`2`, 10 ticks a frame); resting,
+## its head half buried (`_s`); through its rise (boss_ai `_rise`, RISE ticks): emerging, reared, spraying (its sand
+## leaves it at RISE_SPRAY), sinking; just back under, the last sliver of its crown (14 ticks); else "" (hidden under
+## the sand: only its mound shows). Drawn by `_draw_wyrm`.
+func _wyrm_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.stranded_t > 0 and not e.under:
+		return "dunewyrm_x%d" % (1 + (t / 10) % 2)
+	if e.asleep or not e.awake:
+		return "dunewyrm_s"
+	var since: int = e.act_len - e.act_t
+	if e.act == "go" and e.move.begins_with("breach"):
+		if since < 8:
+			return "dunewyrm_e1"
+		if since < 18:
+			return "dunewyrm_e2"
+		if since < 30:
+			return "dunewyrm"
+		if since < BossAI.RISE_SPRAY:
+			return "dunewyrm_rr2"
+		if since < BossAI.RISE_SPRAY + 10:
+			return "dunewyrm_sp1"
+		if since < BossAI.RISE_SPRAY + 26:
+			return "dunewyrm_sp2"
+		if since < BossAI.RISE_SPRAY + 36:
+			return "dunewyrm_sk1"
+		return "dunewyrm_sk2"
+	if e.act == "recover" and e.move.begins_with("breach") and since < 14:
+		return "dunewyrm_r"
+	return ""
+
+## The Dune Wyrm drawn (30 Nov): risen or stranded, its feet on the ground under it as a walker's; under the sand its
+## mound, and over it what shows of it (resting, or just gone back in), the picture's bottom row on the surface.
+func _draw_wyrm(e, tint: Color) -> void:
+	var k := _wyrm_frame(e)
+	if not e.under:
+		if k != "" and tex.has(k):
+			_sprite(k, e.pos, e.facing < 0, e.flash > 0, e.h, true, 1.0, 1.0, tint, false, e.w, false, e)
+		return
+	_draw_mound(e)
+	if k == "" or not tex.has(k):
+		return
+	var top: Vector2 = e.spot if k == "dunewyrm_r" and e.spot != Vector2.ZERO else _mound_top(e)
+	if top.is_finite():
+		_sprite(k, top + top.normalized() * (float(e.h) * 0.5 + 0.5), e.facing < 0, e.flash > 0, e.h, true, 1.0, 1.0, tint, false, e.w)
 
 ## Skarn's frame (30 Nov, the user's sheet, 72 x 48; timings from its spec): its gust, the great wingbeat drawn back
 ## through the wind-up and the blast just after (14 ticks); dropping its rocks (the rain), talons open; else as any
@@ -1411,6 +1464,8 @@ func _boss_frame(e) -> String:
 		return _guardian_frame(e, HAND_GUARDIANS[e.type])
 	if e.type == "boss_mountain":
 		return _skarn_frame(e)
+	if e.type == "boss_desert":
+		return _wyrm_frame(e)
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):
@@ -2290,7 +2345,10 @@ func _draw_all() -> void:
 			if not _boss_art(e):
 				continue
 			var plan: String = e.d["def"]["body"]["plan"]
-			if plan == "serpent":
+			if e.type == "boss_desert" and HAND_DRAWN.has(e.type):
+				_draw_wyrm(e, tint)
+				continue
+			if plan == "serpent" and not e.d["def"]["body"].get("whole", false):
 				if e.under:
 					_draw_mound(e)
 				_draw_serpent(e, tint)

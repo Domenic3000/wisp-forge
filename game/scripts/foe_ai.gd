@@ -29,6 +29,11 @@ static func clear_line(g, from: Vector2, p: Vector2) -> bool:
 
 ## the foe's eyes: a little above its middle
 static func eye(g, e) -> Vector2:
+	if e.d.has("def") and e.d["def"].has("mouth"):
+		# (30 Nov: a guardian drawn whole says where its mouth is, from its feet facing right: Ssirra's raised head)
+		var ma := atan2(e.pos.y, e.pos.x)
+		var mo: Array = e.d["def"]["mouth"]
+		return e.pos + g.basis_d(ma) * (e.h * 0.5 - float(mo[1])) + g.basis_r(ma) * (float(mo[0]) * float(e.facing))
 	return e.pos - g.basis_d(atan2(e.pos.y, e.pos.x)) * (e.h * 0.3)
 
 ## What the foe knows this frame: e.see (it can see you), e.alert_t (still hunting), e.seen_pos

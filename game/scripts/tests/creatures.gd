@@ -2813,9 +2813,10 @@ func _test_brambelthorn() -> void:
 ## A guardian in the user's frames (30 Nov: Rimefang, Sunmane, the Mycelord, Skarn): called at its altar and fought as
 ## every guardian is (`_test_guardians` for its biome), then a long fight by you, its frames gathered (enraged for the
 ## last part), and each of the states in `checks` ([what, move, act, ticks since it began (recover) or left (windup),
-## the frame's ending]) set up and its frame read (overlay `_boss_frame`). Picture <name>.png. Run alone ("rimefang",
-## "sunmane", "mycelord", "skarn").
-func _test_guardian_art(bio: String, n: String, checks: Array) -> void:
+## the frame's ending, and optionally a dictionary of more of its state to set for that one]) set up and its frame read
+## (overlay `_boss_frame`). It must be seen moving in the fight: a frame whose name begins with one of `moving_keys`.
+## Picture <name>.png. Run alone ("rimefang", "sunmane", "mycelord", "skarn", "ssirra", "dunewyrm").
+func _test_guardian_art(bio: String, n: String, checks: Array, moving_keys := ["_w", "_f", "_g"]) -> void:
 	await _test_guardians([bio])
 	g.test_god = true
 	g.test_calm = false
@@ -2831,12 +2832,13 @@ func _test_guardian_art(bio: String, n: String, checks: Array) -> void:
 	gu.awake = true
 	var seen := {}
 	var shot := false
+	var moves0: int = gu.moves_done
 	for f in 2100:
 		if f == 1500:
 			gu.hp = gu.max_hp * 0.4
 		var key: String = g.overlay._boss_frame(gu)
 		seen[key.trim_prefix(n)] = true
-		if not shot and f > 200 and gu.act == "go":
+		if not shot and gu.act == "go" and (f > 200 or gu.act_len - gu.act_t >= 34):
 			shot = true
 			await _frames(1)
 			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join(n + ".png"))
@@ -2854,9 +2856,16 @@ func _test_guardian_art(bio: String, n: String, checks: Array) -> void:
 	for c in checks:
 		gu.move = c[1]
 		gu.act = c[2]
-		gu.act_len = 30
-		gu.act_t = (30 - int(c[3])) if c[2] == "recover" else int(c[3])
+		gu.act_len = 120
+		gu.act_t = int(c[3]) if c[2] == "windup" else 120 - int(c[3])
+		var was := {}
+		if c.size() > 5:
+			for pk in c[5]:
+				was[pk] = gu.get(pk)
+				gu.set(pk, c[5][pk])
 		var got: String = g.overlay._boss_frame(gu)
+		for pk in was:
+			gu.set(pk, was[pk])
 		if not got.begins_with(n + String(c[4])):
 			bad.append("%s showed %s" % [c[0], got])
 	gu.act = ""
@@ -2866,11 +2875,40 @@ func _test_guardian_art(bio: String, n: String, checks: Array) -> void:
 	if not zz.begins_with(n + "_s"):
 		bad.append("asleep showed %s" % zz)
 	gu.asleep = false
+	# (a guardian that "strands", the Dune Wyrm: the ground blasted away round it, it lies out on the open ground,
+	# thrashing in its own frames, then burrows back in)
+	if bool(Defs.BOSSES[bio].get("strands", false)):
+		var out_ok := false
+		var back_ok := false
+		var out_k := ""
+		for tries in 3:
+			gu.act = ""
+			gu.move = ""
+			gu.act_cd = 600
+			gu.under = true
+			await _frames(20)
+			g._explode(gu.pos, 14.0, 3, 0, 0.0)
+			for f2 in 30:
+				await _frames(1)
+				if gu.stranded_t > 0 and not gu.under:
+					out_ok = true
+					out_k = g.overlay._boss_frame(gu)
+					break
+			if out_ok:
+				break
+		if out_ok:
+			for f3 in 600:
+				await _frames(1)
+				if gu.under and gu.stranded_t <= 0:
+					back_ok = true
+					break
+		if not (out_ok and out_k.begins_with(n + "_x") and back_ok):
+			bad.append("dug out: lay out %s (%s), burrowed back %s" % [out_ok, out_k, back_ok])
 	var calm := ["", "_i2", "_r", "_s", "_s1", "_s2", "_p1", "_p2"]
-	var moving: bool = keys.any(func(k): return String(k).begins_with("_w") or String(k).begins_with("_f") or String(k).begins_with("_g"))
+	var moving: bool = keys.any(func(k): return moving_keys.any(func(mk): return String(k).begins_with(mk)))
 	var attacking: bool = keys.any(func(k): return not calm.has(String(k)) and not String(k).begins_with("_w") and not String(k).begins_with("_f"))
 	_ok("%s fights in the user's frames: moves, winds up, and each of its moves" % Defs.BOSSES[bio]["name"], bad.is_empty() and moving and attacking,
-		"in a fight %s%s; picture %s.png" % [", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else "", n])
+		"in a fight (%d moves) %s%s; picture %s.png" % [gu.moves_done - moves0, ", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else "", n])
 	g.enemies.clear()
 	g.projs.clear()
 	g.boss_clouds.clear()

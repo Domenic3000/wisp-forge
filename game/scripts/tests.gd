@@ -285,10 +285,23 @@ func run() -> void:
 			await _test_guardian_art("grove", "mycelord", [["cloud wind-up", "cloud", "windup", 20, "_cl1"], ["the cloud let go", "cloud", "recover", 2, "_cl2"],
 				["ground burst wind-up", "erupt", "windup", 20, "_gb1"], ["the ground burst", "erupt", "go", 20, "_gb2"],
 				["spit wind-up", "spit", "windup", 20, "_sp1"], ["the spit", "spit", "recover", 2, "_sp2"]])
+		elif only == "ssirra":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_guardian_art("jungle", "ssirra", [["strike wind-up", "lunge", "windup", 20, "_wu"], ["the strike's launch", "lunge", "go", 2, "_st1"],
+				["the strike's full reach", "lunge", "go", 20, "_st2"], ["just after the strike", "lunge", "recover", 2, "_st2"],
+				["spit wind-up", "spit", "windup", 20, "_sp1"], ["the spit", "spit", "recover", 2, "_sp2"]])
+		elif only == "dunewyrm":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_guardian_art("desert", "dunewyrm", [["emerging", "breach", "go", 2, "_e1"], ["breaking out", "breach", "go", 12, "_e2"],
+				["reared", "breach", "go", 40, "_rr2"], ["spraying sand", "breach", "go", 62, "_sp1"], ["the spray", "breach", "go", 75, "_sp2"],
+				["sinking", "breach", "go", 90, "_sk1"], ["nearly under", "breach", "go", 100, "_sk2"], ["just back under", "breach", "recover", 2, "_r"],
+				["dug out of the sand", "", "", 0, "_x", {"stranded_t": 100, "under": false}]], ["_e"])
 		elif only == "skarn":
 			_go(g.player.pos)
 			await _frames(60)
-			await _test_guardian_art("mountain", "skarn", [["dive wind-up", "dive", "windup", 25, "_w1"], ["diving", "dive", "go", 20, "_d"],
+			await _test_guardian_art("mountain", "skarn", [["dive wind-up", "dive", "windup", 25, "_w"], ["diving", "dive", "go", 20, "_d"],
 				["gust wind-up", "gust", "windup", 20, "_gu1"], ["the gust", "gust", "recover", 2, "_gu2"], ["dropping rocks", "rain", "go", 20, "_rd"]])
 		elif only == "viper":
 			_go(g.player.pos)

@@ -1,0 +1,640 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "paths": "Relative to this JSON. Rects are [x,y,width,height]. Origins are pixel-edge coordinates.",
+  "creatures": {
+    "ssirra": {
+      "name": "Ssirra",
+      "biome": "Jungle",
+      "frame_size": [
+        80,
+        40
+      ],
+      "origin_edge": [
+        40,
+        40
+      ],
+      "facing": "right",
+      "sheet": "ssirra/sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "mode": "loop",
+          "preview_ms": [
+            500,
+            240
+          ],
+          "frames": [
+            {
+              "file": "ssirra/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                80,
+                40
+              ],
+              "pose": "Head sway",
+              "occupied_bounds_xyxy": [
+                12,
+                2,
+                63,
+                40
+              ]
+            },
+            {
+              "file": "ssirra/frames/idle_02.png",
+              "rect": [
+                80,
+                0,
+                80,
+                40
+              ],
+              "pose": "Tongue flick",
+              "occupied_bounds_xyxy": [
+                12,
+                1,
+                63,
+                40
+              ]
+            }
+          ]
+        },
+        "slither": {
+          "row": 1,
+          "mode": "movement",
+          "preview_ms": [
+            130,
+            130,
+            130,
+            130
+          ],
+          "frames": [
+            {
+              "file": "ssirra/frames/slither_01.png",
+              "rect": [
+                0,
+                40,
+                80,
+                40
+              ],
+              "pose": "Gather",
+              "occupied_bounds_xyxy": [
+                3,
+                17,
+                78,
+                40
+              ]
+            },
+            {
+              "file": "ssirra/frames/slither_02.png",
+              "rect": [
+                80,
+                40,
+                80,
+                40
+              ],
+              "pose": "Sweep",
+              "occupied_bounds_xyxy": [
+                3,
+                19,
+                78,
+                40
+              ]
+            },
+            {
+              "file": "ssirra/frames/slither_03.png",
+              "rect": [
+                160,
+                40,
+                80,
+                40
+              ],
+              "pose": "Extend",
+              "occupied_bounds_xyxy": [
+                3,
+                18,
+                80,
+                40
+              ]
+            },
+            {
+              "file": "ssirra/frames/slither_04.png",
+              "rect": [
+                240,
+                40,
+                80,
+                40
+              ],
+              "pose": "Return",
+              "occupied_bounds_xyxy": [
+                3,
+                16,
+                78,
+                40
+              ]
+            }
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ],
+          "frames": [
+            {
+              "file": "ssirra/frames/wind_up_01.png",
+              "rect": [
+                0,
+                80,
+                80,
+                40
+              ],
+              "pose": "Rear back",
+              "occupied_bounds_xyxy": [
+                12,
+                0,
+                58,
+                40
+              ]
+            }
+          ]
+        },
+        "strike": {
+          "row": 3,
+          "mode": "once_hold",
+          "preview_ms": [
+            90,
+            140
+          ],
+          "frames": [
+            {
+              "file": "ssirra/frames/strike_01.png",
+              "rect": [
+                0,
+                120,
+                80,
+                40
+              ],
+              "pose": "Launch",
+              "occupied_bounds_xyxy": [
+                4,
+                5,
+                68,
+                40
+              ]
+            },
+            {
+              "file": "ssirra/frames/strike_02.png",
+              "rect": [
+                80,
+                120,
+                80,
+                40
+              ],
+              "pose": "Full reach",
+              "occupied_bounds_xyxy": [
+                2,
+                14,
+                78,
+                40
+              ],
+              "event": "strike_full_reach"
+            }
+          ]
+        },
+        "spit": {
+          "row": 4,
+          "mode": "once_hold",
+          "preview_ms": [
+            240,
+            150
+          ],
+          "frames": [
+            {
+              "file": "ssirra/frames/spit_01.png",
+              "rect": [
+                0,
+                160,
+                80,
+                40
+              ],
+              "pose": "Load venom",
+              "occupied_bounds_xyxy": [
+                12,
+                0,
+                65,
+                40
+              ]
+            },
+            {
+              "file": "ssirra/frames/spit_02.png",
+              "rect": [
+                80,
+                160,
+                80,
+                40
+              ],
+              "pose": "Venom release",
+              "occupied_bounds_xyxy": [
+                12,
+                2,
+                74,
+                40
+              ],
+              "event": "venom_release"
+            }
+          ]
+        },
+        "recover": {
+          "row": 5,
+          "mode": "hold",
+          "preview_ms": [
+            260
+          ],
+          "frames": [
+            {
+              "file": "ssirra/frames/recover_01.png",
+              "rect": [
+                0,
+                200,
+                80,
+                40
+              ],
+              "pose": "Lower the neck",
+              "occupied_bounds_xyxy": [
+                12,
+                9,
+                67,
+                40
+              ]
+            }
+          ]
+        },
+        "asleep": {
+          "row": 6,
+          "mode": "hold",
+          "preview_ms": [
+            900
+          ],
+          "frames": [
+            {
+              "file": "ssirra/frames/asleep_01.png",
+              "rect": [
+                0,
+                240,
+                80,
+                40
+              ],
+              "pose": "Rest in coils",
+              "occupied_bounds_xyxy": [
+                12,
+                15,
+                58,
+                40
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "dune_wyrm": {
+      "name": "The Dune Wyrm",
+      "biome": "Desert",
+      "frame_size": [
+        64,
+        72
+      ],
+      "origin_edge": [
+        32,
+        72
+      ],
+      "facing": "right",
+      "sheet": "dune_wyrm/sheet.png",
+      "animations": {
+        "emerging": {
+          "row": 0,
+          "mode": "once_hold",
+          "preview_ms": [
+            140,
+            160
+          ],
+          "frames": [
+            {
+              "file": "dune_wyrm/frames/emerging_01.png",
+              "rect": [
+                0,
+                0,
+                64,
+                72
+              ],
+              "pose": "Break the surface",
+              "occupied_bounds_xyxy": [
+                26,
+                57,
+                51,
+                72
+              ]
+            },
+            {
+              "file": "dune_wyrm/frames/emerging_02.png",
+              "rect": [
+                64,
+                0,
+                64,
+                72
+              ],
+              "pose": "Rise",
+              "occupied_bounds_xyxy": [
+                15,
+                36,
+                53,
+                72
+              ]
+            }
+          ]
+        },
+        "reared": {
+          "row": 1,
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            240
+          ],
+          "frames": [
+            {
+              "file": "dune_wyrm/frames/reared_01.png",
+              "rect": [
+                0,
+                72,
+                64,
+                72
+              ],
+              "pose": "Lift the head",
+              "occupied_bounds_xyxy": [
+                10,
+                14,
+                53,
+                72
+              ]
+            },
+            {
+              "file": "dune_wyrm/frames/reared_02.png",
+              "rect": [
+                64,
+                72,
+                64,
+                72
+              ],
+              "pose": "Open the maw",
+              "occupied_bounds_xyxy": [
+                10,
+                0,
+                53,
+                72
+              ]
+            }
+          ]
+        },
+        "spraying": {
+          "row": 2,
+          "mode": "once_hold",
+          "preview_ms": [
+            150,
+            200
+          ],
+          "frames": [
+            {
+              "file": "dune_wyrm/frames/spraying_01.png",
+              "rect": [
+                0,
+                144,
+                64,
+                72
+              ],
+              "pose": "First grains",
+              "occupied_bounds_xyxy": [
+                10,
+                6,
+                55,
+                72
+              ],
+              "event": "sand_spray_start"
+            },
+            {
+              "file": "dune_wyrm/frames/spraying_02.png",
+              "rect": [
+                64,
+                144,
+                64,
+                72
+              ],
+              "pose": "Sand fan",
+              "occupied_bounds_xyxy": [
+                10,
+                12,
+                63,
+                72
+              ]
+            }
+          ]
+        },
+        "sinking": {
+          "row": 3,
+          "mode": "once_hold",
+          "preview_ms": [
+            160,
+            200
+          ],
+          "frames": [
+            {
+              "file": "dune_wyrm/frames/sinking_01.png",
+              "rect": [
+                0,
+                216,
+                64,
+                72
+              ],
+              "pose": "Fold down",
+              "occupied_bounds_xyxy": [
+                14,
+                30,
+                55,
+                72
+              ]
+            },
+            {
+              "file": "dune_wyrm/frames/sinking_02.png",
+              "rect": [
+                64,
+                216,
+                64,
+                72
+              ],
+              "pose": "Slip under",
+              "occupied_bounds_xyxy": [
+                15,
+                50,
+                54,
+                72
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "row": 4,
+          "mode": "hold",
+          "preview_ms": [
+            230
+          ],
+          "frames": [
+            {
+              "file": "dune_wyrm/frames/recover_01.png",
+              "rect": [
+                0,
+                288,
+                64,
+                72
+              ],
+              "pose": "Crown at the sandline",
+              "occupied_bounds_xyxy": [
+                28,
+                67,
+                54,
+                72
+              ]
+            }
+          ]
+        },
+        "asleep": {
+          "row": 5,
+          "mode": "hold",
+          "preview_ms": [
+            900
+          ],
+          "frames": [
+            {
+              "file": "dune_wyrm/frames/asleep_01.png",
+              "rect": [
+                0,
+                360,
+                64,
+                72
+              ],
+              "pose": "Half-buried, eye closed",
+              "occupied_bounds_xyxy": [
+                20,
+                56,
+                52,
+                72
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "stranded": {
+      "name": "The Dune Wyrm · Stranded",
+      "biome": "Desert",
+      "frame_size": [
+        96,
+        32
+      ],
+      "origin_edge": [
+        48,
+        32
+      ],
+      "facing": "right",
+      "sheet": "stranded/sheet.png",
+      "animations": {
+        "stranded": {
+          "row": 0,
+          "mode": "loop",
+          "preview_ms": [
+            160,
+            180
+          ],
+          "frames": [
+            {
+              "file": "stranded/frames/stranded_01.png",
+              "rect": [
+                0,
+                0,
+                96,
+                32
+              ],
+              "pose": "Tail whips up",
+              "occupied_bounds_xyxy": [
+                2,
+                8,
+                95,
+                32
+              ]
+            },
+            {
+              "file": "stranded/frames/stranded_02.png",
+              "rect": [
+                96,
+                0,
+                96,
+                32
+              ],
+              "pose": "Head lashes up",
+              "occupied_bounds_xyxy": [
+                1,
+                1,
+                95,
+                32
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "palette": {
+    "transparent_id": 0,
+    "opaque": {
+      "ink": "#20232B",
+      "pine": "#193D35",
+      "forest": "#22553B",
+      "green": "#327547",
+      "leaf": "#4E9B4B",
+      "lime": "#81B960",
+      "umber": "#875F30",
+      "gold": "#D69C36",
+      "yellow": "#F3C44E",
+      "lemon": "#FFE778",
+      "wine": "#702B39",
+      "red": "#B83C45",
+      "scarlet": "#E86458",
+      "eye": "#FFDA39",
+      "fang": "#FFF0CF",
+      "venom": "#A5E857",
+      "saliva": "#E2FF99",
+      "rock": "#4B3531",
+      "walnut": "#664330",
+      "band": "#80513A",
+      "clay": "#AA784D",
+      "sand": "#D3A36B",
+      "buff": "#E9BE87",
+      "crest": "#F7D8A0",
+      "throat": "#502C38",
+      "flesh": "#914D4E",
+      "tongue": "#CC7572",
+      "ember": "#FF4834",
+      "fire": "#FF9762"
+    }
+  },
+  "runtime": {
+    "underground": "Hide the Wyrm sprite. The game draws the sand disturbance.",
+    "surface_attack": [
+      "emerging",
+      "reared",
+      "spraying",
+      "sinking",
+      "recover"
+    ],
+    "stranded": "Swap to the 96x32 sheet when exposed by digging. Preserve the bottom-center world position. Loop while vulnerable. The game controls the reburrow trigger.",
+    "timing": "Preview durations in ms are adjustable. Game state controls transitions, movement and attack effects."
+  }
+}
