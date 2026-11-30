@@ -243,6 +243,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_leech()
+		elif only == "savanna":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_savanna()
 		elif only == "viper":
 			_go(g.player.pos)
 			await _frames(60)

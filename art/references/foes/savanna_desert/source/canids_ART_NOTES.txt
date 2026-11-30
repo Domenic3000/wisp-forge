@@ -1,0 +1,45 @@
+DUST HYENA AND DESERT JACKAL — AUTHORED NATIVE ART
+
+Dust Hyena: 13 right-facing 26x16 poses. Dark high-shoulder mane, rounded ears,
+spotted warm-tan body, broad short muzzle and dark tufted tail. Desert Jackal:
+13 right-facing 20x13 poses. Lighter cream-sand body, narrow muzzle, tall pointed
+ears, slim waist and long thin tail; no hyena spots or mane.
+
+Built-in generated morphology references were inspected for each creature.
+Their unwanted haze was not copied. The native sprites were deliberately drawn
+with integer component geometry, authored articulated leg paths and exact colors.
+The resulting pixel_maps.json contains every final native pixel as a stable
+semantic palette symbol. The maps are authoritative for portable reconstruction.
+
+All geometry is first drawn on a real 10-pixel overscan canvas. Every rendered
+frame is checked for zero opaque pixels outside its intended native rectangle
+before cropping. Source geometry and overscan bounds are retained in
+art_validation.json and the per-frame source_evidence records.
+
+Four anatomical legs are layered: shadow-colored far legs behind the body,
+lighter near legs in front. Paws use connected two-pixel color clusters.
+The diagonal trot sweeps planted feet backward while returning lifted feet
+forward. Gallop poses are gather, drive, airborne reach and landing; only the
+third gallop pose is exempt from ground contact. Every other pose contacts its
+bottom pixel row. All 26 poses are distinct and each has one connected body.
+
+Origins are fixed pixel-edge coordinates: Hyena [13,16], Jackal [10,13].
+These are logical origins, not required occupied pixels or collision geometry.
+All source pixels have alpha 0 or 255 and use only their approved roles from
+the shared palette. Eyes have a dark socket so the amber pixels read against
+light fur. Closed eyes are drawn in the curled sleeping poses.
+
+Rows retain Frost Wolf order: idle, walk, wind_up, charge, recover, sleep.
+The visible names Trot and Gallop map to walk and charge. Timings in review
+GIFs come from the batch contract and are adjustable inspection defaults.
+Movement, AI and state timing remain external to this art pack.
+
+Files: author_canids.py (integer geometry and overscan renderer), pixel_maps.json
+(final editable indexed art), art_validation.json (per-frame checks), and
+generation_prompts.json (reference generation provenance). No environmental
+soil, dust, shadows, rocks or detached effect pixels are included in native art.
+
+Standalone reconstruction: python3 render_native.py --out fresh_directory
+uses neighboring pixel_maps.json and Pillow only, and reproduces all26 native
+pixel arrays exactly. author_canids.py retains original geometry/overscan logic
+for use in the original work tree; render_native.py is the portable art export.

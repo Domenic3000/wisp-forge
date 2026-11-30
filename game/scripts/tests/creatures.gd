@@ -319,7 +319,9 @@ func _test_ecology() -> void:
 		await _frames(1)
 		if ec_rf.dead or (ec_runs >= 3 and ec_run == 0):
 			break
-		var ec_air: bool = String(g.overlay._boss_frame(ec_rf)).ends_with("_air")
+		# (the user's frog hops in its _h1 / _h2 frames, 29 Nov; a code-grown one in its _air)
+		var ec_fk: String = String(g.overlay._boss_frame(ec_rf))
+		var ec_air: bool = ec_fk.ends_with("_air") or ec_fk.contains("_h")
 		if ec_air:
 			ec_run += 1
 		elif ec_run > 0:
@@ -2165,6 +2167,172 @@ func _test_leech() -> void:
 		"frames shown: %s; on the ground %d of 900 frames%s; picture leech.png" % [", ".join(keys), grounded,
 		("; " + ", ".join(bad)) if not bad.is_empty() else ""])
 	g.enemies.clear()
+	_go(start_pos)
+
+
+## The savanna's and the desert's creatures (30 Nov, the user's sheets): the Sand Viper comes up to bask on the ground,
+## lies coiled and dozes, and digs back in as you come near; then each creature's states set up and its frame read:
+## the Dust Hyena and the Desert Jackal (`_charger_frame`), the Vulture (`_bird_frame`), the Dune Skink
+## (`_grazer_frame`) and the Sand Viper breaching and peeking out of the sand (`_burrower_frame`, `_burrow_peek`).
+## Picture savanna.png. Run alone ("savanna").
+func _test_savanna() -> void:
+	g.test_god = true
+	g.test_calm = true
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 30, 140, 40, 3)
+	var you_a: float = float(st.x + 10) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	# ---- the Sand Viper basks, dozes and digs back in ----
+	var sv_a: float = float(st.x + 110) / float(Defs.NS) * TAU
+	var sv_g: Vector2 = Vector2(cos(sv_a), sin(sv_a)) * g.gpu.surf_at(sv_a).x
+	var sv = g.spawn_enemy("c_sandviper", sv_g - sv_g.normalized() * 8.0)
+	sv.under = true
+	await _frames(10)
+	Ecology.surface(g, sv, 400)
+	var out_ok: bool = not sv.under and sv.basking
+	var bask_seen := {}
+	var grounded := 0
+	for f in 150:
+		bask_seen[g.overlay._burrower_frame(sv, "sandviper")] = true
+		if sv.on_ground and not sv.under:
+			grounded += 1
+		await _frames(1)
+	sv.stranded_t = 200
+	await _frames(2)
+	var doze: String = g.overlay._burrower_frame(sv, "sandviper")
+	# (the others round it for the picture)
+	var near_a: float = float(st.x + 30) / float(Defs.NS) * TAU
+	var near_g: Vector2 = Vector2(cos(near_a), sin(near_a)) * (g.gpu.surf_at(near_a).x + 6.0)
+	var hy = g.spawn_enemy("c_hyena", near_g)
+	var jk = g.spawn_enemy("c_jackal", near_g + g.basis_r(near_a) * 16.0)
+	var sk = g.spawn_enemy("c_skink", near_g - g.basis_r(near_a) * 12.0)
+	var vu = g.spawn_enemy("c_vulture", near_g + near_g.normalized() * 30.0)
+	await _frames(30)
+	g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("savanna.png"))
+	# you come near: it digs back in
+	_go(sv.pos + g.basis_r(sv_a) * -20.0)
+	var back_in := false
+	for f in 120:
+		await _frames(1)
+		if sv.under:
+			back_in = true
+			break
+	var bask_keys := bask_seen.keys()
+	bask_keys.sort()
+	var sv_ok: bool = out_ok and grounded >= 120 and (bask_seen.has("sandviper") or bask_seen.has("sandviper_i2")) \
+		and doze == "sandviper_s" and back_in and not sv.basking
+	_ok("the sand viper comes up to bask on the ground, coiled, dozes, and digs back in as you come near", sv_ok,
+		"out %s, on the ground %d of 150 frames, frames %s, dozing %s, back in %s" % [out_ok, grounded, ", ".join(bask_keys), doze, back_in])
+	# ---- each one's states, its frame read ----
+	var bad := []
+	var chk := func(what: String, got: String, want: String) -> void:
+		if not got.begins_with(want):
+			bad.append("%s showed %s" % [what, got])
+	for pair in [[hy, "hyena"], [jk, "jackal"]]:
+		var e = pair[0]
+		var n: String = pair[1]
+		e.asleep = false
+		e.leaping = false
+		e.air_on = false
+		e.act = "windup"
+		e.move = "charge"
+		e.act_len = 30
+		e.act_t = 20
+		chk.call(n + " winding up", g.overlay._charger_frame(e, n), n + "_wu")
+		e.act = "go"
+		chk.call(n + " charging", g.overlay._charger_frame(e, n), n + "_c")
+		e.act = "recover"
+		e.act_len = 20
+		e.act_t = 15
+		chk.call(n + " recovering", g.overlay._charger_frame(e, n), n + "_r")
+		e.act = ""
+		e.move = ""
+		e.vx = 1.2
+		chk.call(n + " trotting", g.overlay._charger_frame(e, n), n + "_w")
+		e.vx = 0.0
+		e.asleep = true
+		chk.call(n + " asleep", g.overlay._charger_frame(e, n), n + "_s")
+		e.asleep = false
+	vu.asleep = false
+	vu.act = ""
+	vu.pose = ""
+	vu.on_ground = false
+	vu.doing = "soar"
+	var soar := {}
+	for f in 300:
+		soar[g.overlay._bird_frame(vu, "vulture")] = true
+		await _frames(1)
+		vu.doing = "soar"
+		vu.pose = ""
+		vu.asleep = false
+	if not (soar.has("vulture_g1") and soar.has("vulture_g2")):
+		bad.append("soaring showed %s" % ", ".join(soar.keys()))
+	vu.act = "windup"
+	vu.move = "dive"
+	vu.act_len = 30
+	vu.act_t = 25
+	chk.call("vulture winding up", g.overlay._bird_frame(vu, "vulture"), "vulture_w1")
+	vu.act_t = 5
+	chk.call("vulture about to dive", g.overlay._bird_frame(vu, "vulture"), "vulture_w2")
+	vu.act = "go"
+	chk.call("vulture diving", g.overlay._bird_frame(vu, "vulture"), "vulture_d")
+	vu.act = ""
+	vu.move = ""
+	vu.pose = "perch"
+	chk.call("vulture perched", g.overlay._bird_frame(vu, "vulture"), "vulture_p")
+	vu.pose = ""
+	vu.asleep = true
+	chk.call("vulture asleep", g.overlay._bird_frame(vu, "vulture"), "vulture_s")
+	vu.asleep = false
+	sk.asleep = false
+	sk.act = ""
+	sk.pose = ""
+	sk.vx = 0.0
+	sk.fear_t = 0
+	sk.doing = "bask"
+	chk.call("skink basking", g.overlay._grazer_frame(sk, "skink"), "skink_g")
+	sk.doing = ""
+	sk.fear_t = 30
+	sk.on_ground = true
+	chk.call("skink startled", g.overlay._grazer_frame(sk, "skink"), "skink_a")
+	sk.vx = 1.5
+	chk.call("skink running", g.overlay._grazer_frame(sk, "skink"), "skink_h")
+	sk.vx = 0.0
+	sk.fear_t = 0
+	sk.asleep = true
+	chk.call("skink resting", g.overlay._grazer_frame(sk, "skink"), "skink_r")
+	sk.asleep = false
+	sv.basking = false
+	sv.stranded_t = 0
+	sv.under = false
+	sv.act = "go"
+	sv.move = "breach"
+	sv.act_len = 120
+	sv.act_t = 118
+	sv.gvel = sv.pos.normalized() * 1.5
+	chk.call("sand viper breaching", g.overlay._burrower_frame(sv, "sandviper"), "sandviper_b1")
+	sv.act_t = 100
+	chk.call("sand viper spitting sand", g.overlay._burrower_frame(sv, "sandviper"), "sandviper_b2")
+	sv.under = true
+	sv.act = "windup"
+	sv.act_len = 50
+	sv.act_t = 5
+	chk.call("sand viper about to breach", g.overlay._burrow_peek(sv, "sandviper"), "sandviper_bu1")
+	sv.act_t = 18
+	chk.call("sand viper rising", g.overlay._burrow_peek(sv, "sandviper"), "sandviper_bu2")
+	sv.act_t = 40
+	if g.overlay._burrow_peek(sv, "sandviper") != "":
+		bad.append("sand viper showed over its mound early in its wind-up")
+	sv.act = "recover"
+	sv.act_len = 40
+	sv.act_t = 36
+	chk.call("sand viper sinking", g.overlay._burrow_peek(sv, "sandviper"), "sandviper_bu1")
+	sv.act = ""
+	sv.move = ""
+	_ok("the dust hyena, desert jackal, vulture, dune skink and sand viper show their states in the user's frames", bad.is_empty(),
+		("all right" if bad.is_empty() else ", ".join(bad)) + "; picture savanna.png")
+	g.enemies.clear()
+	g.test_calm = false
 	_go(start_pos)
 
 

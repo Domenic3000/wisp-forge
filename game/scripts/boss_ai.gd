@@ -436,6 +436,11 @@ static func _rumble(g, e) -> void:
 
 ## a serpent's segments follow its head, each a fixed step behind the one before
 static func _trail(e) -> void:
+	# (a burrower drawn whole, the user's Sand Viper, 30 Nov, has no segments to follow it)
+	if String(e.d["def"]["body"]["plan"]) != "serpent":
+		if not e.trail.is_empty():
+			e.trail.clear()
+		return
 	var n: int = int(e.d["def"]["body"].get("segs", 10))
 	var step := float(e.d["def"]["body"]["rad"]) * 0.95
 	if e.trail.size() != n:

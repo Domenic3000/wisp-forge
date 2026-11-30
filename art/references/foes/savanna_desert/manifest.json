@@ -1,0 +1,3218 @@
+{
+  "schema": "native-pixel-assets/1",
+  "name": "savanna-desert-creatures",
+  "display_name": "Savanna and Desert Creatures",
+  "palette": [
+    "#2a211c",
+    "#433229",
+    "#6b4e36",
+    "#98704b",
+    "#c39b65",
+    "#dfbd86",
+    "#f0dfb5",
+    "#fff1d2",
+    "#9c5657",
+    "#d6877d",
+    "#e8b94f",
+    "#f6d95a",
+    "#c34b40",
+    "#315e7c",
+    "#5eafc6",
+    "#a4d9de"
+  ],
+  "palette_roles": {
+    "outline": 1,
+    "deep_brown": 2,
+    "brown_shadow": 3,
+    "brown": 4,
+    "tan": 5,
+    "sand_light": 6,
+    "cream": 7,
+    "ivory": 8,
+    "pink_shadow": 9,
+    "pink": 10,
+    "gold": 11,
+    "yellow_eye": 12,
+    "red_eye": 13,
+    "blue_shadow": 14,
+    "blue_stripe": 15,
+    "blue_light": 16
+  },
+  "max_opaque_colours": 16,
+  "preview_checker": [
+    "#89958e",
+    "#96a199"
+  ],
+  "frames": [
+    {
+      "id": "dust_hyena_idle_01",
+      "display_name": "Dust Hyena · Idle 1 · Stand",
+      "file": "native/dust_hyena_idle_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "idle",
+      "pose": "Stand",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_idle_02",
+      "display_name": "Dust Hyena · Idle 2 · Breathe",
+      "file": "native/dust_hyena_idle_02.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "idle",
+      "pose": "Breathe",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_walk_01",
+      "display_name": "Dust Hyena · Trot 1 · Diagonal contact A",
+      "file": "native/dust_hyena_walk_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "walk",
+      "pose": "Diagonal contact A",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_walk_02",
+      "display_name": "Dust Hyena · Trot 2 · Passing A",
+      "file": "native/dust_hyena_walk_02.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "walk",
+      "pose": "Passing A",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_walk_03",
+      "display_name": "Dust Hyena · Trot 3 · Diagonal contact B",
+      "file": "native/dust_hyena_walk_03.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "walk",
+      "pose": "Diagonal contact B",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_walk_04",
+      "display_name": "Dust Hyena · Trot 4 · Passing B",
+      "file": "native/dust_hyena_walk_04.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "walk",
+      "pose": "Passing B",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_wind_up_01",
+      "display_name": "Dust Hyena · Wind-up 1 · Head low, snarl",
+      "file": "native/dust_hyena_wind_up_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "wind_up",
+      "pose": "Head low, snarl",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        3,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_charge_01",
+      "display_name": "Dust Hyena · Gallop 1 · Gather",
+      "file": "native/dust_hyena_charge_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "charge",
+      "pose": "Gather",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        3,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_charge_02",
+      "display_name": "Dust Hyena · Gallop 2 · Drive",
+      "file": "native/dust_hyena_charge_02.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "charge",
+      "pose": "Drive",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_charge_03",
+      "display_name": "Dust Hyena · Gallop 3 · Airborne reach",
+      "file": "native/dust_hyena_charge_03.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "charge",
+      "pose": "Airborne reach",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        26,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_charge_04",
+      "display_name": "Dust Hyena · Gallop 4 · Land",
+      "file": "native/dust_hyena_charge_04.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "charge",
+      "pose": "Land",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_recover_01",
+      "display_name": "Dust Hyena · Recover 1 · Braking, head shake",
+      "file": "native/dust_hyena_recover_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "recover",
+      "pose": "Braking, head shake",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dust_hyena_sleep_01",
+      "display_name": "Dust Hyena · Asleep 1 · Curled, tail tucked",
+      "file": "native/dust_hyena_sleep_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "creature": "dust_hyena",
+      "animation": "sleep",
+      "pose": "Curled, tail tucked",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        8,
+        25,
+        16
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_idle_01",
+      "display_name": "Desert Jackal · Idle 1 · Stand",
+      "file": "native/desert_jackal_idle_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "idle",
+      "pose": "Stand",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_idle_02",
+      "display_name": "Desert Jackal · Idle 2 · Breathe",
+      "file": "native/desert_jackal_idle_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "idle",
+      "pose": "Breathe",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_walk_01",
+      "display_name": "Desert Jackal · Trot 1 · Diagonal contact A",
+      "file": "native/desert_jackal_walk_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Diagonal contact A",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_walk_02",
+      "display_name": "Desert Jackal · Trot 2 · Passing A",
+      "file": "native/desert_jackal_walk_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Passing A",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_walk_03",
+      "display_name": "Desert Jackal · Trot 3 · Diagonal contact B",
+      "file": "native/desert_jackal_walk_03.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Diagonal contact B",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_walk_04",
+      "display_name": "Desert Jackal · Trot 4 · Passing B",
+      "file": "native/desert_jackal_walk_04.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Passing B",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_wind_up_01",
+      "display_name": "Desert Jackal · Wind-up 1 · Head low, snarl",
+      "file": "native/desert_jackal_wind_up_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "wind_up",
+      "pose": "Head low, snarl",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_charge_01",
+      "display_name": "Desert Jackal · Gallop 1 · Gather",
+      "file": "native/desert_jackal_charge_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Gather",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_charge_02",
+      "display_name": "Desert Jackal · Gallop 2 · Drive",
+      "file": "native/desert_jackal_charge_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Drive",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_charge_03",
+      "display_name": "Desert Jackal · Gallop 3 · Airborne reach",
+      "file": "native/desert_jackal_charge_03.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Airborne reach",
+      "grounded": false,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        11
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_charge_04",
+      "display_name": "Desert Jackal · Gallop 4 · Land",
+      "file": "native/desert_jackal_charge_04.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Land",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_recover_01",
+      "display_name": "Desert Jackal · Recover 1 · Braking, head shake",
+      "file": "native/desert_jackal_recover_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "recover",
+      "pose": "Braking, head shake",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "desert_jackal_sleep_01",
+      "display_name": "Desert Jackal · Asleep 1 · Curled, tail tucked",
+      "file": "native/desert_jackal_sleep_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "sleep",
+      "pose": "Curled, tail tucked",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        7,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_fly_01",
+      "display_name": "Vulture · Fly 1 · Wings high",
+      "file": "native/vulture_fly_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "fly",
+      "pose": "Wings high",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        26,
+        15
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_fly_02",
+      "display_name": "Vulture · Fly 2 · Downstroke",
+      "file": "native/vulture_fly_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "fly",
+      "pose": "Downstroke",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        26,
+        15
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_fly_03",
+      "display_name": "Vulture · Fly 3 · Wings low",
+      "file": "native/vulture_fly_03.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "fly",
+      "pose": "Wings low",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        4,
+        26,
+        18
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_fly_04",
+      "display_name": "Vulture · Fly 4 · Recovery stroke",
+      "file": "native/vulture_fly_04.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "fly",
+      "pose": "Recovery stroke",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        15
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_wind_up_01",
+      "display_name": "Vulture · Wind-up 1 · Pull up",
+      "file": "native/vulture_wind_up_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "wind_up",
+      "pose": "Pull up",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        26,
+        15
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_wind_up_02",
+      "display_name": "Vulture · Wind-up 2 · Tip into dive",
+      "file": "native/vulture_wind_up_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "wind_up",
+      "pose": "Tip into dive",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        26,
+        17
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_dive_01",
+      "display_name": "Vulture · Dive 1 · Tucked stoop",
+      "file": "native/vulture_dive_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "dive",
+      "pose": "Tucked stoop",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        1,
+        26,
+        17
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_dive_02",
+      "display_name": "Vulture · Dive 2 · Talon reach",
+      "file": "native/vulture_dive_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "dive",
+      "pose": "Talon reach",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        1,
+        26,
+        17
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_perched_01",
+      "display_name": "Vulture · Perched 1 · Resting",
+      "file": "native/vulture_perched_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "perched",
+      "pose": "Resting",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        4,
+        2,
+        25,
+        18
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_perched_02",
+      "display_name": "Vulture · Perched 2 · Head turn",
+      "file": "native/vulture_perched_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "perched",
+      "pose": "Head turn",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        4,
+        2,
+        24,
+        18
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_sleep_01",
+      "display_name": "Vulture · Asleep 1 · Head tucked",
+      "file": "native/vulture_sleep_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "sleep",
+      "pose": "Head tucked",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        4,
+        7,
+        22,
+        18
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_sleep_02",
+      "display_name": "Vulture · Asleep 2 · Slow breath",
+      "file": "native/vulture_sleep_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "sleep",
+      "pose": "Slow breath",
+      "grounded": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        4,
+        6,
+        22,
+        18
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_glide_01",
+      "display_name": "Vulture · Glide 1 · Broad soar",
+      "file": "native/vulture_glide_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "glide",
+      "pose": "Broad soar",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        26,
+        15
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vulture_glide_02",
+      "display_name": "Vulture · Glide 2 · Feather flex",
+      "file": "native/vulture_glide_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "creature": "vulture",
+      "animation": "glide",
+      "pose": "Feather flex",
+      "grounded": false,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        26,
+        15
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_idle_01",
+      "display_name": "Sand Viper · Idle 1 · Loose coil",
+      "file": "native/sand_viper_idle_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "idle",
+      "pose": "Loose coil",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        3,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_idle_02",
+      "display_name": "Sand Viper · Idle 2 · Tongue / head twitch",
+      "file": "native/sand_viper_idle_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "idle",
+      "pose": "Tongue / head twitch",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        2,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_sidewind_01",
+      "display_name": "Sand Viper · Sidewind 1 · Sidewind A",
+      "file": "native/sand_viper_sidewind_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "sidewind",
+      "pose": "Sidewind A",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_sidewind_02",
+      "display_name": "Sand Viper · Sidewind 2 · Sidewind B",
+      "file": "native/sand_viper_sidewind_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "sidewind",
+      "pose": "Sidewind B",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_sidewind_03",
+      "display_name": "Sand Viper · Sidewind 3 · Sidewind C",
+      "file": "native/sand_viper_sidewind_03.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "sidewind",
+      "pose": "Sidewind C",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_sidewind_04",
+      "display_name": "Sand Viper · Sidewind 4 · Sidewind D",
+      "file": "native/sand_viper_sidewind_04.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "sidewind",
+      "pose": "Sidewind D",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_burrow_01",
+      "display_name": "Sand Viper · Sink / rise 1 · Half buried",
+      "file": "native/sand_viper_burrow_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "burrow",
+      "pose": "Half buried",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        6,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "intentional_occlusion": "Only the exposed upper body is drawn above the ground edge. The hidden lower body belongs below the sand surface; no terrain pixels are included.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_burrow_02",
+      "display_name": "Sand Viper · Sink / rise 2 · Lower beneath sand",
+      "file": "native/sand_viper_burrow_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "burrow",
+      "pose": "Lower beneath sand",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        4,
+        8,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "intentional_occlusion": "Only the exposed upper body is drawn above the ground edge. The hidden lower body belongs below the sand surface; no terrain pixels are included.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_breach_01",
+      "display_name": "Sand Viper · Breach 1 · Burst upward",
+      "file": "native/sand_viper_breach_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "breach",
+      "pose": "Burst upward",
+      "grounded": false,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        4,
+        0,
+        21,
+        11
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "mouth_emit_edge": [
+        21,
+        3.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        10,
+        -8.5
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_breach_02",
+      "display_name": "Sand Viper · Breach 2 · Open-mouth sand throw",
+      "file": "native/sand_viper_breach_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "breach",
+      "pose": "Open-mouth sand throw",
+      "grounded": false,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        1,
+        22,
+        11
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "mouth_emit_edge": [
+        22,
+        4.5
+      ],
+      "mouth_coordinate_system": "pixel-edge",
+      "mouth_offset_from_origin": [
+        11,
+        -7.5
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_recover_01",
+      "display_name": "Sand Viper · Recover 1 · Settling back",
+      "file": "native/sand_viper_recover_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "recover",
+      "pose": "Settling back",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        5,
+        22,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "sand_viper_sleep_01",
+      "display_name": "Sand Viper · Asleep 1 · Tight coil, eyes closed",
+      "file": "native/sand_viper_sleep_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "creature": "sand_viper",
+      "animation": "sleep",
+      "pose": "Tight coil, eyes closed",
+      "grounded": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        6,
+        19,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_idle_01",
+      "display_name": "Dune Skink · Idle 1 · Still",
+      "file": "native/dune_skink_idle_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "idle",
+      "pose": "Still",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_idle_02",
+      "display_name": "Dune Skink · Idle 2 · Tiny breath / tail twitch",
+      "file": "native/dune_skink_idle_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "idle",
+      "pose": "Tiny breath / tail twitch",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_hop_01",
+      "display_name": "Dune Skink · Run 1 · Scurry A",
+      "file": "native/dune_skink_hop_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry A",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_hop_02",
+      "display_name": "Dune Skink · Run 2 · Scurry B",
+      "file": "native/dune_skink_hop_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry B",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_hop_03",
+      "display_name": "Dune Skink · Run 3 · Scurry C",
+      "file": "native/dune_skink_hop_03.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry C",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_hop_04",
+      "display_name": "Dune Skink · Run 4 · Scurry D",
+      "file": "native/dune_skink_hop_04.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry D",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_graze_01",
+      "display_name": "Dune Skink · Basking 1 · Relaxed bask",
+      "file": "native/dune_skink_graze_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "graze",
+      "pose": "Relaxed bask",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_graze_02",
+      "display_name": "Dune Skink · Basking 2 · Slow breath",
+      "file": "native/dune_skink_graze_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "graze",
+      "pose": "Slow breath",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_alert_01",
+      "display_name": "Dune Skink · Alert 1 · Head raised",
+      "file": "native/dune_skink_alert_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "alert",
+      "pose": "Head raised",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_rest_01",
+      "display_name": "Dune Skink · Resting 1 · Tucked rest",
+      "file": "native/dune_skink_rest_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "rest",
+      "pose": "Tucked rest",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        3,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "dune_skink_rest_02",
+      "display_name": "Dune Skink · Resting 2 · Slow breath",
+      "file": "native/dune_skink_rest_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "rest",
+      "pose": "Slow breath",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": []
+    }
+  ],
+  "animations": [
+    {
+      "id": "dust_hyena_idle",
+      "display_name": "Dust Hyena · Idle",
+      "creature": "dust_hyena",
+      "frames": [
+        "dust_hyena_idle_01",
+        "dust_hyena_idle_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        600,
+        600
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Idle: Stand → Breathe. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dust_hyena_walk",
+      "display_name": "Dust Hyena · Trot",
+      "creature": "dust_hyena",
+      "frames": [
+        "dust_hyena_walk_01",
+        "dust_hyena_walk_02",
+        "dust_hyena_walk_03",
+        "dust_hyena_walk_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "dust_hyena_walk_01",
+          "dust_hyena_walk_02",
+          "dust_hyena_walk_03",
+          "dust_hyena_walk_04"
+        ]
+      },
+      "notes": "Trot: Diagonal contact A → Passing A → Diagonal contact B → Passing B. The game controls travel and movement phase. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dust_hyena_wind_up",
+      "display_name": "Dust Hyena · Wind-up",
+      "creature": "dust_hyena",
+      "frames": [
+        "dust_hyena_wind_up_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        500
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Wind-up: Head low, snarl. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dust_hyena_charge",
+      "display_name": "Dust Hyena · Gallop",
+      "creature": "dust_hyena",
+      "frames": [
+        "dust_hyena_charge_01",
+        "dust_hyena_charge_02",
+        "dust_hyena_charge_03",
+        "dust_hyena_charge_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "dust_hyena_charge_01",
+          "dust_hyena_charge_02",
+          "dust_hyena_charge_03",
+          "dust_hyena_charge_04"
+        ]
+      },
+      "notes": "Gallop: Gather → Drive → Airborne reach → Land. The game controls travel and movement phase. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dust_hyena_recover",
+      "display_name": "Dust Hyena · Recover",
+      "creature": "dust_hyena",
+      "frames": [
+        "dust_hyena_recover_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        350
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Recover: Braking, head shake. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dust_hyena_sleep",
+      "display_name": "Dust Hyena · Asleep",
+      "creature": "dust_hyena",
+      "frames": [
+        "dust_hyena_sleep_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        1000
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Asleep: Curled, tail tucked. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "desert_jackal_idle",
+      "display_name": "Desert Jackal · Idle",
+      "creature": "desert_jackal",
+      "frames": [
+        "desert_jackal_idle_01",
+        "desert_jackal_idle_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        600,
+        600
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        20,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Idle: Stand → Breathe. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "desert_jackal_walk",
+      "display_name": "Desert Jackal · Trot",
+      "creature": "desert_jackal",
+      "frames": [
+        "desert_jackal_walk_01",
+        "desert_jackal_walk_02",
+        "desert_jackal_walk_03",
+        "desert_jackal_walk_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        20,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "desert_jackal_walk_01",
+          "desert_jackal_walk_02",
+          "desert_jackal_walk_03",
+          "desert_jackal_walk_04"
+        ]
+      },
+      "notes": "Trot: Diagonal contact A → Passing A → Diagonal contact B → Passing B. The game controls travel and movement phase. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "desert_jackal_wind_up",
+      "display_name": "Desert Jackal · Wind-up",
+      "creature": "desert_jackal",
+      "frames": [
+        "desert_jackal_wind_up_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        500
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        20,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Wind-up: Head low, snarl. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "desert_jackal_charge",
+      "display_name": "Desert Jackal · Gallop",
+      "creature": "desert_jackal",
+      "frames": [
+        "desert_jackal_charge_01",
+        "desert_jackal_charge_02",
+        "desert_jackal_charge_03",
+        "desert_jackal_charge_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        20,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "desert_jackal_charge_01",
+          "desert_jackal_charge_02",
+          "desert_jackal_charge_03",
+          "desert_jackal_charge_04"
+        ]
+      },
+      "notes": "Gallop: Gather → Drive → Airborne reach → Land. The game controls travel and movement phase. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "desert_jackal_recover",
+      "display_name": "Desert Jackal · Recover",
+      "creature": "desert_jackal",
+      "frames": [
+        "desert_jackal_recover_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        350
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        20,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Recover: Braking, head shake. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "desert_jackal_sleep",
+      "display_name": "Desert Jackal · Asleep",
+      "creature": "desert_jackal",
+      "frames": [
+        "desert_jackal_sleep_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        1000
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        20,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Asleep: Curled, tail tucked. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "vulture_fly",
+      "display_name": "Vulture · Fly",
+      "creature": "vulture",
+      "frames": [
+        "vulture_fly_01",
+        "vulture_fly_02",
+        "vulture_fly_03",
+        "vulture_fly_04"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        18
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Fly: Wings high → Downstroke → Wings low → Recovery stroke. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "vulture_wind_up",
+      "display_name": "Vulture · Wind-up",
+      "creature": "vulture",
+      "frames": [
+        "vulture_wind_up_01",
+        "vulture_wind_up_02"
+      ],
+      "mode": "external",
+      "preview_ms": [
+        240,
+        240
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        18
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "external_phases",
+        "loop": false,
+        "phase_order": [
+          "vulture_wind_up_01",
+          "vulture_wind_up_02"
+        ],
+        "hold_last_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Wind-up: Pull up → Tip into dive. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "vulture_dive",
+      "display_name": "Vulture · Dive",
+      "creature": "vulture",
+      "frames": [
+        "vulture_dive_01",
+        "vulture_dive_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        100,
+        100
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        18
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Dive: Tucked stoop → Talon reach. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "vulture_perched",
+      "display_name": "Vulture · Perched",
+      "creature": "vulture",
+      "frames": [
+        "vulture_perched_01",
+        "vulture_perched_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        700,
+        700
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        18
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Perched: Resting → Head turn. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "vulture_sleep",
+      "display_name": "Vulture · Asleep",
+      "creature": "vulture",
+      "frames": [
+        "vulture_sleep_01",
+        "vulture_sleep_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        900,
+        900
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        18
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Asleep: Head tucked → Slow breath. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "vulture_glide",
+      "display_name": "Vulture · Glide",
+      "creature": "vulture",
+      "frames": [
+        "vulture_glide_01",
+        "vulture_glide_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        500,
+        500
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        26,
+        18
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Glide: Broad soar → Feather flex. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "sand_viper_idle",
+      "display_name": "Sand Viper · Idle",
+      "creature": "sand_viper",
+      "frames": [
+        "sand_viper_idle_01",
+        "sand_viper_idle_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        650,
+        650
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        22,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Idle: Loose coil → Tongue / head twitch. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "sand_viper_sidewind",
+      "display_name": "Sand Viper · Sidewind",
+      "creature": "sand_viper",
+      "frames": [
+        "sand_viper_sidewind_01",
+        "sand_viper_sidewind_02",
+        "sand_viper_sidewind_03",
+        "sand_viper_sidewind_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        22,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "sand_viper_sidewind_01",
+          "sand_viper_sidewind_02",
+          "sand_viper_sidewind_03",
+          "sand_viper_sidewind_04"
+        ]
+      },
+      "notes": "Sidewind: Sidewind A → Sidewind B → Sidewind C → Sidewind D. The game controls travel and movement phase. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "sand_viper_burrow",
+      "display_name": "Sand Viper · Sink / rise",
+      "creature": "sand_viper",
+      "frames": [
+        "sand_viper_burrow_01",
+        "sand_viper_burrow_02"
+      ],
+      "mode": "reversible",
+      "preview_ms": [
+        240,
+        240
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        22,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "reversible_external_transition",
+        "loop": false,
+        "forward_action": "sink",
+        "reverse_action": "rise",
+        "hold_endpoints": true,
+        "phase_order": [
+          "sand_viper_burrow_01",
+          "sand_viper_burrow_02"
+        ],
+        "automatic_state_transition": false
+      },
+      "notes": "Sink / rise: Half buried → Lower beneath sand. Sink forward or rise backward; the game selects the transition and holds the endpoint. Review speed is adjustable.",
+      "forward_label": "Sink",
+      "reverse_label": "Rise",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "sand_viper_breach",
+      "display_name": "Sand Viper · Breach",
+      "creature": "sand_viper",
+      "frames": [
+        "sand_viper_breach_01",
+        "sand_viper_breach_02"
+      ],
+      "mode": "external",
+      "preview_ms": [
+        170,
+        170
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        22,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "external_phases",
+        "loop": false,
+        "phase_order": [
+          "sand_viper_breach_01",
+          "sand_viper_breach_02"
+        ],
+        "hold_last_until": "external_state_selection",
+        "automatic_state_transition": false,
+        "projectile": "The game emits sand from the authored breach_02 mouth point; no projectile is baked into the native frame."
+      },
+      "notes": "Breach: Burst upward → Open-mouth sand throw. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "sand_viper_recover",
+      "display_name": "Sand Viper · Recover",
+      "creature": "sand_viper",
+      "frames": [
+        "sand_viper_recover_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        350
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        22,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Recover: Settling back. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "sand_viper_sleep",
+      "display_name": "Sand Viper · Asleep",
+      "creature": "sand_viper",
+      "frames": [
+        "sand_viper_sleep_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        1000
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        22,
+        12
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Asleep: Tight coil, eyes closed. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dune_skink_idle",
+      "display_name": "Dune Skink · Idle",
+      "creature": "dune_skink",
+      "frames": [
+        "dune_skink_idle_01",
+        "dune_skink_idle_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        550,
+        550
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        12,
+        6
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Idle: Still → Tiny breath / tail twitch. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dune_skink_hop",
+      "display_name": "Dune Skink · Run",
+      "creature": "dune_skink",
+      "frames": [
+        "dune_skink_hop_01",
+        "dune_skink_hop_02",
+        "dune_skink_hop_03",
+        "dune_skink_hop_04"
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        12,
+        6
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "dune_skink_hop_01",
+          "dune_skink_hop_02",
+          "dune_skink_hop_03",
+          "dune_skink_hop_04"
+        ]
+      },
+      "notes": "Run: Scurry A → Scurry B → Scurry C → Scurry D. The game controls travel and movement phase. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dune_skink_graze",
+      "display_name": "Dune Skink · Basking",
+      "creature": "dune_skink",
+      "frames": [
+        "dune_skink_graze_01",
+        "dune_skink_graze_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        700,
+        700
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        12,
+        6
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Basking: Relaxed bask → Slow breath. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dune_skink_alert",
+      "display_name": "Dune Skink · Alert",
+      "creature": "dune_skink",
+      "frames": [
+        "dune_skink_alert_01"
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        700
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        12,
+        6
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "notes": "Alert: Head raised. The game chooses when to leave this state. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    },
+    {
+      "id": "dune_skink_rest",
+      "display_name": "Dune Skink · Resting",
+      "creature": "dune_skink",
+      "frames": [
+        "dune_skink_rest_01",
+        "dune_skink_rest_02"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        900,
+        900
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "canvas": [
+        12,
+        6
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "notes": "Resting: Tucked rest → Slow breath. Review speed is adjustable.",
+      "stable_alpha": false,
+      "stable_points": []
+    }
+  ],
+  "source_files": [
+    "source/pixel_maps.json",
+    "source/contract.json",
+    "source/render_native.py",
+    "source/SOURCE_README.txt",
+    "source/canids_ART_NOTES.txt",
+    "source/canids_generation_prompts.json",
+    "source/vulture_ART_NOTES.txt",
+    "source/vulture_generation_prompts.json",
+    "source/reptiles_ART_NOTES.txt",
+    "source/reptiles_generation_prompts.json"
+  ],
+  "notes": "The user lists12 Sand Viper frames. This pack follows the explicit animation list, totaling63 unique native poses."
+}

@@ -1,0 +1,41 @@
+VULTURE — FINAL NATIVE ART
+
+14 distinct 26 x 18 RGBA PNG poses, facing right.
+Rows: fly 4, wind_up 2, dive 2, perched 2, sleep 2, glide 2.
+The logical pixel-edge origin is [13, 18] in every pose. Perched and sleeping
+claws contact native row 17. Flying, winding-up, diving and gliding poses are
+airborne and do not have a required occupied ground anchor.
+
+The built-in generated Vulture morphology/pose reference was inspected before
+the final native pass. Native pixels are independently authored from compact
+layered geometry; no smooth resize or automated painting reduction is used.
+generation_prompts.json records the reference request. The authoritative exact
+native rows are in pixel_maps.json, using the batch contract's semantic palette
+IDs and transparent dot/0. author_vulture.py rebuilds those maps and PNGs.
+
+The pink bald head and neck, cream ruff, hooked bill and yellow eye distinguish
+the bird from a hawk. Darker far wings are painted behind the torso; the lighter
+near-wing feather plane and its rounded root cover the flank. Tucked flight feet
+remain at fixed local coordinates, with intentional low-wing occlusion. The two
+glide poses change the feather tips only; body, neck, head and feet stay fixed.
+
+Perched poses show separate attached claw clusters with a transparent gap.
+The second perched pose turns the face slightly toward the viewer. Sleeping
+poses tuck the head into the collar with a horizontal closed-eye stroke. The
+second sleep pose changes the upper body and collar for a small breath.
+
+All geometry is first drawn onto a real 74 x 66 indexed overscan canvas with
+24 pixels of margin on every side. The script rejects any occupied pixel
+outside the intended 26 x 18 native window before cropping. The initial claw
+stroke overflow was corrected in its source geometry; final overscan reports
+zero outside-native pixels for all 14 frames. Per-frame evidence and hashes are
+in frame_metadata.json.
+
+Final checks: 14 unique native RGBA hashes; exact dimensions; binary alpha;
+only allowed global palette IDs; single 8-connected animal per pose; ground
+contact in perched/sleep; exact native rows. Contacts were inspected at native
+scale and 10x nearest-neighbor scale. An independent visual pass confirmed
+foreground wing layering, stable glide, connected talons and separated claws.
+
+All preview timing is adjustable and chosen for inspection. Game code owns
+movement, circling, dive targets, day/night changes and state transitions.

@@ -615,6 +615,14 @@ static func _life(g, e, tgt, dist: float, gacc: float, spd: float, go: String) -
 	e.doing_t -= 1
 	if e.doing_t <= 0 or e.doing == "" or e.doing == "to_water":
 		_pick(g, e, c, go)
+	# (30 Nov, the Sand Viper's own art: a burrower basks out on the sand now and then, so its coiled and dozing frames
+	# show; out of sight of you only, and it digs back in when its time's up or you come near: `surface`, `_stranded`)
+	if go == "burrow" and e.doing == "bask" and e.under:
+		if tgt == null or tgt.dead or tgt.pos.distance_to(e.pos) > 70.0:
+			surface(g, e, e.doing_t)
+		else:
+			e.doing = "lurk"
+		return DONE
 	var up: Vector2 = e.pos.normalized()
 	match e.doing:
 		"wander":
@@ -861,6 +869,7 @@ static func keep_under(g, e) -> void:
 ## and it dissapeared"): thrown out onto the open ground, where it writhes a while (and can be hit) before
 ## it digs back into soft ground near it; on rock it stays out.
 static func unearth(g, e) -> void:
+	e.basking = false
 	e.under = false
 	e.was_in = false
 	e.act = ""
@@ -882,6 +891,15 @@ static func _stranded(g, e, tgt, gacc: float) -> void:
 	e.under = false
 	e.act = ""
 	e.pose = ""
+	# basking (`surface`): it lies still on the sand; its time up, or you near (or it's struck or scared), it digs in
+	if e.basking:
+		var near: bool = tgt != null and not tgt.dead and tgt.pos.distance_to(e.pos) < 40.0
+		if e.stranded_t > 0 and not near and not e.provoked and e.fear_t <= 0:
+			e.vx *= 0.5
+			_fall(g, e, gacc, "walk")
+			return
+		e.basking = false
+		e.stranded_t = 0
 	var br: Vector2 = g.basis_r(atan2(e.pos.y, e.pos.x))
 	# writhing where it lies; once it has its wits back, crawling to the nearest ground deep enough to
 	# dig into (the bottom of the hole you dug may be too shallow)
@@ -924,6 +942,29 @@ static func _stranded(g, e, tgt, gacc: float) -> void:
 				break
 	if e.stranded_t <= 0:
 		e.stranded_t = 60                  # (on rock: it stays out, and looks again in a moment)
+
+## A burrower comes up to bask on the sand over it (30 Nov, the Sand Viper's frames) for t frames, lying out as a
+## dug-out one does (`_stranded`), then digs back in where it lies. Only where the ground over it is soft enough to
+## dig back into; else it lurks on.
+static func surface(g, e, t: int) -> void:
+	var s := surface_under(g, e.pos, depth(e) + 20.0, 40.0)
+	if not s.is_finite() or not diggable(g, s, depth(e)):
+		e.doing = "lurk"
+		return
+	var up: Vector2 = s.normalized()
+	e.under = false
+	e.was_in = false
+	e.basking = true
+	e.act = ""
+	e.move = ""                        # (a breach it was winding up is off; main.gd holds a breacher still)
+	e.stranded_t = maxi(t, 120)
+	e.pos = s + up * (float(e.h) * 0.5 + 0.5)
+	e.vx = 0.0
+	e.vy = 0.0
+	e.gvel = Vector2.ZERO
+	g.audio.play("dig", s, 0.3)
+	for k in 5:
+		g._particle(s, up * randf_range(0.4, 1.0) + g.basis_r(atan2(s.y, s.x)) * randf_range(-0.6, 0.6), 24, Color(0.86, 0.74, 0.5), false, 0.05)
 
 ## Out of the ground after a breach and back down: into the soft ground where it lands, or back down its
 ## own hole.

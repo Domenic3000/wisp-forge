@@ -1,0 +1,1011 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Dune Skink",
+  "name": "Dune Skink",
+  "description": "Tiny harmless sandy lizard with a readable blue stripe and long thin attached tail. Right facing low lizard, scurrying gait, raised head for alert.",
+  "facing": "right",
+  "frame_size": [
+    12,
+    6
+  ],
+  "pose_count": 11,
+  "origin": [
+    6,
+    6
+  ],
+  "origin_units": "Pixel-edge coordinates from top-left; fixed bottom-center of every native cell.",
+  "ground_pixel_row_y": 5,
+  "ground_edge_y": 6,
+  "required_fixed_occupied_anchor": null,
+  "layout_reference": "Meadow Hare row positions",
+  "row_order": [
+    "idle",
+    "hop",
+    "graze",
+    "alert",
+    "rest"
+  ],
+  "atlas": {
+    "image": "dune_skink_sheet_48x30.png",
+    "indexed_image": "indexed/dune_skink_palette_ids_48x30.png",
+    "size": [
+      48,
+      30
+    ],
+    "cell_size": [
+      12,
+      6
+    ],
+    "columns": 4,
+    "rows": 5,
+    "margin": 0,
+    "spacing": 0,
+    "unused_cells": [
+      {
+        "row": 0,
+        "column": 2
+      },
+      {
+        "row": 0,
+        "column": 3
+      },
+      {
+        "row": 2,
+        "column": 2
+      },
+      {
+        "row": 2,
+        "column": 3
+      },
+      {
+        "row": 3,
+        "column": 1
+      },
+      {
+        "row": 3,
+        "column": 2
+      },
+      {
+        "row": 3,
+        "column": 3
+      },
+      {
+        "row": 4,
+        "column": 2
+      },
+      {
+        "row": 4,
+        "column": 3
+      }
+    ]
+  },
+  "frames": [
+    {
+      "id": "dune_skink_idle_01",
+      "display_name": "Dune Skink · Idle 1 · Still",
+      "file": "native/dune_skink_idle_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "idle",
+      "pose": "Still",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 194,
+        "y": 98,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_idle_02",
+      "display_name": "Dune Skink · Idle 2 · Tiny breath / tail twitch",
+      "file": "native/dune_skink_idle_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "idle",
+      "pose": "Tiny breath / tail twitch",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 208,
+        "y": 98,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_hop_01",
+      "display_name": "Dune Skink · Run 1 · Scurry A",
+      "file": "native/dune_skink_hop_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry A",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 222,
+        "y": 98,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_hop_02",
+      "display_name": "Dune Skink · Run 2 · Scurry B",
+      "file": "native/dune_skink_hop_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry B",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 12,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 12,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 2,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_hop_03",
+      "display_name": "Dune Skink · Run 3 · Scurry C",
+      "file": "native/dune_skink_hop_03.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry C",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 24,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 24,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 2
+      },
+      "packed_atlas_rect": {
+        "x": 16,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_hop_04",
+      "display_name": "Dune Skink · Run 4 · Scurry D",
+      "file": "native/dune_skink_hop_04.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "hop",
+      "pose": "Scurry D",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 36,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 36,
+        "y": 6,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 3
+      },
+      "packed_atlas_rect": {
+        "x": 30,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_graze_01",
+      "display_name": "Dune Skink · Basking 1 · Relaxed bask",
+      "file": "native/dune_skink_graze_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "graze",
+      "pose": "Relaxed bask",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 44,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_graze_02",
+      "display_name": "Dune Skink · Basking 2 · Slow breath",
+      "file": "native/dune_skink_graze_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "graze",
+      "pose": "Slow breath",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 58,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_alert_01",
+      "display_name": "Dune Skink · Alert 1 · Head raised",
+      "file": "native/dune_skink_alert_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "alert",
+      "pose": "Head raised",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 18,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 18,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 72,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_rest_01",
+      "display_name": "Dune Skink · Resting 1 · Tucked rest",
+      "file": "native/dune_skink_rest_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "rest",
+      "pose": "Tucked rest",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        3,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 4,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 86,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "dune_skink_rest_02",
+      "display_name": "Dune Skink · Resting 2 · Slow breath",
+      "file": "native/dune_skink_rest_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "creature": "dune_skink",
+      "animation": "rest",
+      "pose": "Slow breath",
+      "grounded": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        2,
+        12,
+        6
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_rect": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 6
+      },
+      "row_atlas_cell": {
+        "row": 4,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 100,
+        "y": 112,
+        "w": 12,
+        "h": 6
+      }
+    }
+  ],
+  "animations": {
+    "idle": {
+      "row": 0,
+      "display_name": "Idle",
+      "frame_count": 2,
+      "sequence": [
+        "dune_skink_idle_01",
+        "dune_skink_idle_02"
+      ],
+      "phase_names": [
+        "Still",
+        "Tiny breath / tail twitch"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        550,
+        550
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        true,
+        true
+      ],
+      "strip": "strips/dune_skink_idle.png",
+      "strip_size": [
+        24,
+        6
+      ],
+      "gif": {
+        "file": "previews/dune_skink_idle.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          550,
+          550
+        ],
+        "source_exact_ms_fractions": [
+          "550",
+          "550"
+        ],
+        "gif_durations_ms": [
+          550,
+          550
+        ],
+        "source_total_ms_fraction": "1100",
+        "gif_total_ms": 1100,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "hop": {
+      "row": 1,
+      "display_name": "Run",
+      "frame_count": 4,
+      "sequence": [
+        "dune_skink_hop_01",
+        "dune_skink_hop_02",
+        "dune_skink_hop_03",
+        "dune_skink_hop_04"
+      ],
+      "phase_names": [
+        "Scurry A",
+        "Scurry B",
+        "Scurry C",
+        "Scurry D"
+      ],
+      "mode": "movement",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "dune_skink_hop_01",
+          "dune_skink_hop_02",
+          "dune_skink_hop_03",
+          "dune_skink_hop_04"
+        ]
+      },
+      "preview_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "strip": "strips/dune_skink_hop.png",
+      "strip_size": [
+        48,
+        6
+      ],
+      "gif": {
+        "file": "previews/dune_skink_hop.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "source_exact_ms_fractions": [
+          "100",
+          "100",
+          "100",
+          "100"
+        ],
+        "gif_durations_ms": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "source_total_ms_fraction": "400",
+        "gif_total_ms": 400,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "graze": {
+      "row": 2,
+      "display_name": "Basking",
+      "frame_count": 2,
+      "sequence": [
+        "dune_skink_graze_01",
+        "dune_skink_graze_02"
+      ],
+      "phase_names": [
+        "Relaxed bask",
+        "Slow breath"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        700,
+        700
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        true,
+        true
+      ],
+      "strip": "strips/dune_skink_graze.png",
+      "strip_size": [
+        24,
+        6
+      ],
+      "gif": {
+        "file": "previews/dune_skink_graze.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          700,
+          700
+        ],
+        "source_exact_ms_fractions": [
+          "700",
+          "700"
+        ],
+        "gif_durations_ms": [
+          700,
+          700
+        ],
+        "source_total_ms_fraction": "1400",
+        "gif_total_ms": 1400,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "alert": {
+      "row": 3,
+      "display_name": "Alert",
+      "frame_count": 1,
+      "sequence": [
+        "dune_skink_alert_01"
+      ],
+      "phase_names": [
+        "Head raised"
+      ],
+      "mode": "hold",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "preview_ms": [
+        700
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": false,
+      "preview_endpoint": "hold_last",
+      "grounded_frames": [
+        true
+      ],
+      "strip": "strips/dune_skink_alert.png",
+      "strip_size": [
+        12,
+        6
+      ],
+      "gif": {
+        "file": "previews/dune_skink_alert.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          700
+        ],
+        "source_exact_ms_fractions": [
+          "700"
+        ],
+        "gif_durations_ms": [
+          700
+        ],
+        "source_total_ms_fraction": "700",
+        "gif_total_ms": 700,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "rest": {
+      "row": 4,
+      "display_name": "Resting",
+      "frame_count": 2,
+      "sequence": [
+        "dune_skink_rest_01",
+        "dune_skink_rest_02"
+      ],
+      "phase_names": [
+        "Tucked rest",
+        "Slow breath"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        900,
+        900
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        true,
+        true
+      ],
+      "strip": "strips/dune_skink_rest.png",
+      "strip_size": [
+        24,
+        6
+      ],
+      "gif": {
+        "file": "previews/dune_skink_rest.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          900,
+          900
+        ],
+        "source_exact_ms_fractions": [
+          "900",
+          "900"
+        ],
+        "gif_durations_ms": [
+          900,
+          900
+        ],
+        "source_total_ms_fraction": "1800",
+        "gif_total_ms": 1800,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    }
+  },
+  "aliases": {
+    "run": "hop",
+    "bask": "graze",
+    "basking": "graze",
+    "resting": "rest"
+  },
+  "native_still": "dune_skink_idle_12x6.png",
+  "actual_palette_ids": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    15
+  ],
+  "actual_opaque_color_count": 6,
+  "inspection_preview": "dune_skink_animation_preview.png",
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "binary_alpha": true,
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 16,
+    "actual_opaque_colors": 14
+  },
+  "palette_file": "palette.json",
+  "timebase": {
+    "preview_timing_source": "chosen_review_only",
+    "preview_timing_adjustable": true,
+    "runtime_durations": "External; null ticks do not prescribe a frame duration.",
+    "movement": "The game controls trot, gallop, sidewind and scurry travel and phase.",
+    "transitions": "Wind-up, breach, recover, alert and single sleep holds leave only through game state changes.",
+    "burrow": "Forward sequence sinks; reverse sequence rises. Hold the chosen endpoint.",
+    "day_night_and_ai": "Handled by the game; native colors are daylight colors."
+  }
+}

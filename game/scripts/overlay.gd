@@ -815,22 +815,28 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_snowhare": "snowhare", "c_deer": "deer", "c_crawler": "crawler", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog",
 	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
 	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf", "c_snowowl": "snowowl",
-	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite", "c_leech": "leech"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite", "c_leech": "leech",
+	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
 ## the hand-drawn walkers that burst into a cloud: foe type -> the name its frames go by (`_puffer_frame`)
 const HAND_PUFFERS := {"c_sporepuff": "sporepuff"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
-const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram"}
+const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram",
+	"c_hyena": "hyena", "c_jackal": "jackal"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
 ## recoloured)
-const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer"}
+const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer", "c_skink": "skink"}
+## the hand-drawn burrowers: foe type -> the name its frames go by (`_burrower_frame`, `_burrow_peek`)
+const HAND_BURROWERS := {"c_sandviper": "sandviper"}
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
-const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth", "c_snowowl": "snowowl", "c_craghawk": "craghawk"}
+const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth", "c_snowowl": "snowowl", "c_craghawk": "craghawk",
+	"c_vulture": "vulture"}
 ## each hand-drawn flier's timings in ticks, from its spec: asleep, perched and flying a frame, the dive a frame, and
 ## where in the wind-up (the share of it still to go) the second wind-up frame comes in
 const BIRD_TICKS := {
+	"vulture": {"s": 54, "p": 42, "f": 9.6, "d": 6, "w": 0.5, "glide": 300, "g": 30},  # (30 Nov, its spec: 900, 700, 160, 100, 500 ms; it soars)
 	"greenwing": {"s": 66, "p": 48, "f": 6.25, "d": 6, "w": 0.42},      # (the Greenwing's spec: 1100, 800, 100, 100 ms)
 	"glowmoth": {"s": 50, "p": 30, "f": 5.0, "d": 6, "w": 0.5},        # (29 Nov, the moth's spec: 50, 30, 5, 6 ticks)
 	"snowowl": {"s": 50, "p": 40, "f": 6.0, "d": 6, "w": 0.5},         # (29 Nov, the owl's spec: 50, 40, 6, 6 ticks)
@@ -915,6 +921,61 @@ func _leech_frame(e) -> String:
 		return "leech_c%d" % (1 + int(e.anim * 0.5) % 4)
 	return "leech_i2" if (t / 39) % 2 == 1 else "leech"
 
+## A burrower's frame out of the ground (30 Nov, the user's Sand Viper; any burrower drawn the same way: `<n>` idle 1,
+## `<n>_i2`, `_c1..4` sidewinding, `_bu1..2` half buried (see `_burrow_peek`), `_b1..2` the breach, `_r` recovering,
+## `_s` asleep; timings from its spec in ticks): breaching, rising out of the sand until it spits, then the spit and
+## the fall; basking on the sand (ecology.gd `surface`), coiled (39 ticks a frame), dozing for its last 4 s; dug out
+## of its ground, sidewinding as it writhes (9 ticks a frame), else lying stunned; moving, sidewinding; else coiled.
+func _burrower_frame(e, n: String) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.act == "go" and e.move.begins_with("breach"):
+		return n + ("_b1" if e.act_t > 112 and e.gvel.dot(e.pos.normalized()) > 0.0 else "_b2")
+	if e.stranded_t > 0 and not e.under:
+		if e.basking:
+			if e.stranded_t < 240:
+				return n + "_s"
+			return n + ("_i2" if (t / 39) % 2 == 1 else "")
+		if absf(e.vx) > 0.05:
+			return n + "_c%d" % (1 + (t / 9) % 4)
+		return n + "_r"
+	if e.asleep:
+		return n + "_s"
+	if e.act == "recover":
+		return n + "_r"
+	if absf(e.vx) > 0.1:
+		return n + "_c%d" % (1 + (t / 9) % 4)
+	return n + ("_i2" if (t / 39) % 2 == 1 else "")
+
+## A hand-drawn burrower under the ground, peeking out where it's about to breach or just went back in: the last part
+## of its wind-up, rising (the lower half-buried frame, then the higher), and its first 16 ticks back under, sinking
+## (14 ticks a frame, about its spec's 240 ms); "" for nothing over the mound.
+func _burrow_peek(e, n: String) -> String:
+	if not e.move.begins_with("breach"):
+		return ""
+	if e.act == "windup":
+		var left: float = float(e.act_t) / maxf(float(e.act_len), 1.0)
+		if left < 0.2:
+			return n + "_bu1"
+		if left < 0.45:
+			return n + "_bu2"
+	elif e.act == "recover":
+		var since: int = e.act_len - e.act_t
+		if since < 8:
+			return n + "_bu1"
+		if since < 16:
+			return n + "_bu2"
+	return ""
+
+## the ground's surface right over a burrower, or INF when it's deep under (nothing shows)
+func _mound_top(e) -> Vector2:
+	var up: Vector2 = e.pos.normalized()
+	var p: Vector2 = e.pos
+	for k in 48:
+		if Defs.KIND[game.type_at(p + up)] == Defs.K_EMPTY:
+			return p
+		p += up
+	return Vector2.INF
+
 ## A grazer's frame (29 Nov, the user's Meadow Hare and Glade Deer sheets; the Snow Hare the hare in its colours; any
 ## grazer drawn the same way: `<n>` idle 1, `<n>_i2`, `_h1..4` the bound or run, `_w1..4` a walk if it has one, `_g1..2`
 ## grazing, `_a` alert, `_r1..2` resting): resting or asleep, lying down breathing slowly (50 ticks a frame); just
@@ -935,6 +996,8 @@ func _grazer_frame(e, n: String) -> String:
 		return n + "_h%d" % (1 + int(e.anim * 0.7) % 4)
 	if e.pose == "graze":
 		return n + "_g%d" % (1 + (t / 12) % 2)
+	if e.doing == "bask" and tex.has(n + "_g1"):
+		return n + "_g%d" % (1 + (t / 42) % 2)         # (the Dune Skink sunning itself: its spec's 700 ms)
 	if e.doing == "sniff":
 		return n + "_a"
 	return n + ("_i2" if (t / 30) % 2 == 1 else "")
@@ -1095,6 +1158,8 @@ func _boss_frame(e) -> String:
 		return _puffer_frame(e, HAND_PUFFERS[e.type])
 	if HAND_BIRDS.has(e.type):
 		return _bird_frame(e, HAND_BIRDS[e.type])
+	if HAND_BURROWERS.has(e.type):
+		return _burrower_frame(e, HAND_BURROWERS[e.type])
 	var plan: String = e.d["def"]["body"]["plan"]
 	if e.asleep and plan != "serpent":
 		# (asleep, it shows its sleep, never a move it was in the middle of: user, 22 Nov, birds frozen in
@@ -1964,6 +2029,16 @@ func _draw_all() -> void:
 				if e.under:
 					_draw_mound(e)
 				_draw_serpent(e, tint)
+				continue
+			if e.under and HAND_BURROWERS.has(e.type):
+				# (a hand-drawn burrower, the Sand Viper: under the sand only its mound shows, and its head as it
+				# rises to breach or sinks back in, the picture's bottom row on the surface)
+				_draw_mound(e)
+				var pk := _burrow_peek(e, HAND_BURROWERS[e.type])
+				if pk != "":
+					var top := _mound_top(e)
+					if top.is_finite():
+						_sprite(pk, top + top.normalized() * (float(e.h) * 0.5 + 0.5), e.facing < 0, e.flash > 0, e.h, true, 1.0, 1.0, tint, false, e.w)
 				continue
 			if plan == "bird" and e.on_ground and not e.under:
 				# (standing on the ground: feet on it, as the walkers)

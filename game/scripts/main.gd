@@ -209,6 +209,7 @@ class Enemy extends Body:
 	var under := false         # a burrower under the ground: unseen, untouchable, not moved by move_body
 	var was_in := false        # (a burrower: it was in its ground last frame, so ground gone round it was dug away)
 	var stranded_t := 0        # a burrower dug out of its ground: frames it lies out in the open, then digs in
+	var basking := false       # (and out on the sand of its own accord, basking: ecology.gd `surface`)
 	var gvel := Vector2.ZERO   # (its flight out of the ground, in world units)
 	var trail := PackedVector2Array()   # a serpent's segments, head first
 	var summoner = null        # the guardian that called it

@@ -1,0 +1,864 @@
+{
+  "name": "Savanna and Desert Creatures",
+  "schema": "native-creature-batch/1",
+  "facing": "right",
+  "palette": [
+    {
+      "id": 1,
+      "symbol": "1",
+      "role": "outline",
+      "hex": "#2a211c"
+    },
+    {
+      "id": 2,
+      "symbol": "2",
+      "role": "deep_brown",
+      "hex": "#433229"
+    },
+    {
+      "id": 3,
+      "symbol": "3",
+      "role": "brown_shadow",
+      "hex": "#6b4e36"
+    },
+    {
+      "id": 4,
+      "symbol": "4",
+      "role": "brown",
+      "hex": "#98704b"
+    },
+    {
+      "id": 5,
+      "symbol": "5",
+      "role": "tan",
+      "hex": "#c39b65"
+    },
+    {
+      "id": 6,
+      "symbol": "6",
+      "role": "sand_light",
+      "hex": "#dfbd86"
+    },
+    {
+      "id": 7,
+      "symbol": "7",
+      "role": "cream",
+      "hex": "#f0dfb5"
+    },
+    {
+      "id": 8,
+      "symbol": "8",
+      "role": "ivory",
+      "hex": "#fff1d2"
+    },
+    {
+      "id": 9,
+      "symbol": "9",
+      "role": "pink_shadow",
+      "hex": "#9c5657"
+    },
+    {
+      "id": 10,
+      "symbol": "A",
+      "role": "pink",
+      "hex": "#d6877d"
+    },
+    {
+      "id": 11,
+      "symbol": "B",
+      "role": "gold",
+      "hex": "#e8b94f"
+    },
+    {
+      "id": 12,
+      "symbol": "C",
+      "role": "yellow_eye",
+      "hex": "#f6d95a"
+    },
+    {
+      "id": 13,
+      "symbol": "D",
+      "role": "red_eye",
+      "hex": "#c34b40"
+    },
+    {
+      "id": 14,
+      "symbol": "E",
+      "role": "blue_shadow",
+      "hex": "#315e7c"
+    },
+    {
+      "id": 15,
+      "symbol": "F",
+      "role": "blue_stripe",
+      "hex": "#5eafc6"
+    },
+    {
+      "id": 16,
+      "symbol": "G",
+      "role": "blue_light",
+      "hex": "#a4d9de"
+    }
+  ],
+  "pixel_symbols": "0123456789ABCDEFG",
+  "transparent_symbols": [
+    ".",
+    "0"
+  ],
+  "max_opaque_colours": 16,
+  "preview_checker": [
+    "#89958e",
+    "#96a199"
+  ],
+  "sheet_columns": 4,
+  "creatures": [
+    {
+      "id": "dust_hyena",
+      "name": "Dust Hyena",
+      "size": [
+        26,
+        16
+      ],
+      "origin_edge": [
+        13,
+        16
+      ],
+      "group": "canids",
+      "count": 13,
+      "layout_reference": "Frost Wolf",
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            600,
+            600
+          ],
+          "poses": [
+            "Stand",
+            "Breathe"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "walk",
+          "name": "Trot",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            140,
+            140,
+            140,
+            140
+          ],
+          "poses": [
+            "Diagonal contact A",
+            "Passing A",
+            "Diagonal contact B",
+            "Passing B"
+          ],
+          "grounded": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "wind_up",
+          "name": "Wind-up",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            500
+          ],
+          "poses": [
+            "Head low, snarl"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "charge",
+          "name": "Gallop",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "poses": [
+            "Gather",
+            "Drive",
+            "Airborne reach",
+            "Land"
+          ],
+          "grounded": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            350
+          ],
+          "poses": [
+            "Braking, head shake"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            1000
+          ],
+          "poses": [
+            "Curled, tail tucked"
+          ],
+          "grounded": [
+            true
+          ]
+        }
+      ],
+      "aliases": {
+        "trot": "walk",
+        "gallop": "charge",
+        "asleep": "sleep",
+        "windup": "wind_up"
+      },
+      "palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "description": "Hunched spotted tan hyena. High muscular shoulders, lower hindquarters, dark attached mane, round ears, broad short muzzle, sturdy limbs, tufted tail. Snarling head-low tell. Distinct from the lean jackal.",
+      "notes": "Keep spots attached to the torso. Four anatomical legs with readable near/far layering; no single-black-pixel paws. Larger shoulders than rump. Gallop includes a true airborne frame.",
+      "sheet_size": [
+        104,
+        96
+      ]
+    },
+    {
+      "id": "desert_jackal",
+      "name": "Desert Jackal",
+      "size": [
+        20,
+        13
+      ],
+      "origin_edge": [
+        10,
+        13
+      ],
+      "group": "canids",
+      "count": 13,
+      "layout_reference": "Frost Wolf",
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            600,
+            600
+          ],
+          "poses": [
+            "Stand",
+            "Breathe"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "walk",
+          "name": "Trot",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            140,
+            140,
+            140,
+            140
+          ],
+          "poses": [
+            "Diagonal contact A",
+            "Passing A",
+            "Diagonal contact B",
+            "Passing B"
+          ],
+          "grounded": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "wind_up",
+          "name": "Wind-up",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            500
+          ],
+          "poses": [
+            "Head low, snarl"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "charge",
+          "name": "Gallop",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "poses": [
+            "Gather",
+            "Drive",
+            "Airborne reach",
+            "Land"
+          ],
+          "grounded": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            350
+          ],
+          "poses": [
+            "Braking, head shake"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            1000
+          ],
+          "poses": [
+            "Curled, tail tucked"
+          ],
+          "grounded": [
+            true
+          ]
+        }
+      ],
+      "aliases": {
+        "trot": "walk",
+        "gallop": "charge",
+        "asleep": "sleep",
+        "windup": "wind_up"
+      },
+      "palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "description": "Small lean pale sandy jackal. Oversized pointed ears, narrow muzzle, long attached tail, slim waist and legs. No mane and no hyena spots. Lighter and smaller than the hyena.",
+      "notes": "Clear paws and fore/hind limb separation at native size. Full tail and ears fit all frames. Gallop includes a true airborne frame.",
+      "sheet_size": [
+        80,
+        78
+      ]
+    },
+    {
+      "id": "vulture",
+      "name": "Vulture",
+      "size": [
+        26,
+        18
+      ],
+      "origin_edge": [
+        13,
+        18
+      ],
+      "group": "vulture",
+      "count": 14,
+      "layout_reference": "Crag Hawk including glide",
+      "animations": [
+        {
+          "id": "fly",
+          "name": "Fly",
+          "count": 4,
+          "mode": "loop",
+          "preview_ms": [
+            160,
+            160,
+            160,
+            160
+          ],
+          "poses": [
+            "Wings high",
+            "Downstroke",
+            "Wings low",
+            "Recovery stroke"
+          ],
+          "grounded": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "wind_up",
+          "name": "Wind-up",
+          "count": 2,
+          "mode": "external",
+          "preview_ms": [
+            240,
+            240
+          ],
+          "poses": [
+            "Pull up",
+            "Tip into dive"
+          ],
+          "grounded": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dive",
+          "name": "Dive",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            100,
+            100
+          ],
+          "poses": [
+            "Tucked stoop",
+            "Talon reach"
+          ],
+          "grounded": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "perched",
+          "name": "Perched",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            700,
+            700
+          ],
+          "poses": [
+            "Resting",
+            "Head turn"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            900,
+            900
+          ],
+          "poses": [
+            "Head tucked",
+            "Slow breath"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "glide",
+          "name": "Glide",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            500,
+            500
+          ],
+          "poses": [
+            "Broad soar",
+            "Feather flex"
+          ],
+          "grounded": [
+            false,
+            false
+          ]
+        }
+      ],
+      "aliases": {
+        "asleep": "sleep",
+        "windup": "wind_up"
+      },
+      "palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "description": "Dark brown broad-winged vulture, bald pink head and neck, pale cream ruff, hooked beak, yellow eye, broad fingered flight feathers. Right-facing side view.",
+      "notes": "Near wing visibly overlaps the flank; far wing is behind. Body and tucked feet steady in flight. Glide keeps both extended wings stable with a subtle feather flex. Perched and asleep have claws on row17, no rock/branch backdrop.",
+      "sheet_size": [
+        104,
+        108
+      ]
+    },
+    {
+      "id": "sand_viper",
+      "name": "Sand Viper",
+      "size": [
+        22,
+        12
+      ],
+      "origin_edge": [
+        11,
+        12
+      ],
+      "group": "reptiles",
+      "count": 12,
+      "layout_reference": "New six-row snake set",
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            650,
+            650
+          ],
+          "poses": [
+            "Loose coil",
+            "Tongue / head twitch"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "sidewind",
+          "name": "Sidewind",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "poses": [
+            "Sidewind A",
+            "Sidewind B",
+            "Sidewind C",
+            "Sidewind D"
+          ],
+          "grounded": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "burrow",
+          "name": "Sink / rise",
+          "count": 2,
+          "mode": "reversible",
+          "preview_ms": [
+            240,
+            240
+          ],
+          "poses": [
+            "Half buried",
+            "Lower beneath sand"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "breach",
+          "name": "Breach",
+          "count": 2,
+          "mode": "external",
+          "preview_ms": [
+            170,
+            170
+          ],
+          "poses": [
+            "Burst upward",
+            "Open-mouth sand throw"
+          ],
+          "grounded": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            350
+          ],
+          "poses": [
+            "Settling back"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            1000
+          ],
+          "poses": [
+            "Tight coil, eyes closed"
+          ],
+          "grounded": [
+            true
+          ]
+        }
+      ],
+      "aliases": {
+        "asleep": "sleep",
+        "sink": "burrow",
+        "rise": "burrow",
+        "sinking": "burrow",
+        "rising": "burrow"
+      },
+      "palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13
+      ],
+      "description": "Sandy-tan sidewinding viper, warm darker bands, red eye, attached pale fangs, coils and raised head. Buries itself then breaches to throw sand.",
+      "notes": "Keep body continuous: shaded brown bands, not black cuts through body. Burrow poses intentionally show only exposed upper animal above the ground edge; no baked terrain or thrown sand particles. Play burrow forward to sink and backward to rise. Breach mouth must have a clear upper jaw, lower jaw and attached fang; provide mouth_emit_edge for breach02.",
+      "count_resolution": "The listed counts total12, despite the summary saying13. Exactly the specified states and poses are delivered.",
+      "sheet_size": [
+        88,
+        72
+      ]
+    },
+    {
+      "id": "dune_skink",
+      "name": "Dune Skink",
+      "size": [
+        12,
+        6
+      ],
+      "origin_edge": [
+        6,
+        6
+      ],
+      "group": "reptiles",
+      "count": 11,
+      "layout_reference": "Meadow Hare row positions",
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            550,
+            550
+          ],
+          "poses": [
+            "Still",
+            "Tiny breath / tail twitch"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "hop",
+          "name": "Run",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "poses": [
+            "Scurry A",
+            "Scurry B",
+            "Scurry C",
+            "Scurry D"
+          ],
+          "grounded": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "graze",
+          "name": "Basking",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            700,
+            700
+          ],
+          "poses": [
+            "Relaxed bask",
+            "Slow breath"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "alert",
+          "name": "Alert",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            700
+          ],
+          "poses": [
+            "Head raised"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "rest",
+          "name": "Resting",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            900,
+            900
+          ],
+          "poses": [
+            "Tucked rest",
+            "Slow breath"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        }
+      ],
+      "aliases": {
+        "run": "hop",
+        "bask": "graze",
+        "basking": "graze",
+        "resting": "rest"
+      },
+      "palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        14,
+        15,
+        16
+      ],
+      "description": "Tiny harmless sandy lizard with a readable blue stripe and long thin attached tail. Right facing low lizard, scurrying gait, raised head for alert.",
+      "notes": "The hare row IDs hop/graze retain compatibility but show Run/Basking in the artwork and viewer. No rock baked into basking poses. Paws remain connected readable clusters at this tiny scale; stripe stays attached to the body.",
+      "sheet_size": [
+        48,
+        30
+      ]
+    }
+  ],
+  "expected_native_frames": 63,
+  "requested_summary_frames": 64,
+  "count_note": "The user lists12 Sand Viper frames. This pack follows the explicit animation list, totaling63 unique native poses.",
+  "timing_note": "All preview durations are chosen adjustable review defaults. AI, movement, damage, burrow height, phase selection and world transitions remain game-controlled.",
+  "ground_note": "Grounded frames must occupy their bottom pixel row. The logical pixel-edge origin is fixed bottom-center for all states, independent of occupied support. No fixed occupied foot pixel is required.",
+  "source_note": "Source frames use full creature_state_nn IDs, exact native sizes, explicit indexed rows or controlled geometry plus genuine overscan evidence. Native PNGs have alpha0/255, no antialiasing and no detached effects."
+}

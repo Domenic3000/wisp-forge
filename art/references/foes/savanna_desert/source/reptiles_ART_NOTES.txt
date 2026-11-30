@@ -1,0 +1,41 @@
+REPTILE NATIVE ART NOTES
+
+Sand Viper: 12 native frames at 22x12, facing right.
+Dune Skink: 11 native frames at 12x6, facing right.
+The explicit user animation lists determine the count; the Sand Viper list
+contains 12 poses, making 23 reptile poses in this group.
+
+The generated reference sheets were inspected for morphology, palette families
+and pose intent. They are design references only. No high-resolution sheet was
+downsampled into the game images. draw_reptiles.py uses deliberate native
+clusters and controlled geometry; it draws onto a genuine 8-pixel overscan
+canvas on all sides and checks the entire outside region before extraction.
+pixel_maps.json records every resulting native palette ID exactly.
+
+Palette IDs come from the shared contract. Transparent ID 0 and dot are empty.
+Every native PNG has alpha 0 or 255, and each animal is one 8-connected shape.
+All 23 native poses have distinct pixel hashes. Grounded poses contact their
+bottom pixel row. The logical origins stay [11,12] for the viper and [6,6] for
+the skink, including the viper's airborne breach poses.
+
+Viper bands use warm brown shades within a continuous tan body. Internal coil
+seams are warm brown, rather than near-black cross-bands. Sidewind poses change
+the body curve and its supporting contact regions. Burrow poses deliberately
+show exposed upper body only, with a flat cut at the ground edge; no sand,
+terrain, particle cloud or projectile is baked into the sprite. The ordered
+burrow poses sink forward and rise in reverse. Breach has a separated upper and
+lower jaw and a pale attached fang. Mouth emission uses authored pixel-edge
+coordinates: breach_01 [21,3.5], breach_02 [22,4.5]. The latter is [11,-7.5]
+relative to the origin. The game chooses sand projectile creation and timing.
+
+The skink keeps the Meadow Hare row IDs: idle, hop, graze, alert, rest.
+Here hop displays Run and graze displays Basking. The actual motion is a low
+scurrying cycle, with connected colored paw clusters and a visible blue stripe.
+There is no baked basking rock. The standard head profile is low; the alert pose
+raises its head. Rest uses a tucked silhouette with a closed-eye brow.
+
+Review: exact native scale and integer enlargements were inspected. An
+independent sibling review passed viper jaw/band continuity and skink stripe,
+feet and pose readability. The skink's initial high head and overly dark rest
+muzzle were refined before the final review. Preview timing is chosen and
+adjustable. All AI, movement speed and state transitions remain external.

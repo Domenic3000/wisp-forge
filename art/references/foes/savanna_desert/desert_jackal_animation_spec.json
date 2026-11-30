@@ -1,0 +1,1195 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Desert Jackal",
+  "name": "Desert Jackal",
+  "description": "Small lean pale sandy jackal. Oversized pointed ears, narrow muzzle, long attached tail, slim waist and legs. No mane and no hyena spots. Lighter and smaller than the hyena.",
+  "facing": "right",
+  "frame_size": [
+    20,
+    13
+  ],
+  "pose_count": 13,
+  "origin": [
+    10,
+    13
+  ],
+  "origin_units": "Pixel-edge coordinates from top-left; fixed bottom-center of every native cell.",
+  "ground_pixel_row_y": 12,
+  "ground_edge_y": 13,
+  "required_fixed_occupied_anchor": null,
+  "layout_reference": "Frost Wolf",
+  "row_order": [
+    "idle",
+    "walk",
+    "wind_up",
+    "charge",
+    "recover",
+    "sleep"
+  ],
+  "atlas": {
+    "image": "desert_jackal_sheet_80x78.png",
+    "indexed_image": "indexed/desert_jackal_palette_ids_80x78.png",
+    "size": [
+      80,
+      78
+    ],
+    "cell_size": [
+      20,
+      13
+    ],
+    "columns": 4,
+    "rows": 6,
+    "margin": 0,
+    "spacing": 0,
+    "unused_cells": [
+      {
+        "row": 0,
+        "column": 2
+      },
+      {
+        "row": 0,
+        "column": 3
+      },
+      {
+        "row": 2,
+        "column": 1
+      },
+      {
+        "row": 2,
+        "column": 2
+      },
+      {
+        "row": 2,
+        "column": 3
+      },
+      {
+        "row": 4,
+        "column": 1
+      },
+      {
+        "row": 4,
+        "column": 2
+      },
+      {
+        "row": 4,
+        "column": 3
+      },
+      {
+        "row": 5,
+        "column": 1
+      },
+      {
+        "row": 5,
+        "column": 2
+      },
+      {
+        "row": 5,
+        "column": 3
+      }
+    ]
+  },
+  "frames": [
+    {
+      "id": "desert_jackal_idle_01",
+      "display_name": "Desert Jackal · Idle 1 · Stand",
+      "file": "native/desert_jackal_idle_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "idle",
+      "pose": "Stand",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 142,
+        "y": 20,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_idle_02",
+      "display_name": "Desert Jackal · Idle 2 · Breathe",
+      "file": "native/desert_jackal_idle_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "idle",
+      "pose": "Breathe",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 20,
+        "y": 0,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 20,
+        "y": 0,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 164,
+        "y": 20,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_walk_01",
+      "display_name": "Desert Jackal · Trot 1 · Diagonal contact A",
+      "file": "native/desert_jackal_walk_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Diagonal contact A",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 186,
+        "y": 20,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_walk_02",
+      "display_name": "Desert Jackal · Trot 2 · Passing A",
+      "file": "native/desert_jackal_walk_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Passing A",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 20,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 20,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 208,
+        "y": 20,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_walk_03",
+      "display_name": "Desert Jackal · Trot 3 · Diagonal contact B",
+      "file": "native/desert_jackal_walk_03.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Diagonal contact B",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 40,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 40,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 2
+      },
+      "packed_atlas_rect": {
+        "x": 2,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_walk_04",
+      "display_name": "Desert Jackal · Trot 4 · Passing B",
+      "file": "native/desert_jackal_walk_04.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "walk",
+      "pose": "Passing B",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 60,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 60,
+        "y": 13,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 3
+      },
+      "packed_atlas_rect": {
+        "x": 24,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_wind_up_01",
+      "display_name": "Desert Jackal · Wind-up 1 · Head low, snarl",
+      "file": "native/desert_jackal_wind_up_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "wind_up",
+      "pose": "Head low, snarl",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 26,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 26,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 46,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_charge_01",
+      "display_name": "Desert Jackal · Gallop 1 · Gather",
+      "file": "native/desert_jackal_charge_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Gather",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        1,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 68,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_charge_02",
+      "display_name": "Desert Jackal · Gallop 2 · Drive",
+      "file": "native/desert_jackal_charge_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Drive",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 20,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 20,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 90,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_charge_03",
+      "display_name": "Desert Jackal · Gallop 3 · Airborne reach",
+      "file": "native/desert_jackal_charge_03.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Airborne reach",
+      "grounded": false,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        11
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 40,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 40,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 2
+      },
+      "packed_atlas_rect": {
+        "x": 112,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_charge_04",
+      "display_name": "Desert Jackal · Gallop 4 · Land",
+      "file": "native/desert_jackal_charge_04.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "charge",
+      "pose": "Land",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 60,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 60,
+        "y": 39,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 3
+      },
+      "packed_atlas_rect": {
+        "x": 134,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_recover_01",
+      "display_name": "Desert Jackal · Recover 1 · Braking, head shake",
+      "file": "native/desert_jackal_recover_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "recover",
+      "pose": "Braking, head shake",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 52,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 52,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 4,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 156,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    },
+    {
+      "id": "desert_jackal_sleep_01",
+      "display_name": "Desert Jackal · Asleep 1 · Curled, tail tucked",
+      "file": "native/desert_jackal_sleep_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "creature": "desert_jackal",
+      "animation": "sleep",
+      "pose": "Curled, tail tucked",
+      "grounded": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        7,
+        20,
+        13
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 65,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 65,
+        "w": 20,
+        "h": 13
+      },
+      "row_atlas_cell": {
+        "row": 5,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 178,
+        "y": 38,
+        "w": 20,
+        "h": 13
+      }
+    }
+  ],
+  "animations": {
+    "idle": {
+      "row": 0,
+      "display_name": "Idle",
+      "frame_count": 2,
+      "sequence": [
+        "desert_jackal_idle_01",
+        "desert_jackal_idle_02"
+      ],
+      "phase_names": [
+        "Stand",
+        "Breathe"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        600,
+        600
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        true,
+        true
+      ],
+      "strip": "strips/desert_jackal_idle.png",
+      "strip_size": [
+        40,
+        13
+      ],
+      "gif": {
+        "file": "previews/desert_jackal_idle.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          600,
+          600
+        ],
+        "source_exact_ms_fractions": [
+          "600",
+          "600"
+        ],
+        "gif_durations_ms": [
+          600,
+          600
+        ],
+        "source_total_ms_fraction": "1200",
+        "gif_total_ms": 1200,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "walk": {
+      "row": 1,
+      "display_name": "Trot",
+      "frame_count": 4,
+      "sequence": [
+        "desert_jackal_walk_01",
+        "desert_jackal_walk_02",
+        "desert_jackal_walk_03",
+        "desert_jackal_walk_04"
+      ],
+      "phase_names": [
+        "Diagonal contact A",
+        "Passing A",
+        "Diagonal contact B",
+        "Passing B"
+      ],
+      "mode": "movement",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "desert_jackal_walk_01",
+          "desert_jackal_walk_02",
+          "desert_jackal_walk_03",
+          "desert_jackal_walk_04"
+        ]
+      },
+      "preview_ms": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "strip": "strips/desert_jackal_walk.png",
+      "strip_size": [
+        80,
+        13
+      ],
+      "gif": {
+        "file": "previews/desert_jackal_walk.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          140,
+          140,
+          140,
+          140
+        ],
+        "source_exact_ms_fractions": [
+          "140",
+          "140",
+          "140",
+          "140"
+        ],
+        "gif_durations_ms": [
+          140,
+          140,
+          140,
+          140
+        ],
+        "source_total_ms_fraction": "560",
+        "gif_total_ms": 560,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "wind_up": {
+      "row": 2,
+      "display_name": "Wind-up",
+      "frame_count": 1,
+      "sequence": [
+        "desert_jackal_wind_up_01"
+      ],
+      "phase_names": [
+        "Head low, snarl"
+      ],
+      "mode": "hold",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "preview_ms": [
+        500
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": false,
+      "preview_endpoint": "hold_last",
+      "grounded_frames": [
+        true
+      ],
+      "strip": "strips/desert_jackal_wind_up.png",
+      "strip_size": [
+        20,
+        13
+      ],
+      "gif": {
+        "file": "previews/desert_jackal_wind_up.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          500
+        ],
+        "source_exact_ms_fractions": [
+          "500"
+        ],
+        "gif_durations_ms": [
+          500
+        ],
+        "source_total_ms_fraction": "500",
+        "gif_total_ms": 500,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "charge": {
+      "row": 3,
+      "display_name": "Gallop",
+      "frame_count": 4,
+      "sequence": [
+        "desert_jackal_charge_01",
+        "desert_jackal_charge_02",
+        "desert_jackal_charge_03",
+        "desert_jackal_charge_04"
+      ],
+      "phase_names": [
+        "Gather",
+        "Drive",
+        "Airborne reach",
+        "Land"
+      ],
+      "mode": "movement",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "movement_cycle",
+        "loop": true,
+        "phase_source": "game_movement_phase",
+        "phase_order": [
+          "desert_jackal_charge_01",
+          "desert_jackal_charge_02",
+          "desert_jackal_charge_03",
+          "desert_jackal_charge_04"
+        ]
+      },
+      "preview_ms": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "strip": "strips/desert_jackal_charge.png",
+      "strip_size": [
+        80,
+        13
+      ],
+      "gif": {
+        "file": "previews/desert_jackal_charge.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          90,
+          90,
+          90,
+          90
+        ],
+        "source_exact_ms_fractions": [
+          "90",
+          "90",
+          "90",
+          "90"
+        ],
+        "gif_durations_ms": [
+          90,
+          90,
+          90,
+          90
+        ],
+        "source_total_ms_fraction": "360",
+        "gif_total_ms": 360,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "recover": {
+      "row": 4,
+      "display_name": "Recover",
+      "frame_count": 1,
+      "sequence": [
+        "desert_jackal_recover_01"
+      ],
+      "phase_names": [
+        "Braking, head shake"
+      ],
+      "mode": "hold",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "preview_ms": [
+        350
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": false,
+      "preview_endpoint": "hold_last",
+      "grounded_frames": [
+        true
+      ],
+      "strip": "strips/desert_jackal_recover.png",
+      "strip_size": [
+        20,
+        13
+      ],
+      "gif": {
+        "file": "previews/desert_jackal_recover.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          350
+        ],
+        "source_exact_ms_fractions": [
+          "350"
+        ],
+        "gif_durations_ms": [
+          350
+        ],
+        "source_total_ms_fraction": "350",
+        "gif_total_ms": 350,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "sleep": {
+      "row": 5,
+      "display_name": "Asleep",
+      "frame_count": 1,
+      "sequence": [
+        "desert_jackal_sleep_01"
+      ],
+      "phase_names": [
+        "Curled, tail tucked"
+      ],
+      "mode": "hold",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_hold",
+        "loop": false,
+        "hold_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "preview_ms": [
+        1000
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": false,
+      "preview_endpoint": "hold_last",
+      "grounded_frames": [
+        true
+      ],
+      "strip": "strips/desert_jackal_sleep.png",
+      "strip_size": [
+        20,
+        13
+      ],
+      "gif": {
+        "file": "previews/desert_jackal_sleep.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          1000
+        ],
+        "source_exact_ms_fractions": [
+          "1000"
+        ],
+        "gif_durations_ms": [
+          1000
+        ],
+        "source_total_ms_fraction": "1000",
+        "gif_total_ms": 1000,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    }
+  },
+  "aliases": {
+    "trot": "walk",
+    "gallop": "charge",
+    "asleep": "sleep",
+    "windup": "wind_up"
+  },
+  "native_still": "desert_jackal_idle_20x13.png",
+  "actual_palette_ids": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11
+  ],
+  "actual_opaque_color_count": 8,
+  "inspection_preview": "desert_jackal_animation_preview.png",
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "binary_alpha": true,
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 16,
+    "actual_opaque_colors": 14
+  },
+  "palette_file": "palette.json",
+  "timebase": {
+    "preview_timing_source": "chosen_review_only",
+    "preview_timing_adjustable": true,
+    "runtime_durations": "External; null ticks do not prescribe a frame duration.",
+    "movement": "The game controls trot, gallop, sidewind and scurry travel and phase.",
+    "transitions": "Wind-up, breach, recover, alert and single sleep holds leave only through game state changes.",
+    "burrow": "Forward sequence sinks; reverse sequence rises. Hold the chosen endpoint.",
+    "day_night_and_ai": "Handled by the game; native colors are daylight colors."
+  }
+}

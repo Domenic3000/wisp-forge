@@ -1,0 +1,18 @@
+{
+  "mode": "built-in image generation",
+  "purpose": "Morphology and motion references, followed by deliberate exact native pixel authoring",
+  "references": [
+    {
+      "creature": "sand_viper",
+      "prompt": "Use case: stylized-concept. Asset: native-game pixel-sprite morphology and animation reference. Make a clean right-facing sandy desert viper character animation sheet with exactly 12 isolated poses in a four-column by six-row arrangement, unused cells empty. Row1 two idle loose-coiled poses. Row2 four true sidewinding body-shape phases, the S bends moving along a continuous snake. Row3 two sinking poses showing only the upper snake protruding above an implied ground edge, first half exposed then lower, no sand terrain drawn. Row4 two airborne breach poses: upward burst and right-facing open-mouth sand-throw pose with a clear small upper jaw, lower jaw and attached ivory fang; no actual sand or projectile. Row5 one recovering coil. Row6 one tightly coiled asleep pose, eye closed. Tiny native aesthetic around22x12 logical pixels per pose, deliberately chunky economical clusters, crisp square pixels, zero smoothing. Palette limited warm dark brown outline #2a211c, brown shadows #6b4e36 and #98704b, sandy tan #c39b65 and #dfbd86, cream #f0dfb5, ivory fang #fff1d2 and red eye #c34b40. Darker bands must be warm shading on the continuous tan body, never black cuts separating segments. Snake body remains thick enough to read. All tails and mouths fully visible. No legs, no external glow, no ground, no labels, no text, no outlines around cells. Transparent background.",
+      "reference_png": "generated_images/exec-4dd73160-b938-4af4-8504-c9e878242966.png",
+      "inspected": true
+    },
+    {
+      "creature": "dune_skink",
+      "prompt": "Use case: stylized-concept. Asset: native-game pixel-sprite morphology and animation reference. A tiny right-facing sandy desert skink lizard, about12x6 logical pixels, long slender attached tail on the left, distinct small lizard head on the right, readable vivid blue stripe along the flank, pale belly and little connected feet. Produce exactly11 isolated pose frames in four columns by five rows: row1 two still/breath poses; row2 four phases of a low scurrying run with alternating planted and lifted feet, NOT hops; row3 two relaxed basking and breathing poses, no rock; row4 one alert raised-head pose; row5 two tucked resting poses with closed eyes. Each creature is a continuous legible silhouette, tiny feet are colored clusters rather than isolated black dots, stripe stays attached. Crisp deliberately authored chunky pixel-art aesthetic with very few pixels, no smoothing, no gradients. Warm darkbrown outline #2a211c, brown shade #6b4e36, sand #c39b65 and #dfbd86, cream #f0dfb5, blue stripe #5eafc6 with darkblue #315e7c and pale-blue #a4d9de. No ears, no spikes, no feathers, no wings, no ground or scenes or rocks, no particles, no text or grid lines. Transparent background.",
+      "reference_png": "generated_images/exec-2829e2aa-dcd1-4333-b4d1-d9c4e9aa9c5c.png",
+      "inspected": true
+    }
+  ]
+}

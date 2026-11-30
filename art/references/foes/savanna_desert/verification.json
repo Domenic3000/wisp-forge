@@ -1,0 +1,2098 @@
+{
+  "status": "pass",
+  "native_frame_count": 63,
+  "distinct_native_pose_count": 63,
+  "creature_count": 5,
+  "animation_count": 29,
+  "binary_alpha_all_native": true,
+  "exact_source_maps_match_native": true,
+  "single_8_neighbor_component_all_frames": true,
+  "exact_palette_membership": true,
+  "actual_opaque_color_count": 14,
+  "packed_atlas_crops_exact": true,
+  "native_strips_and_cells_exact": true,
+  "preview_gif_counts_and_loop_semantics_exact": true,
+  "viewer_embedded_assets_and_spec_exact": true,
+  "creatures": {
+    "dust_hyena": {
+      "frame_size": [
+        26,
+        16
+      ],
+      "native_frames": 13,
+      "row_sheet_size": [
+        104,
+        96
+      ],
+      "unused_transparent_cells": 11,
+      "actual_opaque_colors": 9,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    },
+    "desert_jackal": {
+      "frame_size": [
+        20,
+        13
+      ],
+      "native_frames": 13,
+      "row_sheet_size": [
+        80,
+        78
+      ],
+      "unused_transparent_cells": 11,
+      "actual_opaque_colors": 8,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    },
+    "vulture": {
+      "frame_size": [
+        26,
+        18
+      ],
+      "native_frames": 14,
+      "row_sheet_size": [
+        104,
+        108
+      ],
+      "unused_transparent_cells": 10,
+      "actual_opaque_colors": 11,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    },
+    "sand_viper": {
+      "frame_size": [
+        22,
+        12
+      ],
+      "native_frames": 12,
+      "row_sheet_size": [
+        88,
+        72
+      ],
+      "unused_transparent_cells": 12,
+      "actual_opaque_colors": 8,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    },
+    "dune_skink": {
+      "frame_size": [
+        12,
+        6
+      ],
+      "native_frames": 11,
+      "row_sheet_size": [
+        48,
+        30
+      ],
+      "unused_transparent_cells": 9,
+      "actual_opaque_colors": 6,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    }
+  },
+  "frames": {
+    "dust_hyena_idle_01": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "rgba_sha256": "004baa5ec65c081cf91b8e8a97c313c4b348b8870264df0026a1105e180876c2"
+    },
+    "dust_hyena_idle_02": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "rgba_sha256": "9ffe3d25825bb2a03370f4ad411de43c44a5a9f56e01f0c01194e00b19eb345a"
+    },
+    "dust_hyena_walk_01": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "rgba_sha256": "fde5ae515d449c7069dfed3a60f762b40a2f6bbdf5db8cfff8604444b07fbff9"
+    },
+    "dust_hyena_walk_02": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        26,
+        16
+      ],
+      "rgba_sha256": "7813383d1b5e3ee0339de3af4fb3b4c22a8c2b70993c4c22898775f850da3dd9"
+    },
+    "dust_hyena_walk_03": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "rgba_sha256": "14086556bb513051bc8b665fddf4432d384020f3ccb864ec6f481a45a1fe018f"
+    },
+    "dust_hyena_walk_04": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        26,
+        16
+      ],
+      "rgba_sha256": "298598d1e2a569366597024d90a5c25495b6c45505fca40b294ad87a8ec12f64"
+    },
+    "dust_hyena_wind_up_01": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        3,
+        26,
+        16
+      ],
+      "rgba_sha256": "052c023afbabbf1d87741dc78e8dd0981da46f5b8d06adbbe46f84ee7536babc"
+    },
+    "dust_hyena_charge_01": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        3,
+        26,
+        16
+      ],
+      "rgba_sha256": "14aa917528a79da91da209b860964f908c8ace6f333b75e74fd37c743207d834"
+    },
+    "dust_hyena_charge_02": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "rgba_sha256": "c06a8e5c01704d1ee013074ff47d68771758b40869d063b16a32be29958eed98"
+    },
+    "dust_hyena_charge_03": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        26,
+        13
+      ],
+      "rgba_sha256": "c0c53c4bbd3da2366ca7a03b58fc5864bf58218b031a394d24a4c04f157b0b65"
+    },
+    "dust_hyena_charge_04": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "rgba_sha256": "ab60b26b7670cfbb9b82b05dd4f43daff21b31982c7075d26b55a56589f90686"
+    },
+    "dust_hyena_recover_01": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        16
+      ],
+      "rgba_sha256": "3b7fd3fae580581e33c84a68b54fc37d04e5b7337b2983f1f74612bd65b08106"
+    },
+    "dust_hyena_sleep_01": {
+      "size": [
+        26,
+        16
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        16
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9
+      ],
+      "occupied_bounds": [
+        3,
+        8,
+        25,
+        16
+      ],
+      "rgba_sha256": "97dbad564745df7c8dce92c133f23b3c473f00d91d7088f1ae00e6c1f6b5f481"
+    },
+    "desert_jackal_idle_01": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "98ece5645c137bacf80eb922497b6c590479df3cc5394153fe261b7d60221bc3"
+    },
+    "desert_jackal_idle_02": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "be2ac46d488941f3b285fb57d0276e5ad4a82fa4af33c0f94b35e06d324dfa4c"
+    },
+    "desert_jackal_walk_01": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "b07fa34d983644ed2e166985b48df39a8ce4f61308304b9f8f582ea73788cf5f"
+    },
+    "desert_jackal_walk_02": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "41f7ebbfab101d32fe9df7adf25f9cbbdd2975e1f22bb8a082630ecc83f0108a"
+    },
+    "desert_jackal_walk_03": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "73c62ae1b6c17e6dbd43c9cb829929cbf5d7dfc698fa3e9e530b0144ce981099"
+    },
+    "desert_jackal_walk_04": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "6362b77d590b24e5682c147f8938028dd351bb32f514c05870efb38afe18ab94"
+    },
+    "desert_jackal_wind_up_01": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        1,
+        20,
+        13
+      ],
+      "rgba_sha256": "9d79ca96b1338371612ba8a9b2d00650b3828b2a5772f4157f93f9e495bcc17f"
+    },
+    "desert_jackal_charge_01": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        1,
+        20,
+        13
+      ],
+      "rgba_sha256": "bf0584bb5391cd3d0c468a23f3c283002243e3e2fd84df385c79722a17eedd5a"
+    },
+    "desert_jackal_charge_02": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "9148a496ca1a603dc4e500175ab66fd85205653b8053ae0347ed880db88c021c"
+    },
+    "desert_jackal_charge_03": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        11
+      ],
+      "rgba_sha256": "c5aa3b6469b89ba28bee539e8ccec9ca88d2626b6a280ce5d2deede47af2096b"
+    },
+    "desert_jackal_charge_04": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "ea693dd28cff5ebc4dbb311362383d6636f6290e75ca955044e20bd00cdce0e4"
+    },
+    "desert_jackal_recover_01": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        4,
+        6,
+        7,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        20,
+        13
+      ],
+      "rgba_sha256": "fd733b9270624f18247084566039bc4955d3e37644e5c931027462d5b07bd152"
+    },
+    "desert_jackal_sleep_01": {
+      "size": [
+        20,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        10,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        6,
+        7,
+        9
+      ],
+      "occupied_bounds": [
+        2,
+        7,
+        20,
+        13
+      ],
+      "rgba_sha256": "a20440b0ec8eae06ed14240211da5de855ee335a9cb01f7431acad5170dfd351"
+    },
+    "vulture_fly_01": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        26,
+        15
+      ],
+      "rgba_sha256": "f9dc6d5c267fe10881005bce40aa0aa198d7a3ff8aad86156434edc94273322f"
+    },
+    "vulture_fly_02": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        26,
+        15
+      ],
+      "rgba_sha256": "7569497065f4dda5ff89dc3ea9a9adaa10ba196ea9e4a051bac58438a456a24f"
+    },
+    "vulture_fly_03": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        1,
+        4,
+        26,
+        18
+      ],
+      "rgba_sha256": "544e947e95a4dcc89fa2699b7def7c8dbe968c573629cd0e15baa19157a98630"
+    },
+    "vulture_fly_04": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        15
+      ],
+      "rgba_sha256": "879f9fbc95e168f9c1a8fdfc783a62119adf2132e2e3f9ef1e5338f467e5c222"
+    },
+    "vulture_wind_up_01": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        26,
+        15
+      ],
+      "rgba_sha256": "c3332328b7391e6474e449f9984158ef20500adfc45f415464301a62ab09906a"
+    },
+    "vulture_wind_up_02": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        26,
+        17
+      ],
+      "rgba_sha256": "2caf23725dcaa9849d77fe94bbf385245578b91ceba0967089cafae6ebcd63d6"
+    },
+    "vulture_dive_01": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        2,
+        1,
+        26,
+        17
+      ],
+      "rgba_sha256": "f11652617ab023827dc493679ee169034cb1698c342853f1bf3ecfd277faf7e6"
+    },
+    "vulture_dive_02": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        2,
+        1,
+        26,
+        17
+      ],
+      "rgba_sha256": "7021007ca85acd257b999e7ebceb303922e5e8ef9780701e66d6a8cf875d0eeb"
+    },
+    "vulture_perched_01": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        4,
+        2,
+        25,
+        18
+      ],
+      "rgba_sha256": "8ba6d6864b560dc015fbb5323a605465daaea02ffc4c9e168af709c722a37dd6"
+    },
+    "vulture_perched_02": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        4,
+        2,
+        24,
+        18
+      ],
+      "rgba_sha256": "936128fe0e56e5745f994936a139d471d7be9f1c8588e8b64c510948c093dcd2"
+    },
+    "vulture_sleep_01": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "occupied_bounds": [
+        4,
+        7,
+        22,
+        18
+      ],
+      "rgba_sha256": "93be84b06cf7aa73d9e35b38670cadaaa02d4ccc4b5705b449b8fa1688bc56eb"
+    },
+    "vulture_sleep_02": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "occupied_bounds": [
+        4,
+        6,
+        22,
+        18
+      ],
+      "rgba_sha256": "5d9cc411164229dfff4a7c5ab813ae1e847b72c5fd59e05a3d264d33aa349507"
+    },
+    "vulture_glide_01": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        0,
+        1,
+        26,
+        15
+      ],
+      "rgba_sha256": "ab76c7d1e2bb282779fd173d1dd1af56c2488927b8fb3b41bcda2f1d776cf6a3"
+    },
+    "vulture_glide_02": {
+      "size": [
+        26,
+        18
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        13,
+        18
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "occupied_bounds": [
+        0,
+        1,
+        26,
+        15
+      ],
+      "rgba_sha256": "7a154a0dbc7bb2bb822c62363967d5e9d764e7697fb7ead0f6de39c9643b075a"
+    },
+    "sand_viper_idle_01": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        1,
+        3,
+        22,
+        12
+      ],
+      "rgba_sha256": "670861835a421380db841dab999e9f3d5e00db090fe3142eeddb59f8982a7dd0"
+    },
+    "sand_viper_idle_02": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        1,
+        2,
+        22,
+        12
+      ],
+      "rgba_sha256": "dcd71c80471aea82e7c7191a18518f0f855c056361463033cf07017ca5055c44"
+    },
+    "sand_viper_sidewind_01": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "rgba_sha256": "bce72c2235e241ab8c2e8028d434f7e39a3d3870525c41956fd7959df0080b6b"
+    },
+    "sand_viper_sidewind_02": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "rgba_sha256": "794841235c573f4fa97bf12b39f13b7a0b524cb9a9e695506abc3f2785badcb5"
+    },
+    "sand_viper_sidewind_03": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "rgba_sha256": "c9ae5111868a2ecafb50c058560e214123a39e300f7e1841e64511e25f1d7c60"
+    },
+    "sand_viper_sidewind_04": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        0,
+        4,
+        22,
+        12
+      ],
+      "rgba_sha256": "21a1df56da3a1d07e9f29ce34de3e7b666de61570e4380db5ded3206fdf4ef2a"
+    },
+    "sand_viper_burrow_01": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        2,
+        6,
+        22,
+        12
+      ],
+      "rgba_sha256": "cd55a8c73be3ca633bd2335afd08f977ef05d4bb259d594628c24bd733578a1b"
+    },
+    "sand_viper_burrow_02": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        4,
+        8,
+        22,
+        12
+      ],
+      "rgba_sha256": "9093682dd1e307b73248be4377a40c2ffecea9086534466d599926b74f22db23"
+    },
+    "sand_viper_breach_01": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13
+      ],
+      "occupied_bounds": [
+        4,
+        0,
+        21,
+        11
+      ],
+      "rgba_sha256": "a5ea0c8c037ed67eb6674acd240b60877e0241f236775c816ad4f073ab7e5e4a"
+    },
+    "sand_viper_breach_02": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13
+      ],
+      "occupied_bounds": [
+        3,
+        1,
+        22,
+        11
+      ],
+      "rgba_sha256": "a7e03142c2edd243ebd22c85570c42b5ac1007c2c39fc480bf879e9ca1384c3d"
+    },
+    "sand_viper_recover_01": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "occupied_bounds": [
+        1,
+        5,
+        22,
+        12
+      ],
+      "rgba_sha256": "784533c3cacdd1fee70581f4a29250197d1f67e6cf481ba35c23f7a08727a5f1"
+    },
+    "sand_viper_sleep_01": {
+      "size": [
+        22,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        12
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "occupied_bounds": [
+        3,
+        6,
+        19,
+        12
+      ],
+      "rgba_sha256": "a6a3e9303e9cbdb357cf20c3dc945560d21f68ae6f7ffc5121bbc17b89e5fd61"
+    },
+    "dune_skink_idle_01": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "2a4f7672603b6fae27156ed969634ccb890cf0c5bc533006de5e65e844ee6b77"
+    },
+    "dune_skink_idle_02": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        1,
+        12,
+        6
+      ],
+      "rgba_sha256": "2aef629d50dda4f4d15f3e6d5627f0eb004944d91581cbda155e01b3175bd73d"
+    },
+    "dune_skink_hop_01": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "05d216f36da6c342f5389ef711aca0e05d5310fb8bb3a135f6d365ea3cc15399"
+    },
+    "dune_skink_hop_02": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "2e6e766042d0952a7ad28c5f8424427e0af51562c7af754b7b49fe4b5308f878"
+    },
+    "dune_skink_hop_03": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "a0f8c7fe163811c924ef0c50c636b10befc4e6794443312669b41824f8397e0c"
+    },
+    "dune_skink_hop_04": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "83ca838af4dc5fae938014977cde4cc7b7e0e2c8446558c554637db40da977a7"
+    },
+    "dune_skink_graze_01": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "a93c2ee862b8d20fac4ead313ac442688329569f4633340aebfe94ec958c2d0f"
+    },
+    "dune_skink_graze_02": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "10046bab13968e3179bcf95e2359306d0813ff902155345a674b14b8b5b326a0"
+    },
+    "dune_skink_alert_01": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        12,
+        6
+      ],
+      "rgba_sha256": "3e7fa0186194c41d1beedd9d51e02f0700efd771f48632234efaa26429d79a43"
+    },
+    "dune_skink_rest_01": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        2,
+        3,
+        12,
+        6
+      ],
+      "rgba_sha256": "0078866a4ef97313e56da66f38a7430bac115466dc10594bf159061d03e8d4f8"
+    },
+    "dune_skink_rest_02": {
+      "size": [
+        12,
+        6
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        6,
+        6
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        15
+      ],
+      "occupied_bounds": [
+        2,
+        2,
+        12,
+        6
+      ],
+      "rgba_sha256": "da83fe616d54e826b3152cf1d10c9a9b0da98d3072fed6748655d01d60b0d38a"
+    }
+  }
+}

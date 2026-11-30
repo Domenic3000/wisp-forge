@@ -106,6 +106,15 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the cloud go, deflates) and the Mycelite (a hopper, `_hopper_frame`, in the frogs' rows; its idle "croak" puffs its
   cap without the croak's sound, ecology.gd). The plant that was the Spore Puff is the Puffcap. Tests: "sporepuff",
   "frogs".
+- The savanna's and the desert's creatures (30 Nov, the user's own sheets): the Dust Hyena and Desert Jackal charge in
+  the Frost Wolf's frames (`_charger_frame`), the Vulture soars in the Crag Hawk's with its glide (`_bird_frame`,
+  BIRD_TICKS), the Dune Skink runs and basks in the hare's (`_grazer_frame`: "bask" shows its grazing row). The Sand
+  Viper is drawn whole now, not a serpent of segments (boss_ai `_trail` keeps no segments for a burrower that isn't a
+  serpent): under the sand only its mound shows, and its head as it rises to breach and sinks back in (`_burrow_peek`);
+  out of the ground, `_burrower_frame`. So its coiled frames show, it now and then comes up to bask on the sand
+  (idle "bask", ecology.gd `surface`: only out of your sight, 70 cells off, and over ground it can dig back into),
+  lies out as a dug-out burrower does (`_stranded`, with `basking`), dozes for its last 4 s, and digs back in when its
+  time's up or you come within 40 cells. Test "savanna".
 - The Mire Leech (30 Nov, the user's own sheet): no longer a serpent weaving through the air (go "slither"); it walks
   (inches) along the ground, floats and swims at the top of the water (`_fall`: habitat "water"), and lunges to latch
   on as the Vine Viper does (boss_ai "lunge", which now marks `bite_f` when it bites). overlay `_leech_frame`. Test

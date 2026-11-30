@@ -1,0 +1,209 @@
+{
+  "transparent_id": 0,
+  "max_opaque_colours": 16,
+  "palette_roles": {
+    "outline": 1,
+    "deep_brown": 2,
+    "brown_shadow": 3,
+    "brown": 4,
+    "tan": 5,
+    "sand_light": 6,
+    "cream": 7,
+    "ivory": 8,
+    "pink_shadow": 9,
+    "pink": 10,
+    "gold": 11,
+    "yellow_eye": 12,
+    "red_eye": 13,
+    "blue_shadow": 14,
+    "blue_stripe": 15,
+    "blue_light": 16
+  },
+  "entries": [
+    {
+      "id": 0,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "hex": "#2a211c",
+      "rgba": [
+        42,
+        33,
+        28,
+        255
+      ],
+      "name": "outline"
+    },
+    {
+      "id": 2,
+      "hex": "#433229",
+      "rgba": [
+        67,
+        50,
+        41,
+        255
+      ],
+      "name": "deep_brown"
+    },
+    {
+      "id": 3,
+      "hex": "#6b4e36",
+      "rgba": [
+        107,
+        78,
+        54,
+        255
+      ],
+      "name": "brown_shadow"
+    },
+    {
+      "id": 4,
+      "hex": "#98704b",
+      "rgba": [
+        152,
+        112,
+        75,
+        255
+      ],
+      "name": "brown"
+    },
+    {
+      "id": 5,
+      "hex": "#c39b65",
+      "rgba": [
+        195,
+        155,
+        101,
+        255
+      ],
+      "name": "tan"
+    },
+    {
+      "id": 6,
+      "hex": "#dfbd86",
+      "rgba": [
+        223,
+        189,
+        134,
+        255
+      ],
+      "name": "sand_light"
+    },
+    {
+      "id": 7,
+      "hex": "#f0dfb5",
+      "rgba": [
+        240,
+        223,
+        181,
+        255
+      ],
+      "name": "cream"
+    },
+    {
+      "id": 8,
+      "hex": "#fff1d2",
+      "rgba": [
+        255,
+        241,
+        210,
+        255
+      ],
+      "name": "ivory"
+    },
+    {
+      "id": 9,
+      "hex": "#9c5657",
+      "rgba": [
+        156,
+        86,
+        87,
+        255
+      ],
+      "name": "pink_shadow"
+    },
+    {
+      "id": 10,
+      "hex": "#d6877d",
+      "rgba": [
+        214,
+        135,
+        125,
+        255
+      ],
+      "name": "pink"
+    },
+    {
+      "id": 11,
+      "hex": "#e8b94f",
+      "rgba": [
+        232,
+        185,
+        79,
+        255
+      ],
+      "name": "gold"
+    },
+    {
+      "id": 12,
+      "hex": "#f6d95a",
+      "rgba": [
+        246,
+        217,
+        90,
+        255
+      ],
+      "name": "yellow_eye"
+    },
+    {
+      "id": 13,
+      "hex": "#c34b40",
+      "rgba": [
+        195,
+        75,
+        64,
+        255
+      ],
+      "name": "red_eye"
+    },
+    {
+      "id": 14,
+      "hex": "#315e7c",
+      "rgba": [
+        49,
+        94,
+        124,
+        255
+      ],
+      "name": "blue_shadow"
+    },
+    {
+      "id": 15,
+      "hex": "#5eafc6",
+      "rgba": [
+        94,
+        175,
+        198,
+        255
+      ],
+      "name": "blue_stripe"
+    },
+    {
+      "id": 16,
+      "hex": "#a4d9de",
+      "rgba": [
+        164,
+        217,
+        222,
+        255
+      ],
+      "name": "blue_light"
+    }
+  ]
+}

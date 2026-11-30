@@ -1,0 +1,1489 @@
+{
+  "status": "pass",
+  "schema": "native-pixel-assets/1",
+  "name": "savanna-desert-creatures",
+  "frame_count": 63,
+  "animation_count": 29,
+  "declared_palette_count": 16,
+  "actual_opaque_color_count": 14,
+  "max_opaque_colours": 16,
+  "frames": {
+    "dust_hyena_idle_01": {
+      "file": "native/dust_hyena_idle_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 197,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        197
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "f780de56cd2bcadeacf2ce02354fb4f22def30fda795ff4d9bf623388c70ded6"
+    },
+    "dust_hyena_idle_02": {
+      "file": "native/dust_hyena_idle_02.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 198,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        198
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "f0ee596745cd7b5724fbab28ddf9b8365176908ace162c087eff915893644d57"
+    },
+    "dust_hyena_walk_01": {
+      "file": "native/dust_hyena_walk_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 200,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        200
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "93de639efc9ca8e93d90392c7ee634b295a0810ec69d28107bbbed4ec933b7fa"
+    },
+    "dust_hyena_walk_02": {
+      "file": "native/dust_hyena_walk_02.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 200,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        200
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a43f4b70639d74b8a1d5c536cb621f9a4e2ea2f1ac5bec10565e72a44cbb3d1f"
+    },
+    "dust_hyena_walk_03": {
+      "file": "native/dust_hyena_walk_03.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 199,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        199
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "efa3c561c1979bc48d3e249af8647727f23b8c4a2fb7c4affd94bfe97e9b3d6e"
+    },
+    "dust_hyena_walk_04": {
+      "file": "native/dust_hyena_walk_04.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 198,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        198
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "378ad79098a7d80aa2ae68031f7850929bacb18e7ca3df64e6d959ee08018fec"
+    },
+    "dust_hyena_wind_up_01": {
+      "file": "native/dust_hyena_wind_up_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 186,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        186
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "f22b4a059956562c944e53c97dfe18ad72c7746b4e77ee9e12adb0bc1bfb3fbb"
+    },
+    "dust_hyena_charge_01": {
+      "file": "native/dust_hyena_charge_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 182,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        182
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "04c3e98ac858490969ed3add5601f3ae7978fa3fbcd976f888120589eb6edb12"
+    },
+    "dust_hyena_charge_02": {
+      "file": "native/dust_hyena_charge_02.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 199,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        199
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3282de0e3c3153e164b95b77290fc7a8c008abec8b132c315915a6781ed932fa"
+    },
+    "dust_hyena_charge_03": {
+      "file": "native/dust_hyena_charge_03.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 195,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        195
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3cbdc22518d2201fa3557f7b3304d1797e7955f8c07d087a0ab67a1be5efd06b"
+    },
+    "dust_hyena_charge_04": {
+      "file": "native/dust_hyena_charge_04.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 196,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        196
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "0ac91e621e0151c930a3b48607985e60b831bf9f874db0cfee37bd4a5ad7d9aa"
+    },
+    "dust_hyena_recover_01": {
+      "file": "native/dust_hyena_recover_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 205,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        205
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "ef605d4f1ed8c96fe5957de4057e4ce3c88e1597b21ac0ae3d50149d20098de7"
+    },
+    "dust_hyena_sleep_01": {
+      "file": "native/dust_hyena_sleep_01.png",
+      "size": [
+        26,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 136,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        136
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "abf27293b0016c450a4ca3483f39b858ca3bea81356b42c9c10b3ba2e06ee875"
+    },
+    "desert_jackal_idle_01": {
+      "file": "native/desert_jackal_idle_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 115,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        115
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3c9a1bb66e0e66938cf82587d2f6647e73bc8b0656c0233f7bb7820f77b47cfc"
+    },
+    "desert_jackal_idle_02": {
+      "file": "native/desert_jackal_idle_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 116,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        116
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "0048adf961a359d764bbb95a2b45ed2c0642feb7152391224b36ab7e9855e4e4"
+    },
+    "desert_jackal_walk_01": {
+      "file": "native/desert_jackal_walk_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 119,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        119
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "1792e826c7b3f28515360b29b1707f95039a9760cf244f1a8ae24cf5f2ad48f7"
+    },
+    "desert_jackal_walk_02": {
+      "file": "native/desert_jackal_walk_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 114,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        114
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "9f6e60c9b65e684b1e0279ba2cde4b82590fab32fd98aff992338e234e8fb39e"
+    },
+    "desert_jackal_walk_03": {
+      "file": "native/desert_jackal_walk_03.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 119,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        119
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "0711d4a2a135f405bc15788178000468d689035bb1d87a7c6b55e800c2483929"
+    },
+    "desert_jackal_walk_04": {
+      "file": "native/desert_jackal_walk_04.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 112,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        112
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "1c54c22846ce56673889684b06da5372ff7ada972994abe0982e0ab0b613b64e"
+    },
+    "desert_jackal_wind_up_01": {
+      "file": "native/desert_jackal_wind_up_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 111,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        111
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "bcf4029b4501fe80dbf300e003659918218bddc88e8091af60cdff616bd191b8"
+    },
+    "desert_jackal_charge_01": {
+      "file": "native/desert_jackal_charge_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 108,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        108
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "04fd4d2a0c4267b85f4a28241d34d50631dd11fdfce5164287c95754d894d640"
+    },
+    "desert_jackal_charge_02": {
+      "file": "native/desert_jackal_charge_02.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 116,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        116
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "55190e155ad65a9ec421c0e96d1f98a14c4838717c42200f905e1d52bec4b0c7"
+    },
+    "desert_jackal_charge_03": {
+      "file": "native/desert_jackal_charge_03.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 106,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        106
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "f78b6eb1950562673b64350ef8aa129073a3f7e4681b00c664033f86d1c96d22"
+    },
+    "desert_jackal_charge_04": {
+      "file": "native/desert_jackal_charge_04.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 115,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        115
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3472edd1b6c2c93db9b970f019f0391a0150874e5d86ba4989fcc3dc09812b37"
+    },
+    "desert_jackal_recover_01": {
+      "file": "native/desert_jackal_recover_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 124,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        124
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "7dea2c7fa07a984f53128156cb30a6312acfa290d502d0ef9a927440f9c9d16e"
+    },
+    "desert_jackal_sleep_01": {
+      "file": "native/desert_jackal_sleep_01.png",
+      "size": [
+        20,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 80,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        80
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3584865b6db69f0a5884beece917ceebfd05fd4ade798f74d6665bb757142dab"
+    },
+    "vulture_fly_01": {
+      "file": "native/vulture_fly_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 253,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        253
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "13070c23923d527753e6c1dd983292d86b95af243da53d4aa3a41c31ba930575"
+    },
+    "vulture_fly_02": {
+      "file": "native/vulture_fly_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 227,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        227
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "80fa1917efe3c1ca0cd61fcd209d2f296cce5ab971bf06e9aa74112e19d74334"
+    },
+    "vulture_fly_03": {
+      "file": "native/vulture_fly_03.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 185,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        185
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "aa9d6aae6165b25bb9c9f05c60bccf678203346438f791febe59650e416691d9"
+    },
+    "vulture_fly_04": {
+      "file": "native/vulture_fly_04.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 228,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        228
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a64af980a16de4b08da2e9be97e745de915aec0df5ed357e62c0270978821f24"
+    },
+    "vulture_wind_up_01": {
+      "file": "native/vulture_wind_up_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 246,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        246
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "9d935b9806731b7000fde67964282b8e6cf010da90515daf0f878b240935e576"
+    },
+    "vulture_wind_up_02": {
+      "file": "native/vulture_wind_up_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 175,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        175
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "4f7f17d733d20de14e394fd05b5ba7ba9d5b9b1076ab55646aed10a65d15ca5e"
+    },
+    "vulture_dive_01": {
+      "file": "native/vulture_dive_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 150,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        150
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "2ec3e244b61a335281ef195ad3ee71b9e22c8ceaeb644273e6ff62ef09590611"
+    },
+    "vulture_dive_02": {
+      "file": "native/vulture_dive_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 154,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        154
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "1c9e8c79d705dda5719fcd12c58acef5b93a744552ccb53165bd1c50d733d433"
+    },
+    "vulture_perched_01": {
+      "file": "native/vulture_perched_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 163,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        163
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "02e9a5e6fef72947e40d99625ccec6c902a3ba4060a6d9d136d35a0899db684d"
+    },
+    "vulture_perched_02": {
+      "file": "native/vulture_perched_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 161,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        161
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "eec054e40e91c4a0ba1eec18cd715b933767da6521840a2d9a46acf6422b6804"
+    },
+    "vulture_sleep_01": {
+      "file": "native/vulture_sleep_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 133,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        133
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "929bd20cae74a731bc440ed416d1f838b8a8d472ef4300fca89971c1da082949"
+    },
+    "vulture_sleep_02": {
+      "file": "native/vulture_sleep_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 141,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        141
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "ac6a1d99dbbd0b244d5e046a81a3dcac0365a5436bd1f7a78bcc83484ba9aedf"
+    },
+    "vulture_glide_01": {
+      "file": "native/vulture_glide_01.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 229,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        229
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "1cf07f722b2fbf9f8603950d195aeec8a0b3ee791573df128264c633818daf29"
+    },
+    "vulture_glide_02": {
+      "file": "native/vulture_glide_02.png",
+      "size": [
+        26,
+        18
+      ],
+      "empty": false,
+      "opaque_pixels": 223,
+      "opaque_color_count": 11,
+      "component_sizes": [
+        223
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "67fe7ac23124e70b9bf07c0d3dc9e7ebffe54d3d56be879c029b90afed4c28ca"
+    },
+    "sand_viper_idle_01": {
+      "file": "native/sand_viper_idle_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 101,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        101
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "35ff777f80e10638359d12e33faf5388b843cafb1572baf0afb368c2a7acd09c"
+    },
+    "sand_viper_idle_02": {
+      "file": "native/sand_viper_idle_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 105,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        105
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "da86ce6076722f11792757e468cf62fbcaeaf131de39448ef217710cae3196af"
+    },
+    "sand_viper_sidewind_01": {
+      "file": "native/sand_viper_sidewind_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 112,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        112
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "474526c289a19a586ad28243e9d6fe641fddb8d3603a1cb74b04d57da6e98e95"
+    },
+    "sand_viper_sidewind_02": {
+      "file": "native/sand_viper_sidewind_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 103,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        103
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "ed4d944cf7e50515cc8535cc5200db730a340918c61931ed99165058ae061fa2"
+    },
+    "sand_viper_sidewind_03": {
+      "file": "native/sand_viper_sidewind_03.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 104,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        104
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "e130e27a0da47ca11301e0ad7d691bbbabbddea10680a0098d76415cdc3e983a"
+    },
+    "sand_viper_sidewind_04": {
+      "file": "native/sand_viper_sidewind_04.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 102,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        102
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "c50851f50891266eb523af9f31b243bdd00298ab5c74e292d8f23da6e7a59757"
+    },
+    "sand_viper_burrow_01": {
+      "file": "native/sand_viper_burrow_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 67,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        67
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "12f9c420f565e98d740ef01ab70400c26837580498b026fe7698b480622268d5"
+    },
+    "sand_viper_burrow_02": {
+      "file": "native/sand_viper_burrow_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 41,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        41
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "4a4d1a16b655fae71e3c8cbe5eadf09afeb404e37b826e39292798303f9d26e3"
+    },
+    "sand_viper_breach_01": {
+      "file": "native/sand_viper_breach_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 75,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        75
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "d2c6a69a8cc1962eec82d12bd7ec191b86d03a0820d2bbb8827b9a50d8b891f7"
+    },
+    "sand_viper_breach_02": {
+      "file": "native/sand_viper_breach_02.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 76,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        76
+      ],
+      "declared_detached_components": 0,
+      "grounded": false,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "5ba5bc3f09ead4177c3fb9a12d7bfa57d246a60c479e4c072eacbea663b505de"
+    },
+    "sand_viper_recover_01": {
+      "file": "native/sand_viper_recover_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 93,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        93
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3148ba28fb01602e509e47f2b2a61679699229317010e7e2d7da849cfd60303d"
+    },
+    "sand_viper_sleep_01": {
+      "file": "native/sand_viper_sleep_01.png",
+      "size": [
+        22,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 75,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        75
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "941b12367cb11bcf5fa40557cbb4a33b65505db2a9ef0af79a240e4b193ae9c9"
+    },
+    "dune_skink_idle_01": {
+      "file": "native/dune_skink_idle_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 31,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        31
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "4ebdb06f85acb8f7011a60001e55949dcfcb25da12946b082938ea17c6b50837"
+    },
+    "dune_skink_idle_02": {
+      "file": "native/dune_skink_idle_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 35,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        35
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "8fde3e49dfbb80bc40ab80142e5beeb92807dad9b56c27fbfc970184423f73c3"
+    },
+    "dune_skink_hop_01": {
+      "file": "native/dune_skink_hop_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 31,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        31
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "e44cb631217a7d5f2ddd5a376859b31fbce97657ad4e368be7a2641196ecdb6b"
+    },
+    "dune_skink_hop_02": {
+      "file": "native/dune_skink_hop_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 31,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        31
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "1d205a56c395935086c750b35e39e730a94c15affd86f1326a77bb7035046d51"
+    },
+    "dune_skink_hop_03": {
+      "file": "native/dune_skink_hop_03.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 31,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        31
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "47426c9b972ed67935e936b4c2cb306a3d8a3951b0d8a48072920b7e26db5673"
+    },
+    "dune_skink_hop_04": {
+      "file": "native/dune_skink_hop_04.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 32,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        32
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "e9f5aa1a4249c773bdb974e4710713ddf037d9e47a8761e3c6015bd737456d6b"
+    },
+    "dune_skink_graze_01": {
+      "file": "native/dune_skink_graze_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 32,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        32
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "730fc5ee9c4f7391ef90280f29f31b16c465e2804e6ceb520b20f472340e7ea9"
+    },
+    "dune_skink_graze_02": {
+      "file": "native/dune_skink_graze_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 35,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        35
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "8634d121d177616ad0a46142f8c929a9987d9eb346752886fa1a8df7454707cb"
+    },
+    "dune_skink_alert_01": {
+      "file": "native/dune_skink_alert_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 38,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        38
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "91a0b1546808b5f30a44854f3210294873d6f3a7070726f41e221e4e1b9cc307"
+    },
+    "dune_skink_rest_01": {
+      "file": "native/dune_skink_rest_01.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 24,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        24
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "fa7f2fc2939c9c2932bff5a3425cedc52680e8e4189cce5a5a850b99789049e8"
+    },
+    "dune_skink_rest_02": {
+      "file": "native/dune_skink_rest_02.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 27,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        27
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": false,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a45d0eab2ccb92c11a5eabf69c30862825ea9eae6eee11bbf9a5c97d5db86947"
+    }
+  },
+  "animations": {
+    "dust_hyena_idle": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        26,
+        16
+      ],
+      "preview_total_ms": 1200,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dust_hyena_walk": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        26,
+        16
+      ],
+      "preview_total_ms": 560,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dust_hyena_wind_up": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        26,
+        16
+      ],
+      "preview_total_ms": 500,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dust_hyena_charge": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        26,
+        16
+      ],
+      "preview_total_ms": 360,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dust_hyena_recover": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        26,
+        16
+      ],
+      "preview_total_ms": 350,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dust_hyena_sleep": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        26,
+        16
+      ],
+      "preview_total_ms": 1000,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "desert_jackal_idle": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        20,
+        13
+      ],
+      "preview_total_ms": 1200,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "desert_jackal_walk": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        20,
+        13
+      ],
+      "preview_total_ms": 560,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "desert_jackal_wind_up": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        20,
+        13
+      ],
+      "preview_total_ms": 500,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "desert_jackal_charge": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        20,
+        13
+      ],
+      "preview_total_ms": 360,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "desert_jackal_recover": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        20,
+        13
+      ],
+      "preview_total_ms": 350,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "desert_jackal_sleep": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        20,
+        13
+      ],
+      "preview_total_ms": 1000,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "vulture_fly": {
+      "mode": "loop",
+      "exposures": 4,
+      "canvas": [
+        26,
+        18
+      ],
+      "preview_total_ms": 640,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "vulture_wind_up": {
+      "mode": "external",
+      "exposures": 2,
+      "canvas": [
+        26,
+        18
+      ],
+      "preview_total_ms": 480,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "vulture_dive": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        26,
+        18
+      ],
+      "preview_total_ms": 200,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "vulture_perched": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        26,
+        18
+      ],
+      "preview_total_ms": 1400,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "vulture_sleep": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        26,
+        18
+      ],
+      "preview_total_ms": 1800,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "vulture_glide": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        26,
+        18
+      ],
+      "preview_total_ms": 1000,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "sand_viper_idle": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        22,
+        12
+      ],
+      "preview_total_ms": 1300,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "sand_viper_sidewind": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        22,
+        12
+      ],
+      "preview_total_ms": 600,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "sand_viper_burrow": {
+      "mode": "reversible",
+      "exposures": 2,
+      "canvas": [
+        22,
+        12
+      ],
+      "preview_total_ms": 480,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "sand_viper_breach": {
+      "mode": "external",
+      "exposures": 2,
+      "canvas": [
+        22,
+        12
+      ],
+      "preview_total_ms": 340,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "sand_viper_recover": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        22,
+        12
+      ],
+      "preview_total_ms": 350,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "sand_viper_sleep": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        22,
+        12
+      ],
+      "preview_total_ms": 1000,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dune_skink_idle": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        12,
+        6
+      ],
+      "preview_total_ms": 1100,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dune_skink_hop": {
+      "mode": "movement",
+      "exposures": 4,
+      "canvas": [
+        12,
+        6
+      ],
+      "preview_total_ms": 400,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dune_skink_graze": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        12,
+        6
+      ],
+      "preview_total_ms": 1400,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dune_skink_alert": {
+      "mode": "hold",
+      "exposures": 1,
+      "canvas": [
+        12,
+        6
+      ],
+      "preview_total_ms": 700,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    },
+    "dune_skink_rest": {
+      "mode": "loop",
+      "exposures": 2,
+      "canvas": [
+        12,
+        6
+      ],
+      "preview_total_ms": 1800,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 0
+    }
+  },
+  "duplicate_images": [],
+  "source_files_checked": [
+    "pixel_maps.json",
+    "contract.json",
+    "render_native.py",
+    "SOURCE_README.txt",
+    "canids_ART_NOTES.txt",
+    "canids_generation_prompts.json",
+    "vulture_ART_NOTES.txt",
+    "vulture_generation_prompts.json",
+    "reptiles_ART_NOTES.txt",
+    "reptiles_generation_prompts.json"
+  ],
+  "source_bounds_note": "Provided bounds were checked for containment; a PNG alone cannot establish genuine pre-crop evidence.",
+  "export_checks": {
+    "canonical_pngs_exact": true,
+    "atlas_rectangles_exact": true,
+    "composed_cells_and_strips_exact": true,
+    "gif_exposures_and_colours_exact": true,
+    "viewer_embedded_data_exact": true,
+    "explicit_source_copies_exact": true
+  }
+}
