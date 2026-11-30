@@ -405,6 +405,19 @@ func _test_ui() -> void:
 	if xs.size() != 1 or ws.size() != 1 or ui.title.box.visible:
 		bad.append("the journeys don't line up (lefts %s, rights %s)" % [str(xs.keys()), str(ws.keys())])
 	ui.title.show_main()
+	# (30 Nov, the user's title scene) the mage wakes and channels, the wisp has come; a journey started, he casts at
+	# Verdance and holds it; back on the title he wakes again
+	var tsc = ui.title._scene
+	tsc.restart()
+	await _frames(170)
+	if tsc._anim == "waking" or tsc._wisp_t < 0.0:
+		bad.append("the title's mage didn't wake (still %s, wisp %s)" % [tsc._anim, tsc._wisp_t >= 0.0])
+	g.get_viewport().get_texture().get_image().save_png(dir.path_join("ui_title_awake.png"))
+	tsc.start_journey()
+	await _frames(40)
+	if tsc._anim != "starting" or tsc._frame_now() != int(tsc.Art.ROWS["starting"][2]) or tsc._bolt_t < 0.0:
+		bad.append("the title's mage didn't cast (%s, frame %d, bolt %s)" % [tsc._anim, tsc._frame_now(), tsc._bolt_t >= 0.0])
+	tsc.restart()
 	ui.title.visible = false
 	# every beast's frames have a clear edge: nothing (a tail) cut off by the picture's border
 	var BA = load("res://scripts/boss_art.gd")

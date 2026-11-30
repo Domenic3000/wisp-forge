@@ -112,7 +112,8 @@ code).
 |---|---|---|
 | Chests, props, furniture, workshops | code-grown / hand sprites | to do |
 | Story panels (4) | code-drawn (story_art.gd) | the camp panel done 28 Nov |
-| Title screen, icons, UI | code-drawn | to do |
+| Title screen | the user's own pack (720 x 180 panorama layers, 17 title poses of the mage, the wordmark): `art/work/title/build_title.py` -> title_art.gd, drawn by title_scene.gd | done 30 Nov |
+| Icons, UI | code-drawn | to do |
 | Terrain, trees, plants, sky | shaders and code | to do |
 | Ships, stations, wrecks | code-grown | to do |
 

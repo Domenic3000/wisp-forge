@@ -1,0 +1,124 @@
+{
+  "canvas_size": [
+    384,
+    180
+  ],
+  "viewport_rect": [
+    32,
+    0,
+    320,
+    180
+  ],
+  "coordinates": "Top left origin. Add 32 to any design x to get a full-canvas x.",
+  "panorama": {
+    "size": [
+      720,
+      180
+    ],
+    "original_canvas_origin": [
+      168,
+      0
+    ],
+    "layers": {
+      "sky": "panorama/01_sky.png",
+      "stars_moon": "panorama/02_stars_moon.png",
+      "planet": "panorama/03_planet.png",
+      "planet_clouds": "panorama/04_planet_clouds.png",
+      "cloud_far": "panorama/05_cloud_far.png",
+      "cloud_near": "panorama/06_cloud_near.png",
+      "cliff": "panorama/07_cliff.png"
+    },
+    "trees": [
+      "panorama/08_trees_1.png",
+      "panorama/08_trees_2.png",
+      "panorama/08_trees_3.png",
+      "panorama/08_trees_4.png"
+    ],
+    "stars": "panorama/stars.json",
+    "layout": "source/title-layout.js",
+    "center_window": [
+      200,
+      0,
+      320,
+      180
+    ],
+    "example_5120x1440": {
+      "source_rect": [
+        40,
+        0,
+        640,
+        180
+      ],
+      "pixel_scale": 8
+    },
+    "fit": "Automatic, centered and aspect-preserving. Native view expands from 320 to 720 pixels wide. Fit with a matte outside 16:9 through 4:1.",
+    "ui_coordinates": "Continue using original 384 x 180 scene coordinates with sceneToScreen and screenToScene. Add 168 to X only when drawing into a panorama texture."
+  },
+  "layers": {
+    "sky": "layers/01_sky.png",
+    "stars_moon": "layers/02_stars_moon.png",
+    "planet": "layers/03_planet.png",
+    "planet_clouds": "layers/04_planet_clouds.png",
+    "cloud_far": "layers/05_cloud_far.png",
+    "cloud_near": "layers/06_cloud_near.png",
+    "cliff": "layers/07_cliff.png"
+  },
+  "trees": [
+    "layers/08_trees_1.png",
+    "layers/08_trees_2.png",
+    "layers/08_trees_3.png",
+    "layers/08_trees_4.png"
+  ],
+  "trees_frame_ms": 320,
+  "draw_order": [
+    "sky",
+    "stars_moon",
+    "planet",
+    "planet_clouds",
+    "cloud_far",
+    "cloud_near",
+    "cliff",
+    "trees",
+    "mage",
+    "game_overlays"
+  ],
+  "mage": {
+    "metadata": "mage/mage.json",
+    "feet": [
+      109,
+      126
+    ]
+  },
+  "logo": "optional/wisp_forge.png",
+  "logo_origin": [
+    102,
+    18
+  ],
+  "logo_size": [
+    180,
+    28
+  ],
+  "ledge_inclusive": {
+    "x_first": 92,
+    "x_last": 127,
+    "surface_y": 126
+  },
+  "moon_center": [
+    302,
+    40
+  ],
+  "stars": "stars.json",
+  "menu_rect": [
+    162,
+    90,
+    140,
+    85
+  ],
+  "sampling": "Nearest neighbour. Use integer scene offsets.",
+  "motion": {
+    "sky_and_stars": "Static. Star centers are in stars.json.",
+    "planet_clouds": "Drift horizontally a few pixels, clipped to the planet alpha inset by 2 pixels.",
+    "cloud_far_and_near": "Move independently with the near bank sliding faster.",
+    "foreground": "Move cliff, trees and mage together. Keep the mage feet attached to the ledge."
+  }
+}

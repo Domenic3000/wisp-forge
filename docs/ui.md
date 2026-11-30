@@ -32,6 +32,17 @@ Notes for development sessions on this part of the game. The rules that apply ev
   (`MENU_W`, one width), Play opens the journeys panel (`show_slots`; Back or Esc `show_main`): a card per save slot
   (`CARD_W`) and its Delete (`DEL_W`), an empty slot's card the whole row, so every row lines up. Test: `_test_ui` checks both and saves
   `ui_slots.png`.
+- The title's scene (30 Nov, the user's own "Wisp_Forge_Title" pack, `art/references/title/`): title_scene.gd draws
+  their 720 x 180 panorama (sky, stars and moon, Verdance, its clouds drifting a pixel or two clipped to the planet,
+  the cloud sea's two banks swaying, the floating rock, the trees in four frames at 320 ms), scaled by the smaller of
+  width / 320 and height / 180 (whole numbers when at least 1x), 320 to 720 columns shown round its x 360, a dark
+  indigo matte round it; their wordmark at (102, 18) with glints; the mage's 17 title poses (composed with the staff
+  by art/work/title/build_title.py into title_art.gd, base64 PNGs: the game imports no image files): waking as the
+  title opens (the wisp arrives on the second frame), channelling, a gust now and then, a glance about every 10 s;
+  `start_journey` (title_screen `set_menu_visible(false)`, a world loading) draws back and casts a bolt at Verdance
+  and holds it; `restart` (the title shown again) wakes him. The game adds the twinkle, shooting stars, motes, the
+  wisp, the gem's and eyes' glow. The old shader scene and glyph logo are gone (git history). Test: "ui" (he wakes,
+  the wisp comes, a journey's cast; ui_title_awake.png).
 - Forge cards line up (user, 22 Nov: "the forge buttons are moving based on how much text is in the box"): a
   row's cards are as tall as its tallest (GridContainer), and `_recipe_card` puts an expanding gap under the
   description, then the lock text, the cost chips and ALWAYS a button (Forge, or greyed "Locked"/"Forged"), so
