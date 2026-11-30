@@ -979,9 +979,8 @@ const ANIM_KINDS := {"day": 0, "brush": 1, "loop": 2, "near": 3, "rain": 4, "nig
 ## GLSL for every shader (Defs.glsl_prefix): FOL_PAL (64 colours), FOL_N plants with FOL_DIM (w | h << 8 | the first
 ## pixel's place in FOL_PX << 16), FOL_FLAG (1 still, 2 wood, 4 animated, its play << 3 (ANIM_KINDS), its root's
 ## column << 8, ticks a frame << 16), FOL_ANIM (the animated plants, by their number in a FOLIANIM cell), FOL_PX (four
-## palette indices a word, row by row from the top; an animated plant's four frames then their union: only the pixels
-## joined to its root, so none of its cells hangs loose (the spore puff's highest spores are drawn only where a cell
-## is)), the glow (batch 2): FOL_GLOW_S (the colours that shine on still plants, a bit per palette index: .x 0-31,
+## palette indices a word, row by row from the top; an animated plant's four frames then their union, with any loose
+## piece bridged to the rest by unseen cells (`_rooted`), so every pixel has a cell and none hangs loose), the glow (batch 2): FOL_GLOW_S (the colours that shine on still plants, a bit per palette index: .x 0-31,
 ## .y 32-63) and FOL_GLOW_A (each animated plant's), and the sets:
 ## FOL_SET_N, FOL_SET_FT (the flora type), FOL_SET_DENS, FOL_SET_A / FOL_SET_B (its plants: from, to in FOL_ITEM),
 ## FOL_ITEM (plant | its cumulative weight in 1/255ths << 8)
@@ -1094,20 +1093,55 @@ static func _glow_mask(p: Dictionary, pal: Array) -> Array:
 			m[k >> 5] |= 1 << (k & 31)
 	return m
 
-## an animated plant's union kept to the pixels joined (diagonals too) to its root on the bottom row
+## an animated plant's union with every loose piece bridged to the rest: a piece no frame joins to the plant (the Spore
+## Puff's highest spores, flying in its burst frame) gets a line of cells to the nearest pixel that is joined. Those
+## bridge cells have nothing in any frame, so they're never drawn: they only hold the piece up, so it has cells to be
+## drawn in and nothing hangs loose.
 static func _rooted(union: Array, w: int, h: int, root: int) -> Array:
+	var out := union.duplicate()
 	var keep := []
 	keep.resize(w * h)
 	keep.fill(false)
-	var st := []
 	var r0 := (h - 1) * w + clampi(root, 0, w - 1)
-	if int(union[r0]) == 0:
+	if int(out[r0]) == 0:
 		for x in w:
-			if int(union[(h - 1) * w + x]) != 0:
+			if int(out[(h - 1) * w + x]) != 0:
 				r0 = (h - 1) * w + x
 				break
-	keep[r0] = true
-	st.append(r0)
+	_fol_flood(out, keep, w, h, r0)
+	for guard in w * h:
+		# the loose pixel nearest to a joined one (by steps, diagonals counting one)
+		var best := -1
+		var bk := -1
+		var bd := w + h
+		for i in w * h:
+			if int(out[i]) == 0 or keep[i]:
+				continue
+			for k in w * h:
+				if not keep[k]:
+					continue
+				var d := maxi(absi(i % w - k % w), absi(i / w - k / w))
+				if d < bd:
+					bd = d
+					best = i
+					bk = k
+		if best < 0:
+			break
+		# a line of cells from it toward the joined pixel, then everything it joins counts as joined
+		var bx := best % w
+		var by := best / w
+		var kx := bk % w
+		var ky := bk / w
+		for t in range(1, bd):
+			var j := roundi(lerpf(by, ky, float(t) / bd)) * w + roundi(lerpf(bx, kx, float(t) / bd))
+			if int(out[j]) == 0:
+				out[j] = union[best]
+		_fol_flood(out, keep, w, h, best)
+	return out
+
+static func _fol_flood(px: Array, keep: Array, w: int, h: int, start: int) -> void:
+	keep[start] = true
+	var st := [start]
 	while not st.is_empty():
 		var i: int = st.pop_back()
 		var x := i % w
@@ -1119,10 +1153,6 @@ static func _rooted(union: Array, w: int, h: int, root: int) -> Array:
 				if nx < 0 or ny < 0 or nx >= w or ny >= h:
 					continue
 				var j := ny * w + nx
-				if not keep[j] and int(union[j]) != 0:
+				if not keep[j] and int(px[j]) != 0:
 					keep[j] = true
 					st.append(j)
-	var out := []
-	for i in w * h:
-		out.append(union[i] if keep[i] else 0)
-	return out

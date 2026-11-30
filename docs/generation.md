@@ -198,8 +198,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
   and 3 animated ones each, 16 new colours (31 in all). New in this batch: the "near" (Snapjaw, Shyleaf), "rain"
   (Rainlily) and "night" (Moonbloom) triggers (`ANIM_KINDS`, FOL_FLAG bits 3-5) and "glow", a plant's colours that shine
   in the dark (Teal Tendrils, Lantern Cap, Moonbloom: FOL_GLOW_S for still plants, FOL_GLOW_A per animated one; see
-  rendering.md). An animated plant's cells are only the pixels of its frames joined to its root (`_rooted`), so the
-  Spore Puff's highest few spores, loose in its burst frame, have no cells and aren't drawn.
+  rendering.md). A piece of an animated plant that no frame joins to the rest (the Spore Puff's highest spores, flying in
+  its burst frame) is bridged to the nearest joined pixel by a line of cells no frame draws (`_rooted`, 30 Nov; user:
+  "Is there a way to fix the missing spore pixels?"), so it has cells to be drawn in and still nothing hangs loose.
 - A "wood" plant's cells are FOLIWOOD (85: drawn wood, falls as TIMBER, collected as Wood); "still" ones keep height
   0, so they never sway. An animated plant's cells are FOLIANIM (86) wherever any of its four frames has a pixel (the
   fifth frame in FOL_PX), each keeping where in its picture it is: x (bits 16-19), mirrored (20), spent (21), y from
@@ -219,4 +220,4 @@ Notes for development sessions on this part of the game. The rules that apply ev
   another drawn plant's name, keeping its colour and height, and never touches an animated plant's cells. plants.comp
   now has the params buffer (gpu_world `sets["plants"]`, binding 1) for the mage's place. Burning, falling (LITTER) and digging (collected as Leaves, `collectAs`) are leaves'.
 - GEN_VERSION 39 (29 Nov, with batch 1; user: "im not worried about save files alot is going to keep changing"): every
-  world made before regenerates with the drawn plants; 40 with batch 2, the same way. Test: `_test_foliage` ("foliage", tests/world.gd).
+  world made before regenerates with the drawn plants; 40 with batch 2, the same way; 41 for the bridged spores (30 Nov). Test: `_test_foliage` ("foliage", tests/world.gd).

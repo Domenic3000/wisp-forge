@@ -972,6 +972,37 @@ func _test_foliage() -> void:
 			kinds[String(pp["anim"])] = true
 	var tables_ok: bool = kinds.has("near") and kinds.has("rain") and kinds.has("night") and not glsl.contains("FOL_GLOW_S = uvec2(0u, 0u)") \
 		and Defs.Foliage.palette().size() <= 64 and kinds.size() == Defs.Foliage.ANIM_KINDS.size()
+	# every pixel of every animated plant's frames has a cell, and the cells are one piece (30 Nov: the Spore Puff's
+	# flying spores, bridged by unseen cells)
+	var bridged := 0
+	for pp in Defs.Foliage.PLANTS:
+		if not pp.has("frames"):
+			continue
+		var fr0: Array = pp["frames"][0]
+		var fw: int = String(fr0[0]).length()
+		var fh: int = fr0.size()
+		var un := []
+		un.resize(fw * fh)
+		un.fill(0)
+		for fr in pp["frames"]:
+			for y in fh:
+				for x in fw:
+					if String(fr[y])[x] != ".":
+						un[y * fw + x] = 1
+		var fcells: Array = Defs.Foliage._rooted(un, fw, fh, int(pp.get("root", fw / 2)))
+		var kp := []
+		kp.resize(fw * fh)
+		kp.fill(false)
+		var r0 := -1
+		for x in fw:
+			if r0 < 0 and int(fcells[(fh - 1) * fw + x]) != 0:
+				r0 = (fh - 1) * fw + x
+		Defs.Foliage._fol_flood(fcells, kp, fw, fh, r0)
+		for i in fw * fh:
+			if int(fcells[i]) != 0 and int(un[i]) == 0:
+				bridged += 1
+			if (int(un[i]) != 0 and int(fcells[i]) == 0) or (int(fcells[i]) != 0 and not kp[i]):
+				tables_ok = false
 	for st in [["jungle", "Thornvine Jungle"], ["grove", "Mirecap Grove"]]:
 		var mc := _biome_mid_col(st[0])
 		if mc < 0:
@@ -1014,8 +1045,8 @@ func _test_foliage() -> void:
 				pl2["%d:%d" % [int((c + i % 20) / 6), (v >> 26) & 15]] = true
 		var ok2: bool = n2 >= 40 and own * 10 >= n2 * 9 and pl2.size() >= 6 and bad2.is_empty() and tables_ok
 		_ok("drawn foliage grows in %s: its own plants in its own colours" % st[1], ok2,
-			"%d cells (%d wood, %d in this biome's colours), %d of animated plants, about %d plants; triggers %s, glow and palette (%d colours) %s%s" % [n2, wd2, own, an2,
-			pl2.size(), str(kinds.keys()), Defs.Foliage.palette().size() - 1, tables_ok, ("; " + ", ".join(bad2.slice(0, 5))) if not bad2.is_empty() else ""])
+			"%d cells (%d wood, %d in this biome's colours), %d of animated plants, about %d plants; triggers %s, glow, palette (%d colours) and every animated pixel on a cell (%d unseen bridge cells) %s%s" % [n2, wd2, own, an2,
+			pl2.size(), str(kinds.keys()), Defs.Foliage.palette().size() - 1, bridged, tables_ok, ("; " + ", ".join(bad2.slice(0, 5))) if not bad2.is_empty() else ""])
 
 ## the PLANTS index of animated plant k (its number in a FOLIANIM cell)
 func _fol_anim_plant(k: int) -> int:

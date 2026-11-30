@@ -10800,9 +10800,9 @@ func _respawn() -> void:
 
 # ================================================================== save ===
 const OLD_SAVE_PATH := "user://wispforge_save.json"
-const GEN_VERSION := 40            # bump when the structure generator changes; older planets regenerate
+const GEN_VERSION := 41            # bump when the structure generator changes; older planets regenerate
 # (39, 29 Nov: drawn foliage, the user's batch 1; user: "im not worried about save files alot is going to keep changing";
-# 40, 29 Nov: batch 2, the jungle's and the grove's, on the same word)
+# 40, 29 Nov: batch 2, the jungle's and the grove's, on the same word; 41, 30 Nov: the Spore Puff's bridged spores)
 const WORLD_MAGIC := 0x57465732   # "WFW2": foreground cells, then the background layer
 const SEEN_MAGIC := 0x5345454e    # "SEEN": then the seen map (gpu_world.seen_bytes), compressed on its own
 var planet_state := {}            # per-planet facts saved with the world (boss defeated, where you were)
