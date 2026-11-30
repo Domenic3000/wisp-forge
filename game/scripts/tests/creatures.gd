@@ -2490,9 +2490,41 @@ func _test_deepcaves() -> void:
 	var rows := []
 	var all_ok := true
 	var shot := false
+	# ---- the Rime Bat roosting (first, before any fire is spat about the room: it shied from it) ----
+	_go(dc_at.call(30, RH - 8))
+	await _frames(20)
+	var rb = g.spawn_enemy("c_rimebat", dc_at.call(100, RH - 12))
+	rb.d = rb.d.duplicate(true)
+	rb.d["def"]["temper"] = "neutral"
+	rb.act = ""
+	rb.move = ""
+	await _frames(5)
+	rb.doing = "roost"
+	rb.doing_t = 900
+	rb.goal_p = Ecology.find_ceiling(g, rb)
+	var roosted := false
+	for f in 480:
+		await _frames(1)
+		rb.doing = "roost"
+		rb.doing_t = maxi(rb.doing_t, 500)
+		if g.overlay._roosting(rb):
+			roosted = true
+			for f3 in 10:
+				await _frames(1)
+				rb.doing = "roost"
+				rb.doing_t = maxi(rb.doing_t, 500)
+			break
+	var hang: String = g.overlay._bird_frame(rb, "rimebat")
+	rb.doing_t = 100
+	var doze: String = g.overlay._bird_frame(rb, "rimebat")
+	var bat_ok: bool = roosted and hang.begins_with("rimebat_p") and doze.begins_with("rimebat_s")
+	all_ok = all_ok and bat_ok
+	g.enemies.clear()
+	await _frames(2)
+	rows.append("%srime bat at its roost %s, hanging %s, dozing %s" % ["" if bat_ok else "(!) ", roosted, hang, doze])
 	# ---- each fighter alone with you a while ----
 	for spec in [["c_icecrawler", "icecrawler", ["_wu", "_c"]], ["c_ashbeetle", "ashbeetle", ["_wu", "_c|_sl"]],
-			["c_cinderslug", "cinderslug", ["_wu1", "_wu2", "_sp"]]]:
+			["c_cinderslug", "cinderslug", ["_wu1", "_wu2", "_sp"]], ["c_magmahound", "magmahound", ["_wu", "_c|_sp"]]]:
 		_go(dc_at.call(30, RH - 8))
 		await _frames(20)
 		var fe = g.spawn_enemy(spec[0], dc_at.call(95, RH - 7))
@@ -2535,35 +2567,7 @@ func _test_deepcaves() -> void:
 		rows.append("%s%s: %s, asleep %s%s" % ["" if ok else "(!) ", spec[1], ", ".join(keys), zz, (", fire %s" % (fires > 0)) if spec[1] == "cinderslug" else ""])
 		g.enemies.clear()
 		await _frames(2)
-	# ---- the Rime Bat roosting ----
-	var rb = g.spawn_enemy("c_rimebat", dc_at.call(100, RH - 12))
-	rb.d = rb.d.duplicate(true)
-	rb.d["def"]["temper"] = "neutral"
-	rb.act = ""
-	rb.move = ""
-	await _frames(5)
-	rb.doing = "roost"
-	rb.doing_t = 900
-	rb.goal_p = Ecology.find_ceiling(g, rb)
-	var roosted := false
-	for f in 480:
-		await _frames(1)
-		rb.doing = "roost"
-		rb.doing_t = maxi(rb.doing_t, 500)
-		if g.overlay._roosting(rb):
-			roosted = true
-			for f3 in 10:
-				await _frames(1)
-				rb.doing = "roost"
-				rb.doing_t = maxi(rb.doing_t, 500)
-			break
-	var hang: String = g.overlay._bird_frame(rb, "rimebat")
-	rb.doing_t = 100
-	var doze: String = g.overlay._bird_frame(rb, "rimebat")
-	var bat_ok: bool = roosted and hang.begins_with("rimebat_p") and doze.begins_with("rimebat_s")
-	all_ok = all_ok and bat_ok
-	rows.append("%srime bat at its roost %s, hanging %s, dozing %s" % ["" if bat_ok else "(!) ", roosted, hang, doze])
-	_ok("the rime crawler, ash beetle, cinder slug and rime bat fight, crawl, spit, roost and sleep in the user's frames", all_ok,
+	_ok("the rime crawler, ash beetle, cinder slug, magma hound and rime bat fight, crawl, spit, roost and sleep in the user's frames", all_ok,
 		"; ".join(rows) + "; picture deepcaves.png")
 	g.enemies.clear()
 	g.stamps.append({"x0": dc_c.x, "y0": dc_c.y, "w": RW, "h": RH, "data": dc_clear, "ax": dc_c.x, "aw": RW})

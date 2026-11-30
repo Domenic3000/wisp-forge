@@ -840,7 +840,7 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite", "c_leech": "leech",
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink",
 	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
-	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -849,7 +849,7 @@ const HAND_PUFFERS := {"c_sporepuff": "sporepuff"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
 const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram",
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_prismbeetle": "prismbeetle", "c_icecrawler": "icecrawler",
-	"c_ashbeetle": "ashbeetle"}
+	"c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound"}
 ## the hand-drawn spitters that crawl (on the ground or the roof): foe type -> the name its frames go by
 ## (`_spitter_frame`)
 const HAND_SPITTERS := {"c_glowworm": "glowworm", "c_cinderslug": "cinderslug"}
@@ -1089,6 +1089,8 @@ func _charger_frame(e, n: String) -> String:
 			return n + "_r"
 	if e.act == "go" or e.leaping or e.air_on:
 		return n + ("_l" if tex.has(n + "_l") else "_w2")
+	if e.act == "recover" and mk == "spit" and e.act_len - e.act_t < 12 and tex.has(n + "_sp"):
+		return n + "_sp"                 # (jaws open as it spits: the Magma Hound's, 30 Nov)
 	if e.act == "recover" and e.act_len - e.act_t < 15:
 		return n + "_r"
 	if absf(e.vx) > 0.1:

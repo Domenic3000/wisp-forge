@@ -1,0 +1,371 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "Top left; rectangles [x,y,w,h]; origin in pixel-edge coordinates.",
+  "palette": {
+    "transparent_id": 0,
+    "opaque": [
+      "#1a0a08",
+      "#4a1a14",
+      "#8a3a1a",
+      "#ff8a2a",
+      "#ffd23a"
+    ]
+  },
+  "creatures": {
+    "magma_hound": {
+      "name": "Magma Hound",
+      "facing": "right",
+      "frame_size": [
+        28,
+        20
+      ],
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "origin": [
+            14,
+            20
+          ],
+          "mode": "loop",
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "pose": "Alert",
+              "rect": [
+                0,
+                0,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                28,
+                20
+              ],
+              "grounded": true
+            },
+            {
+              "file": "frames/idle_02.png",
+              "pose": "Breathe",
+              "rect": [
+                28,
+                0,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                28,
+                20
+              ],
+              "grounded": true
+            }
+          ],
+          "preview_ms": [
+            380,
+            380
+          ]
+        },
+        "trot": {
+          "row": 1,
+          "origin": [
+            14,
+            20
+          ],
+          "mode": "movement",
+          "frames": [
+            {
+              "file": "frames/trot_01.png",
+              "pose": "Diagonal reach",
+              "rect": [
+                0,
+                20,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                28,
+                20
+              ],
+              "grounded": true
+            },
+            {
+              "file": "frames/trot_02.png",
+              "pose": "Passing",
+              "rect": [
+                28,
+                20,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                28,
+                20
+              ],
+              "grounded": true
+            },
+            {
+              "file": "frames/trot_03.png",
+              "pose": "Opposite reach",
+              "rect": [
+                56,
+                20,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                28,
+                20
+              ],
+              "grounded": true
+            },
+            {
+              "file": "frames/trot_04.png",
+              "pose": "Passing",
+              "rect": [
+                84,
+                20,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                28,
+                20
+              ],
+              "grounded": true
+            }
+          ],
+          "preview_ms": [
+            120,
+            120,
+            120,
+            120
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "origin": [
+            14,
+            20
+          ],
+          "mode": "hold",
+          "frames": [
+            {
+              "file": "frames/wind_up_01.png",
+              "pose": "Head low, fissures bright",
+              "rect": [
+                0,
+                40,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                28,
+                20
+              ],
+              "grounded": true
+            }
+          ],
+          "preview_ms": [
+            320
+          ]
+        },
+        "gallop": {
+          "row": 3,
+          "origin": [
+            14,
+            20
+          ],
+          "mode": "movement",
+          "frames": [
+            {
+              "file": "frames/gallop_01.png",
+              "pose": "Gather",
+              "rect": [
+                0,
+                60,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                28,
+                19
+              ],
+              "grounded": false
+            },
+            {
+              "file": "frames/gallop_02.png",
+              "pose": "Hind push",
+              "rect": [
+                28,
+                60,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                28,
+                20
+              ],
+              "grounded": true
+            },
+            {
+              "file": "frames/gallop_03.png",
+              "pose": "Full extension",
+              "rect": [
+                56,
+                60,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                28,
+                17
+              ],
+              "grounded": false
+            },
+            {
+              "file": "frames/gallop_04.png",
+              "pose": "Fore catch",
+              "rect": [
+                84,
+                60,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                4,
+                28,
+                20
+              ],
+              "grounded": true
+            }
+          ],
+          "preview_ms": [
+            80,
+            80,
+            100,
+            80
+          ]
+        },
+        "spit_fire": {
+          "row": 4,
+          "origin": [
+            14,
+            20
+          ],
+          "mode": "hold",
+          "frames": [
+            {
+              "file": "frames/spit_fire_01.png",
+              "pose": "Open jaws",
+              "rect": [
+                0,
+                80,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                28,
+                20
+              ],
+              "grounded": true
+            }
+          ],
+          "preview_ms": [
+            150
+          ],
+          "event_on_entry": "fire_release"
+        },
+        "recover": {
+          "row": 5,
+          "origin": [
+            14,
+            20
+          ],
+          "mode": "hold",
+          "frames": [
+            {
+              "file": "frames/recover_01.png",
+              "pose": "Exhale",
+              "rect": [
+                0,
+                100,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                28,
+                20
+              ],
+              "grounded": true
+            }
+          ],
+          "preview_ms": [
+            240
+          ]
+        },
+        "asleep": {
+          "row": 6,
+          "origin": [
+            14,
+            20
+          ],
+          "mode": "hold",
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "pose": "Curled up",
+              "rect": [
+                0,
+                120,
+                28,
+                20
+              ],
+              "occupied_bounds_xyxy": [
+                3,
+                9,
+                26,
+                20
+              ],
+              "grounded": true
+            }
+          ],
+          "preview_ms": [
+            750
+          ]
+        }
+      }
+    }
+  },
+  "gameplay_tags": [
+    "fireproof",
+    "hunter",
+    "charge",
+    "fire_spit"
+  ],
+  "timing": "Adjustable preview milliseconds. Game movement, immunity, attacks, and projectile spawning are external."
+}

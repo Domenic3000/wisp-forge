@@ -106,6 +106,8 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the cloud go, deflates) and the Mycelite (a hopper, `_hopper_frame`, in the frogs' rows; its idle "croak" puffs its
   cap without the croak's sound, ecology.gd). The plant that was the Spore Puff is the Puffcap. Tests: "sporepuff",
   "frogs".
+- The Magma Hound (30 Nov, the user's own sheet): `_charger_frame`, which now shows a charger's `_sp` (jaws open) for
+  12 ticks after it spits, where it has one. Test "deepcaves". Every creature of the first planet is the user's art now.
 - The early foes redrawn (30 Nov, the user's own sheets; user: "are there any ealier enemies that we did in the
   beggining that could use a re-work to the new sprite configuration"): the cave bat (overlay `_bat_frame`: hanging
   awake while you're within 110 cells, asleep otherwise, drawn with its grip on the roof; its wind-up, dive and
