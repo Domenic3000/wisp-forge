@@ -194,6 +194,15 @@ Notes for development sessions on this part of the game. The rules that apply ev
   into a brick hut; Bramblehorn calls boars, roused; Vulkhar calls imps in reach). Since bosses break in, a test
   that expects one to "come" accepts it getting to you either way.
 
+## Guardians in the user's own frames (30 Nov)
+- The user draws the guardians as sheets in the row-per-state layout, as the creatures (user: "we should do the
+  gaurdians next before moving to the next planet"), about two to three times a creature's size; Brambelthorn too, at
+  the others' size (about 56 x 72; "we should re-do the brambelthorn the same way as all the other creatures"). Each is
+  drawn from its own frames (overlay HAND_DRAWN "boss_<biome>") by its own picker.
+- The Bog Mother (marsh): 64 x 48, overlay `_bogmother_frame`: hop (crouched, rising, falling), slam (reared up through
+  the wind-up and the leap, spread wide as she lands), spit (drawing in, mouth open), summon (the sac swelling, full),
+  recover, asleep. Test "bogmother" (her `_test_guardians` run, then a fight and her states).
+
 ## Brambelthorn's fight (agreed 28 Nov, to build)
 - The forest guardian Bramblehorn is renamed Brambelthorn (user: "yes we can rename him"), drawn by the code version
   in art/ (art/README.md). He is about 96 pixels tall to the mage's 24: his body needs about 40 x 80 cells.

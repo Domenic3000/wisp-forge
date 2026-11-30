@@ -2679,6 +2679,72 @@ func _test_dungeon() -> void:
 	_go(start_pos)
 
 
+## The Bog Mother in the user's frames (30 Nov, `_bogmother_frame`): called at her altar and fought as every guardian
+## is (`_test_guardians` for the marsh), then a fight by you, her frames gathered, and each of her states set up and its
+## frame read. Picture bogmother.png. Run alone ("bogmother").
+func _test_bogmother() -> void:
+	await _test_guardians(["marsh"])
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 40, 200, 70, 4)
+	var you_a: float = float(st.x + 20) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var bm_a: float = float(st.x + 110) / float(Defs.NS) * TAU
+	var bm = g.spawn_enemy("boss_marsh", Vector2(cos(bm_a), sin(bm_a)) * (g.gpu.surf_at(bm_a).x + 16.0))
+	bm.awake = true
+	var seen := {}
+	var shot := false
+	for f in 1200:
+		var key: String = g.overlay._bogmother_frame(bm)
+		seen[key] = true
+		if (key == "bogmother_sl2" or key == "bogmother_su2") and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("bogmother.png"))
+		g.player.hp = g.player.max_hp
+		await _frames(1)
+	var keys := seen.keys()
+	keys.sort()
+	var bad := []
+	var chk := func(what: String, got: String, want: String) -> void:
+		if got != want:
+			bad.append("%s showed %s" % [what, got])
+	bm.asleep = false
+	bm.crouch_t = 0
+	bm.off_t = 0
+	bm.vy = 0.0
+	bm.act = "windup"
+	bm.act_len = 30
+	bm.act_t = 20
+	for mv in [["slam", "_sl1"], ["spit", "_sp1"], ["summon", "_su1"]]:
+		bm.move = mv[0]
+		chk.call(mv[0] + " wind-up", g.overlay._bogmother_frame(bm), "bogmother" + mv[1])
+	bm.act = "recover"
+	bm.act_len = 30
+	bm.act_t = 26
+	for mv in [["slam", "_sl2"], ["spit", "_sp2"], ["summon", "_su2"]]:
+		bm.move = mv[0]
+		chk.call(mv[0] + " just after", g.overlay._bogmother_frame(bm), "bogmother" + mv[1])
+	bm.act = ""
+	bm.move = ""
+	bm.off_t = 5
+	bm.vy = -2.0
+	chk.call("hopping up", g.overlay._bogmother_frame(bm), "bogmother_h2")
+	bm.vy = 2.0
+	chk.call("coming down", g.overlay._bogmother_frame(bm), "bogmother_h3")
+	bm.off_t = 0
+	bm.asleep = true
+	chk.call("asleep", g.overlay._bogmother_frame(bm), "bogmother_s")
+	bm.asleep = false
+	var hop_ok: bool = keys.any(func(k): return String(k).begins_with("bogmother_h"))
+	var move_ok: bool = keys.any(func(k): return String(k).begins_with("bogmother_sl") or String(k).begins_with("bogmother_sp") or String(k).begins_with("bogmother_su"))
+	_ok("the bog mother hops, slams, spits and calls slimes in the user's frames", bad.is_empty() and hop_ok and move_ok,
+		"in a fight %s%s; picture bogmother.png" % [", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
+	g.enemies.clear()
+	_go(start_pos)
+
+
 ## Vulkhar's own frames (28 Nov, the user's two sheets): he sleeps, wakes as you come near (rising, then moving),
 ## walks, crouches and leaps and lands, holds his fire back and throws it, calls imps, and below 40% health shows the
 ## enraged sheet; beaten, he crumbles where he fell (overlay `_golem_frame`, `_draw_golem_fall`). Pictures

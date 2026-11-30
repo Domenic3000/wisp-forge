@@ -259,6 +259,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_dungeon()
+		elif only == "bogmother":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_bogmother()
 		elif only == "viper":
 			_go(g.player.pos)
 			await _frames(60)

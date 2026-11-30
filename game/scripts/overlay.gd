@@ -840,7 +840,8 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite", "c_leech": "leech",
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink",
 	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
-	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound",
+	"boss_marsh": "bogmother"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -1008,6 +1009,44 @@ func _mound_top(e) -> Vector2:
 			return p
 		p += up
 	return Vector2.INF
+
+## The Bog Mother's frame (30 Nov, the user's sheet, 64 x 48; timings from its spec in ticks): asleep, settled flat;
+## winding up her slam, reared up on her hind feet; her spit, drawing in; her call for slimes, the sac swelling; through
+## the slam's leap, reared rising and hopping down; just after it lands, spread wide on the impact (14 ticks); just
+## after a spit, mouth open (9); after a call, the sac full (28); else the first part of a recovery, settling (16);
+## crouched before a hop, rising and falling in it; else her throat pulsing (27 ticks a frame).
+func _bogmother_frame(e) -> String:
+	var n := "bogmother"
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return n + "_s"
+	var mk: String = String(e.move).rstrip("0123456789")
+	if e.act == "windup":
+		match mk:
+			"slam":
+				return n + "_sl1"
+			"spit":
+				return n + "_sp1"
+			"summon":
+				return n + "_su1"
+		return n + "_h1"
+	if e.act == "go" and mk == "slam":
+		return n + ("_sl1" if e.vy < 0.0 else "_h3")
+	if e.act == "recover":
+		var since: int = e.act_len - e.act_t
+		if mk == "slam" and since < 14:
+			return n + "_sl2"
+		if mk == "spit" and since < 9:
+			return n + "_sp2"
+		if mk == "summon" and since < 28:
+			return n + "_su2"
+		if since < 16:
+			return n + "_r"
+	if e.crouch_t > 0:
+		return n + "_h1"
+	if e.off_t > 1:
+		return n + ("_h2" if e.vy < 0.0 else "_h3")
+	return n + ("_i2" if (t / 27) % 2 == 1 else "")
 
 ## A crawling spitter's frame (30 Nov, the user's Glow Worm, drawn hanging from the roof, and Cinder Slug; any drawn
 ## the same way: `<n>` idle 1, `<n>_i2`, `_c1..4` crawling, `_wu1..2` the wind-up, `_sp` the spit, `_r` recovering,
@@ -1217,6 +1256,8 @@ func _boss_frame(e) -> String:
 		return _leech_frame(e)
 	if HAND_SPITTERS.has(e.type):
 		return _spitter_frame(e, HAND_SPITTERS[e.type])
+	if e.type == "boss_marsh":
+		return _bogmother_frame(e)
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):

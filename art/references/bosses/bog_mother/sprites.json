@@ -1,0 +1,362 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "rect [x,y,w,h], origin in pixel-edge coordinates from top left",
+  "palette": {
+    "transparent_id": 0,
+    "opaque": {
+      "ink": "#252923",
+      "deep": "#39402D",
+      "moss": "#555C39",
+      "olive": "#737849",
+      "sage": "#94945D",
+      "lichen": "#B2AA75",
+      "peat": "#534130",
+      "bark": "#73513A",
+      "clay": "#92694A",
+      "sand": "#B69B73",
+      "shade": "#8E8364",
+      "cream": "#D2C39A",
+      "ivory": "#EBDBB4",
+      "amber": "#D69037",
+      "sun": "#F6BC5E",
+      "mouth": "#472C30",
+      "tongue": "#A86A62"
+    }
+  },
+  "creatures": {
+    "bog_mother": {
+      "name": "The Bog Mother",
+      "biome": "marsh",
+      "facing": "right",
+      "frame_size": [
+        64,
+        48
+      ],
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                64,
+                48
+              ],
+              "pose": "Throat relaxed",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                9,
+                60,
+                48
+              ]
+            },
+            {
+              "file": "frames/idle_02.png",
+              "rect": [
+                64,
+                0,
+                64,
+                48
+              ],
+              "pose": "Throat pulsing",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                9,
+                60,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            450,
+            450
+          ]
+        },
+        "hop": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "frames/hop_01.png",
+              "rect": [
+                0,
+                48,
+                64,
+                48
+              ],
+              "pose": "Crouch",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                17,
+                60,
+                48
+              ]
+            },
+            {
+              "file": "frames/hop_02.png",
+              "rect": [
+                64,
+                48,
+                64,
+                48
+              ],
+              "pose": "Rising",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                61,
+                45
+              ]
+            },
+            {
+              "file": "frames/hop_03.png",
+              "rect": [
+                128,
+                48,
+                64,
+                48
+              ],
+              "pose": "Falling",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                2,
+                7,
+                62,
+                39
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            200,
+            160,
+            160
+          ]
+        },
+        "slam": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "frames/slam_01.png",
+              "rect": [
+                0,
+                96,
+                64,
+                48
+              ],
+              "pose": "Rear up",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                2,
+                59,
+                48
+              ]
+            },
+            {
+              "file": "frames/slam_02.png",
+              "rect": [
+                64,
+                96,
+                64,
+                48
+              ],
+              "pose": "Crash",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                0,
+                24,
+                62,
+                48
+              ],
+              "game_event_hint_on_entry": "ground_impact"
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            350,
+            220
+          ]
+        },
+        "spit": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "frames/spit_01.png",
+              "rect": [
+                0,
+                144,
+                64,
+                48
+              ],
+              "pose": "Gather mud",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                10,
+                59,
+                48
+              ]
+            },
+            {
+              "file": "frames/spit_02.png",
+              "rect": [
+                64,
+                144,
+                64,
+                48
+              ],
+              "pose": "Release",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                4,
+                7,
+                63,
+                48
+              ],
+              "game_event_hint_on_entry": "release_mud_ball"
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            280,
+            150
+          ]
+        },
+        "summon": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "frames/summon_01.png",
+              "rect": [
+                0,
+                192,
+                64,
+                48
+              ],
+              "pose": "Draw breath",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                7,
+                59,
+                48
+              ]
+            },
+            {
+              "file": "frames/summon_02.png",
+              "rect": [
+                64,
+                192,
+                64,
+                48
+              ],
+              "pose": "Full vocal sac",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                4,
+                60,
+                48
+              ],
+              "game_event_hint_on_entry": "call_slimes"
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            320,
+            460
+          ]
+        },
+        "recover": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "frames/recover_01.png",
+              "rect": [
+                0,
+                240,
+                64,
+                48
+              ],
+              "pose": "Settling",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                14,
+                59,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            260
+          ]
+        },
+        "asleep": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "rect": [
+                0,
+                288,
+                64,
+                48
+              ],
+              "pose": "Eyes closed",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                18,
+                59,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            900
+          ]
+        }
+      }
+    }
+  },
+  "timing": "Adjustable preview durations. Game state selects poses and triggers mud balls, slime spawns, and impact."
+}
