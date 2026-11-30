@@ -699,6 +699,12 @@ static func _life(g, e, tgt, dist: float, gacc: float, spd: float, go: String) -
 				e.goal_p = find_ceiling(g, e)
 			if e.goal_p == Vector2.ZERO:
 				e.doing = "coil"
+			elif e.pos.distance_to(e.goal_p) < 9.0:
+				# (the last stretch straight up to it, 30 Nov: a flier's steering keeps it off the rock, so it hung
+				# 6 cells short of the roof)
+				e.pos = e.pos.move_toward(e.goal_p, 0.4)
+				e.vx = 0.0
+				e.vy = 0.0
 			elif fly_to(g, e, e.goal_p, spd):
 				e.pos = e.goal_p
 				e.vx = 0.0

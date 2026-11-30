@@ -1,0 +1,70 @@
+PRISM BEETLE — NATIVE ART NOTES
+
+Contract
+  Exact native canvas: 22 x 13 RGBA pixels, facing right.
+  Logical world origin: edge coordinate (11, 13), below pixel row 12.
+  All 13 poses touch row 12. Occupied image bounds are not collision bounds.
+  Animations: idle 2; walk 4; wind_up 1; charge 4; recover 1; sleep 1.
+  Shared palette is decoded directly from contract.json. Transparency is ID 0.
+  All exported alpha is 0 or 255. Native PNGs have no checkerboard or guides.
+
+Design
+  Stout purple elytra with a curved seam and three rooted pink crystal clusters.
+  A small forward head, paired pincer shapes, articulated antennae, teal eye.
+  Six anatomical leg chains: three bright near legs and three shaded far legs.
+  Feet are authored two-pixel clusters attached to a tibia, never lone black dots.
+  Far limbs can be partly occluded during the alternating tripod cycle.
+  Crystal clusters and shell are one rigid local map. Integer translations move
+  every spike with its shell; crystals do not flicker, float, or resize.
+  No scene, ground pixels, halo, particles, or red warning overlay is present.
+
+Motion
+  Idle 01 guards; idle 02 changes one antenna tip to create a small twitch.
+  Walk cycles alternate tripod A (near hind, far middle, near fore) and tripod B
+  (far hind, near middle, far fore). Planted feet move left relative to the body;
+  airborne feet return right. The shell lowers one pixel on contact and rises on
+  passing. The fixed world origin and final ground row remain unchanged.
+  Wind-up lowers the beetle one pixel and spreads its feet; pincers reach forward
+  and the antennae sweep back. Charge keeps this low body and uses a wider, faster
+  four-frame stride. Recover spreads the forefeet for braking.
+  Sleep lowers the shell two pixels, folds the legs, and closes the eye.
+
+Timing and game use
+  Idle 550 ms/frame, walk 150 ms/frame, wind_up 500 ms, charge 80 ms/frame,
+  recover 300 ms, sleep 1000 ms are adjustable preview defaults.
+  Walking and charging should advance from runtime movement. Wind-up, charge
+  onset, recovery and sleep selection remain externally controlled.
+  attack_sequence.gif is a demonstration loop, not gameplay transition logic.
+  No collision shape, damage, movement speed or AI integration is implied.
+
+Editable source and checks
+  author_prism_beetle.py defines the fixed indexed shell/head clusters, six leg
+  chains and poses. It renders directly onto a 38 x 29 overscan canvas with an
+  8-pixel margin before cropping the native frame. This is genuine overscan,
+  not padding added after a crop. Every outside pixel is transparent.
+  pixel_maps.json stores the exact 22-character rows for all 13 native frames.
+  frame_metadata.json records occupied/source bounds, leg chains, rigid crystal
+  translations, durations, origins, ground contacts and overscan paths.
+  validation.json records size, alpha, palette, connectivity and ground gates.
+  source_and_gait_checks.json records exact source reproduction, full overscan
+  comparisons, rigid crystal checks, unique frames and planted-foot sweeps.
+
+Visual review
+  Inspected every pose at 10x nearest-neighbor scale in review_contact.png and
+  the complete 1x native strip. Confirmed beetle identity, all three rooted
+  crystal shapes, near/far leg contrast, pincer direction, readable sleep pose,
+  fixed ground support, distinct charge poses and a coherent four-frame wrap.
+  The parent reviewer independently confirmed that the beetle, crystals,
+  near/far legs and sleep pose read clearly. Art is frozen after focused checks.
+
+Files
+  Native exports: ../../input/native/prism_beetle_*.png
+  Reference prompt and provenance: generation_prompts.txt
+  Enlarged contact: review_contact.png
+  Native-size strip: native_scale_review.png
+  Key previews: idle.gif, walk.gif, charge.gif, attack_sequence.gif
+  Genuine source renders: overscan/*_overscan.png
+
+The generated transparent concept was used as a preview-only design reference.
+Final native art is independently authored at target resolution; the concept
+was not shrunk, filtered, traced or quantized to produce game frames.

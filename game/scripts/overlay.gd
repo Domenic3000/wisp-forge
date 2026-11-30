@@ -816,7 +816,8 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad", "c_mosslurker": "mosslurker", "c_glowmoth": "glowmoth",
 	"c_rootcrawler": "rootcrawler", "c_frostwolf": "frostwolf", "c_snowowl": "snowowl",
 	"c_craghawk": "craghawk", "c_ram": "ram", "c_sporepuff": "sporepuff", "c_mycelite": "mycelite", "c_leech": "leech",
-	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink",
+	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -824,7 +825,7 @@ const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogt
 const HAND_PUFFERS := {"c_sporepuff": "sporepuff"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
 const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram",
-	"c_hyena": "hyena", "c_jackal": "jackal"}
+	"c_hyena": "hyena", "c_jackal": "jackal", "c_prismbeetle": "prismbeetle"}
 ## the hand-drawn grazers: foe type -> the name its frames go by (`_grazer_frame`; the Snow Hare is the Meadow Hare
 ## recoloured)
 const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "deer", "c_skink": "skink"}
@@ -832,10 +833,14 @@ const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "de
 const HAND_BURROWERS := {"c_sandviper": "sandviper"}
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
 const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth", "c_snowowl": "snowowl", "c_craghawk": "craghawk",
-	"c_vulture": "vulture"}
+	"c_vulture": "vulture", "c_shardbat": "shardbat"}
+## the hand-drawn birds that hang from a cave roof (their perched and asleep frames upside down, by the top row: drawn
+## with that row on the roof)
+const HAND_HANGERS := {"c_shardbat": true}
 ## each hand-drawn flier's timings in ticks, from its spec: asleep, perched and flying a frame, the dive a frame, and
 ## where in the wind-up (the share of it still to go) the second wind-up frame comes in
 const BIRD_TICKS := {
+	"shardbat": {"s": 60, "p": 42, "f": 6.6, "d": 6, "w": 0.5},       # (30 Nov, its spec: 1000, 700, 110, 100 ms)
 	"vulture": {"s": 54, "p": 42, "f": 9.6, "d": 6, "w": 0.5, "glide": 300, "g": 30},  # (30 Nov, its spec: 900, 700, 160, 100, 500 ms; it soars)
 	"greenwing": {"s": 66, "p": 48, "f": 6.25, "d": 6, "w": 0.42},      # (the Greenwing's spec: 1100, 800, 100, 100 ms)
 	"glowmoth": {"s": 50, "p": 30, "f": 5.0, "d": 6, "w": 0.5},        # (29 Nov, the moth's spec: 50, 30, 5, 6 ticks)
@@ -975,6 +980,26 @@ func _mound_top(e) -> Vector2:
 			return p
 		p += up
 	return Vector2.INF
+
+## The Glow Worm's frame (30 Nov, the user's sheet, 10 x 12, drawn hanging from the roof; timings from its spec in
+## ticks): asleep or resting, curled up dim; winding up a spit, its glow brightening (half the wind-up each); for 10
+## ticks after it spits, the spit, then recovering; crawling along the roof (or climbing to it), the crawl (10 ticks a
+## frame); else dangling on its thread (39 ticks a frame).
+func _glowworm_frame(e) -> String:
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on and e.climb <= 0):
+		return "glowworm_s"
+	if e.act == "windup":
+		return "glowworm_wu1" if e.act_t > e.act_len / 2 else "glowworm_wu2"
+	if e.act == "recover":
+		var since: int = e.act_len - e.act_t
+		if since < 10:
+			return "glowworm_sp"
+		if since < 20:
+			return "glowworm_r"
+	if e.climb > 0 or absf(e.vx) > 0.1:
+		return "glowworm_c%d" % (1 + (t / 10) % 4)
+	return "glowworm" + ("_i2" if (t / 39) % 2 == 1 else "")
 
 ## A grazer's frame (29 Nov, the user's Meadow Hare and Glade Deer sheets; the Snow Hare the hare in its colours; any
 ## grazer drawn the same way: `<n>` idle 1, `<n>_i2`, `_h1..4` the bound or run, `_w1..4` a walk if it has one, `_g1..2`
@@ -1122,6 +1147,11 @@ func _bird_frame(e, n: String) -> String:
 	var bt: Dictionary = BIRD_TICKS.get(n, BIRD_TICKS["greenwing"])
 	if e.asleep:
 		return n + "_s%d" % (1 + (t / int(bt["s"])) % 2)
+	if _roosting(e):
+		# (hanging from the roof, 30 Nov, the Shard Bat: awake, then dozing for the last 400 ticks of its roost)
+		if e.doing_t < 400:
+			return n + "_s%d" % (1 + (t / int(bt["s"])) % 2)
+		return n + "_p%d" % (1 + (t / int(bt["p"])) % 2)
 	if e.move.begins_with("dive") and e.act == "go":
 		return n + "_d%d" % (1 + (t / int(bt["d"])) % 2)
 	if e.act == "windup":
@@ -1137,6 +1167,10 @@ func _bird_frame(e, n: String) -> String:
 	var fl := int(float(game.frame) / float(bt["f"]) + e.phase) % 4
 	return n if fl == 0 else n + "_f%d" % (fl + 1)
 
+## hanging at its roost on the roof, still (ecology.gd "roost")
+func _roosting(e) -> bool:
+	return e.doing == "roost" and e.act == "" and e.goal_p != Vector2.ZERO and e.pos.distance_to(e.goal_p) < 1.0
+
 ## a guardian's frame for what it's doing (boss_art.gd names them)
 func _boss_frame(e) -> String:
 	var id: String = e.type
@@ -1146,6 +1180,8 @@ func _boss_frame(e) -> String:
 		return _viper_frame(e)
 	if e.type == "c_leech":
 		return _leech_frame(e)
+	if e.type == "c_glowworm":
+		return _glowworm_frame(e)
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):
@@ -2046,7 +2082,12 @@ func _draw_all() -> void:
 				_eco_marks(e)
 				continue
 			if plan == "bird":
-				_sprite_mid(_boss_frame(e), e.pos, e.facing < 0, e.flash > 0, tint, e)
+				var bk: String = _boss_frame(e)
+				var bp: Vector2 = e.pos
+				if HAND_HANGERS.has(e.type) and _roosting(e) and tex.has(bk):
+					# (hanging: the picture's top row on the roof, which is h/2 + 1 over it: ecology `find_ceiling`)
+					bp += e.pos.normalized() * (float(e.h) * 0.5 + 1.0 - floorf(tex[bk].get_size().y * 0.5))
+				_sprite_mid(bk, bp, e.facing < 0, e.flash > 0, tint, e)
 				_eco_marks(e)
 				continue
 		_sprite(_foe_frame(e), e.pos, e.facing < 0, e.flash > 0, e.h, e.on_ground or e.off_t <= 3, 1.0, sq, tint, false, e.w, false, e, e.cling)

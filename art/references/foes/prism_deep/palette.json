@@ -1,0 +1,209 @@
+{
+  "transparent_id": 0,
+  "max_opaque_colours": 16,
+  "palette_roles": {
+    "outline": 1,
+    "deep_violet": 2,
+    "violet_shadow": 3,
+    "violet_shell": 4,
+    "violet_light": 5,
+    "crystal_shadow": 6,
+    "crystal_pink": 7,
+    "crystal_light": 8,
+    "crystal_shine": 9,
+    "blue_grey_shadow": 10,
+    "blue_grey": 11,
+    "blue_grey_light": 12,
+    "teal_shadow": 13,
+    "teal": 14,
+    "mint": 15,
+    "glow_light": 16
+  },
+  "entries": [
+    {
+      "id": 0,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "hex": "#171626",
+      "rgba": [
+        23,
+        22,
+        38,
+        255
+      ],
+      "name": "outline"
+    },
+    {
+      "id": 2,
+      "hex": "#2d2342",
+      "rgba": [
+        45,
+        35,
+        66,
+        255
+      ],
+      "name": "deep_violet"
+    },
+    {
+      "id": 3,
+      "hex": "#47305f",
+      "rgba": [
+        71,
+        48,
+        95,
+        255
+      ],
+      "name": "violet_shadow"
+    },
+    {
+      "id": 4,
+      "hex": "#70458c",
+      "rgba": [
+        112,
+        69,
+        140,
+        255
+      ],
+      "name": "violet_shell"
+    },
+    {
+      "id": 5,
+      "hex": "#a06ac0",
+      "rgba": [
+        160,
+        106,
+        192,
+        255
+      ],
+      "name": "violet_light"
+    },
+    {
+      "id": 6,
+      "hex": "#722d68",
+      "rgba": [
+        114,
+        45,
+        104,
+        255
+      ],
+      "name": "crystal_shadow"
+    },
+    {
+      "id": 7,
+      "hex": "#bb4e9d",
+      "rgba": [
+        187,
+        78,
+        157,
+        255
+      ],
+      "name": "crystal_pink"
+    },
+    {
+      "id": 8,
+      "hex": "#f18dc9",
+      "rgba": [
+        241,
+        141,
+        201,
+        255
+      ],
+      "name": "crystal_light"
+    },
+    {
+      "id": 9,
+      "hex": "#ffd0ee",
+      "rgba": [
+        255,
+        208,
+        238,
+        255
+      ],
+      "name": "crystal_shine"
+    },
+    {
+      "id": 10,
+      "hex": "#263849",
+      "rgba": [
+        38,
+        56,
+        73,
+        255
+      ],
+      "name": "blue_grey_shadow"
+    },
+    {
+      "id": 11,
+      "hex": "#3f586b",
+      "rgba": [
+        63,
+        88,
+        107,
+        255
+      ],
+      "name": "blue_grey"
+    },
+    {
+      "id": 12,
+      "hex": "#597b8b",
+      "rgba": [
+        89,
+        123,
+        139,
+        255
+      ],
+      "name": "blue_grey_light"
+    },
+    {
+      "id": 13,
+      "hex": "#156a6c",
+      "rgba": [
+        21,
+        106,
+        108,
+        255
+      ],
+      "name": "teal_shadow"
+    },
+    {
+      "id": 14,
+      "hex": "#2db9b3",
+      "rgba": [
+        45,
+        185,
+        179,
+        255
+      ],
+      "name": "teal"
+    },
+    {
+      "id": 15,
+      "hex": "#75f1d1",
+      "rgba": [
+        117,
+        241,
+        209,
+        255
+      ],
+      "name": "mint"
+    },
+    {
+      "id": 16,
+      "hex": "#c2ffe8",
+      "rgba": [
+        194,
+        255,
+        232,
+        255
+      ],
+      "name": "glow_light"
+    }
+  ]
+}

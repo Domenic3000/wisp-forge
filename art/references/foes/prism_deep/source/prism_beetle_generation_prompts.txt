@@ -1,0 +1,14 @@
+PRISM BEETLE DESIGN PROVENANCE
+
+Tool: built-in image_gen.imagegen (transparent_background=true).
+Purpose: preview-only design reference, not native raster source.
+Reference inspected: one stout purple beetle with three rooted pink crystal spires, teal eye, six attached bright-near/dark-far legs and pincer mandibles.
+Native export: independently authored exact 22x13 indexed clusters and controlled leg poses, rendered on real overscan before cropping. No generated-image shrinking, filtering, tracing, or palette quantization.
+
++Use case: stylized-concept.
+Asset type: transparent pixel-art creature concept reference for Wisp Forge; preview reference only, native game art will be authored separately.
+Primary request: One single low stout right-facing Prism Beetle in a three-quarter side view, guarding. Purple armored carapace with three chunky pink crystal spikes firmly rooted along its upper shell, a small right-facing head with one bright teal eye and economical pincers, exactly six attached bent insect legs. Three nearer legs are brighter, far legs visibly darker and partly occluded. All feet have readable multi-pixel shapes.
+Style: clean deliberately chunky low-resolution 2D pixel art, limited flat color clusters, crisp square pixels, no antialiasing, no texture noise. Designed to survive a native 22 by 13 pixel canvas; broad shell, simple readable shapes, dark purple outline.
+Palette: dark outline #171626; deep purple #2d2342, #47305f, #70458c, #a06ac0; pink crystals #722d68, #bb4e9d, #f18dc9, #ffd0ee; bright teal eye #2db9b3, #75f1d1. Treat these as a visual palette.
+Composition: full isolated beetle centered, completely visible, facing right; feet aligned along one bottom ground baseline, crystals connected to shell. Transparent background.
+Constraints: no scene, no text, no shadow patch, no ground, no halo, no particles, no red tell overlay, no detached crystals. Do not make a sticker, emblem, icon border, or sprite sheet. Show one complete creature.

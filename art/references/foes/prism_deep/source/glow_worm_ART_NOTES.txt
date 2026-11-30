@@ -1,0 +1,77 @@
+GLOW WORM — ART AND IMPORT NOTES
+
+Native specification
+11 RGBA PNGs, each exactly 10x12 pixels. Facing right. Shared palette roles:
+outline; dark blue-grey shadow, blue-grey, blue-grey light; teal shadow, teal,
+mint, and glow light. Transparency uses indexed symbol 0 and alpha 0. All
+opaque pixels have alpha 255. The outline and blue-grey body remain dark as
+the contained teal belly brightens.
+
+Frames
+Dangling: 2. Fixed three-pixel thread; middle body sways one pixel with stable
+tail and head. Both frames keep the bright eye at [7,8].
+Roof crawl: 4. Reach, gather, deep arch, and extend. The roof-facing back
+contacts row 0, the luminous underside faces down, and the right head/eye
+remain stable. The body folds underneath the ceiling. It is not a floor
+worm flipped between poses or a rigid sprite translated vertically.
+Wind-up: 2. Ordered contained glow stages use the same silhouette and eye;
+the thread is unchanged. Stage 1 lifts teal to mint, stage 2 lifts it to
+pale mint. No external halo is baked into the sprite.
+Spit: 1. Upper and lower lips form a compact open right-facing mouth. The
+mouth opening is pixel [8,10]. mouth_emit_edge is [9,10.5] in pixel-edge
+coordinates; mouth_direction is [1,0]. The offset from origin [5,0] is
+[4,10.5]. Actual spores are spawned by game code and are absent from art.
+Recover: 1. Head recoils left by one pixel while attachment remains fixed;
+the belly fades back toward teal. The eye retains its pale-mint color.
+Sleep: 1. Body curls beneath the thread, with a transparent inner gap,
+closed eye, and dim teal-shadow belly.
+
+Coordinates and attachment
+Every frame has logical origin_edge [5,0] and occupied anchor_pixel [5,0].
+Pixel indices and pixel-edge coordinates are intentionally distinguished.
+The thread anchor uses blue-grey-light C in dangling, wind-up, spit,
+recover, and sleep; it never flickers within an animation. Roof crawl
+directly attaches its back to the ceiling, with outline 1 at [5,0] in all
+four crawl phases. The sticky thread is retracted while crawling.
+source_bounds are [left,top,right,bottom], right and bottom exclusive.
+These are occupied artwork bounds, not collision bounds.
+
+Editable source and clipping evidence
+author_glow_worm.py contains the complete, deliberately authored native
+glyphs and two explicit glow remaps. pixel_maps.json exposes all 11 exact
+10-character x 12-row maps for editing or independent export. The source
+never rescales or downsamples the generated visual reference.
+Every complete glyph is first rendered as raw colored-pixel commands onto
+an 18x20 overscan canvas, with the target area at [4,4,10,12]. The source
+commands are checked before the exact native crop. No pixel is drawn
+outside the target, and no pre-cropped image is padded as clipping proof.
+Overscan images are in overscan/; the complete maps independently establish
+all authored pixels and frame dimensions.
+
+Review and validation
+Exact dimensions, all 11 expected frames, approved palette membership,
+binary alpha, one 8-connected component including the thread, occupied
+ceiling anchors, stable per-animation anchor RGBA, four distinct crawl
+silhouettes, stable charging silhouette, stable eyes, and mouth geometry
+were checked by author_glow_worm.py. validation.json records per-frame
+results and native RGBA hashes.
+The contact sheet was visually inspected at 1x and 16x. Crawl wrap review
+explicitly shows phases 4 -> 1 -> 2 -> 3 -> 4 -> 1. The head remains still
+while the body returns from extension to reach. Attached mouth lips,
+sleep curl, thread continuity, and glow stage differences were inspected.
+review/dangling.gif, review/roof_crawl.gif, and review/attack_review.gif
+provide optional larger animation previews. Their checkerboards and labels
+are preview UI and are absent from native art.
+
+Timing
+Preview durations are adjustable inspection defaults from contract.json.
+Dangling uses 650 ms per frame; roof crawl 160 ms; wind-up 230 ms; spit
+170 ms; recover 300 ms; sleep 1000 ms. Game movement advances crawl,
+and AI/game code chooses tells and held attacks. The attack review GIF
+returns to idle only as a demonstration. No gameplay integration is implied.
+
+Reference provenance
+One transparent concept was generated with the built-in image generation
+tool. Its prompt is in generation_prompts.txt. It is preview-only and is
+not represented as a palette-limited native export. Native art is authored
+directly in the editable exact-pixel source.

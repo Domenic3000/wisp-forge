@@ -1,0 +1,12 @@
+SHARD BAT DESIGN REFERENCE
+Tool: built-in image_gen.imagegen
+Use: transparent concept reference only; production pixels authored at 18x12 from indexed maps and controlled wing geometry. No concept downsampling.
+Date: 2026-11-30
+
+Prompt:
+Use case: stylized-concept
+Asset type: single pixel-art creature design reference for an exact 18x12 native video-game sprite.
+Primary request: one right-facing Shard Bat from Wisp Forge, isolated on transparent background. Small dark-purple mammalian bat, squat rounded furry body, two unmistakable pointed ears, blunt bat nose, one brilliant teal visible eye and tiny pale-pink fangs. Small faceted pink crystal shards grow directly along wing fingers. Draw one expressive flying pose, wings high, entire subject visible and attached.
+Style/medium: deliberately sparse native pixel art shown with large crisp square pixels; a readable design that could fit an 18-pixel-wide by 12-pixel-high sprite. Large clear clusters, no antialiasing or fine texture. Dark purple membrane near wing overlaps flank, darker far wing behind body. Wing fingers and attached crystals are a single coherent moving anatomy, not independent effects.
+Palette: outline #171626, deep violet #2d2342, violet #47305f, shell purple #70458c, violet highlight #a06ac0, crystal shadow #722d68, pink #bb4e9d, crystal light #f18dc9, shine #ffd0ee, teal eye #2db9b3 with tiny mint #75f1d1.
+Constraints: transparent background; exactly one creature, no scenery or ground, no text or labels, no halo, no detached sparkles, no bat swarm, no bird beak, no leg pedaling, no cropped ears or wing tips. The tiny feet stay tucked against the body. All pink shards attach physically to wing fingers.

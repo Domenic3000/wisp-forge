@@ -1,0 +1,3471 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "asset_family": "Prism Hollows and Deeper Caves",
+  "facing": "right",
+  "creature_count": 3,
+  "native_frame_file_count": 36,
+  "creatures": {
+    "prism_beetle": {
+      "name": "Prism Beetle",
+      "description": "Right-facing low stout purple beetle with pink crystal spikes firmly rooted in its shell. Six attached insect legs, near limbs brighter than far limbs, teal eyes and small pincers. Territorial charging cave animal.",
+      "facing": "right",
+      "frame_size": [
+        22,
+        13
+      ],
+      "pose_count": 13,
+      "origin": [
+        11,
+        13
+      ],
+      "origin_units": "Pixel-edge coordinates from top-left; fixed across all native cells for this creature.",
+      "ground_pixel_row_y": 12,
+      "ground_edge_y": 13,
+      "required_fixed_occupied_anchor": null,
+      "layout_reference": "Cave Crawler row positions",
+      "row_order": [
+        "idle",
+        "walk",
+        "wind_up",
+        "charge",
+        "recover",
+        "sleep"
+      ],
+      "atlas": {
+        "image": "prism_beetle_sheet_88x78.png",
+        "indexed_image": "indexed/prism_beetle_palette_ids_88x78.png",
+        "size": [
+          88,
+          78
+        ],
+        "cell_size": [
+          22,
+          13
+        ],
+        "columns": 4,
+        "rows": 6,
+        "margin": 0,
+        "spacing": 0,
+        "unused_cells": [
+          {
+            "row": 0,
+            "column": 2
+          },
+          {
+            "row": 0,
+            "column": 3
+          },
+          {
+            "row": 2,
+            "column": 1
+          },
+          {
+            "row": 2,
+            "column": 2
+          },
+          {
+            "row": 2,
+            "column": 3
+          },
+          {
+            "row": 4,
+            "column": 1
+          },
+          {
+            "row": 4,
+            "column": 2
+          },
+          {
+            "row": 4,
+            "column": 3
+          },
+          {
+            "row": 5,
+            "column": 1
+          },
+          {
+            "row": 5,
+            "column": 2
+          },
+          {
+            "row": 5,
+            "column": 3
+          }
+        ]
+      },
+      "frames": [
+        {
+          "id": "prism_beetle_idle_01",
+          "display_name": "Prism Beetle · Idle 1 · Guarding",
+          "file": "native/prism_beetle_idle_01.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "idle",
+          "pose": "Guarding",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            0,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 0,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 2,
+            "y": 2,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_idle_02",
+          "display_name": "Prism Beetle · Idle 2 · Antenna twitch",
+          "file": "native/prism_beetle_idle_02.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "idle",
+          "pose": "Antenna twitch",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            0,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 22,
+            "y": 0,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 22,
+            "y": 0,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 26,
+            "y": 2,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_walk_01",
+          "display_name": "Prism Beetle · Walk 1 · Tripod contact A",
+          "file": "native/prism_beetle_walk_01.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "walk",
+          "pose": "Tripod contact A",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 50,
+            "y": 2,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_walk_02",
+          "display_name": "Prism Beetle · Walk 2 · Passing A",
+          "file": "native/prism_beetle_walk_02.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "walk",
+          "pose": "Passing A",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            0,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 22,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 22,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 74,
+            "y": 2,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_walk_03",
+          "display_name": "Prism Beetle · Walk 3 · Tripod contact B",
+          "file": "native/prism_beetle_walk_03.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "walk",
+          "pose": "Tripod contact B",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 44,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 44,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 2
+          },
+          "packed_atlas_rect": {
+            "x": 98,
+            "y": 2,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_walk_04",
+          "display_name": "Prism Beetle · Walk 4 · Passing B",
+          "file": "native/prism_beetle_walk_04.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "walk",
+          "pose": "Passing B",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            0,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 66,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 66,
+            "y": 13,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 3
+          },
+          "packed_atlas_rect": {
+            "x": 122,
+            "y": 2,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_wind_up_01",
+          "display_name": "Prism Beetle · Wind-up 1 · Low brace, pincers forward",
+          "file": "native/prism_beetle_wind_up_01.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "wind_up",
+          "pose": "Low brace, pincers forward",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            22,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 26,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 26,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 2,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 2,
+            "y": 17,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_charge_01",
+          "display_name": "Prism Beetle · Charge 1 · Low drive A",
+          "file": "native/prism_beetle_charge_01.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "charge",
+          "pose": "Low drive A",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            22,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 3,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 26,
+            "y": 17,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_charge_02",
+          "display_name": "Prism Beetle · Charge 2 · Quick tuck A",
+          "file": "native/prism_beetle_charge_02.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "charge",
+          "pose": "Quick tuck A",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            22,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 22,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 22,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 3,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 50,
+            "y": 17,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_charge_03",
+          "display_name": "Prism Beetle · Charge 3 · Low drive B",
+          "file": "native/prism_beetle_charge_03.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "charge",
+          "pose": "Low drive B",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            22,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 44,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 44,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 3,
+            "column": 2
+          },
+          "packed_atlas_rect": {
+            "x": 74,
+            "y": 17,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_charge_04",
+          "display_name": "Prism Beetle · Charge 4 · Quick tuck B",
+          "file": "native/prism_beetle_charge_04.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "charge",
+          "pose": "Quick tuck B",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            22,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 66,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 66,
+            "y": 39,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 3,
+            "column": 3
+          },
+          "packed_atlas_rect": {
+            "x": 98,
+            "y": 17,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_recover_01",
+          "display_name": "Prism Beetle · Recover 1 · Braced braking",
+          "file": "native/prism_beetle_recover_01.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "recover",
+          "pose": "Braced braking",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            0,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 52,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 52,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 4,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 122,
+            "y": 17,
+            "w": 22,
+            "h": 13
+          }
+        },
+        {
+          "id": "prism_beetle_sleep_01",
+          "display_name": "Prism Beetle · Asleep 1 · Legs tucked, eyes closed",
+          "file": "native/prism_beetle_sleep_01.png",
+          "size": [
+            22,
+            13
+          ],
+          "creature": "prism_beetle",
+          "animation": "sleep",
+          "pose": "Legs tucked, eyes closed",
+          "grounded": true,
+          "origin_edge": [
+            11,
+            13
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            2,
+            21,
+            13
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 65,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 65,
+            "w": 22,
+            "h": 13
+          },
+          "row_atlas_cell": {
+            "row": 5,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 2,
+            "y": 32,
+            "w": 22,
+            "h": 13
+          }
+        }
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "display_name": "Idle",
+          "frame_count": 2,
+          "sequence": [
+            "prism_beetle_idle_01",
+            "prism_beetle_idle_02"
+          ],
+          "phase_names": [
+            "Guarding",
+            "Antenna twitch"
+          ],
+          "mode": "loop",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_loop",
+            "loop": true,
+            "phase_source": "game_state_timer"
+          },
+          "preview_ms": [
+            550,
+            550
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            true,
+            true
+          ],
+          "strip": "strips/prism_beetle_idle.png",
+          "strip_size": [
+            44,
+            13
+          ],
+          "gif": {
+            "file": "previews/prism_beetle_idle.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              550,
+              550
+            ],
+            "source_exact_ms_fractions": [
+              "550",
+              "550"
+            ],
+            "gif_durations_ms": [
+              550,
+              550
+            ],
+            "source_total_ms_fraction": "1100",
+            "gif_total_ms": 1100,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "walk": {
+          "row": 1,
+          "display_name": "Walk",
+          "frame_count": 4,
+          "sequence": [
+            "prism_beetle_walk_01",
+            "prism_beetle_walk_02",
+            "prism_beetle_walk_03",
+            "prism_beetle_walk_04"
+          ],
+          "phase_names": [
+            "Tripod contact A",
+            "Passing A",
+            "Tripod contact B",
+            "Passing B"
+          ],
+          "mode": "movement",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "movement_cycle",
+            "loop": true,
+            "phase_source": "game_movement_phase",
+            "phase_order": [
+              "prism_beetle_walk_01",
+              "prism_beetle_walk_02",
+              "prism_beetle_walk_03",
+              "prism_beetle_walk_04"
+            ]
+          },
+          "preview_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "strip": "strips/prism_beetle_walk.png",
+          "strip_size": [
+            88,
+            13
+          ],
+          "gif": {
+            "file": "previews/prism_beetle_walk.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              150,
+              150,
+              150,
+              150
+            ],
+            "source_exact_ms_fractions": [
+              "150",
+              "150",
+              "150",
+              "150"
+            ],
+            "gif_durations_ms": [
+              150,
+              150,
+              150,
+              150
+            ],
+            "source_total_ms_fraction": "600",
+            "gif_total_ms": 600,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "wind_up": {
+          "row": 2,
+          "display_name": "Wind-up",
+          "frame_count": 1,
+          "sequence": [
+            "prism_beetle_wind_up_01"
+          ],
+          "phase_names": [
+            "Low brace, pincers forward"
+          ],
+          "mode": "hold",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_hold",
+            "loop": false,
+            "hold_until": "external_state_selection",
+            "automatic_state_transition": false
+          },
+          "preview_ms": [
+            500
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            true
+          ],
+          "strip": "strips/prism_beetle_wind_up.png",
+          "strip_size": [
+            22,
+            13
+          ],
+          "gif": {
+            "file": "previews/prism_beetle_wind_up.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              500
+            ],
+            "source_exact_ms_fractions": [
+              "500"
+            ],
+            "gif_durations_ms": [
+              500
+            ],
+            "source_total_ms_fraction": "500",
+            "gif_total_ms": 500,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "charge": {
+          "row": 3,
+          "display_name": "Charge",
+          "frame_count": 4,
+          "sequence": [
+            "prism_beetle_charge_01",
+            "prism_beetle_charge_02",
+            "prism_beetle_charge_03",
+            "prism_beetle_charge_04"
+          ],
+          "phase_names": [
+            "Low drive A",
+            "Quick tuck A",
+            "Low drive B",
+            "Quick tuck B"
+          ],
+          "mode": "movement",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "movement_cycle",
+            "loop": true,
+            "phase_source": "game_movement_phase",
+            "phase_order": [
+              "prism_beetle_charge_01",
+              "prism_beetle_charge_02",
+              "prism_beetle_charge_03",
+              "prism_beetle_charge_04"
+            ]
+          },
+          "preview_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "strip": "strips/prism_beetle_charge.png",
+          "strip_size": [
+            88,
+            13
+          ],
+          "gif": {
+            "file": "previews/prism_beetle_charge.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              80,
+              80,
+              80,
+              80
+            ],
+            "source_exact_ms_fractions": [
+              "80",
+              "80",
+              "80",
+              "80"
+            ],
+            "gif_durations_ms": [
+              80,
+              80,
+              80,
+              80
+            ],
+            "source_total_ms_fraction": "320",
+            "gif_total_ms": 320,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "recover": {
+          "row": 4,
+          "display_name": "Recover",
+          "frame_count": 1,
+          "sequence": [
+            "prism_beetle_recover_01"
+          ],
+          "phase_names": [
+            "Braced braking"
+          ],
+          "mode": "hold",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_hold",
+            "loop": false,
+            "hold_until": "external_state_selection",
+            "automatic_state_transition": false
+          },
+          "preview_ms": [
+            300
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            true
+          ],
+          "strip": "strips/prism_beetle_recover.png",
+          "strip_size": [
+            22,
+            13
+          ],
+          "gif": {
+            "file": "previews/prism_beetle_recover.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              300
+            ],
+            "source_exact_ms_fractions": [
+              "300"
+            ],
+            "gif_durations_ms": [
+              300
+            ],
+            "source_total_ms_fraction": "300",
+            "gif_total_ms": 300,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "sleep": {
+          "row": 5,
+          "display_name": "Asleep",
+          "frame_count": 1,
+          "sequence": [
+            "prism_beetle_sleep_01"
+          ],
+          "phase_names": [
+            "Legs tucked, eyes closed"
+          ],
+          "mode": "hold",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_hold",
+            "loop": false,
+            "hold_until": "external_state_selection",
+            "automatic_state_transition": false
+          },
+          "preview_ms": [
+            1000
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            true
+          ],
+          "strip": "strips/prism_beetle_sleep.png",
+          "strip_size": [
+            22,
+            13
+          ],
+          "gif": {
+            "file": "previews/prism_beetle_sleep.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              1000
+            ],
+            "source_exact_ms_fractions": [
+              "1000"
+            ],
+            "gif_durations_ms": [
+              1000
+            ],
+            "source_total_ms_fraction": "1000",
+            "gif_total_ms": 1000,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        }
+      },
+      "aliases": {
+        "windup": "wind_up",
+        "asleep": "sleep"
+      },
+      "native_still": "prism_beetle_idle_22x13.png",
+      "actual_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "actual_opaque_color_count": 11,
+      "inspection_preview": "prism_beetle_animation_preview.png"
+    },
+    "shard_bat": {
+      "name": "Shard Bat",
+      "description": "Right-facing dark purple bat with small pink crystal shards rooted along the wing fingers. Clearly mammalian pointed ears and tiny fangs; no bird beak. Near membrane wing overlaps flank; far wing behind.",
+      "facing": "right",
+      "frame_size": [
+        18,
+        12
+      ],
+      "pose_count": 12,
+      "origin": [
+        9,
+        6
+      ],
+      "origin_units": "Pixel-edge coordinates from top-left; fixed across all native cells for this creature.",
+      "ground_pixel_row_y": null,
+      "ground_edge_y": null,
+      "required_fixed_occupied_anchor": null,
+      "layout_reference": "Greenwing / Glowcap Moth rows, perched row depicts ceiling hanging",
+      "row_order": [
+        "fly",
+        "wind_up",
+        "dive",
+        "perched",
+        "sleep"
+      ],
+      "atlas": {
+        "image": "shard_bat_sheet_72x60.png",
+        "indexed_image": "indexed/shard_bat_palette_ids_72x60.png",
+        "size": [
+          72,
+          60
+        ],
+        "cell_size": [
+          18,
+          12
+        ],
+        "columns": 4,
+        "rows": 5,
+        "margin": 0,
+        "spacing": 0,
+        "unused_cells": [
+          {
+            "row": 1,
+            "column": 2
+          },
+          {
+            "row": 1,
+            "column": 3
+          },
+          {
+            "row": 2,
+            "column": 2
+          },
+          {
+            "row": 2,
+            "column": 3
+          },
+          {
+            "row": 3,
+            "column": 2
+          },
+          {
+            "row": 3,
+            "column": 3
+          },
+          {
+            "row": 4,
+            "column": 2
+          },
+          {
+            "row": 4,
+            "column": 3
+          }
+        ]
+      },
+      "frames": [
+        {
+          "id": "shard_bat_fly_01",
+          "display_name": "Shard Bat · Fly 1 · Wings high",
+          "file": "native/shard_bat_fly_01.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "fly",
+          "pose": "Wings high",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            0,
+            18,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 26,
+            "y": 32,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_fly_02",
+          "display_name": "Shard Bat · Fly 2 · Downstroke",
+          "file": "native/shard_bat_fly_02.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "fly",
+          "pose": "Downstroke",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            0,
+            2,
+            18,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 18,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 18,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 46,
+            "y": 32,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_fly_03",
+          "display_name": "Shard Bat · Fly 3 · Wings low",
+          "file": "native/shard_bat_fly_03.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "fly",
+          "pose": "Wings low",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            2,
+            18,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 36,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 36,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 2
+          },
+          "packed_atlas_rect": {
+            "x": 66,
+            "y": 32,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_fly_04",
+          "display_name": "Shard Bat · Fly 4 · Recovery stroke",
+          "file": "native/shard_bat_fly_04.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "fly",
+          "pose": "Recovery stroke",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            2,
+            18,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 54,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 54,
+            "y": 0,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 3
+          },
+          "packed_atlas_rect": {
+            "x": 86,
+            "y": 32,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_wind_up_01",
+          "display_name": "Shard Bat · Wind-up 1 · Pull up",
+          "file": "native/shard_bat_wind_up_01.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "wind_up",
+          "pose": "Pull up",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            0,
+            18,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 12,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 12,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 106,
+            "y": 32,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_wind_up_02",
+          "display_name": "Shard Bat · Wind-up 2 · Fold for dive",
+          "file": "native/shard_bat_wind_up_02.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "wind_up",
+          "pose": "Fold for dive",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            1,
+            18,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 18,
+            "y": 12,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 18,
+            "y": 12,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 126,
+            "y": 32,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_dive_01",
+          "display_name": "Shard Bat · Dive 1 · Tucked dive",
+          "file": "native/shard_bat_dive_01.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "dive",
+          "pose": "Tucked dive",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            18,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 24,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 24,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 2,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 2,
+            "y": 47,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_dive_02",
+          "display_name": "Shard Bat · Dive 2 · Wingtip flex",
+          "file": "native/shard_bat_dive_02.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "dive",
+          "pose": "Wingtip flex",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            1,
+            18,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 18,
+            "y": 24,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 18,
+            "y": 24,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 2,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 22,
+            "y": 47,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_perched_01",
+          "display_name": "Shard Bat · Hanging 1 · Hanging awake",
+          "file": "native/shard_bat_perched_01.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "perched",
+          "pose": "Hanging awake",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            5,
+            0,
+            15,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            9,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 36,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 36,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 3,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 42,
+            "y": 47,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_perched_02",
+          "display_name": "Shard Bat · Hanging 2 · Ear twitch",
+          "file": "native/shard_bat_perched_02.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "perched",
+          "pose": "Ear twitch",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            5,
+            0,
+            15,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            9,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 18,
+            "y": 36,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 18,
+            "y": 36,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 3,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 62,
+            "y": 47,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_sleep_01",
+          "display_name": "Shard Bat · Asleep hanging 1 · Wrapped sleep",
+          "file": "native/shard_bat_sleep_01.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "sleep",
+          "pose": "Wrapped sleep",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            5,
+            0,
+            15,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            9,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 48,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 48,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 4,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 82,
+            "y": 47,
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "id": "shard_bat_sleep_02",
+          "display_name": "Shard Bat · Asleep hanging 2 · Slow breath",
+          "file": "native/shard_bat_sleep_02.png",
+          "size": [
+            18,
+            12
+          ],
+          "creature": "shard_bat",
+          "animation": "sleep",
+          "pose": "Slow breath",
+          "grounded": false,
+          "origin_edge": [
+            9,
+            6
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            4,
+            0,
+            15,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            9,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 18,
+            "y": 48,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 18,
+            "y": 48,
+            "w": 18,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 4,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 102,
+            "y": 47,
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "animations": {
+        "fly": {
+          "row": 0,
+          "display_name": "Fly",
+          "frame_count": 4,
+          "sequence": [
+            "shard_bat_fly_01",
+            "shard_bat_fly_02",
+            "shard_bat_fly_03",
+            "shard_bat_fly_04"
+          ],
+          "phase_names": [
+            "Wings high",
+            "Downstroke",
+            "Wings low",
+            "Recovery stroke"
+          ],
+          "mode": "loop",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_loop",
+            "loop": true,
+            "phase_source": "game_state_timer"
+          },
+          "preview_ms": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "strip": "strips/shard_bat_fly.png",
+          "strip_size": [
+            72,
+            12
+          ],
+          "gif": {
+            "file": "previews/shard_bat_fly.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              110,
+              110,
+              110,
+              110
+            ],
+            "source_exact_ms_fractions": [
+              "110",
+              "110",
+              "110",
+              "110"
+            ],
+            "gif_durations_ms": [
+              110,
+              110,
+              110,
+              110
+            ],
+            "source_total_ms_fraction": "440",
+            "gif_total_ms": 440,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "wind_up": {
+          "row": 1,
+          "display_name": "Wind-up",
+          "frame_count": 2,
+          "sequence": [
+            "shard_bat_wind_up_01",
+            "shard_bat_wind_up_02"
+          ],
+          "phase_names": [
+            "Pull up",
+            "Fold for dive"
+          ],
+          "mode": "external",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "external_phases",
+            "loop": false,
+            "phase_order": [
+              "shard_bat_wind_up_01",
+              "shard_bat_wind_up_02"
+            ],
+            "hold_last_until": "external_state_selection",
+            "automatic_state_transition": false
+          },
+          "preview_ms": [
+            220,
+            220
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            false,
+            false
+          ],
+          "strip": "strips/shard_bat_wind_up.png",
+          "strip_size": [
+            36,
+            12
+          ],
+          "gif": {
+            "file": "previews/shard_bat_wind_up.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              220,
+              220
+            ],
+            "source_exact_ms_fractions": [
+              "220",
+              "220"
+            ],
+            "gif_durations_ms": [
+              220,
+              220
+            ],
+            "source_total_ms_fraction": "440",
+            "gif_total_ms": 440,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "dive": {
+          "row": 2,
+          "display_name": "Dive",
+          "frame_count": 2,
+          "sequence": [
+            "shard_bat_dive_01",
+            "shard_bat_dive_02"
+          ],
+          "phase_names": [
+            "Tucked dive",
+            "Wingtip flex"
+          ],
+          "mode": "loop",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_loop",
+            "loop": true,
+            "phase_source": "game_state_timer"
+          },
+          "preview_ms": [
+            100,
+            100
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            false,
+            false
+          ],
+          "strip": "strips/shard_bat_dive.png",
+          "strip_size": [
+            36,
+            12
+          ],
+          "gif": {
+            "file": "previews/shard_bat_dive.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              100,
+              100
+            ],
+            "source_exact_ms_fractions": [
+              "100",
+              "100"
+            ],
+            "gif_durations_ms": [
+              100,
+              100
+            ],
+            "source_total_ms_fraction": "200",
+            "gif_total_ms": 200,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "perched": {
+          "row": 3,
+          "display_name": "Hanging",
+          "frame_count": 2,
+          "sequence": [
+            "shard_bat_perched_01",
+            "shard_bat_perched_02"
+          ],
+          "phase_names": [
+            "Hanging awake",
+            "Ear twitch"
+          ],
+          "mode": "loop",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_loop",
+            "loop": true,
+            "phase_source": "game_state_timer"
+          },
+          "preview_ms": [
+            700,
+            700
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            false,
+            false
+          ],
+          "strip": "strips/shard_bat_perched.png",
+          "strip_size": [
+            36,
+            12
+          ],
+          "gif": {
+            "file": "previews/shard_bat_perched.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              700,
+              700
+            ],
+            "source_exact_ms_fractions": [
+              "700",
+              "700"
+            ],
+            "gif_durations_ms": [
+              700,
+              700
+            ],
+            "source_total_ms_fraction": "1400",
+            "gif_total_ms": 1400,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "sleep": {
+          "row": 4,
+          "display_name": "Asleep hanging",
+          "frame_count": 2,
+          "sequence": [
+            "shard_bat_sleep_01",
+            "shard_bat_sleep_02"
+          ],
+          "phase_names": [
+            "Wrapped sleep",
+            "Slow breath"
+          ],
+          "mode": "loop",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_loop",
+            "loop": true,
+            "phase_source": "game_state_timer"
+          },
+          "preview_ms": [
+            1000,
+            1000
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            false,
+            false
+          ],
+          "strip": "strips/shard_bat_sleep.png",
+          "strip_size": [
+            36,
+            12
+          ],
+          "gif": {
+            "file": "previews/shard_bat_sleep.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              1000,
+              1000
+            ],
+            "source_exact_ms_fractions": [
+              "1000",
+              "1000"
+            ],
+            "gif_durations_ms": [
+              1000,
+              1000
+            ],
+            "source_total_ms_fraction": "2000",
+            "gif_total_ms": 2000,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        }
+      },
+      "aliases": {
+        "hanging": "perched",
+        "hang": "perched",
+        "roost": "perched",
+        "asleep": "sleep",
+        "windup": "wind_up"
+      },
+      "native_still": "shard_bat_perched_18x12.png",
+      "actual_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "actual_opaque_color_count": 10,
+      "inspection_preview": "shard_bat_animation_preview.png",
+      "ceiling_attachment": {
+        "pixel": [
+          9,
+          0
+        ],
+        "edge": [
+          9,
+          0
+        ],
+        "states": [
+          "perched",
+          "sleep"
+        ],
+        "ceiling_tile_in_sprite": false
+      }
+    },
+    "glow_worm": {
+      "name": "Glow Worm",
+      "description": "Small dark blue-grey segmented cave worm with glowing teal belly. Hangs head downward with face oriented right on one thin attached sticky thread, crawls along roof, and spits glowing spores.",
+      "facing": "right",
+      "frame_size": [
+        10,
+        12
+      ],
+      "pose_count": 11,
+      "origin": [
+        5,
+        0
+      ],
+      "origin_units": "Pixel-edge coordinates from top-left; fixed across all native cells for this creature.",
+      "ground_pixel_row_y": null,
+      "ground_edge_y": null,
+      "required_fixed_occupied_anchor": [
+        5,
+        0
+      ],
+      "layout_reference": "Six rows in requested order",
+      "row_order": [
+        "dangling",
+        "crawl",
+        "wind_up",
+        "spit",
+        "recover",
+        "sleep"
+      ],
+      "atlas": {
+        "image": "glow_worm_sheet_40x72.png",
+        "indexed_image": "indexed/glow_worm_palette_ids_40x72.png",
+        "size": [
+          40,
+          72
+        ],
+        "cell_size": [
+          10,
+          12
+        ],
+        "columns": 4,
+        "rows": 6,
+        "margin": 0,
+        "spacing": 0,
+        "unused_cells": [
+          {
+            "row": 0,
+            "column": 2
+          },
+          {
+            "row": 0,
+            "column": 3
+          },
+          {
+            "row": 2,
+            "column": 2
+          },
+          {
+            "row": 2,
+            "column": 3
+          },
+          {
+            "row": 3,
+            "column": 1
+          },
+          {
+            "row": 3,
+            "column": 2
+          },
+          {
+            "row": 3,
+            "column": 3
+          },
+          {
+            "row": 4,
+            "column": 1
+          },
+          {
+            "row": 4,
+            "column": 2
+          },
+          {
+            "row": 4,
+            "column": 3
+          },
+          {
+            "row": 5,
+            "column": 1
+          },
+          {
+            "row": 5,
+            "column": 2
+          },
+          {
+            "row": 5,
+            "column": 3
+          }
+        ]
+      },
+      "frames": [
+        {
+          "id": "glow_worm_dangling_01",
+          "display_name": "Glow Worm · Dangling 1 · Hanging",
+          "file": "native/glow_worm_dangling_01.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "dangling",
+          "pose": "Hanging",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            0,
+            9,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 122,
+            "y": 47,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_dangling_02",
+          "display_name": "Glow Worm · Dangling 2 · Small sway",
+          "file": "native/glow_worm_dangling_02.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "dangling",
+          "pose": "Small sway",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            3,
+            0,
+            9,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 10,
+            "y": 0,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 10,
+            "y": 0,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 0,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 134,
+            "y": 47,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_crawl_01",
+          "display_name": "Glow Worm · Roof crawl 1 · Reach",
+          "file": "native/glow_worm_crawl_01.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "crawl",
+          "pose": "Reach",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            0,
+            0,
+            10,
+            5
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 146,
+            "y": 47,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_crawl_02",
+          "display_name": "Glow Worm · Roof crawl 2 · Gather",
+          "file": "native/glow_worm_crawl_02.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "crawl",
+          "pose": "Gather",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            1,
+            0,
+            10,
+            6
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 10,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 10,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 2,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_crawl_03",
+          "display_name": "Glow Worm · Roof crawl 3 · Arch",
+          "file": "native/glow_worm_crawl_03.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "crawl",
+          "pose": "Arch",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            0,
+            0,
+            10,
+            7
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 20,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 20,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 2
+          },
+          "packed_atlas_rect": {
+            "x": 14,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_crawl_04",
+          "display_name": "Glow Worm · Roof crawl 4 · Extend",
+          "file": "native/glow_worm_crawl_04.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "crawl",
+          "pose": "Extend",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            0,
+            0,
+            10,
+            6
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 30,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 30,
+            "y": 12,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 1,
+            "column": 3
+          },
+          "packed_atlas_rect": {
+            "x": 26,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_wind_up_01",
+          "display_name": "Glow Worm · Wind-up 1 · Glow gathering",
+          "file": "native/glow_worm_wind_up_01.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "wind_up",
+          "pose": "Glow gathering",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            0,
+            9,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 24,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 24,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 2,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 38,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_wind_up_02",
+          "display_name": "Glow Worm · Wind-up 2 · Glow charged",
+          "file": "native/glow_worm_wind_up_02.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "wind_up",
+          "pose": "Glow charged",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            0,
+            9,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 10,
+            "y": 24,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 10,
+            "y": 24,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 2,
+            "column": 1
+          },
+          "packed_atlas_rect": {
+            "x": 50,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_spit_01",
+          "display_name": "Glow Worm · Spit 1 · Mouth open",
+          "file": "native/glow_worm_spit_01.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "spit",
+          "pose": "Mouth open",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            0,
+            9,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "mouth_emit_edge": [
+            9,
+            10.5
+          ],
+          "mouth_coordinate_system": "pixel-edge",
+          "mouth_offset_from_origin": [
+            4,
+            10.5
+          ],
+          "mouth_direction": [
+            1,
+            0
+          ],
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 36,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 36,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 3,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 62,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_recover_01",
+          "display_name": "Glow Worm · Recover 1 · Recoiling, glow settling",
+          "file": "native/glow_worm_recover_01.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "recover",
+          "pose": "Recoiling, glow settling",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            0,
+            8,
+            12
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 48,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 48,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 4,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 74,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        },
+        {
+          "id": "glow_worm_sleep_01",
+          "display_name": "Glow Worm · Asleep 1 · Curled, glow dim",
+          "file": "native/glow_worm_sleep_01.png",
+          "size": [
+            10,
+            12
+          ],
+          "creature": "glow_worm",
+          "animation": "sleep",
+          "pose": "Curled, glow dim",
+          "grounded": false,
+          "origin_edge": [
+            5,
+            0
+          ],
+          "connectivity": 8,
+          "source_bounds": [
+            2,
+            0,
+            9,
+            10
+          ],
+          "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+          "anchor_pixel": [
+            5,
+            0
+          ],
+          "attachment": "ceiling",
+          "allow_empty": false,
+          "detached_components": [],
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_rect": {
+            "x": 0,
+            "y": 60,
+            "w": 10,
+            "h": 12
+          },
+          "row_atlas_cell": {
+            "row": 5,
+            "column": 0
+          },
+          "packed_atlas_rect": {
+            "x": 86,
+            "y": 61,
+            "w": 10,
+            "h": 12
+          }
+        }
+      ],
+      "animations": {
+        "dangling": {
+          "row": 0,
+          "display_name": "Dangling",
+          "frame_count": 2,
+          "sequence": [
+            "glow_worm_dangling_01",
+            "glow_worm_dangling_02"
+          ],
+          "phase_names": [
+            "Hanging",
+            "Small sway"
+          ],
+          "mode": "loop",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_loop",
+            "loop": true,
+            "phase_source": "game_state_timer"
+          },
+          "preview_ms": [
+            650,
+            650
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            false,
+            false
+          ],
+          "strip": "strips/glow_worm_dangling.png",
+          "strip_size": [
+            20,
+            12
+          ],
+          "gif": {
+            "file": "previews/glow_worm_dangling.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              650,
+              650
+            ],
+            "source_exact_ms_fractions": [
+              "650",
+              "650"
+            ],
+            "gif_durations_ms": [
+              650,
+              650
+            ],
+            "source_total_ms_fraction": "1300",
+            "gif_total_ms": 1300,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "crawl": {
+          "row": 1,
+          "display_name": "Roof crawl",
+          "frame_count": 4,
+          "sequence": [
+            "glow_worm_crawl_01",
+            "glow_worm_crawl_02",
+            "glow_worm_crawl_03",
+            "glow_worm_crawl_04"
+          ],
+          "phase_names": [
+            "Reach",
+            "Gather",
+            "Arch",
+            "Extend"
+          ],
+          "mode": "movement",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "movement_cycle",
+            "loop": true,
+            "phase_source": "game_movement_phase",
+            "phase_order": [
+              "glow_worm_crawl_01",
+              "glow_worm_crawl_02",
+              "glow_worm_crawl_03",
+              "glow_worm_crawl_04"
+            ]
+          },
+          "preview_ms": [
+            160,
+            160,
+            160,
+            160
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": true,
+          "preview_endpoint": "wrap",
+          "grounded_frames": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "strip": "strips/glow_worm_crawl.png",
+          "strip_size": [
+            40,
+            12
+          ],
+          "gif": {
+            "file": "previews/glow_worm_crawl.gif",
+            "loop": true,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              160,
+              160,
+              160,
+              160
+            ],
+            "source_exact_ms_fractions": [
+              "160",
+              "160",
+              "160",
+              "160"
+            ],
+            "gif_durations_ms": [
+              160,
+              160,
+              160,
+              160
+            ],
+            "source_total_ms_fraction": "640",
+            "gif_total_ms": 640,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "wind_up": {
+          "row": 2,
+          "display_name": "Wind-up",
+          "frame_count": 2,
+          "sequence": [
+            "glow_worm_wind_up_01",
+            "glow_worm_wind_up_02"
+          ],
+          "phase_names": [
+            "Glow gathering",
+            "Glow charged"
+          ],
+          "mode": "external",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null,
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "external_phases",
+            "loop": false,
+            "phase_order": [
+              "glow_worm_wind_up_01",
+              "glow_worm_wind_up_02"
+            ],
+            "hold_last_until": "external_state_selection",
+            "automatic_state_transition": false
+          },
+          "preview_ms": [
+            230,
+            230
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            false,
+            false
+          ],
+          "strip": "strips/glow_worm_wind_up.png",
+          "strip_size": [
+            20,
+            12
+          ],
+          "gif": {
+            "file": "previews/glow_worm_wind_up.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              230,
+              230
+            ],
+            "source_exact_ms_fractions": [
+              "230",
+              "230"
+            ],
+            "gif_durations_ms": [
+              230,
+              230
+            ],
+            "source_total_ms_fraction": "460",
+            "gif_total_ms": 460,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "spit": {
+          "row": 3,
+          "display_name": "Spit",
+          "frame_count": 1,
+          "sequence": [
+            "glow_worm_spit_01"
+          ],
+          "phase_names": [
+            "Mouth open"
+          ],
+          "mode": "hold",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_hold",
+            "loop": false,
+            "hold_until": "external_state_selection",
+            "automatic_state_transition": false,
+            "projectile": "The game emits spores from the authored spit mouth point; no projectile is baked into the native frame."
+          },
+          "preview_ms": [
+            170
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            false
+          ],
+          "strip": "strips/glow_worm_spit.png",
+          "strip_size": [
+            10,
+            12
+          ],
+          "gif": {
+            "file": "previews/glow_worm_spit.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              170
+            ],
+            "source_exact_ms_fractions": [
+              "170"
+            ],
+            "gif_durations_ms": [
+              170
+            ],
+            "source_total_ms_fraction": "170",
+            "gif_total_ms": 170,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "recover": {
+          "row": 4,
+          "display_name": "Recover",
+          "frame_count": 1,
+          "sequence": [
+            "glow_worm_recover_01"
+          ],
+          "phase_names": [
+            "Recoiling, glow settling"
+          ],
+          "mode": "hold",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_hold",
+            "loop": false,
+            "hold_until": "external_state_selection",
+            "automatic_state_transition": false
+          },
+          "preview_ms": [
+            300
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            false
+          ],
+          "strip": "strips/glow_worm_recover.png",
+          "strip_size": [
+            10,
+            12
+          ],
+          "gif": {
+            "file": "previews/glow_worm_recover.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              300
+            ],
+            "source_exact_ms_fractions": [
+              "300"
+            ],
+            "gif_durations_ms": [
+              300
+            ],
+            "source_total_ms_fraction": "300",
+            "gif_total_ms": 300,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        },
+        "sleep": {
+          "row": 5,
+          "display_name": "Asleep",
+          "frame_count": 1,
+          "sequence": [
+            "glow_worm_sleep_01"
+          ],
+          "phase_names": [
+            "Curled, glow dim"
+          ],
+          "mode": "hold",
+          "runtime": {
+            "source": "external",
+            "durations_ticks": [
+              null
+            ],
+            "state_selection": "external_gameplay",
+            "world_motion": "external_gameplay",
+            "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+            "playback_type": "state_hold",
+            "loop": false,
+            "hold_until": "external_state_selection",
+            "automatic_state_transition": false
+          },
+          "preview_ms": [
+            1000
+          ],
+          "preview_timing_source": "chosen_review_only",
+          "preview_timing_adjustable": true,
+          "preview_loop": false,
+          "preview_endpoint": "hold_last",
+          "grounded_frames": [
+            false
+          ],
+          "strip": "strips/glow_worm_sleep.png",
+          "strip_size": [
+            10,
+            12
+          ],
+          "gif": {
+            "file": "previews/glow_worm_sleep.gif",
+            "loop": false,
+            "arrangement": "Listed forward sequence; inspection only",
+            "native_colors_preserved": true,
+            "source_preview_ms": [
+              1000
+            ],
+            "source_exact_ms_fractions": [
+              "1000"
+            ],
+            "gif_durations_ms": [
+              1000
+            ],
+            "source_total_ms_fraction": "1000",
+            "gif_total_ms": 1000,
+            "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+            "minimum_exposure_adjusted_indices": [],
+            "rounding_applied": false
+          }
+        }
+      },
+      "aliases": {
+        "idle": "dangling",
+        "walk": "crawl",
+        "asleep": "sleep",
+        "windup": "wind_up"
+      },
+      "native_still": "glow_worm_dangling_10x12.png",
+      "actual_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "actual_opaque_color_count": 8,
+      "inspection_preview": "glow_worm_animation_preview.png",
+      "ceiling_attachment": {
+        "pixel": [
+          5,
+          0
+        ],
+        "edge": [
+          5,
+          0
+        ],
+        "states": [
+          "dangling",
+          "crawl",
+          "wind_up",
+          "spit",
+          "recover",
+          "sleep"
+        ],
+        "ceiling_tile_in_sprite": false
+      },
+      "spore_emission": {
+        "frame": "glow_worm_spit_01",
+        "mouth_emit_edge": [
+          9,
+          10.5
+        ],
+        "mouth_coordinate_system": "pixel-edge",
+        "mouth_offset_from_origin": [
+          4,
+          10.5
+        ],
+        "projectile_in_sprite": false
+      }
+    }
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "binary_alpha": true,
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 16,
+    "actual_opaque_colors": 16
+  },
+  "palette_file": "palette.json",
+  "packed_atlas": {
+    "file": "atlas.png",
+    "indexed_file": "indexed/atlas_ids.png",
+    "size": [
+      158,
+      75
+    ],
+    "gutter": 2
+  },
+  "coordinate_systems": {
+    "rect": "x/y/w/h in the named atlas, zero-based top-left.",
+    "origin": "Fixed per creature in pixel-edge coordinates: beetle bottom-center, bat center, worm ceiling anchor.",
+    "anchor_pixel": "Required occupied pixel index; distinct from the logical origin.",
+    "mouth_emit_edge": "Authored pixel-edge coordinates; may equal native width/height at an outer edge.",
+    "mouth_offset_from_origin": "mouth_emit_edge minus the creature origin, without half-pixel correction.",
+    "source_bounds": "Occupied native art bounds, not collision bounds. Right and bottom are exclusive."
+  },
+  "timebase": {
+    "preview_timing_source": "chosen_review_only",
+    "preview_timing_adjustable": true,
+    "runtime_durations": "External; null ticks do not prescribe a frame duration.",
+    "movement": "The game controls walking, charging and roof crawling travel and phase.",
+    "transitions": "Wind-up, spit, recover and single sleep holds leave only through game state changes.",
+    "day_night_and_ai": "Handled by the game; glow uses discrete palette colors, without baked ambient light."
+  }
+}

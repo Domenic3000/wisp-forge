@@ -1,0 +1,1321 @@
+{
+  "status": "pass",
+  "native_frame_count": 36,
+  "distinct_native_pose_count": 36,
+  "creature_count": 3,
+  "animation_count": 17,
+  "binary_alpha_all_native": true,
+  "exact_source_maps_match_native": true,
+  "single_8_neighbor_component_all_frames": true,
+  "exact_palette_membership": true,
+  "actual_opaque_color_count": 16,
+  "packed_atlas_crops_exact": true,
+  "native_strips_and_cells_exact": true,
+  "preview_gif_counts_and_loop_semantics_exact": true,
+  "viewer_embedded_assets_and_spec_exact": true,
+  "creatures": {
+    "prism_beetle": {
+      "frame_size": [
+        22,
+        13
+      ],
+      "native_frames": 13,
+      "row_sheet_size": [
+        88,
+        78
+      ],
+      "unused_transparent_cells": 11,
+      "actual_opaque_colors": 11,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    },
+    "shard_bat": {
+      "frame_size": [
+        18,
+        12
+      ],
+      "native_frames": 12,
+      "row_sheet_size": [
+        72,
+        60
+      ],
+      "unused_transparent_cells": 8,
+      "actual_opaque_colors": 10,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    },
+    "glow_worm": {
+      "frame_size": [
+        10,
+        12
+      ],
+      "native_frames": 11,
+      "row_sheet_size": [
+        40,
+        72
+      ],
+      "unused_transparent_cells": 13,
+      "actual_opaque_colors": 8,
+      "row_atlas_crops_exact": true,
+      "palette_id_sheet_decodes_exactly": true,
+      "unused_cells_canonical_transparent": true
+    }
+  },
+  "frames": {
+    "prism_beetle_idle_01": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        21,
+        13
+      ],
+      "rgba_sha256": "9582bf9fbbc87b4e0f8b6eb55c11e7002e848c47b39e5b7f6d1665e5a306a13b"
+    },
+    "prism_beetle_idle_02": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        21,
+        13
+      ],
+      "rgba_sha256": "049878ad90b23559dc06e2f6fe011ab1b5ad2481f44d24f208a6547bc1867977"
+    },
+    "prism_beetle_walk_01": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        21,
+        13
+      ],
+      "rgba_sha256": "3ac7e18ef0c2e3cd652871b5dcd9bcbb352f9c649ddefda2fba78b21a5f3834f"
+    },
+    "prism_beetle_walk_02": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        21,
+        13
+      ],
+      "rgba_sha256": "bce4d0c2d420633cc742747f8d872e27e70f4e53a92a587156e99087ae8bf895"
+    },
+    "prism_beetle_walk_03": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        21,
+        13
+      ],
+      "rgba_sha256": "8d555ef8af6530f11c53f4f6be3bb4f8af8ce73d790695b88eaac424ef350d14"
+    },
+    "prism_beetle_walk_04": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        21,
+        13
+      ],
+      "rgba_sha256": "6676d2d75a5ea4f759b739db3d6f039a32ec996e82144ff12417a595358f90d5"
+    },
+    "prism_beetle_wind_up_01": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        22,
+        13
+      ],
+      "rgba_sha256": "a027f76eaaf555d5e4ee6ef5f23bae16d8a9e6b140ac74bc8e0c174d42d70f33"
+    },
+    "prism_beetle_charge_01": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        22,
+        13
+      ],
+      "rgba_sha256": "c8359e7440b8f6bb881f200ee97e1e4dd4ac803bdf11ab5dd7fece061bff36aa"
+    },
+    "prism_beetle_charge_02": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        22,
+        13
+      ],
+      "rgba_sha256": "3e872fb2efaa617393b853efa3d02fcdcb5f57a49953bf180e97c649344f19a2"
+    },
+    "prism_beetle_charge_03": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        22,
+        13
+      ],
+      "rgba_sha256": "760312de75c2e09b5a4c97014efca7ba6e52be40902bafb053bfd244fcfed253"
+    },
+    "prism_beetle_charge_04": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        22,
+        13
+      ],
+      "rgba_sha256": "660690567427b3b055c414f7896729016d5d3a9762f7154b948977778bb62def"
+    },
+    "prism_beetle_recover_01": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        21,
+        13
+      ],
+      "rgba_sha256": "78796a3ac6a2f1bd371ca2d3796291856370ceb9c7a3f7e8616ddf30d5a9d4ef"
+    },
+    "prism_beetle_sleep_01": {
+      "size": [
+        22,
+        13
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "occupied_bounds": [
+        1,
+        2,
+        21,
+        13
+      ],
+      "rgba_sha256": "b20c8b77f3ca0527deb20511dea58ba4d2987cf60440f4b22f1448fce97b2a41"
+    },
+    "shard_bat_fly_01": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        18,
+        10
+      ],
+      "rgba_sha256": "af9dc4ca616d18d60d05fc6f0f9dd3d7cb197fc24fc77a0c74f826d932b4affa"
+    },
+    "shard_bat_fly_02": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        0,
+        2,
+        18,
+        10
+      ],
+      "rgba_sha256": "b8ed2b8eba62d855e292fec56c1c3f3d844c08dbf9e64ce52cba63a2cb0337de"
+    },
+    "shard_bat_fly_03": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        2,
+        2,
+        18,
+        12
+      ],
+      "rgba_sha256": "a2ab3e3c1ec2fd74c2dd9ea1cc1954f762d365e6e8ff551ba208cede0af92615"
+    },
+    "shard_bat_fly_04": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        2,
+        18,
+        10
+      ],
+      "rgba_sha256": "17dc88854856d77656d6211783a3a5b7050c56f7fdaef25c37eaa39cfa6e075a"
+    },
+    "shard_bat_wind_up_01": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        2,
+        0,
+        18,
+        10
+      ],
+      "rgba_sha256": "1364a1287efcd7a935581ac84cc76fbd7ce2e3950838c884a2b8008d84f80c72"
+    },
+    "shard_bat_wind_up_02": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        2,
+        1,
+        18,
+        10
+      ],
+      "rgba_sha256": "6d2a72bb63bf17e72b48543ac7e5ad79690c1c14fd51ab398e35fad2ead68dac"
+    },
+    "shard_bat_dive_01": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        18,
+        10
+      ],
+      "rgba_sha256": "c9b1236039e9241b3a529f056651a412ed79f2461a66462df1ab0eda37d8872a"
+    },
+    "shard_bat_dive_02": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        1,
+        1,
+        18,
+        10
+      ],
+      "rgba_sha256": "e8efbc41a261139a470ca4b81ec438ed062490b40969ce4417f699a0494ae5f7"
+    },
+    "shard_bat_perched_01": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        5,
+        0,
+        15,
+        12
+      ],
+      "rgba_sha256": "972f61a9b25d0abecc6d2805c521a1e3309c18d5c4657ea268b4386d347efad2",
+      "occupied_ceiling_anchor": [
+        9,
+        0
+      ]
+    },
+    "shard_bat_perched_02": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        15
+      ],
+      "occupied_bounds": [
+        5,
+        0,
+        15,
+        12
+      ],
+      "rgba_sha256": "c1fb97ac01266ab2f2115c0abf6e4ed3461a09a10917a75a33f12c577ac0fe8b",
+      "occupied_ceiling_anchor": [
+        9,
+        0
+      ]
+    },
+    "shard_bat_sleep_01": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "occupied_bounds": [
+        5,
+        0,
+        15,
+        12
+      ],
+      "rgba_sha256": "8c3f21bad5d2c8059e832dcdf968da803bc961145f6805dba68be25b6111058a",
+      "occupied_ceiling_anchor": [
+        9,
+        0
+      ]
+    },
+    "shard_bat_sleep_02": {
+      "size": [
+        18,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "occupied_bounds": [
+        4,
+        0,
+        15,
+        12
+      ],
+      "rgba_sha256": "ce7024a42cede821c19352c1df9e95d5394aeaa7278e3f5c3147cdc18772ff4b",
+      "occupied_ceiling_anchor": [
+        9,
+        0
+      ]
+    },
+    "glow_worm_dangling_01": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "occupied_bounds": [
+        2,
+        0,
+        9,
+        12
+      ],
+      "rgba_sha256": "70934e7952d4af57ee457507a7238e98570789ca9e88d81d3264def0b62333ea",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_dangling_02": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "occupied_bounds": [
+        3,
+        0,
+        9,
+        12
+      ],
+      "rgba_sha256": "92eb2a10b10a888cf918785b2d24d5602f2c1a08b1b20dee35573f72e079401e",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_crawl_01": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        10,
+        5
+      ],
+      "rgba_sha256": "8310e835a2591e01dd31c7f32df9abbc55f9e9ed3b2d760f2aa48ea76b45c872",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_crawl_02": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "occupied_bounds": [
+        1,
+        0,
+        10,
+        6
+      ],
+      "rgba_sha256": "ad04611b68d48e3d74b352bb49950f85411d5f5509a5c83d6addf240a29ed96b",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_crawl_03": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        10,
+        7
+      ],
+      "rgba_sha256": "011407006bd03bd26d1a4fcb205ab55a7677b687204e9b45847b8b0233518836",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_crawl_04": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "occupied_bounds": [
+        0,
+        0,
+        10,
+        6
+      ],
+      "rgba_sha256": "b005bfab1a2d296dd93d052344ee194bd853be552fc07ffc95de6102b465af5e",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_wind_up_01": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16
+      ],
+      "occupied_bounds": [
+        2,
+        0,
+        9,
+        12
+      ],
+      "rgba_sha256": "68174a35ac02215abc8d690e1b3650f963c09e369029134284a070c153b5dc16",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_wind_up_02": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        15,
+        16
+      ],
+      "occupied_bounds": [
+        2,
+        0,
+        9,
+        12
+      ],
+      "rgba_sha256": "91cb1d2206ad12bb787ea98d97f9e9f70158070050c255d1061b1b82f2797eb4",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_spit_01": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16
+      ],
+      "occupied_bounds": [
+        2,
+        0,
+        9,
+        12
+      ],
+      "rgba_sha256": "d75a783a530031c2c3688efc9bf88f978176630083f71d6b5b5d46a7078a072e",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_recover_01": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": true,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "occupied_bounds": [
+        2,
+        0,
+        8,
+        12
+      ],
+      "rgba_sha256": "bc88372ac8b9bca1af47fde6e36baedbdc0277badb8723930e4c0f46ba876bb2",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    },
+    "glow_worm_sleep_01": {
+      "size": [
+        10,
+        12
+      ],
+      "source_map_matches_png": true,
+      "opaque_component_count": 1,
+      "binary_alpha": true,
+      "origin_edge": [
+        5,
+        0
+      ],
+      "grounded": false,
+      "bottom_row_contact": false,
+      "opaque_palette_ids": [
+        1,
+        10,
+        11,
+        12,
+        13
+      ],
+      "occupied_bounds": [
+        2,
+        0,
+        9,
+        10
+      ],
+      "rgba_sha256": "d87535f081302d3614b9983c7d7933b3aea10d4e883a26f8fc9b9be09a4f62a0",
+      "occupied_ceiling_anchor": [
+        5,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,1101 @@
+{
+  "schema": "wisp-forge-animation-template/1",
+  "character": "Shard Bat",
+  "name": "Shard Bat",
+  "description": "Right-facing dark purple bat with small pink crystal shards rooted along the wing fingers. Clearly mammalian pointed ears and tiny fangs; no bird beak. Near membrane wing overlaps flank; far wing behind.",
+  "facing": "right",
+  "frame_size": [
+    18,
+    12
+  ],
+  "pose_count": 12,
+  "origin": [
+    9,
+    6
+  ],
+  "origin_units": "Pixel-edge coordinates from top-left; fixed across all native cells for this creature.",
+  "ground_pixel_row_y": null,
+  "ground_edge_y": null,
+  "required_fixed_occupied_anchor": null,
+  "layout_reference": "Greenwing / Glowcap Moth rows, perched row depicts ceiling hanging",
+  "row_order": [
+    "fly",
+    "wind_up",
+    "dive",
+    "perched",
+    "sleep"
+  ],
+  "atlas": {
+    "image": "shard_bat_sheet_72x60.png",
+    "indexed_image": "indexed/shard_bat_palette_ids_72x60.png",
+    "size": [
+      72,
+      60
+    ],
+    "cell_size": [
+      18,
+      12
+    ],
+    "columns": 4,
+    "rows": 5,
+    "margin": 0,
+    "spacing": 0,
+    "unused_cells": [
+      {
+        "row": 1,
+        "column": 2
+      },
+      {
+        "row": 1,
+        "column": 3
+      },
+      {
+        "row": 2,
+        "column": 2
+      },
+      {
+        "row": 2,
+        "column": 3
+      },
+      {
+        "row": 3,
+        "column": 2
+      },
+      {
+        "row": 3,
+        "column": 3
+      },
+      {
+        "row": 4,
+        "column": 2
+      },
+      {
+        "row": 4,
+        "column": 3
+      }
+    ]
+  },
+  "frames": [
+    {
+      "id": "shard_bat_fly_01",
+      "display_name": "Shard Bat · Fly 1 · Wings high",
+      "file": "native/shard_bat_fly_01.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "fly",
+      "pose": "Wings high",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        18,
+        10
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 26,
+        "y": 32,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_fly_02",
+      "display_name": "Shard Bat · Fly 2 · Downstroke",
+      "file": "native/shard_bat_fly_02.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "fly",
+      "pose": "Downstroke",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        18,
+        10
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 18,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 18,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 46,
+        "y": 32,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_fly_03",
+      "display_name": "Shard Bat · Fly 3 · Wings low",
+      "file": "native/shard_bat_fly_03.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "fly",
+      "pose": "Wings low",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        2,
+        18,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 36,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 36,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 2
+      },
+      "packed_atlas_rect": {
+        "x": 66,
+        "y": 32,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_fly_04",
+      "display_name": "Shard Bat · Fly 4 · Recovery stroke",
+      "file": "native/shard_bat_fly_04.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "fly",
+      "pose": "Recovery stroke",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        2,
+        18,
+        10
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 54,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 54,
+        "y": 0,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 0,
+        "column": 3
+      },
+      "packed_atlas_rect": {
+        "x": 86,
+        "y": 32,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_wind_up_01",
+      "display_name": "Shard Bat · Wind-up 1 · Pull up",
+      "file": "native/shard_bat_wind_up_01.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "wind_up",
+      "pose": "Pull up",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        0,
+        18,
+        10
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 12,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 12,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 106,
+        "y": 32,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_wind_up_02",
+      "display_name": "Shard Bat · Wind-up 2 · Fold for dive",
+      "file": "native/shard_bat_wind_up_02.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "wind_up",
+      "pose": "Fold for dive",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        1,
+        18,
+        10
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 18,
+        "y": 12,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 18,
+        "y": 12,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 1,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 126,
+        "y": 32,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_dive_01",
+      "display_name": "Shard Bat · Dive 1 · Tucked dive",
+      "file": "native/shard_bat_dive_01.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "dive",
+      "pose": "Tucked dive",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        18,
+        10
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 24,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 24,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 2,
+        "y": 47,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_dive_02",
+      "display_name": "Shard Bat · Dive 2 · Wingtip flex",
+      "file": "native/shard_bat_dive_02.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "dive",
+      "pose": "Wingtip flex",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        18,
+        10
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 18,
+        "y": 24,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 18,
+        "y": 24,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 2,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 22,
+        "y": 47,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_perched_01",
+      "display_name": "Shard Bat · Hanging 1 · Hanging awake",
+      "file": "native/shard_bat_perched_01.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "perched",
+      "pose": "Hanging awake",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        5,
+        0,
+        15,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "anchor_pixel": [
+        9,
+        0
+      ],
+      "attachment": "ceiling",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 36,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 36,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 42,
+        "y": 47,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_perched_02",
+      "display_name": "Shard Bat · Hanging 2 · Ear twitch",
+      "file": "native/shard_bat_perched_02.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "perched",
+      "pose": "Ear twitch",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        5,
+        0,
+        15,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "anchor_pixel": [
+        9,
+        0
+      ],
+      "attachment": "ceiling",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 18,
+        "y": 36,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 18,
+        "y": 36,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 3,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 62,
+        "y": 47,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_sleep_01",
+      "display_name": "Shard Bat · Asleep hanging 1 · Wrapped sleep",
+      "file": "native/shard_bat_sleep_01.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "sleep",
+      "pose": "Wrapped sleep",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        5,
+        0,
+        15,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "anchor_pixel": [
+        9,
+        0
+      ],
+      "attachment": "ceiling",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 0,
+        "y": 48,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 4,
+        "column": 0
+      },
+      "packed_atlas_rect": {
+        "x": 82,
+        "y": 47,
+        "w": 18,
+        "h": 12
+      }
+    },
+    {
+      "id": "shard_bat_sleep_02",
+      "display_name": "Shard Bat · Asleep hanging 2 · Slow breath",
+      "file": "native/shard_bat_sleep_02.png",
+      "size": [
+        18,
+        12
+      ],
+      "creature": "shard_bat",
+      "animation": "sleep",
+      "pose": "Slow breath",
+      "grounded": false,
+      "origin_edge": [
+        9,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        4,
+        0,
+        15,
+        12
+      ],
+      "source_bounds_evidence": "Exact authored native indexed rows checked against every exported RGBA pixel.",
+      "anchor_pixel": [
+        9,
+        0
+      ],
+      "attachment": "ceiling",
+      "allow_empty": false,
+      "detached_components": [],
+      "rect": {
+        "x": 18,
+        "y": 48,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_rect": {
+        "x": 18,
+        "y": 48,
+        "w": 18,
+        "h": 12
+      },
+      "row_atlas_cell": {
+        "row": 4,
+        "column": 1
+      },
+      "packed_atlas_rect": {
+        "x": 102,
+        "y": 47,
+        "w": 18,
+        "h": 12
+      }
+    }
+  ],
+  "animations": {
+    "fly": {
+      "row": 0,
+      "display_name": "Fly",
+      "frame_count": 4,
+      "sequence": [
+        "shard_bat_fly_01",
+        "shard_bat_fly_02",
+        "shard_bat_fly_03",
+        "shard_bat_fly_04"
+      ],
+      "phase_names": [
+        "Wings high",
+        "Downstroke",
+        "Wings low",
+        "Recovery stroke"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "strip": "strips/shard_bat_fly.png",
+      "strip_size": [
+        72,
+        12
+      ],
+      "gif": {
+        "file": "previews/shard_bat_fly.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          110,
+          110,
+          110,
+          110
+        ],
+        "source_exact_ms_fractions": [
+          "110",
+          "110",
+          "110",
+          "110"
+        ],
+        "gif_durations_ms": [
+          110,
+          110,
+          110,
+          110
+        ],
+        "source_total_ms_fraction": "440",
+        "gif_total_ms": 440,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "wind_up": {
+      "row": 1,
+      "display_name": "Wind-up",
+      "frame_count": 2,
+      "sequence": [
+        "shard_bat_wind_up_01",
+        "shard_bat_wind_up_02"
+      ],
+      "phase_names": [
+        "Pull up",
+        "Fold for dive"
+      ],
+      "mode": "external",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "external_phases",
+        "loop": false,
+        "phase_order": [
+          "shard_bat_wind_up_01",
+          "shard_bat_wind_up_02"
+        ],
+        "hold_last_until": "external_state_selection",
+        "automatic_state_transition": false
+      },
+      "preview_ms": [
+        220,
+        220
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": false,
+      "preview_endpoint": "hold_last",
+      "grounded_frames": [
+        false,
+        false
+      ],
+      "strip": "strips/shard_bat_wind_up.png",
+      "strip_size": [
+        36,
+        12
+      ],
+      "gif": {
+        "file": "previews/shard_bat_wind_up.gif",
+        "loop": false,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          220,
+          220
+        ],
+        "source_exact_ms_fractions": [
+          "220",
+          "220"
+        ],
+        "gif_durations_ms": [
+          220,
+          220
+        ],
+        "source_total_ms_fraction": "440",
+        "gif_total_ms": 440,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "dive": {
+      "row": 2,
+      "display_name": "Dive",
+      "frame_count": 2,
+      "sequence": [
+        "shard_bat_dive_01",
+        "shard_bat_dive_02"
+      ],
+      "phase_names": [
+        "Tucked dive",
+        "Wingtip flex"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        100,
+        100
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        false,
+        false
+      ],
+      "strip": "strips/shard_bat_dive.png",
+      "strip_size": [
+        36,
+        12
+      ],
+      "gif": {
+        "file": "previews/shard_bat_dive.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          100,
+          100
+        ],
+        "source_exact_ms_fractions": [
+          "100",
+          "100"
+        ],
+        "gif_durations_ms": [
+          100,
+          100
+        ],
+        "source_total_ms_fraction": "200",
+        "gif_total_ms": 200,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "perched": {
+      "row": 3,
+      "display_name": "Hanging",
+      "frame_count": 2,
+      "sequence": [
+        "shard_bat_perched_01",
+        "shard_bat_perched_02"
+      ],
+      "phase_names": [
+        "Hanging awake",
+        "Ear twitch"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        700,
+        700
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        false,
+        false
+      ],
+      "strip": "strips/shard_bat_perched.png",
+      "strip_size": [
+        36,
+        12
+      ],
+      "gif": {
+        "file": "previews/shard_bat_perched.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          700,
+          700
+        ],
+        "source_exact_ms_fractions": [
+          "700",
+          "700"
+        ],
+        "gif_durations_ms": [
+          700,
+          700
+        ],
+        "source_total_ms_fraction": "1400",
+        "gif_total_ms": 1400,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    },
+    "sleep": {
+      "row": 4,
+      "display_name": "Asleep hanging",
+      "frame_count": 2,
+      "sequence": [
+        "shard_bat_sleep_01",
+        "shard_bat_sleep_02"
+      ],
+      "phase_names": [
+        "Wrapped sleep",
+        "Slow breath"
+      ],
+      "mode": "loop",
+      "runtime": {
+        "source": "external",
+        "durations_ticks": [
+          null,
+          null
+        ],
+        "state_selection": "external_gameplay",
+        "world_motion": "external_gameplay",
+        "notes": "Preview durations are chosen adjustable review defaults. The game owns state transitions, movement and combat timing.",
+        "playback_type": "state_loop",
+        "loop": true,
+        "phase_source": "game_state_timer"
+      },
+      "preview_ms": [
+        1000,
+        1000
+      ],
+      "preview_timing_source": "chosen_review_only",
+      "preview_timing_adjustable": true,
+      "preview_loop": true,
+      "preview_endpoint": "wrap",
+      "grounded_frames": [
+        false,
+        false
+      ],
+      "strip": "strips/shard_bat_sleep.png",
+      "strip_size": [
+        36,
+        12
+      ],
+      "gif": {
+        "file": "previews/shard_bat_sleep.gif",
+        "loop": true,
+        "arrangement": "Listed forward sequence; inspection only",
+        "native_colors_preserved": true,
+        "source_preview_ms": [
+          1000,
+          1000
+        ],
+        "source_exact_ms_fractions": [
+          "1000",
+          "1000"
+        ],
+        "gif_durations_ms": [
+          1000,
+          1000
+        ],
+        "source_total_ms_fraction": "2000",
+        "gif_total_ms": 2000,
+        "rounding": "Cumulative nearest 10 ms, with a 10 ms minimum per GIF exposure",
+        "minimum_exposure_adjusted_indices": [],
+        "rounding_applied": false
+      }
+    }
+  },
+  "aliases": {
+    "hanging": "perched",
+    "hang": "perched",
+    "roost": "perched",
+    "asleep": "sleep",
+    "windup": "wind_up"
+  },
+  "native_still": "shard_bat_perched_18x12.png",
+  "actual_palette_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    15
+  ],
+  "actual_opaque_color_count": 10,
+  "inspection_preview": "shard_bat_animation_preview.png",
+  "ceiling_attachment": {
+    "pixel": [
+      9,
+      0
+    ],
+    "edge": [
+      9,
+      0
+    ],
+    "states": [
+      "perched",
+      "sleep"
+    ],
+    "ceiling_tile_in_sprite": false
+  },
+  "native_art": {
+    "format": "transparent RGBA PNG",
+    "binary_alpha": true,
+    "antialiasing": false,
+    "resize_required": false,
+    "recommended_texture_sampling": "nearest-neighbor",
+    "maximum_opaque_colors": 16,
+    "actual_opaque_colors": 16
+  },
+  "palette_file": "palette.json",
+  "timebase": {
+    "preview_timing_source": "chosen_review_only",
+    "preview_timing_adjustable": true,
+    "runtime_durations": "External; null ticks do not prescribe a frame duration.",
+    "movement": "The game controls walking, charging and roof crawling travel and phase.",
+    "transitions": "Wind-up, spit, recover and single sleep holds leave only through game state changes.",
+    "day_night_and_ai": "Handled by the game; glow uses discrete palette colors, without baked ambient light."
+  }
+}

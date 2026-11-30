@@ -1,0 +1,83 @@
+SHARD BAT — NATIVE ART AND MOTION NOTES
+
+Production canvas: 18 x 12 pixels per frame, facing right.
+Count: 12 distinct native frames: Fly 4; Wind-up 2; Dive 2; Hanging 2;
+Asleep hanging 2. Native IDs retain "perched" for the Hanging row.
+Logical origin: edge coordinate [9,6] for every frame.
+Hanging attachment: occupied pixel [9,0], RGBA [71,48,95,255], unchanged in
+all four perched/sleep frames. No frame is grounded.
+
+DESIGN
+Dark violet mammalian bat with pointed ears, a blunt squared muzzle, bright
+teal/mint eye, and two pale fangs. Pink crystals are rooted along the wing
+finger silhouettes. The near membrane wing crosses over the flank; the far
+wing is darker and sits behind the body. Feet stay tucked close to the belly.
+The ceiling pose hangs upside down with wings wrapped around the body.
+The hanging ears point downward and the muzzle/fangs are inverted accordingly.
+
+AUTHORING AND PROVENANCE
+A single built-in image_gen reference established the purple/pink bat identity.
+The prompt is preserved in generation_prompts.txt. The generated reference is
+concept only: no raster resampling or high-resolution downscaling produced any
+native pixel. Its decorative glow was not carried into the native artwork.
+author_shard_bat.py contains deliberately authored indexed wing/body layers.
+pixel_maps.json contains each exact native 18-character row for all 12 frames.
+Transparent symbol is 0. The shared contract controls exact RGBA values.
+semantic_layers.json records every colored pixel of each authored layer.
+
+MOTION OWNERSHIP
+Each near or far wing is one authored map containing its silhouette, membrane,
+finger ribs, shading, and pink crystal shards. There is no separate fixed
+highlight overlay. The full wing layer changes pose together at every stroke.
+Fly has a high wing, extended downstroke, low wing, and folded return stroke.
+The head, ears, body source, and tucked feet source are identical in all four
+fly frames. Exact visible head, ear, and foot pixels are also checked.
+Every changed final pixel between consecutive fly frames is wing-owned.
+This includes the wrap from recovery back to the high wing.
+
+Dive has a fixed lowered face, fixed ears, fixed body, and fixed tucked feet.
+Both near and far swept wings flex between the two frames. Every changed final
+pixel is wing-owned; there is no chin-only animation or foot pedaling.
+The second wind-up frame introduces the lowered dive posture; transition timing
+and the choice to commit the dive remain external to the artwork.
+
+Hanging awake has a small downward ear twitch; the open eye stays steady.
+Asleep hanging has closed eyes and a one-pixel wrapped-wing breathing expansion.
+Its crystal cluster moves with the expanding wing. The attachment stays fixed.
+
+GEOMETRY AND REVIEW
+The authored layers render directly onto a 34x28 overscan canvas with offset
+[8,8]. The intended native crop is [8,8,18,12]. Every outside pixel is inspected
+before the crop. No opaque pixel lies outside it. These source renders are
+saved in overscan/; they are not padded copies of cropped native PNGs.
+Source bounds use exclusive right/bottom coordinates [left,top,right,bottom].
+
+Inspected the exact native contact, the 16x nearest-neighbor contact, each
+animation's frame sequence, and the fly/dive wrap. The tucked feet were shortened
+and the fly muzzle squared after the first visual pass. The independent review
+also requested a steady awake eye, so only that eye pixel in perched_02 was
+returned to its original brightness. The other 11 native frames were unchanged
+by this final correction. Wing details remain attached throughout. The final
+hanging/sleep anchors match exactly.
+
+Mechanical checks: 12 unique frames; all 18x12; shared palette membership;
+binary alpha; one 8-connected creature per frame; exact source-map row sizes;
+native PNG/source equality by deterministic export; genuine overscan bounds;
+fixed occupied anchors; unchanged visible fly/dive head, ears and feet; all
+fly/dive changes lie in the wing ownership union. See validation.json.
+
+PREVIEW TIMING
+Fly: 110 ms each. Wind-up: 220 ms each, externally selected phases.
+Dive: 100 ms each. Hanging: 700 ms each. Asleep hanging: 1000 ms each.
+These are adjustable inspection defaults from the shared contract. Gameplay,
+AI, movement, attack timing, and ceiling selection are not implemented here.
+
+FILES
+author_shard_bat.py       Reproducible indexed-layer authoring and export.
+pixel_maps.json           Exact native maps and frame contract fields.
+semantic_layers.json      Complete owned wing/body layer pixel coordinates.
+frame_metadata.json       Source bounds, overscan records, anchors, layer order.
+validation.json           Mechanical validation and motion ownership audit.
+previews/                 Native contact, 16x contact, five animation GIFs.
+overscan/                 Twelve genuine pre-crop source renders.
+../../input/native/       Twelve production shard_bat_*.png files.

@@ -1,0 +1,16 @@
+GLOW WORM — CONCEPT REFERENCE
+Execution mode: built-in image_gen.imagegen
+Transparent background requested: true
+Reference role: preview-only visual concept, separate from exact native sprite files.
+Native authoring: explicit indexed pixel maps, rendered without resizing or smoothing.
+
+Use case: stylized-concept. Asset type: visual design reference for a tiny native pixel-art cave creature in Wisp Forge. Primary request: ONE charming eerie glow worm, transparent background, right-facing side view while hanging head downward on a short single sticky thread attached to the thin tail at the top. Design for an exceptionally small 10 pixels wide by 12 pixels tall sprite: draw enlarged crisp square pixel clusters with a very simple silhouette, dark blue-grey segmented worm body, teal luminous belly on the right-facing underside, a tiny pale eye and economical right-facing mouth low on the body. Thread and whole body must form one connected shape. A subtle bend near the head makes the facing direction unmistakable. The tail is at top and rounded head at bottom, not an upright standing animal. Palette: dark purple-black outline #171626, dark slate #263849, blue grey #3f586b and #597b8b, teal #156a6c #2db9b3, mint #75f1d1, pale mint #c2ffe8. Style: clean deliberately sparse 1-bit-edged retro pixel game art, no antialiasing, hard square pixel clusters, not a painted or 3D creature. Composition: one centered full creature with complete thread, no text, no frame or labels. Avoid: external glow haze, detached spores or particles, cave tiles, terrain, background, extra creatures, extra appendages, floor pose, gradient shading. This is a concept reference only, not the final native game file.
+
+Native adaptation decisions:
+- Retain the reference's thin top thread, dark curved segmented body, glowing right-side belly, and compact right-facing head.
+- Use an exact 10x12 canvas; thread occupies x5,y0..2 and joins the tail at y3.
+- Use only the approved shared palette, with alpha 0 or 255.
+- Keep the eye stable during dangling, glow charging, and spit; roof crawl uses its own stable right-side eye.
+- Keep roof crawl underside down, fixed ceiling attachment, and four distinct body-wave silhouettes.
+- Draw open mouth only in spit; emitted spores remain an external gameplay effect.
+- Author a curled dim sleep pose beneath the same short thread.

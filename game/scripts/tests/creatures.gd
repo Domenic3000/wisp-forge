@@ -2336,6 +2336,124 @@ func _test_savanna() -> void:
 	_go(start_pos)
 
 
+## Prism Hollows' and the deeper caves' creatures (30 Nov, the user's sheets), in a stone room high over the ground (as
+## the Rootcrawler's test): the Glow Worm clings to the roof, dangles and crawls there, and spits its spores at you;
+## the Shard Bat roosts hanging from the roof, dozes there, and its hanging picture's top row is on the roof; the Prism
+## Beetle charges in the Cave Crawler's frames. Picture caves.png. Run alone ("caves").
+func _test_caves() -> void:
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	var cv_a := atan2(g.player.pos.y, g.player.pos.x) + 0.12
+	var cv_up := Vector2(cos(cv_a), sin(cv_a))
+	var cv_c: Vector2i = Build.cell_of(cv_up * (g.gpu.surf_at(cv_a).x + 200.0))
+	var RW := 160
+	var RH := 40
+	var cv_d := PackedInt32Array()
+	cv_d.resize(RW * RH)
+	var cv_clear := PackedInt32Array()
+	cv_clear.resize(RW * RH)
+	cv_clear.fill(0xFFFF)
+	for rj in RH:
+		for ri in RW:
+			if rj < 4 or rj >= RH - 4 or ri < 3 or ri >= RW - 3:
+				cv_d[rj * RW + ri] = Defs.STONE | 0xFF00 | 0x20000
+				cv_clear[rj * RW + ri] = Defs.AIR | 0xFF00
+			else:
+				cv_d[rj * RW + ri] = Defs.AIR | 0xFF00
+	g.stamps.append({"x0": cv_c.x, "y0": cv_c.y, "w": RW, "h": RH, "data": cv_d, "ax": cv_c.x, "aw": RW})
+	await _frames(4)
+	var cv_at := func(ci: int, cj: int) -> Vector2:
+		return _cell_pos(cv_c.x + ci, cv_c.y + cj, cv_c.x, RW)
+	_go(cv_at.call(30, RH - 8))
+	await _frames(30)
+	# ---- the Glow Worm on the roof, spitting ----
+	var gw = g.spawn_enemy("c_glowworm", cv_at.call(70, RH - 7))
+	gw.awake = true
+	gw.provoked = true
+	var seen := {}
+	var clung := 0
+	var spores := 0
+	var shot := false
+	for f in 720:
+		var key: String = g.overlay._glowworm_frame(gw)
+		seen[key] = true
+		if gw.cling:
+			clung += 1
+		for pr in g.projs:
+			if pr["type"] == "spore":
+				spores = maxi(spores, 1)
+		if key == "glowworm_sp" and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("caves.png"))
+		g.player.hp = g.player.max_hp
+		gw.provoked = true
+		await _frames(1)
+	var keys := seen.keys()
+	keys.sort()
+	gw.act = ""
+	gw.move = ""
+	gw.asleep = true
+	var gw_sleep: String = g.overlay._glowworm_frame(gw)
+	gw.asleep = false
+	var gw_ok: bool = clung >= 600 and seen.has("glowworm_wu1") and seen.has("glowworm_wu2") and seen.has("glowworm_sp") \
+		and gw_sleep == "glowworm_s"
+	_ok("the glow worm clings to the roof, dangles, winds up and spits its spores, curls up asleep, in the user's frames", gw_ok,
+		"on the roof %d of 720 frames, spores %s, frames %s, asleep %s; picture caves.png" % [clung, spores > 0, ", ".join(keys), gw_sleep])
+	g.enemies.clear()
+	# ---- the Shard Bat roosting ----
+	g.test_calm = true
+	var sb = g.spawn_enemy("c_shardbat", cv_at.call(100, RH - 12))
+	# (left in peace: this one's own copy of its kind made neutral, so it roosts rather than hunts you)
+	sb.d = sb.d.duplicate(true)
+	sb.d["def"]["temper"] = "neutral"
+	sb.act = ""
+	sb.move = ""
+	await _frames(5)
+	sb.doing = "roost"
+	sb.doing_t = 900
+	sb.goal_p = Ecology.find_ceiling(g, sb)
+	var roosted := false
+	for f in 240:
+		await _frames(1)
+		sb.doing = "roost"
+		sb.doing_t = maxi(sb.doing_t, 500)
+		if g.overlay._roosting(sb):
+			roosted = true
+			break
+	var hang: String = g.overlay._bird_frame(sb, "shardbat")
+	sb.doing_t = 100
+	var doze: String = g.overlay._bird_frame(sb, "shardbat")
+	# its hanging picture's top row is on the roof: the roof cell just over the top
+	var top: Vector2 = sb.pos + sb.pos.normalized() * (float(sb.h) * 0.5 + 1.0)
+	var roof_ok: bool = Defs.KIND[g.type_at(top + top.normalized() * 0.5)] == Defs.K_SOLID and Defs.KIND[g.type_at(top - top.normalized() * 1.5)] == Defs.K_EMPTY
+	await _frames(20)
+	g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("caves2.png"))
+	var sb_ok: bool = roosted and hang.begins_with("shardbat_p") and doze.begins_with("shardbat_s") and roof_ok
+	# ---- the Prism Beetle charging ----
+	g.test_calm = false
+	var pb = g.spawn_enemy("c_prismbeetle", cv_at.call(90, RH - 7))
+	pb.awake = true
+	pb.provoked = true
+	var pseen := {}
+	for f in 480:
+		pseen[g.overlay._charger_frame(pb, "prismbeetle")] = true
+		g.player.hp = g.player.max_hp
+		pb.provoked = true
+		await _frames(1)
+	var pkeys := pseen.keys()
+	pkeys.sort()
+	var pb_ok: bool = pseen.has("prismbeetle_wu") and pkeys.any(func(k): return String(k).begins_with("prismbeetle_c")) \
+		and pkeys.any(func(k): return String(k).begins_with("prismbeetle_w"))
+	_ok("the shard bat roosts hanging from the roof and dozes; the prism beetle walks, winds up and charges, in the user's frames", sb_ok and pb_ok,
+		"bat at its roost %s, hanging %s, dozing %s, its top on the roof %s; beetle frames %s; picture caves2.png" % [roosted, hang, doze, roof_ok, ", ".join(pkeys)])
+	g.enemies.clear()
+	g.stamps.append({"x0": cv_c.x, "y0": cv_c.y, "w": RW, "h": RH, "data": cv_clear, "ax": cv_c.x, "aw": RW})
+	await _frames(4)
+	_go(start_pos)
+
+
 ## Vulkhar's own frames (28 Nov, the user's two sheets): he sleeps, wakes as you come near (rising, then moving),
 ## walks, crouches and leaps and lands, holds his fire back and throws it, calls imps, and below 40% health shows the
 ## enraged sheet; beaten, he crumbles where he fell (overlay `_golem_frame`, `_draw_golem_fall`). Pictures

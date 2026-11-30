@@ -1,0 +1,597 @@
+{
+  "name": "Prism Hollows and Deeper Caves",
+  "schema": "native-creature-batch/1",
+  "facing": "right",
+  "palette": [
+    {
+      "id": 1,
+      "symbol": "1",
+      "role": "outline",
+      "hex": "#171626"
+    },
+    {
+      "id": 2,
+      "symbol": "2",
+      "role": "deep_violet",
+      "hex": "#2d2342"
+    },
+    {
+      "id": 3,
+      "symbol": "3",
+      "role": "violet_shadow",
+      "hex": "#47305f"
+    },
+    {
+      "id": 4,
+      "symbol": "4",
+      "role": "violet_shell",
+      "hex": "#70458c"
+    },
+    {
+      "id": 5,
+      "symbol": "5",
+      "role": "violet_light",
+      "hex": "#a06ac0"
+    },
+    {
+      "id": 6,
+      "symbol": "6",
+      "role": "crystal_shadow",
+      "hex": "#722d68"
+    },
+    {
+      "id": 7,
+      "symbol": "7",
+      "role": "crystal_pink",
+      "hex": "#bb4e9d"
+    },
+    {
+      "id": 8,
+      "symbol": "8",
+      "role": "crystal_light",
+      "hex": "#f18dc9"
+    },
+    {
+      "id": 9,
+      "symbol": "9",
+      "role": "crystal_shine",
+      "hex": "#ffd0ee"
+    },
+    {
+      "id": 10,
+      "symbol": "A",
+      "role": "blue_grey_shadow",
+      "hex": "#263849"
+    },
+    {
+      "id": 11,
+      "symbol": "B",
+      "role": "blue_grey",
+      "hex": "#3f586b"
+    },
+    {
+      "id": 12,
+      "symbol": "C",
+      "role": "blue_grey_light",
+      "hex": "#597b8b"
+    },
+    {
+      "id": 13,
+      "symbol": "D",
+      "role": "teal_shadow",
+      "hex": "#156a6c"
+    },
+    {
+      "id": 14,
+      "symbol": "E",
+      "role": "teal",
+      "hex": "#2db9b3"
+    },
+    {
+      "id": 15,
+      "symbol": "F",
+      "role": "mint",
+      "hex": "#75f1d1"
+    },
+    {
+      "id": 16,
+      "symbol": "G",
+      "role": "glow_light",
+      "hex": "#c2ffe8"
+    }
+  ],
+  "pixel_symbols": "0123456789ABCDEFG",
+  "transparent_symbols": [
+    ".",
+    "0"
+  ],
+  "max_opaque_colours": 16,
+  "preview_checker": [
+    "#89959f",
+    "#96a2ab"
+  ],
+  "sheet_columns": 4,
+  "creatures": [
+    {
+      "id": "prism_beetle",
+      "name": "Prism Beetle",
+      "size": [
+        22,
+        13
+      ],
+      "origin_edge": [
+        11,
+        13
+      ],
+      "group": "prism_beetle",
+      "count": 13,
+      "layout_reference": "Cave Crawler row positions",
+      "palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16
+      ],
+      "description": "Right-facing low stout purple beetle with pink crystal spikes firmly rooted in its shell. Six attached insect legs, near limbs brighter than far limbs, teal eyes and small pincers. Territorial charging cave animal.",
+      "notes": "Every pose grounded on bottom row12. Clear feet, no disconnected crystals or black-dot feet. Markings and crystals move rigidly with shell. No terrain, red tell overlay, glow halo or attack particles.",
+      "aliases": {
+        "windup": "wind_up",
+        "asleep": "sleep"
+      },
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            550,
+            550
+          ],
+          "poses": [
+            "Guarding",
+            "Antenna twitch"
+          ],
+          "grounded": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "walk",
+          "name": "Walk",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "poses": [
+            "Tripod contact A",
+            "Passing A",
+            "Tripod contact B",
+            "Passing B"
+          ],
+          "grounded": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "wind_up",
+          "name": "Wind-up",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            500
+          ],
+          "poses": [
+            "Low brace, pincers forward"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "charge",
+          "name": "Charge",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "poses": [
+            "Low drive A",
+            "Quick tuck A",
+            "Low drive B",
+            "Quick tuck B"
+          ],
+          "grounded": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            300
+          ],
+          "poses": [
+            "Braced braking"
+          ],
+          "grounded": [
+            true
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            1000
+          ],
+          "poses": [
+            "Legs tucked, eyes closed"
+          ],
+          "grounded": [
+            true
+          ]
+        }
+      ],
+      "sheet_size": [
+        88,
+        78
+      ]
+    },
+    {
+      "id": "shard_bat",
+      "name": "Shard Bat",
+      "size": [
+        18,
+        12
+      ],
+      "origin_edge": [
+        9,
+        6
+      ],
+      "group": "shard_bat",
+      "count": 12,
+      "layout_reference": "Greenwing / Glowcap Moth rows, perched row depicts ceiling hanging",
+      "palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16
+      ],
+      "description": "Right-facing dark purple bat with small pink crystal shards rooted along the wing fingers. Clearly mammalian pointed ears and tiny fangs; no bird beak. Near membrane wing overlaps flank; far wing behind.",
+      "notes": "All poses fit18x12. Wing shards and shading follow wing pose. Body and tucked feet stable in fly. Dive head and tucked feet stable; movement in wing/tail only. Hanging and sleep upside down with wings wrapped around body, fixed occupied ceiling anchor[9,0]. No terrain tile or floating crystals.",
+      "aliases": {
+        "hanging": "perched",
+        "hang": "perched",
+        "roost": "perched",
+        "asleep": "sleep",
+        "windup": "wind_up"
+      },
+      "ceiling_anchor_pixel": [
+        9,
+        0
+      ],
+      "animations": [
+        {
+          "id": "fly",
+          "name": "Fly",
+          "count": 4,
+          "mode": "loop",
+          "preview_ms": [
+            110,
+            110,
+            110,
+            110
+          ],
+          "poses": [
+            "Wings high",
+            "Downstroke",
+            "Wings low",
+            "Recovery stroke"
+          ],
+          "grounded": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "wind_up",
+          "name": "Wind-up",
+          "count": 2,
+          "mode": "external",
+          "preview_ms": [
+            220,
+            220
+          ],
+          "poses": [
+            "Pull up",
+            "Fold for dive"
+          ],
+          "grounded": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dive",
+          "name": "Dive",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            100,
+            100
+          ],
+          "poses": [
+            "Tucked dive",
+            "Wingtip flex"
+          ],
+          "grounded": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "perched",
+          "name": "Hanging",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            700,
+            700
+          ],
+          "poses": [
+            "Hanging awake",
+            "Ear twitch"
+          ],
+          "grounded": [
+            false,
+            false
+          ],
+          "anchor_pixel": [
+            9,
+            0
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep hanging",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            1000,
+            1000
+          ],
+          "poses": [
+            "Wrapped sleep",
+            "Slow breath"
+          ],
+          "grounded": [
+            false,
+            false
+          ],
+          "anchor_pixel": [
+            9,
+            0
+          ]
+        }
+      ],
+      "sheet_size": [
+        72,
+        60
+      ]
+    },
+    {
+      "id": "glow_worm",
+      "name": "Glow Worm",
+      "size": [
+        10,
+        12
+      ],
+      "origin_edge": [
+        5,
+        0
+      ],
+      "group": "glow_worm",
+      "count": 11,
+      "layout_reference": "Six rows in requested order",
+      "palette_ids": [
+        1,
+        2,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "description": "Small dark blue-grey segmented cave worm with glowing teal belly. Hangs head downward with face oriented right on one thin attached sticky thread, crawls along roof, and spits glowing spores.",
+      "notes": "Fixed occupied ceiling anchor[5,0] in every frame. Include short thread inside10x12 dangling poses, no cave tile. Ceiling crawl body in upper rows with underside facing down. Thread remains connected to tail. Eyes and right-facing mouth economical; record mouth emission point for spit. No detached projectile or halo.",
+      "aliases": {
+        "idle": "dangling",
+        "walk": "crawl",
+        "asleep": "sleep",
+        "windup": "wind_up"
+      },
+      "ceiling_anchor_pixel": [
+        5,
+        0
+      ],
+      "animations": [
+        {
+          "id": "dangling",
+          "name": "Dangling",
+          "count": 2,
+          "mode": "loop",
+          "preview_ms": [
+            650,
+            650
+          ],
+          "poses": [
+            "Hanging",
+            "Small sway"
+          ],
+          "grounded": [
+            false,
+            false
+          ],
+          "anchor_pixel": [
+            5,
+            0
+          ]
+        },
+        {
+          "id": "crawl",
+          "name": "Roof crawl",
+          "count": 4,
+          "mode": "movement",
+          "preview_ms": [
+            160,
+            160,
+            160,
+            160
+          ],
+          "poses": [
+            "Reach",
+            "Gather",
+            "Arch",
+            "Extend"
+          ],
+          "grounded": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "anchor_pixel": [
+            5,
+            0
+          ]
+        },
+        {
+          "id": "wind_up",
+          "name": "Wind-up",
+          "count": 2,
+          "mode": "external",
+          "preview_ms": [
+            230,
+            230
+          ],
+          "poses": [
+            "Glow gathering",
+            "Glow charged"
+          ],
+          "grounded": [
+            false,
+            false
+          ],
+          "anchor_pixel": [
+            5,
+            0
+          ]
+        },
+        {
+          "id": "spit",
+          "name": "Spit",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            170
+          ],
+          "poses": [
+            "Mouth open"
+          ],
+          "grounded": [
+            false
+          ],
+          "anchor_pixel": [
+            5,
+            0
+          ]
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            300
+          ],
+          "poses": [
+            "Recoiling, glow settling"
+          ],
+          "grounded": [
+            false
+          ],
+          "anchor_pixel": [
+            5,
+            0
+          ]
+        },
+        {
+          "id": "sleep",
+          "name": "Asleep",
+          "count": 1,
+          "mode": "hold",
+          "preview_ms": [
+            1000
+          ],
+          "poses": [
+            "Curled, glow dim"
+          ],
+          "grounded": [
+            false
+          ],
+          "anchor_pixel": [
+            5,
+            0
+          ]
+        }
+      ],
+      "sheet_size": [
+        40,
+        72
+      ]
+    }
+  ],
+  "expected_native_frames": 36,
+  "timing_note": "All preview durations are chosen adjustable defaults. Movement advances walking/charge/crawl; AI selects tells and held attacks externally. No gameplay integration is implied.",
+  "ground_note": "Prism Beetle grounded on row12. Shard Bat uses center origin[9,6]; ceiling poses attach at[9,0]. Glow Worm uses ceiling origin[5,0] and occupied anchor[5,0] in every pose.",
+  "source_note": "Exact native indexed maps and reproducible art source; alpha0/255, no antialiasing, genuine overscan or full-map evidence, one8-connected creature including attached thread/crystals."
+}
