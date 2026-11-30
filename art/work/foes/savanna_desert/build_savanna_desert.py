@@ -2,7 +2,8 @@
 # art/references/foes/savanna_desert), four columns a row, emitted as Defs.SPRITES entries (every frame "gap": 0):
 # - Dust Hyena 26 x 16 and Desert Jackal 20 x 13, the Frost Wolf's rows (overlay `_charger_frame`): hyena / jackal
 #   (idle 1), _i2, _w1..4 (trot), _wu, _c1..4 (gallop), _r, _s
-# - Vulture 26 x 18, the Crag Hawk's rows (`_bird_frame`): vulture (fly 1), _f2..4, _w1..2, _d1..2, _p1..2 (perched),
+# - Vulture 26 x 18 (the user's corrected sheet, 30 Nov: "The vulture animations didn't look right so here is the
+#   corrected one"; the first is vulture_sheet_104x108_first.png), the Crag Hawk's rows (`_bird_frame`): vulture (fly 1), _f2..4, _w1..2, _d1..2, _p1..2 (perched),
 #   _s1..2, _g1..2 (glide)
 # - Sand Viper 22 x 12 (`_burrower_frame`): sandviper (idle 1), _i2, _c1..4 (sidewind), _bu1..2 (half buried: 1 the
 #   higher, 2 the lower; forward sinks, backward rises), _b1..2 (the breach; 2 spits the sand), _r, _s
