@@ -27,7 +27,8 @@ var _fx: Control             # the hat tip, beard, staff, the wisp and the logo,
 var _fx_back: Control        # the scarf, behind the mage
 var _rig = null
 var _mask := {}
-var _pose := "mage_cast"
+var _pose := "mage_castup"      # (30 Nov, the user's frames: the high cast, his staff raised to the sky)
+var _front: Texture2D           # his front layer, drawn over the staff
 var _px := 4.0               # screen pixels per scene pixel
 var _t := 0.0
 
@@ -299,6 +300,7 @@ func _ready() -> void:
 	_mask = MageRig.body_mask(_pose)
 	_mage = TextureRect.new()
 	_mage.texture = Defs.sprite_texture(_pose)
+	_front = Defs.sprite_texture(_pose + "_f")
 	_mage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_mage.stretch_mode = TextureRect.STRETCH_SCALE
 	_mage.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -307,6 +309,7 @@ func _ready() -> void:
 	_fx.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fx.draw.connect(_draw_fx)
+	_fx.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_fx)
 	# the menu, under the logo: Play / Settings / Quit, all one width; Play opens the journeys (save slots)
 	var center := CenterContainer.new()
@@ -491,10 +494,10 @@ func _process(delta: float) -> void:
 	var top := floorf(H * 0.70 + pow(maxf(0.0, u - 0.08), 2.0) * H * 1.6)
 	var ts := _mage.texture.get_size()
 	_mage.size = ts * _px
-	_mage.position = Vector2(floorf(mx - ts.x * 0.5) * _px, floorf(top - ts.y + 1.0) * _px)
+	_mage.position = Vector2(floorf(mx - ts.x * 0.5) * _px, floorf(top - ts.y + 2.0) * _px)
 	# his staff raised toward the planet, a breeze off the cliff tugging at his hat
 	var gust := 0.5 + 0.5 * sin(_t * 0.7) * sin(_t * 0.23 + 1.0)
-	_rig.update(_pose, Vector2.ZERO, Vector2(0.55, -1.0).normalized(), Vector2(-0.5 - gust * 1.1, -0.05))
+	_rig.update(_pose, Vector2.ZERO, Vector2(0.55, -1.0).normalized(), Vector2(-0.5 - gust * 1.1, -0.05), true)
 	_fx_back.queue_redraw()
 	_fx.queue_redraw()
 
@@ -513,14 +516,15 @@ func _draw_fx() -> void:
 	var pulse := 0.6 + 0.4 * sin(_t * 3.0)
 	_fx.draw_circle(cr, px * (4.0 + pulse * 2.0), Color(gem, 0.12))
 	_fx.draw_circle(cr, px * (2.0 + pulse), Color(gem, 0.2))
-	MageRig.draw_pixels(_fx, _rig.front_pixels(gem), _rig_origin(), px, Color(1, 1, 1), _mask)
+	MageRig.draw_pixels(_fx, _rig.staff_pixels(gem), _rig_origin(), px, Color(1, 1, 1), {}, false)
+	_fx.draw_texture_rect(_front, Rect2(_mage.position, _mage.size), false)
 	# his eyes glowing out of the dark under his hood (violet, as in the user's hooded reference, 28 Nov)
 	for e in _rig.eyes():
 		var ep: Vector2 = _rig_origin() + Vector2(e[0], e[1]) * px
 		_fx.draw_circle(ep + Vector2(px, px) * 0.5, px * (1.8 + pulse * 0.3), Color(0.85, 0.5, 1.0, 0.2))
 		_fx.draw_rect(Rect2(ep, Vector2(px, px)), Color("#f4baff"))
 	# the wisp, circling him
-	var c := _mage.position + Vector2(8, 6) * px
+	var c := _mage.position + Vector2(17, 10) * px     # (round his head: the user's 32 x 32 frames, 30 Nov)
 	var wp := c + Vector2(cos(_t * 1.3) * 16.0, sin(_t * 2.1) * 6.0 - 4.0) * px
 	wp = (wp / px).floor() * px
 	_fx.draw_circle(wp + Vector2(px, px) * 0.5, px * 3.0, Color(0.5, 0.85, 1.0, 0.22))

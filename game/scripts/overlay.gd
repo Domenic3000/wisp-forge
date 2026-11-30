@@ -45,6 +45,10 @@ func _ready() -> void:
 			_gaps[k] += 1.0
 			_own_drop[k] = 1.0
 		_bounds[k] = _rows_bounds(srows, Defs.SPRITES[k].get("own_outline", false))
+	# (the mage's hits go by his body, his front layer, not the cloak streaming behind him: 30 Nov)
+	for mk in Defs.MAGE_ANCHORS:
+		if Defs.SPRITES.has(mk + "_f"):
+			_bounds[mk] = _rows_bounds(Defs.SPRITES[mk + "_f"]["rows"], true)
 	for hk in HAND_DRAWN:
 		tex[hk] = tex[HAND_DRAWN[hk]]
 		_gaps[hk] = _gaps[HAND_DRAWN[hk]]
@@ -379,18 +383,20 @@ static func _door_open_image(h: int, cells := [], dw := 3) -> Image:
 	return img
 
 # which animation frame a mage shows
+## (30 Nov, the user's own 32 x 32 frames, their timings from its spec in ticks): dying, four frames; just hit; casting
+## (raised 3 ticks, then the release, or the high or low cast when he aims steeply: more than about 60 degrees up or
+## down from level); swimming; in the air, the jump's push-off then its rise, a fall's two frames looping (8 ticks
+## each), levitating the hover's four (18 each); landing after a real fall; digging; walking (6 steps by distance),
+## backwards when he walks away from the cursor (he faces it: the user's own backward steps); just stopped from a walk
+## forward, its two frames once (8 and 9 ticks); a blink, a glance back now and then; else breathing, four frames of
+## 23 ticks.
 func _mage_frame(m) -> String:
-	# (28 Nov; user: "can he move his arm a bit too and have a walking backwards animation, and any other
-	# animations the new character is missing"): a landing after a fall, swimming, walking backwards (he faces
-	# the cursor, so walking away from it his steps run the other way), a glance back now and then standing
-	# (user, 28 Nov: "a death animation would be nice too"): falling, he staggers, sinks to his knees, folds
-	# forward and lies in a heap of his cloak, the staff falling from his hand, until the death screen
 	if m.dead:
 		if m.rig == null:
 			return "mage_die4"
 		m.rig.dead_t += 1
 		var dt: int = m.rig.dead_t
-		return "mage_die1" if dt < 8 else ("mage_die2" if dt < 16 else ("mage_die3" if dt < 26 else "mage_die4"))
+		return "mage_die1" if dt < 11 else ("mage_die2" if dt < 23 else ("mage_die3" if dt < 34 else "mage_die4"))
 	if m.rig != null:
 		m.rig.dead_t = 0
 	var land := false
@@ -404,30 +410,66 @@ func _mage_frame(m) -> String:
 		if m.rig.land_t > 0:
 			m.rig.land_t -= 1
 			land = m.on_ground
+	var walking: bool = absf(m.vx) > 0.15 and m.on_ground
+	if m.rig != null:
+		if walking and m.vx * float(m.facing) > 0.0:
+			m.rig.was_walk = true
+			m.rig.stop_t = 0
+		elif m.rig.was_walk:
+			m.rig.was_walk = false
+			if m.on_ground and not walking:
+				m.rig.stop_t = 17
 	if m.iframes > 28 and m.iframes <= 40:
 		return "mage_hurt"            # just hit (a hit gives 40 frames of grace)
-	if game.frame - m.cast_frame < 10:
-		return "mage_cast"
+	var since: int = game.frame - m.cast_frame
+	if since < 12:
+		var up := _aim_from_up(m)
+		if up < 0.5:
+			return "mage_castup"
+		if up > 2.6:
+			return "mage_castdown"
+		return "mage_cast" if since < 3 else "mage_cast2"
 	if m.in_liquid and not m.on_ground:
 		return "mage_swim%d" % (int(m.anim * 1.2 + float(game.frame) * 0.06) % 2 + 1)
 	if not m.on_ground and not m.in_liquid:
 		if m.floating:
-			return "mage_float"
-		return "mage_jump" if m.vy < 0.0 else "mage_fall"
+			var fk: int = int(game.frame / 18) % 4
+			return "mage_float" + ("" if fk == 0 else str(fk + 1))
+		if m.vy < 0.0:
+			return "mage_jump" if m.rig != null and m.rig.air_t < 6 else "mage_jump2"
+		return "mage_fall" if int(game.frame / 8) % 2 == 0 else "mage_fall2"
 	if land and absf(m.vx) <= 0.15:
 		return "mage_land"
 	if absf(m.vx) <= 0.15 and m.input.dig and m.on_ground:
-		return "mage_dig1" if int(game.frame / 9) % 2 == 0 else "mage_dig2"   # (leaning into it, heaving)
+		return "mage_dig1" if int(game.frame / 12) % 2 == 0 else "mage_dig2"   # (leaning into it, heaving)
 	if absf(m.vx) > 0.15:
 		var step := int(m.anim * 1.5) % 6
 		if m.vx * float(m.facing) < 0.0:
-			step = 5 - step               # (walking backwards: the cycle runs the other way)
+			return "mage_back%d" % (step + 1)    # (walking backwards: the user's own steps back)
 		return "mage_walk%d" % (step + 1)
+	if m.rig != null and m.rig.stop_t > 0:
+		m.rig.stop_t -= 1
+		return "mage_stop1" if m.rig.stop_t > 8 else "mage_stop2"
 	if game.frame % 260 < 7:
 		return "mage_blink"
 	if game.frame % 900 >= 600 and game.frame % 900 < 660:
 		return "mage_look"
-	return "mage_idle2" if int(game.frame / 40) % 3 == 2 else "mage"
+	var ik: int = int(game.frame / 23) % 4
+	return "mage" if ik == 0 else "mage_idle%d" % (ik + 1)
+
+## how far from straight up he aims (0 up, PI down), in his own frame
+func _aim_from_up(m) -> float:
+	var a := atan2(m.pos.y, m.pos.x)
+	if game.pocket.active:
+		a = -PI * 0.5
+	elif game.space.active:
+		a = (m.pos - game.space.centre).angle()
+	var d: Vector2 = m.input.aim - m.pos
+	var x: float = d.dot(game.basis_r(a)) * float(m.facing)
+	var y: float = d.dot(game.basis_d(a))
+	if x == 0.0 and y == 0.0:
+		return PI * 0.5
+	return absf(atan2(x, -y))
 
 # two-frame foes: slimes squash as they hop, imps and bats flap, skeletons and golems step, mimics bite
 func _foe_frame(e) -> String:
@@ -1864,8 +1906,8 @@ func _ground_shadow(at: Vector2, half: float, a: float) -> void:
 	c.a = 0.2 * a
 	draw_rect(Rect2(Vector2(roundf(at.x - half + 2.0), at.y + 1.0), Vector2(roundf(half * 2.0 - 4.0), 1.0)), c)
 
-## A mage: the frame, plus the parts mage_rig.gd simulates (the scarf behind him; the hat's tip,
-## the beard's end and the staff in front), all in the sprite's own pixels and transform.
+## A mage: his back layer, the staff mage_rig.gd turns (30 Nov, the user's own frames), his front layer, what he
+## carries, the glow of his eyes and the gem, all in the sprite's own pixels and transform.
 ## The rig keeps moving while he blinks invisible after a hit, so nothing jumps when he reappears.
 func _draw_mage(m, aim_w: Vector2, gem: Color, visible_now: bool, place: Array = []) -> void:
 	var key := _mage_frame(m)
@@ -1902,25 +1944,30 @@ func _draw_mage(m, aim_w: Vector2, gem: Color, visible_now: bool, place: Array =
 	mod.a = 1.0                                  # (a mage is always seen)
 	mod = mod.lerp(Color(0.86, 0.88, 0.95), clampf(m.fog, 0.0, 1.0) * 0.55)   # misted over inside a cloud
 	var ts := t.get_size()
-	var origin := Vector2(-floorf(ts.x * 0.5) + 1.0, -ts.y + 2.0)
+	# (the user's frames carry their own outline, its lowest row a pixel into the ground as every own-outlined sprite's)
+	var origin := Vector2(-floorf(ts.x * 0.5) + 1.0, -ts.y + 3.0)
 	# (28 Nov, the shading kit: a soft shadow on the ground under his feet, as the reference sheets have)
 	if m.on_ground and place.is_empty() and Defs.kit_sprites:
 		_ground_shadow(Vector2(0.5, 0.0), 6.0, mod.a)
-	MageRig.draw_pixels(self, m.rig.back_pixels(), origin, 1.0, mod, _masks[key])
-	draw_texture(t, Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0), mod)
+	# (30 Nov, the user's own frames: his back layer, the staff, his front layer; what he carries over him)
+	var gem_c := _gem_now(m, gem)
+	var tl := Vector2(-floorf(ts.x * 0.5), -ts.y + 2.0)
+	draw_texture(t, tl, mod)
+	MageRig.draw_pixels(self, m.rig.staff_pixels(gem_c), origin, 1.0, mod, {}, false)
+	if tex.has(key + "_f"):
+		draw_texture(tex[key + "_f"], tl, mod)
 	if place.is_empty():
-		_note_hit(m, key, m.pos - _up_of(m.pos) * (m.h * 0.5), Vector2(-floorf(ts.x * 0.5), -ts.y + 1.0), m.facing < 0)
+		_note_hit(m, key, m.pos - _up_of(m.pos) * (m.h * 0.5), tl, m.facing < 0)
 	m.rig.carry = _carry_of(m)
 	var cm: Vector2 = m.rig.carry_mid()
 	if cm.is_finite():
-		# a faint glow of the staff's light round what's carried (it rests on mana over his palm)
+		# a faint glow of the staff's light round what's carried (it rests on mana in front of him)
 		var glow := HAND_COL
 		glow.a = (0.07 + 0.03 * sin(float(game.frame) * 0.1)) * mod.a
 		# (two crossed rects, so it's round-cornered and brightest in the middle, not a hard square)
 		draw_rect(Rect2(origin + cm - Vector2(3, 4), Vector2(6, 8)), glow)
 		draw_rect(Rect2(origin + cm - Vector2(4, 3), Vector2(8, 6)), glow)
-	var gem_c := _gem_now(m, gem)
-	MageRig.draw_pixels(self, m.rig.front_pixels(gem_c), origin, 1.0, mod, _masks[key])
+	MageRig.draw_pixels(self, m.rig.carry_pixels(), origin, 1.0, mod, _masks[key])
 	# (28 Nov; user: "make his eyes black and do the glow with vfx"): his eyes and the staff's jewel glow, drawn
 	# over him in whole pixels and not dimmed by the dark round him (they're light of their own): a slow pulse, a
 	# flare as he casts; no glow while he blinks or is hurt (the frame has no eyes then)

@@ -583,7 +583,7 @@ class Mage extends Body:
 	var was_wet := false      # (water's effects, `_water_fx`: in water last tick, drips left, the next bubble)
 	var drip_t := 0
 	var bub_t := 0
-	var rig = null             # the simulated hat tip, beard, scarf and staff (overlay.gd, mage_rig.gd)
+	var rig = null             # his staff and stop/landing counters (overlay.gd, mage_rig.gd)
 	var fog := 0.0             # how deep in cloud the mage is (0-1, from the GPU)
 	var id := 0
 	var slot := 0              # which simulation counters and collision grid are this mage's
@@ -3149,11 +3149,13 @@ func revive() -> void:
 # =============================================================== spells ===
 func _staff(m: Mage, aim: Vector2) -> Array:
 	var a := atan2(m.pos.y, m.pos.x)
-	var hand := m.pos + basis_r(a) * (m.facing * 6.0) + basis_d(a) * (-0.5)   # the hand in the sprite
+	# the hand in the sprite (30 Nov, the user's 32 x 32 frames: his staff arm reaching out as he casts, the gem 17
+	# along the staff from it; the spell leaves a little short of the gem, so it doesn't start inside a wall you stand at)
+	var hand := m.pos + basis_r(a) * (m.facing * 8.0) + basis_d(a) * (-7.0)
 	var dir := (aim - hand).normalized()
 	if dir == Vector2.ZERO:
 		dir = basis_r(a)
-	return [hand + dir * 10.0, dir, hand]
+	return [hand + dir * 12.0, dir, hand]
 
 ## Cooldowns are each spell's own (user, 23 Nov: "healing cooldown locks other spells"): a spell cast waits
 ## its "cd" before it's cast again, and holds the others only a moment (`SPELL_GAP`), so you can heal and

@@ -335,28 +335,25 @@ static func _pine(img: Image, cx: int, gy: int, h: int, col: Color) -> void:
 ## the game's mage (his sprite "mage" and the rig's simulated parts at rest, as the overlay draws him), doubled, with
 ## his feet at (fx0, gy): lit warm on the side toward the fire at (lx, ly), blue on top from the wisp at `wisp`
 static func _mage(img: Image, fx0: int, gy: int, lx: float, ly: float, wisp: Vector2) -> void:
-	var spr: Dictionary = Defs.SPRITES["mage"]
-	var rows: Array = spr["rows"]
-	var pal: Dictionary = spr["pal"]
-	var body := {}
-	for y in rows.size():
-		var row: String = rows[y]
-		for x in row.length():
-			if row[x] != ".":
-				body[Vector2i(x, y)] = Color.html(pal[row[x]])
+	# (30 Nov, the user's own frames: his back layer, the staff, his front layer)
+	var rows: Array = Defs.SPRITES["mage"]["rows"]
 	var rig = MageRig.new()
 	for k in 60:
 		rig.update("mage", Vector2.ZERO, Vector2.ZERO)
 	var px := {}
-	var back: Dictionary = rig.back_pixels()
-	for p in back:
-		if not body.has(p):
-			px[p] = back[p]
-	for p in body:
-		px[p] = body[p]
-	var front: Dictionary = rig.front_pixels(Color(0.45, 0.75, 1.0))
-	for p in front:
-		px[p] = front[p]
+	for lk in ["mage", "staff", "mage_f"]:
+		if lk == "staff":
+			var st: Dictionary = rig.staff_pixels(Color(0.45, 0.75, 1.0))
+			for p in st:
+				px[p] = st[p]
+			continue
+		var lr: Array = Defs.SPRITES[lk]["rows"]
+		var lp: Dictionary = Defs.SPRITES[lk]["pal"]
+		for y in lr.size():
+			var row: String = lr[y]
+			for x in row.length():
+				if row[x] != ".":
+					px[Vector2i(x, y)] = Color.html(lp[row[x]])
 	# its outline ring
 	var ring := {}
 	for p in px:
@@ -364,7 +361,7 @@ static func _mage(img: Image, fx0: int, gy: int, lx: float, ly: float, wisp: Vec
 			if not px.has(p + o):
 				ring[p + o] = true
 	var hgt := rows.size()
-	var ox := fx0 - 16
+	var ox := fx0 - String(rows[0]).length()
 	var oy := gy - hgt * 2
 	for p in ring:
 		for d in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:

@@ -5,7 +5,7 @@ the art. even if its alot of work i am commited to finishing this project to be 
 
 ## How art is made now
 
-- **Scale stays as it is.** One pixel of art is one cell of the world. The mage is 16 x 24 ("i dont think its size
+- **Scale stays as it is.** One pixel of art is one cell of the world. The mage was 16 x 24 till 30 Nov, 32 x 32 frames now ("i dont think its size
   thats the problem its using every pixel strategically"). Big things are drawn big: a boss can be 96 tall.
 - **Bosses and other complex creatures** go through Codixel (`tools/codixel/pixel.js`, MIT, from
   github.com/mankidev/codixel): the user's reference picture is cut out, turned into pixels, touched up by hand
@@ -52,7 +52,7 @@ code).
 ### Characters
 | Art | How it's made | Status |
 |---|---|---|
-| The mage (14 frames, staff, eye glow) | the user's hooded reference shrunk to 24 tall (`art/work/mage/mage10.py`) | done 28 Nov (redone the same day from the hooded picture) |
+| The mage (42 frames, staff, eye glow) | the user's own 32 x 32 sheets, cloak drawn in, back and front layers with the staff between (`art/work/mage/build_mage32.py`; before, the hooded reference shrunk to 24 tall, `mage10.py`) | done 30 Nov |
 | Villagers | the user's own family (townsfolk, farmer, shopkeeper, smith, trader, outpost folk; 19 poses each), coloured per person from the user's palette families (`art/work/villagers/build_villagers.py`, `folk_sprites.gd`) | done 28 Nov, guards too (spear or sword) |
 | Outpost folk, pirates, aliens | code-grown | to do |
 

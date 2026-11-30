@@ -1,0 +1,1604 @@
+{
+  "name": "Mage",
+  "facing": "right",
+  "size": [
+    32,
+    32
+  ],
+  "origin_edge": [
+    16,
+    32
+  ],
+  "body_sheet": "body/sheet.png",
+  "back_sheet": "body/back_sheet.png",
+  "front_sheet": "body/front_sheet.png",
+  "animations": {
+    "idle": {
+      "label": "Idle",
+      "row": 0,
+      "mode": "loop",
+      "preview_ms": [
+        380,
+        380,
+        380,
+        380
+      ],
+      "frames": [
+        {
+          "pose": "Rest",
+          "file": "body/frames/idle_01.png",
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            5,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        },
+        {
+          "pose": "Inhale",
+          "file": "body/frames/idle_02.png",
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            6,
+            6,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        },
+        {
+          "pose": "Cloth turns",
+          "file": "body/frames/idle_03.png",
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            7,
+            6,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        },
+        {
+          "pose": "Exhale",
+          "file": "body/frames/idle_04.png",
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            6,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        }
+      ]
+    },
+    "blink": {
+      "label": "Blink",
+      "row": 1,
+      "mode": "hold",
+      "preview_ms": [
+        100
+      ],
+      "frames": [
+        {
+          "pose": "Lids closed",
+          "file": "body/frames/blink_01.png",
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            5,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        }
+      ]
+    },
+    "glance_back": {
+      "label": "Glance Back",
+      "row": 2,
+      "mode": "hold",
+      "preview_ms": [
+        260
+      ],
+      "frames": [
+        {
+          "pose": "Look over shoulder",
+          "file": "body/frames/glance_back_01.png",
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "label": "Walk",
+      "row": 3,
+      "mode": "movement",
+      "preview_ms": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "frames": [
+        {
+          "pose": "Forward contact",
+          "file": "body/frames/walk_01.png",
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        },
+        {
+          "pose": "Down",
+          "file": "body/frames/walk_02.png",
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            5,
+            8,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            18
+          ]
+        },
+        {
+          "pose": "Passing",
+          "file": "body/frames/walk_03.png",
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            6,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        },
+        {
+          "pose": "Opposite contact",
+          "file": "body/frames/walk_04.png",
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            6,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            16
+          ]
+        },
+        {
+          "pose": "Push",
+          "file": "body/frames/walk_05.png",
+          "rect": [
+            128,
+            96,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            2,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ]
+        },
+        {
+          "pose": "Return",
+          "file": "body/frames/walk_06.png",
+          "rect": [
+            160,
+            96,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            2,
+            6,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            16
+          ]
+        }
+      ]
+    },
+    "jump": {
+      "label": "Jump",
+      "row": 4,
+      "mode": "once_hold",
+      "preview_ms": [
+        90,
+        160
+      ],
+      "frames": [
+        {
+          "pose": "Push off",
+          "file": "body/frames/jump_01.png",
+          "rect": [
+            0,
+            128,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            5,
+            6,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            14,
+            16
+          ]
+        },
+        {
+          "pose": "Rise",
+          "file": "body/frames/jump_02.png",
+          "rect": [
+            32,
+            128,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            6,
+            3,
+            26,
+            27
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            14,
+            13
+          ]
+        }
+      ],
+      "on_complete": "hold_rise_until_fall_or_float"
+    },
+    "fall": {
+      "label": "Fall",
+      "row": 5,
+      "mode": "loop",
+      "preview_ms": [
+        140,
+        140
+      ],
+      "frames": [
+        {
+          "pose": "Cloth lifts",
+          "file": "body/frames/fall_01.png",
+          "rect": [
+            0,
+            160,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            3,
+            5,
+            26,
+            30
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            15
+          ]
+        },
+        {
+          "pose": "Hem snaps",
+          "file": "body/frames/fall_02.png",
+          "rect": [
+            32,
+            160,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            2,
+            4,
+            26,
+            30
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            15
+          ]
+        }
+      ]
+    },
+    "float": {
+      "label": "Float",
+      "row": 6,
+      "mode": "loop",
+      "preview_ms": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "frames": [
+        {
+          "pose": "Suspend",
+          "file": "body/frames/float_01.png",
+          "rect": [
+            0,
+            192,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            3,
+            3,
+            26,
+            27
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            13
+          ]
+        },
+        {
+          "pose": "Ripple travels",
+          "file": "body/frames/float_02.png",
+          "rect": [
+            32,
+            192,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            3,
+            2,
+            26,
+            26
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            12
+          ]
+        },
+        {
+          "pose": "Crest",
+          "file": "body/frames/float_03.png",
+          "rect": [
+            64,
+            192,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            4,
+            2,
+            26,
+            26
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            12
+          ]
+        },
+        {
+          "pose": "Ripple settles",
+          "file": "body/frames/float_04.png",
+          "rect": [
+            96,
+            192,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            3,
+            3,
+            26,
+            27
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            13,
+            13
+          ]
+        }
+      ]
+    },
+    "land": {
+      "label": "Land",
+      "row": 7,
+      "mode": "hold",
+      "preview_ms": [
+        120
+      ],
+      "frames": [
+        {
+          "pose": "Compress",
+          "file": "body/frames/land_01.png",
+          "rect": [
+            0,
+            224,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            2,
+            12,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            14,
+            21
+          ]
+        }
+      ]
+    },
+    "cast": {
+      "label": "Cast",
+      "row": 8,
+      "mode": "once_hold",
+      "preview_ms": [
+        180,
+        120
+      ],
+      "frames": [
+        {
+          "pose": "Raise",
+          "file": "body/frames/cast_01.png",
+          "rect": [
+            0,
+            256,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            5,
+            7,
+            24,
+            32
+          ],
+          "grip_pixel": [
+            22,
+            14
+          ],
+          "grip_center": [
+            22.5,
+            14.5
+          ],
+          "preview_staff_degrees": 18,
+          "cape_vfx_anchor_pixel": [
+            12,
+            17
+          ]
+        },
+        {
+          "pose": "Release",
+          "file": "body/frames/cast_02.png",
+          "rect": [
+            32,
+            256,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            1,
+            7,
+            30,
+            32
+          ],
+          "grip_pixel": [
+            28,
+            17
+          ],
+          "grip_center": [
+            28.5,
+            17.5
+          ],
+          "preview_staff_degrees": 90,
+          "cape_vfx_anchor_pixel": [
+            15,
+            17
+          ],
+          "cue": "cast_release",
+          "cue_origin": "staff.gem_emitter_center",
+          "cue_when": "frame_entry"
+        }
+      ]
+    },
+    "hurt": {
+      "label": "Hurt",
+      "row": 9,
+      "mode": "hold",
+      "preview_ms": [
+        160
+      ],
+      "frames": [
+        {
+          "pose": "Recoil",
+          "file": "body/frames/hurt_01.png",
+          "rect": [
+            0,
+            288,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            2,
+            8,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            11,
+            18
+          ]
+        }
+      ]
+    },
+    "swim": {
+      "label": "Swim",
+      "row": 10,
+      "mode": "movement",
+      "preview_ms": [
+        220,
+        220
+      ],
+      "frames": [
+        {
+          "pose": "Reach and kick",
+          "file": "body/frames/swim_01.png",
+          "rect": [
+            0,
+            320,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            2,
+            8,
+            29,
+            25
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 72,
+          "cape_vfx_anchor_pixel": [
+            17,
+            17
+          ]
+        },
+        {
+          "pose": "Pull and kick",
+          "file": "body/frames/swim_02.png",
+          "rect": [
+            32,
+            320,
+            32,
+            32
+          ],
+          "grounded": false,
+          "occupied_xyxy": [
+            2,
+            7,
+            29,
+            27
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 54,
+          "cape_vfx_anchor_pixel": [
+            17,
+            17
+          ]
+        }
+      ]
+    },
+    "dig": {
+      "label": "Dig",
+      "row": 11,
+      "mode": "once_hold",
+      "preview_ms": [
+        220,
+        190
+      ],
+      "frames": [
+        {
+          "pose": "Lean in",
+          "file": "body/frames/dig_01.png",
+          "rect": [
+            0,
+            352,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            3,
+            11,
+            27,
+            32
+          ],
+          "grip_pixel": [
+            25,
+            26
+          ],
+          "grip_center": [
+            25.5,
+            26.5
+          ],
+          "preview_staff_degrees": 130,
+          "cape_vfx_anchor_pixel": [
+            16,
+            21
+          ]
+        },
+        {
+          "pose": "Heave",
+          "file": "body/frames/dig_02.png",
+          "rect": [
+            32,
+            352,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            3,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            13
+          ],
+          "grip_center": [
+            24.5,
+            13.5
+          ],
+          "preview_staff_degrees": 35,
+          "cape_vfx_anchor_pixel": [
+            11,
+            17
+          ]
+        }
+      ]
+    },
+    "die": {
+      "label": "Die",
+      "row": 12,
+      "mode": "once_hold",
+      "preview_ms": [
+        180,
+        200,
+        190,
+        580
+      ],
+      "frames": [
+        {
+          "pose": "Stagger",
+          "file": "body/frames/die_01.png",
+          "rect": [
+            0,
+            384,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            2,
+            9,
+            25,
+            32
+          ],
+          "grip_pixel": [
+            23,
+            23
+          ],
+          "grip_center": [
+            23.5,
+            23.5
+          ],
+          "preview_staff_degrees": 20,
+          "cape_vfx_anchor_pixel": [
+            11,
+            19
+          ]
+        },
+        {
+          "pose": "Knees",
+          "file": "body/frames/die_02.png",
+          "rect": [
+            32,
+            384,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            12,
+            24,
+            32
+          ],
+          "grip_pixel": [
+            22,
+            27
+          ],
+          "grip_center": [
+            22.5,
+            27.5
+          ],
+          "preview_staff_degrees": 43,
+          "cape_vfx_anchor_pixel": [
+            13,
+            21
+          ]
+        },
+        {
+          "pose": "Fold",
+          "file": "body/frames/die_03.png",
+          "rect": [
+            64,
+            384,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            17,
+            27,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            30
+          ],
+          "grip_center": [
+            24.5,
+            30.5
+          ],
+          "preview_staff_degrees": 65,
+          "cape_vfx_anchor_pixel": [
+            14,
+            24
+          ]
+        },
+        {
+          "pose": "Heap",
+          "file": "body/frames/die_04.png",
+          "rect": [
+            96,
+            384,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            3,
+            21,
+            31,
+            32
+          ],
+          "grip_pixel": [
+            28,
+            29
+          ],
+          "grip_center": [
+            28.5,
+            29.5
+          ],
+          "preview_staff_degrees": 90,
+          "cape_vfx_anchor_pixel": [
+            18,
+            27
+          ]
+        }
+      ]
+    },
+    "cast_up": {
+      "label": "Cast Up",
+      "row": 13,
+      "mode": "hold",
+      "preview_ms": [
+        160
+      ],
+      "frames": [
+        {
+          "pose": "High cast",
+          "file": "body/frames/cast_up_01.png",
+          "rect": [
+            0,
+            416,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            6,
+            27,
+            32
+          ],
+          "grip_pixel": [
+            25,
+            7
+          ],
+          "grip_center": [
+            25.5,
+            7.5
+          ],
+          "preview_staff_degrees": 12,
+          "cape_vfx_anchor_pixel": [
+            13,
+            17
+          ],
+          "cue": "cast_release",
+          "cue_origin": "staff.gem_emitter_center",
+          "cue_when": "frame_entry"
+        }
+      ]
+    },
+    "cast_down": {
+      "label": "Cast Down",
+      "row": 14,
+      "mode": "hold",
+      "preview_ms": [
+        160
+      ],
+      "frames": [
+        {
+          "pose": "Low cast",
+          "file": "body/frames/cast_down_01.png",
+          "rect": [
+            0,
+            448,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            3,
+            9,
+            27,
+            32
+          ],
+          "grip_pixel": [
+            25,
+            26
+          ],
+          "grip_center": [
+            25.5,
+            26.5
+          ],
+          "preview_staff_degrees": 145,
+          "cape_vfx_anchor_pixel": [
+            14,
+            18
+          ],
+          "cue": "cast_release",
+          "cue_origin": "staff.gem_emitter_center",
+          "cue_when": "frame_entry"
+        }
+      ]
+    },
+    "walk_backwards": {
+      "label": "Walk Backwards",
+      "row": 15,
+      "mode": "movement",
+      "preview_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "frames": [
+        {
+          "pose": "Near foot reaches back",
+          "file": "body/frames/walk_backwards_01.png",
+          "rect": [
+            0,
+            480,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            9,
+            17
+          ]
+        },
+        {
+          "pose": "Near foot takes weight",
+          "file": "body/frames/walk_backwards_02.png",
+          "rect": [
+            32,
+            480,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            5,
+            8,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            10,
+            18
+          ]
+        },
+        {
+          "pose": "Near foot drives",
+          "file": "body/frames/walk_backwards_03.png",
+          "rect": [
+            64,
+            480,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            5,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            10,
+            17
+          ]
+        },
+        {
+          "pose": "Far foot reaches back",
+          "file": "body/frames/walk_backwards_04.png",
+          "rect": [
+            96,
+            480,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            9,
+            17
+          ]
+        },
+        {
+          "pose": "Far foot takes weight",
+          "file": "body/frames/walk_backwards_05.png",
+          "rect": [
+            128,
+            480,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            8,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            9,
+            18
+          ]
+        },
+        {
+          "pose": "Far foot drives",
+          "file": "body/frames/walk_backwards_06.png",
+          "rect": [
+            160,
+            480,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            4,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            9,
+            17
+          ]
+        }
+      ],
+      "facing": "toward_cursor",
+      "travel": "away_from_cursor",
+      "sequence_direction": "forward",
+      "preview_stride_px": 18,
+      "phase_driver": "distance_travelled",
+      "playback_note": "Play frames 1 through 6 in order while retreating."
+    },
+    "stop": {
+      "label": "Stop",
+      "row": 16,
+      "mode": "once_then_idle",
+      "preview_ms": [
+        130,
+        160
+      ],
+      "frames": [
+        {
+          "pose": "Check stride",
+          "file": "body/frames/stop_01.png",
+          "rect": [
+            0,
+            512,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            8,
+            9,
+            28,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            15,
+            19
+          ]
+        },
+        {
+          "pose": "Settle",
+          "file": "body/frames/stop_02.png",
+          "rect": [
+            32,
+            512,
+            32,
+            32
+          ],
+          "grounded": true,
+          "occupied_xyxy": [
+            8,
+            7,
+            26,
+            32
+          ],
+          "grip_pixel": [
+            24,
+            23
+          ],
+          "grip_center": [
+            24.5,
+            23.5
+          ],
+          "preview_staff_degrees": 0,
+          "cape_vfx_anchor_pixel": [
+            14,
+            17
+          ]
+        }
+      ],
+      "on_complete": "idle",
+      "trigger": "leave_forward_walk"
+    }
+  },
+  "equipped_draw_order": [
+    "back_sheet",
+    "transformed_staff",
+    "front_sheet"
+  ],
+  "equipped_hand": "far",
+  "layer_usage": "Both layers use the body frame rect and origin. The foreground includes the near arm and occluding fingers.",
+  "cloak": {
+    "rendering": "baked_into_body_frames",
+    "runtime_cape_vfx_enabled": false,
+    "collar_pixel_field": "cape_vfx_anchor_pixel",
+    "collar_pixel_usage": "Legacy rear collar reference in body-local pixel coordinates."
+  },
+  "palette": {
+    "transparent_id": 0,
+    "colors_in_index_order": [
+      "#120A1A",
+      "#30203F",
+      "#4B2A60",
+      "#693B83",
+      "#92579F",
+      "#B174AE",
+      "#D28B4F",
+      "#F5B058",
+      "#3E211B",
+      "#80412A",
+      "#A45E37",
+      "#EDB4FF",
+      "#7740B3",
+      "#BD83F3",
+      "#E5C5FF",
+      "#216B81",
+      "#6ACFD0",
+      "#9D405D",
+      "#F18A91",
+      "#C7AC84",
+      "#221328"
+    ],
+    "eye_color": "#EDB4FF"
+  },
+  "staff": {
+    "file": "staff/staff.png",
+    "size": [
+      7,
+      32
+    ],
+    "grip_pixel": [
+      3,
+      21
+    ],
+    "grip_center": [
+      3.5,
+      21.5
+    ],
+    "upright_vector": [
+      0,
+      -1
+    ],
+    "gem_emitter_pixel": [
+      3,
+      4
+    ],
+    "gem_emitter_center": [
+      3.5,
+      4.5
+    ],
+    "marker_file": "staff/grip_marker.png",
+    "mask_file": "staff/gem_mask.png",
+    "gem_pixels": [
+      [
+        3,
+        3,
+        178
+      ],
+      [
+        4,
+        3,
+        100
+      ],
+      [
+        2,
+        4,
+        178
+      ],
+      [
+        3,
+        4,
+        255
+      ],
+      [
+        4,
+        4,
+        178
+      ],
+      [
+        5,
+        4,
+        100
+      ],
+      [
+        3,
+        5,
+        100
+      ],
+      [
+        4,
+        5,
+        100
+      ]
+    ],
+    "angle_convention": "Clockwise from upright, screen Y increases downward. Apply the same staff transform to gem_emitter_center when releasing a spell.",
+    "tint": "Single-channel mask. Zero leaves the staff untouched. For nonzero values, RGB = spell RGB * mask / 255, preserving original alpha."
+  },
+  "runtime": "Body coordinates use zero-based pixel indices. Rects are [left,top,width,height]. Timings are preview defaults. The game selects actions and moves the bottom-center world origin."
+}

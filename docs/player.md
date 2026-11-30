@@ -4,6 +4,29 @@ Notes for development sessions on this part of the game. The rules that apply ev
 `CLAUDE.md` at the top of the repo; read it first.
 
 ## The mage
+- **The user's own 32 x 32 mage (30 Nov).** After a redesign the user drew (a 32 x 32 sheet, then without the cloak, then
+  "Mage_32_Cloaked" with the cloak drawn into every frame, then "Mage_32_Movement_1" with the frames asked for: walking
+  backwards, a two-part jump, a looping fall and hover, a stop, four idle frames): "alright put the new mage into the
+  game". `art/work/mage/build_mage32.py` turns `art/references/mage/mage32/` into Defs entries: each pose two
+  own-outlined sprites, "<pose>" his back layer (the cloak, the far arm behind the staff) and "<pose>_f" his front
+  layer (body, near arm, the fingers over the shaft); "mstaff" the user's 7 x 32 staff; `MAGE_ANCHORS` per pose (the
+  grip's centre, the staff's authored angle, his eyes: the eye colour's pixels), `MAGE_GEM` (the gem mask),
+  `MAGE_GRIP`, `MAGE_EMIT`. Poses: mage, mage_idle2..4, mage_blink, mage_look, mage_walk1..6, mage_back1..6,
+  mage_stop1..2, mage_jump, mage_jump2, mage_fall, mage_fall2, mage_float..4, mage_land, mage_cast, mage_cast2,
+  mage_castup, mage_castdown, mage_hurt, mage_swim1..2, mage_dig1..2, mage_die1..4.
+- mage_rig.gd now simulates only the staff: held at the frame's grip, turned on its spring to the frame's own angle
+  (upright walking, down as he digs, falling from his hand as he dies), or while he casts to where he aims
+  (`staff_pixels`, every pixel looked up in the staff's own picture; the gem in the spell's colour by the mask). No
+  hat tip or cloth cloak any more (the cloak is drawn). What he carries floats on mana in front of him
+  (`carry_pixels`, CARRY_X/Y). overlay `_draw_mage`: back layer, staff, front layer, what's carried, the eyes' and
+  gem's glow; the frames go a pixel into the ground as every own-outlined sprite does; his hit box is his front
+  layer's (not the cloak streaming behind). overlay `_mage_frame` picks the pose with the user's timings (a cast:
+  raised 3 ticks then the release, or the high or low cast aiming more than about 60 degrees up or down,
+  `_aim_from_up`; the stop once after a walk forward, `rig.was_walk`/`stop_t`). main `_staff`: spells leave from
+  his reaching hand. The title screen holds mage_castup (staff to the sky); story_art's camp draws his layers and
+  staff. Test: "art" (`_test_art`: every frame 32 x 32 with its front layer, eyes, the staff drawn and aiming, each
+  move's frame). Previews made before: `/home/claude/mage_redo/` (not in the repo).
+- (Everything below is the 16 x 24 mage before 30 Nov, kept for history.)
 - The look (28 Nov, later): the hooded mage of the user's last reference (`art/references/mage/1_hooded.png`: a
   violet hood with its point flopping back and a gold rim round a dark opening, two violet eyes, an amethyst brooch,
   a gold-edged capelet, a belt with two potions, a robe edged in gold, a cloak flaring behind, brown boots, a

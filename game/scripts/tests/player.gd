@@ -1934,10 +1934,10 @@ func _test_story() -> void:
 	_ok("the story: the opening's panels, the keepers' verses, Vulkhar's words, skippable, kept, the Hush in the sky", sy_ok, "; ".join(sy_rows))
 
 
-## The art (28 Nov; the new look, from the user's reference pictures: a dark wizard, his eyes glowing out of the
-## dark under his hat, a twisted staff in his far hand): the mage on level ground at midday and at midnight,
-## pictures art_mage_day.png and art_mage_night.png, for a close look; his frames are all 16 x 24, the standing
-## one has two eyes to glow and the blink none, and the staff's lower end is drawn behind him
+## The art (30 Nov, the user's own 32 x 32 mage: the cloak drawn into his frames, the staff turned by mage_rig.gd
+## between his back and front layers): the mage on level ground at midday and at midnight, pictures
+## art_mage_day.png and art_mage_night.png; every frame 32 x 32 with its front layer, the standing one has two eyes to
+## glow and the blink none, the staff is drawn (and turned to where he casts), and each of his moves picks its frame.
 func _test_art() -> void:
 	var ar_back: Vector2 = g.player.pos
 	var ar_st := _clear_stretch(int(fposmod(atan2(g.player.pos.y, g.player.pos.x), TAU) / TAU * Defs.NS) + 20, 60, 30, 3)
@@ -1949,22 +1949,74 @@ func _test_art() -> void:
 	g.time = g.towns.time_for_hour(g.player.pos, 0.0)
 	await _frames(30)
 	_shot("art_mage_night.png")
-	var ar_size := true
-	for ar_k in Defs.SPRITES:
-		if String(ar_k).begins_with("mage"):
-			var ar_rows: Array = Defs.SPRITES[ar_k]["rows"]
-			ar_size = ar_size and ar_rows.size() == 24 and String(ar_rows[0]).length() == 16
+	var ar_bad := []
+	for ar_k in Defs.MAGE_ANCHORS:
+		for ar_l in [ar_k, ar_k + "_f"]:
+			if not Defs.SPRITES.has(ar_l):
+				ar_bad.append(ar_l + " missing")
+				continue
+			var ar_rows: Array = Defs.SPRITES[ar_l]["rows"]
+			if ar_rows.size() != 32 or String(ar_rows[0]).length() != 32:
+				ar_bad.append(ar_l + " not 32 x 32")
 	var ar_rig = MageRigT.new()
 	ar_rig.update("mage", Vector2.ZERO, Vector2.ZERO)
 	var ar_eyes: int = ar_rig.eyes().size()
-	var ar_back_px: int = ar_rig.back_pixels().size()
+	var ar_staff: int = ar_rig.staff_pixels(Color(0.4, 0.9, 1.0)).size()
+	var ar_gem0: Vector2 = ar_rig.crystal()
 	ar_rig.update("mage_blink", Vector2.ZERO, Vector2.ZERO)
 	var ar_blink: int = ar_rig.eyes().size()
+	# (casting, the staff swings to where he aims: level and forward, its gem out in front of the grip)
+	for ar_i in 40:
+		ar_rig.update("mage_cast2", Vector2.ZERO, Vector2(1, 0), Vector2.ZERO, true)
+	var ar_gem1: Vector2 = ar_rig.crystal()
+	var ar_aims: bool = ar_gem1.x > ar_rig.grip().x + 12.0 and absf(ar_gem1.y - ar_rig.grip().y) < 4.0 and ar_gem0.y < 10.0
+	# (his moves pick their frames: walking either way, stopping, the jump, the fall, levitating, casting high)
+	var ar_p = g.player
+	var ar_saved := [ar_p.vx, ar_p.vy, ar_p.on_ground, ar_p.floating, ar_p.cast_frame, ar_p.input.aim]
+	var ar_seen := {}
+	ar_p.cast_frame = -1000
+	ar_p.on_ground = true
+	ar_p.floating = false
+	ar_p.vx = 1.0 * float(ar_p.facing)
+	ar_seen["walk"] = g.overlay._mage_frame(ar_p)
+	ar_p.vx = -1.0 * float(ar_p.facing)
+	ar_seen["back"] = g.overlay._mage_frame(ar_p)
+	ar_p.vx = 1.0 * float(ar_p.facing)
+	g.overlay._mage_frame(ar_p)
+	ar_p.vx = 0.0
+	ar_seen["stop"] = g.overlay._mage_frame(ar_p)
+	ar_p.on_ground = false
+	ar_p.vy = -2.0
+	ar_seen["jump"] = g.overlay._mage_frame(ar_p)
+	ar_p.vy = 2.0
+	ar_seen["fall"] = g.overlay._mage_frame(ar_p)
+	ar_p.floating = true
+	ar_seen["float"] = g.overlay._mage_frame(ar_p)
+	ar_p.floating = false
+	ar_p.on_ground = true
+	ar_p.vy = 0.0
+	ar_p.cast_frame = g.frame - 6
+	ar_p.input.aim = ar_p.pos + ar_p.pos.normalized() * 80.0
+	ar_seen["cast up"] = g.overlay._mage_frame(ar_p)
+	ar_p.input.aim = ar_p.pos + g.basis_r(atan2(ar_p.pos.y, ar_p.pos.x)) * float(ar_p.facing) * 80.0
+	ar_seen["cast"] = g.overlay._mage_frame(ar_p)
+	ar_p.vx = ar_saved[0]
+	ar_p.vy = ar_saved[1]
+	ar_p.on_ground = ar_saved[2]
+	ar_p.floating = ar_saved[3]
+	ar_p.cast_frame = ar_saved[4]
+	ar_p.input.aim = ar_saved[5]
+	var ar_want := {"walk": "mage_walk", "back": "mage_back", "stop": "mage_stop", "jump": "mage_jump", "fall": "mage_fall",
+		"float": "mage_float", "cast up": "mage_castup", "cast": "mage_cast2"}
+	for ar_w in ar_want:
+		if not String(ar_seen[ar_w]).begins_with(ar_want[ar_w]):
+			ar_bad.append("%s showed %s" % [ar_w, ar_seen[ar_w]])
 	g.time = ar_t0
 	_go(ar_back)
 	await _frames(10)
-	_ok("the art: the hooded mage, his glowing eyes and his crooked staff", ar_size and ar_eyes == 2 and ar_blink == 0 and ar_back_px > 0,
-		"frames 16 x 24 %s, eyes %d (blinking %d), staff pixels behind him %d; pictures art_mage_day.png, art_mage_night.png" % [ar_size, ar_eyes, ar_blink, ar_back_px])
+	_ok("the art: the user's cloaked mage, his glowing eyes and his staff", ar_bad.is_empty() and ar_eyes == 2 and ar_blink == 0 and ar_staff > 20 and ar_aims,
+		"%d frames; %s; eyes %d (blinking %d), staff pixels %d, it aims %s; pictures art_mage_day.png, art_mage_night.png" % [Defs.MAGE_ANCHORS.size(),
+			"all 32 x 32 with front layers, each move its frame" if ar_bad.is_empty() else ", ".join(ar_bad), ar_eyes, ar_blink, ar_staff, ar_aims])
 
 
 ## The bosses' art (28 Nov; user: "fix up the boss artwork as well and make them more detailed too"): every
