@@ -191,13 +191,22 @@ Notes for development sessions on this part of the game. The rules that apply ev
   art/work/foliage/build_batch1.py with the weights there): 17 still plants (grasses, ferns, bushes, wildflowers,
   mushrooms "still", a stump and a fallen log "still" + "wood") and 3 animated ones (Daybloom, Dandelion, Glow
   Bellflower), 15 colours.
+  Batch 2 (29 Nov, the user's "thornvine_mirecap_foliage" from the spec they asked for, "ok can you write a spec for
+  batch 2", then "just give me the description of all the sprites you need"; art/references/foliage/thornvine_mirecap,
+  converted by art/work/foliage/build_batch2.py): the undergrowth of the two biomes either side of the start, Thornvine
+  Jungle (set "jungle", flora 7, density 0.75) and Mirecap Grove (set "grove", flora 9, density 0.6), 12 still plants
+  and 3 animated ones each, 16 new colours (31 in all). New in this batch: the "near" (Snapjaw, Shyleaf), "rain"
+  (Rainlily) and "night" (Moonbloom) triggers (`ANIM_KINDS`, FOL_FLAG bits 3-5) and "glow", a plant's colours that shine
+  in the dark (Teal Tendrils, Lantern Cap, Moonbloom: FOL_GLOW_S for still plants, FOL_GLOW_A per animated one; see
+  rendering.md). An animated plant's cells are only the pixels of its frames joined to its root (`_rooted`), so the
+  Spore Puff's highest few spores, loose in its burst frame, have no cells and aren't drawn.
 - A "wood" plant's cells are FOLIWOOD (85: drawn wood, falls as TIMBER, collected as Wood); "still" ones keep height
   0, so they never sway. An animated plant's cells are FOLIANIM (86) wherever any of its four frames has a pixel (the
   fifth frame in FOL_PX), each keeping where in its picture it is: x (bits 16-19), mirrored (20), spent (21), y from
   the top (22-25), which animated plant (26-29, FOL_ANIM). render.comp `folAnimPx` draws the frame of the moment;
   plants.comp marks a dandelion spent (bit 21) once the mage is within 3.5 cells of its root (worked out from the cell's
   place in the picture, so the whole plant turns at once). Every animated plant's frames together are one connected
-  piece, so it stands.
+  piece, so it stands (a spore puff is marked spent the same way).
 - gen.comp `flora()`: for a flora type with a set, its undergrowth (in place of the old bushes and tufts) is the drawn
   plants, one or none per 6-cell slot (`FOL_SLOT`, density `FOL_SET_DENS`, picked by weight, `folSlot`), jittered,
   mirrored at random, every column of the picture on that column's own ground (it follows a slope; nothing hangs
@@ -210,4 +219,4 @@ Notes for development sessions on this part of the game. The rules that apply ev
   another drawn plant's name, keeping its colour and height, and never touches an animated plant's cells. plants.comp
   now has the params buffer (gpu_world `sets["plants"]`, binding 1) for the mage's place. Burning, falling (LITTER) and digging (collected as Leaves, `collectAs`) are leaves'.
 - GEN_VERSION 39 (29 Nov, with batch 1; user: "im not worried about save files alot is going to keep changing"): every
-  world made before regenerates with the drawn plants. Test: `_test_foliage` ("foliage", tests/world.gd).
+  world made before regenerates with the drawn plants; 40 with batch 2, the same way. Test: `_test_foliage` ("foliage", tests/world.gd).

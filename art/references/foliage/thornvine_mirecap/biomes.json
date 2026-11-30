@@ -1,0 +1,502 @@
+[
+  {
+    "id": "thornvine_jungle",
+    "display_name": "Thornvine Jungle",
+    "plants": [
+      "jungle_grass_short",
+      "jungle_grass_tall",
+      "jungle_grass_droop",
+      "elephant_ear",
+      "jungle_fern",
+      "thorn_bramble",
+      "creeping_vine",
+      "fireblossom",
+      "violet_orchid",
+      "pitcher_plant",
+      "buttress_root",
+      "vine_stump",
+      "snapjaw",
+      "shyleaf",
+      "rainlily"
+    ],
+    "plant_count": 15,
+    "native_frame_count": 24,
+    "base_palette_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "allowed_palette_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "actual_used_palette_ids": [
+      1,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "actual_new_palette_ids": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "actual_new_colour_count": 7,
+    "atlas": {
+      "file": "thornvine_jungle_atlas.png",
+      "indexed_file": "indexed/thornvine_jungle_ids.png",
+      "size": [
+        108,
+        67
+      ],
+      "gutter": 2,
+      "rects": {
+        "jungle_grass_short": {
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "h": 4
+        },
+        "jungle_grass_tall": {
+          "x": 9,
+          "y": 2,
+          "w": 8,
+          "h": 7
+        },
+        "jungle_grass_droop": {
+          "x": 19,
+          "y": 2,
+          "w": 11,
+          "h": 8
+        },
+        "elephant_ear": {
+          "x": 32,
+          "y": 2,
+          "w": 13,
+          "h": 12
+        },
+        "jungle_fern": {
+          "x": 47,
+          "y": 2,
+          "w": 11,
+          "h": 14
+        },
+        "thorn_bramble": {
+          "x": 60,
+          "y": 2,
+          "w": 12,
+          "h": 7
+        },
+        "creeping_vine": {
+          "x": 74,
+          "y": 2,
+          "w": 14,
+          "h": 4
+        },
+        "fireblossom": {
+          "x": 90,
+          "y": 2,
+          "w": 5,
+          "h": 8
+        },
+        "violet_orchid": {
+          "x": 97,
+          "y": 2,
+          "w": 5,
+          "h": 9
+        },
+        "pitcher_plant": {
+          "x": 2,
+          "y": 18,
+          "w": 6,
+          "h": 8
+        },
+        "buttress_root": {
+          "x": 10,
+          "y": 18,
+          "w": 12,
+          "h": 6
+        },
+        "vine_stump": {
+          "x": 24,
+          "y": 18,
+          "w": 10,
+          "h": 8
+        },
+        "snapjaw_01": {
+          "x": 36,
+          "y": 18,
+          "w": 16,
+          "h": 16
+        },
+        "snapjaw_02": {
+          "x": 54,
+          "y": 18,
+          "w": 16,
+          "h": 16
+        },
+        "snapjaw_03": {
+          "x": 72,
+          "y": 18,
+          "w": 16,
+          "h": 16
+        },
+        "snapjaw_04": {
+          "x": 90,
+          "y": 18,
+          "w": 16,
+          "h": 16
+        },
+        "shyleaf_01": {
+          "x": 2,
+          "y": 36,
+          "w": 16,
+          "h": 14
+        },
+        "shyleaf_02": {
+          "x": 20,
+          "y": 36,
+          "w": 16,
+          "h": 14
+        },
+        "shyleaf_03": {
+          "x": 38,
+          "y": 36,
+          "w": 16,
+          "h": 14
+        },
+        "shyleaf_04": {
+          "x": 56,
+          "y": 36,
+          "w": 16,
+          "h": 14
+        },
+        "rainlily_01": {
+          "x": 74,
+          "y": 36,
+          "w": 11,
+          "h": 13
+        },
+        "rainlily_02": {
+          "x": 87,
+          "y": 36,
+          "w": 11,
+          "h": 13
+        },
+        "rainlily_03": {
+          "x": 2,
+          "y": 52,
+          "w": 11,
+          "h": 13
+        },
+        "rainlily_04": {
+          "x": 15,
+          "y": 52,
+          "w": 11,
+          "h": 13
+        }
+      }
+    }
+  },
+  {
+    "id": "mirecap_grove",
+    "display_name": "Mirecap Grove",
+    "plants": [
+      "purple_moss_small",
+      "purple_moss_tall",
+      "moss_mound",
+      "veil_fern",
+      "spore_stalks",
+      "teal_tendrils",
+      "red_mushrooms",
+      "cream_mushrooms",
+      "inkcap",
+      "puffballs",
+      "rotten_stub",
+      "moss_log",
+      "spore_puff",
+      "lantern_cap",
+      "moonbloom"
+    ],
+    "plant_count": 15,
+    "native_frame_count": 24,
+    "base_palette_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "allowed_palette_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "actual_used_palette_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "actual_new_palette_ids": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "actual_new_colour_count": 8,
+    "atlas": {
+      "file": "mirecap_grove_atlas.png",
+      "indexed_file": "indexed/mirecap_grove_ids.png",
+      "size": [
+        99,
+        64
+      ],
+      "gutter": 2,
+      "rects": {
+        "purple_moss_small": {
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "h": 3
+        },
+        "purple_moss_tall": {
+          "x": 9,
+          "y": 2,
+          "w": 7,
+          "h": 4
+        },
+        "moss_mound": {
+          "x": 18,
+          "y": 2,
+          "w": 9,
+          "h": 5
+        },
+        "veil_fern": {
+          "x": 29,
+          "y": 2,
+          "w": 9,
+          "h": 8
+        },
+        "spore_stalks": {
+          "x": 40,
+          "y": 2,
+          "w": 5,
+          "h": 10
+        },
+        "teal_tendrils": {
+          "x": 47,
+          "y": 2,
+          "w": 7,
+          "h": 6
+        },
+        "red_mushrooms": {
+          "x": 56,
+          "y": 2,
+          "w": 6,
+          "h": 5
+        },
+        "cream_mushrooms": {
+          "x": 64,
+          "y": 2,
+          "w": 8,
+          "h": 9
+        },
+        "inkcap": {
+          "x": 74,
+          "y": 2,
+          "w": 4,
+          "h": 7
+        },
+        "puffballs": {
+          "x": 80,
+          "y": 2,
+          "w": 6,
+          "h": 4
+        },
+        "rotten_stub": {
+          "x": 88,
+          "y": 2,
+          "w": 9,
+          "h": 7
+        },
+        "moss_log": {
+          "x": 2,
+          "y": 14,
+          "w": 16,
+          "h": 6
+        },
+        "spore_puff_01": {
+          "x": 20,
+          "y": 14,
+          "w": 16,
+          "h": 16
+        },
+        "spore_puff_02": {
+          "x": 38,
+          "y": 14,
+          "w": 16,
+          "h": 16
+        },
+        "spore_puff_03": {
+          "x": 56,
+          "y": 14,
+          "w": 16,
+          "h": 16
+        },
+        "spore_puff_04": {
+          "x": 74,
+          "y": 14,
+          "w": 16,
+          "h": 16
+        },
+        "lantern_cap_01": {
+          "x": 2,
+          "y": 32,
+          "w": 12,
+          "h": 13
+        },
+        "lantern_cap_02": {
+          "x": 16,
+          "y": 32,
+          "w": 12,
+          "h": 13
+        },
+        "lantern_cap_03": {
+          "x": 30,
+          "y": 32,
+          "w": 12,
+          "h": 13
+        },
+        "lantern_cap_04": {
+          "x": 44,
+          "y": 32,
+          "w": 12,
+          "h": 13
+        },
+        "moonbloom_01": {
+          "x": 58,
+          "y": 32,
+          "w": 13,
+          "h": 14
+        },
+        "moonbloom_02": {
+          "x": 73,
+          "y": 32,
+          "w": 13,
+          "h": 14
+        },
+        "moonbloom_03": {
+          "x": 2,
+          "y": 48,
+          "w": 13,
+          "h": 14
+        },
+        "moonbloom_04": {
+          "x": 17,
+          "y": 48,
+          "w": 13,
+          "h": 14
+        }
+      }
+    }
+  }
+]

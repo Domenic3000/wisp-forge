@@ -1,0 +1,455 @@
+{
+  "transparent_id": 0,
+  "max_opaque_colours": 31,
+  "palette_roles": {
+    "outline": 1,
+    "leaf_dark": 2,
+    "leaf_mid": 3,
+    "leaf_light": 4,
+    "leaf_sun": 5,
+    "bark_dark": 6,
+    "bark_mid": 7,
+    "bark_light": 8,
+    "tan": 9,
+    "cream": 10,
+    "coral_dark": 11,
+    "coral": 12,
+    "blue": 13,
+    "purple_dark": 14,
+    "lavender": 15,
+    "jungle_deep": 16,
+    "jungle_jade": 17,
+    "jungle_emerald": 18,
+    "jungle_vein": 19,
+    "ember_dark": 20,
+    "ember_red": 21,
+    "ember_orange": 22,
+    "orchid_pale": 23,
+    "grove_outline": 24,
+    "moss_dark": 25,
+    "moss_purple": 26,
+    "moss_light": 27,
+    "pale_lilac": 28,
+    "teal_dark": 29,
+    "teal_mid": 30,
+    "teal_glow": 31
+  },
+  "entries": [
+    {
+      "id": 0,
+      "rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": "transparent"
+    },
+    {
+      "id": 1,
+      "hex": "#1e2b22",
+      "rgba": [
+        30,
+        43,
+        34,
+        255
+      ],
+      "role": "outline",
+      "source": "forest_batch_1",
+      "name": "outline"
+    },
+    {
+      "id": 2,
+      "hex": "#31543a",
+      "rgba": [
+        49,
+        84,
+        58,
+        255
+      ],
+      "role": "leaf_dark",
+      "source": "forest_batch_1",
+      "name": "leaf_dark"
+    },
+    {
+      "id": 3,
+      "hex": "#4f7a44",
+      "rgba": [
+        79,
+        122,
+        68,
+        255
+      ],
+      "role": "leaf_mid",
+      "source": "forest_batch_1",
+      "name": "leaf_mid"
+    },
+    {
+      "id": 4,
+      "hex": "#7fa653",
+      "rgba": [
+        127,
+        166,
+        83,
+        255
+      ],
+      "role": "leaf_light",
+      "source": "forest_batch_1",
+      "name": "leaf_light"
+    },
+    {
+      "id": 5,
+      "hex": "#b5cd78",
+      "rgba": [
+        181,
+        205,
+        120,
+        255
+      ],
+      "role": "leaf_sun",
+      "source": "forest_batch_1",
+      "name": "leaf_sun"
+    },
+    {
+      "id": 6,
+      "hex": "#493b2d",
+      "rgba": [
+        73,
+        59,
+        45,
+        255
+      ],
+      "role": "bark_dark",
+      "source": "forest_batch_1",
+      "name": "bark_dark"
+    },
+    {
+      "id": 7,
+      "hex": "#75543b",
+      "rgba": [
+        117,
+        84,
+        59,
+        255
+      ],
+      "role": "bark_mid",
+      "source": "forest_batch_1",
+      "name": "bark_mid"
+    },
+    {
+      "id": 8,
+      "hex": "#a67b50",
+      "rgba": [
+        166,
+        123,
+        80,
+        255
+      ],
+      "role": "bark_light",
+      "source": "forest_batch_1",
+      "name": "bark_light"
+    },
+    {
+      "id": 9,
+      "hex": "#d2ad79",
+      "rgba": [
+        210,
+        173,
+        121,
+        255
+      ],
+      "role": "tan",
+      "source": "forest_batch_1",
+      "name": "tan"
+    },
+    {
+      "id": 10,
+      "hex": "#f3e8ca",
+      "rgba": [
+        243,
+        232,
+        202,
+        255
+      ],
+      "role": "cream",
+      "source": "forest_batch_1",
+      "name": "cream"
+    },
+    {
+      "id": 11,
+      "hex": "#b94d55",
+      "rgba": [
+        185,
+        77,
+        85,
+        255
+      ],
+      "role": "coral_dark",
+      "source": "forest_batch_1",
+      "name": "coral_dark"
+    },
+    {
+      "id": 12,
+      "hex": "#ee8b80",
+      "rgba": [
+        238,
+        139,
+        128,
+        255
+      ],
+      "role": "coral",
+      "source": "forest_batch_1",
+      "name": "coral"
+    },
+    {
+      "id": 13,
+      "hex": "#699ed0",
+      "rgba": [
+        105,
+        158,
+        208,
+        255
+      ],
+      "role": "blue",
+      "source": "forest_batch_1",
+      "name": "blue"
+    },
+    {
+      "id": 14,
+      "hex": "#73558e",
+      "rgba": [
+        115,
+        85,
+        142,
+        255
+      ],
+      "role": "purple_dark",
+      "source": "forest_batch_1",
+      "name": "purple_dark"
+    },
+    {
+      "id": 15,
+      "hex": "#b296cd",
+      "rgba": [
+        178,
+        150,
+        205,
+        255
+      ],
+      "role": "lavender",
+      "source": "forest_batch_1",
+      "name": "lavender"
+    },
+    {
+      "id": 16,
+      "hex": "#173e32",
+      "rgba": [
+        23,
+        62,
+        50,
+        255
+      ],
+      "role": "jungle_deep",
+      "source": "thornvine_jungle",
+      "name": "jungle_deep"
+    },
+    {
+      "id": 17,
+      "hex": "#28654b",
+      "rgba": [
+        40,
+        101,
+        75,
+        255
+      ],
+      "role": "jungle_jade",
+      "source": "thornvine_jungle",
+      "name": "jungle_jade"
+    },
+    {
+      "id": 18,
+      "hex": "#40986a",
+      "rgba": [
+        64,
+        152,
+        106,
+        255
+      ],
+      "role": "jungle_emerald",
+      "source": "thornvine_jungle",
+      "name": "jungle_emerald"
+    },
+    {
+      "id": 19,
+      "hex": "#71c78b",
+      "rgba": [
+        113,
+        199,
+        139,
+        255
+      ],
+      "role": "jungle_vein",
+      "source": "thornvine_jungle",
+      "name": "jungle_vein"
+    },
+    {
+      "id": 20,
+      "hex": "#8f352f",
+      "rgba": [
+        143,
+        53,
+        47,
+        255
+      ],
+      "role": "ember_dark",
+      "source": "thornvine_jungle",
+      "name": "ember_dark"
+    },
+    {
+      "id": 21,
+      "hex": "#df4f2c",
+      "rgba": [
+        223,
+        79,
+        44,
+        255
+      ],
+      "role": "ember_red",
+      "source": "thornvine_jungle",
+      "name": "ember_red"
+    },
+    {
+      "id": 22,
+      "hex": "#ff9b40",
+      "rgba": [
+        255,
+        155,
+        64,
+        255
+      ],
+      "role": "ember_orange",
+      "source": "thornvine_jungle",
+      "name": "ember_orange"
+    },
+    {
+      "id": 23,
+      "hex": "#d8c0ed",
+      "rgba": [
+        216,
+        192,
+        237,
+        255
+      ],
+      "role": "orchid_pale",
+      "source": "thornvine_jungle",
+      "name": "orchid_pale"
+    },
+    {
+      "id": 24,
+      "hex": "#35273f",
+      "rgba": [
+        53,
+        39,
+        63,
+        255
+      ],
+      "role": "grove_outline",
+      "source": "mirecap_grove",
+      "name": "grove_outline"
+    },
+    {
+      "id": 25,
+      "hex": "#523657",
+      "rgba": [
+        82,
+        54,
+        87,
+        255
+      ],
+      "role": "moss_dark",
+      "source": "mirecap_grove",
+      "name": "moss_dark"
+    },
+    {
+      "id": 26,
+      "hex": "#85507d",
+      "rgba": [
+        133,
+        80,
+        125,
+        255
+      ],
+      "role": "moss_purple",
+      "source": "mirecap_grove",
+      "name": "moss_purple"
+    },
+    {
+      "id": 27,
+      "hex": "#b77fa2",
+      "rgba": [
+        183,
+        127,
+        162,
+        255
+      ],
+      "role": "moss_light",
+      "source": "mirecap_grove",
+      "name": "moss_light"
+    },
+    {
+      "id": 28,
+      "hex": "#d9c4df",
+      "rgba": [
+        217,
+        196,
+        223,
+        255
+      ],
+      "role": "pale_lilac",
+      "source": "mirecap_grove",
+      "name": "pale_lilac"
+    },
+    {
+      "id": 29,
+      "hex": "#205350",
+      "rgba": [
+        32,
+        83,
+        80,
+        255
+      ],
+      "role": "teal_dark",
+      "source": "mirecap_grove",
+      "name": "teal_dark"
+    },
+    {
+      "id": 30,
+      "hex": "#3b9b91",
+      "rgba": [
+        59,
+        155,
+        145,
+        255
+      ],
+      "role": "teal_mid",
+      "source": "mirecap_grove",
+      "name": "teal_mid"
+    },
+    {
+      "id": 31,
+      "hex": "#83e6cb",
+      "rgba": [
+        131,
+        230,
+        203,
+        255
+      ],
+      "role": "teal_glow",
+      "source": "mirecap_grove",
+      "name": "teal_glow"
+    }
+  ],
+  "name": "Forest, Thornvine Jungle and Mirecap Grove palette",
+  "opaque_color_count": 31,
+  "indexed_image_mode": "L"
+}

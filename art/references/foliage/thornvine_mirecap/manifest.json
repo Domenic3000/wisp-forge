@@ -1,0 +1,1772 @@
+{
+  "schema": "native-pixel-assets/1",
+  "name": "thornvine-mirecap-foliage",
+  "display_name": "Thornvine Jungle & Mirecap Grove",
+  "palette": [
+    "#1e2b22",
+    "#31543a",
+    "#4f7a44",
+    "#7fa653",
+    "#b5cd78",
+    "#493b2d",
+    "#75543b",
+    "#a67b50",
+    "#d2ad79",
+    "#f3e8ca",
+    "#b94d55",
+    "#ee8b80",
+    "#699ed0",
+    "#73558e",
+    "#b296cd",
+    "#173e32",
+    "#28654b",
+    "#40986a",
+    "#71c78b",
+    "#8f352f",
+    "#df4f2c",
+    "#ff9b40",
+    "#d8c0ed",
+    "#35273f",
+    "#523657",
+    "#85507d",
+    "#b77fa2",
+    "#d9c4df",
+    "#205350",
+    "#3b9b91",
+    "#83e6cb"
+  ],
+  "palette_roles": {
+    "outline": 1,
+    "leaf_dark": 2,
+    "leaf_mid": 3,
+    "leaf_light": 4,
+    "leaf_sun": 5,
+    "bark_dark": 6,
+    "bark_mid": 7,
+    "bark_light": 8,
+    "tan": 9,
+    "cream": 10,
+    "coral_dark": 11,
+    "coral": 12,
+    "blue": 13,
+    "purple_dark": 14,
+    "lavender": 15,
+    "jungle_deep": 16,
+    "jungle_jade": 17,
+    "jungle_emerald": 18,
+    "jungle_vein": 19,
+    "ember_dark": 20,
+    "ember_red": 21,
+    "ember_orange": 22,
+    "orchid_pale": 23,
+    "grove_outline": 24,
+    "moss_dark": 25,
+    "moss_purple": 26,
+    "moss_light": 27,
+    "pale_lilac": 28,
+    "teal_dark": 29,
+    "teal_mid": 30,
+    "teal_glow": 31
+  },
+  "max_opaque_colours": 31,
+  "preview_checker": [
+    "#303b35",
+    "#35413a"
+  ],
+  "frames": [
+    {
+      "id": "jungle_grass_short",
+      "display_name": "Short broad grass",
+      "file": "native/jungle_grass_short.png",
+      "size": [
+        5,
+        4
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        2,
+        3
+      ],
+      "origin_edge": [
+        2.5,
+        4
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        5,
+        4
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "jungle_grass_tall",
+      "display_name": "Tall broad grass",
+      "file": "native/jungle_grass_tall.png",
+      "size": [
+        8,
+        7
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        4,
+        6
+      ],
+      "origin_edge": [
+        4.5,
+        7
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        8,
+        7
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "jungle_grass_droop",
+      "display_name": "Drooping grass tuft",
+      "file": "native/jungle_grass_droop.png",
+      "size": [
+        11,
+        8
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        5,
+        7
+      ],
+      "origin_edge": [
+        5.5,
+        8
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        11,
+        8
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "elephant_ear",
+      "display_name": "Elephant ear",
+      "file": "native/elephant_ear.png",
+      "size": [
+        13,
+        12
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        11
+      ],
+      "origin_edge": [
+        6.5,
+        12
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        13,
+        12
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "jungle_fern",
+      "display_name": "Arching jungle fern",
+      "file": "native/jungle_fern.png",
+      "size": [
+        11,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        3,
+        13
+      ],
+      "origin_edge": [
+        3.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        11,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "thorn_bramble",
+      "display_name": "Thorn bramble",
+      "file": "native/thorn_bramble.png",
+      "size": [
+        12,
+        7
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        5,
+        6
+      ],
+      "origin_edge": [
+        5.5,
+        7
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        7
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "creeping_vine",
+      "display_name": "Creeping vine",
+      "file": "native/creeping_vine.png",
+      "size": [
+        14,
+        4
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        3
+      ],
+      "origin_edge": [
+        7.5,
+        4
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        14,
+        4
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "fireblossom",
+      "display_name": "Fireblossom",
+      "file": "native/fireblossom.png",
+      "size": [
+        5,
+        8
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        2,
+        7
+      ],
+      "origin_edge": [
+        2.5,
+        8
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        5,
+        8
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "violet_orchid",
+      "display_name": "Violet orchid",
+      "file": "native/violet_orchid.png",
+      "size": [
+        5,
+        9
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        2,
+        8
+      ],
+      "origin_edge": [
+        2.5,
+        9
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        5,
+        9
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "pitcher_plant",
+      "display_name": "Pitcher plant",
+      "file": "native/pitcher_plant.png",
+      "size": [
+        6,
+        8
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        2,
+        7
+      ],
+      "origin_edge": [
+        2.5,
+        8
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        6,
+        8
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "buttress_root",
+      "display_name": "Buttress root",
+      "file": "native/buttress_root.png",
+      "size": [
+        12,
+        6
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        5,
+        5
+      ],
+      "origin_edge": [
+        5.5,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        6
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "vine_stump",
+      "display_name": "Moss and vine stump",
+      "file": "native/vine_stump.png",
+      "size": [
+        10,
+        8
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        4,
+        7
+      ],
+      "origin_edge": [
+        4.5,
+        8
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        10,
+        8
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "snapjaw_01",
+      "display_name": "Snapjaw · Open",
+      "file": "native/snapjaw_01.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        15
+      ],
+      "origin_edge": [
+        7.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        0,
+        15,
+        16
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "snapjaw_02",
+      "display_name": "Snapjaw · Twitch",
+      "file": "native/snapjaw_02.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        15
+      ],
+      "origin_edge": [
+        7.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        1,
+        15,
+        16
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "snapjaw_03",
+      "display_name": "Snapjaw · Half shut",
+      "file": "native/snapjaw_03.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        15
+      ],
+      "origin_edge": [
+        7.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        2,
+        15,
+        16
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "snapjaw_04",
+      "display_name": "Snapjaw · Snapped shut",
+      "file": "native/snapjaw_04.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        15
+      ],
+      "origin_edge": [
+        7.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        3,
+        15,
+        16
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "shyleaf_01",
+      "display_name": "Shyleaf · Spread",
+      "file": "native/shyleaf_01.png",
+      "size": [
+        16,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        13
+      ],
+      "origin_edge": [
+        7.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        2,
+        15,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "shyleaf_02",
+      "display_name": "Shyleaf · Curling",
+      "file": "native/shyleaf_02.png",
+      "size": [
+        16,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        13
+      ],
+      "origin_edge": [
+        7.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        4,
+        15,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "shyleaf_03",
+      "display_name": "Shyleaf · Folding",
+      "file": "native/shyleaf_03.png",
+      "size": [
+        16,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        13
+      ],
+      "origin_edge": [
+        7.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        7,
+        15,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "shyleaf_04",
+      "display_name": "Shyleaf · Folded flat",
+      "file": "native/shyleaf_04.png",
+      "size": [
+        16,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        13
+      ],
+      "origin_edge": [
+        7.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        10,
+        15,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "rainlily_01",
+      "display_name": "Rainlily · Closed bud",
+      "file": "native/rainlily_01.png",
+      "size": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        5,
+        12
+      ],
+      "origin_edge": [
+        5.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        1,
+        9,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "rainlily_02",
+      "display_name": "Rainlily · Parting",
+      "file": "native/rainlily_02.png",
+      "size": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        5,
+        12
+      ],
+      "origin_edge": [
+        5.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        1,
+        9,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "rainlily_03",
+      "display_name": "Rainlily · Opening",
+      "file": "native/rainlily_03.png",
+      "size": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        5,
+        12
+      ],
+      "origin_edge": [
+        5.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        2,
+        9,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "rainlily_04",
+      "display_name": "Rainlily · Fully open",
+      "file": "native/rainlily_04.png",
+      "size": [
+        11,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        5,
+        12
+      ],
+      "origin_edge": [
+        5.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        10,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "purple_moss_small",
+      "display_name": "Small purple moss",
+      "file": "native/purple_moss_small.png",
+      "size": [
+        5,
+        3
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        2,
+        2
+      ],
+      "origin_edge": [
+        2.5,
+        3
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        5,
+        3
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "purple_moss_tall",
+      "display_name": "Tall purple moss",
+      "file": "native/purple_moss_tall.png",
+      "size": [
+        7,
+        4
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        3,
+        3
+      ],
+      "origin_edge": [
+        3.5,
+        4
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        7,
+        4
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "moss_mound",
+      "display_name": "Moss mound with threads",
+      "file": "native/moss_mound.png",
+      "size": [
+        9,
+        5
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        3,
+        4
+      ],
+      "origin_edge": [
+        3.5,
+        5
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        9,
+        5
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "veil_fern",
+      "display_name": "Veil fern",
+      "file": "native/veil_fern.png",
+      "size": [
+        9,
+        8
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        4,
+        7
+      ],
+      "origin_edge": [
+        4.5,
+        8
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        9,
+        8
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "spore_stalks",
+      "display_name": "Spore stalks",
+      "file": "native/spore_stalks.png",
+      "size": [
+        5,
+        10
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        2,
+        9
+      ],
+      "origin_edge": [
+        2.5,
+        10
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        5,
+        10
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "teal_tendrils",
+      "display_name": "Glowing teal tendrils",
+      "file": "native/teal_tendrils.png",
+      "size": [
+        7,
+        6
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        3,
+        5
+      ],
+      "origin_edge": [
+        3.5,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        7,
+        6
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "red_mushrooms",
+      "display_name": "Three red caps",
+      "file": "native/red_mushrooms.png",
+      "size": [
+        6,
+        5
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        3,
+        4
+      ],
+      "origin_edge": [
+        3.5,
+        5
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        6,
+        5
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "cream_mushrooms",
+      "display_name": "Cream-stalked mushrooms",
+      "file": "native/cream_mushrooms.png",
+      "size": [
+        8,
+        9
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        3,
+        8
+      ],
+      "origin_edge": [
+        3.5,
+        9
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        8,
+        9
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "inkcap",
+      "display_name": "Inkcap",
+      "file": "native/inkcap.png",
+      "size": [
+        4,
+        7
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        1,
+        6
+      ],
+      "origin_edge": [
+        1.5,
+        7
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        4,
+        7
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "puffballs",
+      "display_name": "Two puffballs",
+      "file": "native/puffballs.png",
+      "size": [
+        6,
+        4
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        3,
+        3
+      ],
+      "origin_edge": [
+        3.5,
+        4
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        6,
+        4
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "rotten_stub",
+      "display_name": "Rotten stub and shelf fungus",
+      "file": "native/rotten_stub.png",
+      "size": [
+        9,
+        7
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        4,
+        6
+      ],
+      "origin_edge": [
+        4.5,
+        7
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        9,
+        7
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "moss_log",
+      "display_name": "Log under purple moss",
+      "file": "native/moss_log.png",
+      "size": [
+        16,
+        6
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        7,
+        5
+      ],
+      "origin_edge": [
+        7.5,
+        6
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        16,
+        6
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "spore_puff_01",
+      "display_name": "Spore puff · At rest",
+      "file": "native/spore_puff_01.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        8,
+        15
+      ],
+      "origin_edge": [
+        8.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        7,
+        13,
+        16
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "spore_puff_02",
+      "display_name": "Spore puff · Swelling",
+      "file": "native/spore_puff_02.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        8,
+        15
+      ],
+      "origin_edge": [
+        8.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        4,
+        14,
+        16
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "spore_puff_03",
+      "display_name": "Spore puff · Bursting spores",
+      "file": "native/spore_puff_03.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        8,
+        15
+      ],
+      "origin_edge": [
+        8.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        1,
+        15,
+        16
+      ],
+      "detached_components": [
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        [
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        [
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        [
+          [
+            9,
+            7
+          ],
+          [
+            10,
+            7
+          ]
+        ],
+        [
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            7
+          ]
+        ]
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "spore_puff_04",
+      "display_name": "Spore puff · Burst and flat",
+      "file": "native/spore_puff_04.png",
+      "size": [
+        16,
+        16
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        8,
+        15
+      ],
+      "origin_edge": [
+        8.5,
+        16
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        12,
+        13,
+        16
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "lantern_cap_01",
+      "display_name": "Lantern cap · Dim",
+      "file": "native/lantern_cap_01.png",
+      "size": [
+        12,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        12
+      ],
+      "origin_edge": [
+        6.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "lantern_cap_02",
+      "display_name": "Lantern cap · Brighter",
+      "file": "native/lantern_cap_02.png",
+      "size": [
+        12,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        12
+      ],
+      "origin_edge": [
+        6.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "lantern_cap_03",
+      "display_name": "Lantern cap · Brightest",
+      "file": "native/lantern_cap_03.png",
+      "size": [
+        12,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        12
+      ],
+      "origin_edge": [
+        6.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "lantern_cap_04",
+      "display_name": "Lantern cap · Fading",
+      "file": "native/lantern_cap_04.png",
+      "size": [
+        12,
+        13
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        12
+      ],
+      "origin_edge": [
+        6.5,
+        13
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        0,
+        0,
+        12,
+        13
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "moonbloom_01",
+      "display_name": "Moonbloom · Closed",
+      "file": "native/moonbloom_01.png",
+      "size": [
+        13,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        13
+      ],
+      "origin_edge": [
+        6.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        1,
+        10,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "moonbloom_02",
+      "display_name": "Moonbloom · Parting",
+      "file": "native/moonbloom_02.png",
+      "size": [
+        13,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        13
+      ],
+      "origin_edge": [
+        6.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        3,
+        1,
+        10,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "moonbloom_03",
+      "display_name": "Moonbloom · Opening",
+      "file": "native/moonbloom_03.png",
+      "size": [
+        13,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        13
+      ],
+      "origin_edge": [
+        6.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        2,
+        1,
+        11,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    },
+    {
+      "id": "moonbloom_04",
+      "display_name": "Moonbloom · Fully open",
+      "file": "native/moonbloom_04.png",
+      "size": [
+        13,
+        14
+      ],
+      "grounded": true,
+      "anchor_pixel": [
+        6,
+        13
+      ],
+      "origin_edge": [
+        6.5,
+        14
+      ],
+      "connectivity": 8,
+      "source_bounds": [
+        1,
+        0,
+        12,
+        14
+      ],
+      "allow_empty": false,
+      "detached_components": []
+    }
+  ],
+  "animations": [
+    {
+      "id": "snapjaw",
+      "display_name": "Snapjaw",
+      "frames": [
+        "snapjaw_01",
+        "snapjaw_02",
+        "snapjaw_03",
+        "snapjaw_04"
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        500,
+        160,
+        90,
+        700
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stable_points": [
+        [
+          7,
+          15
+        ]
+      ],
+      "notes": "Play open → twitch → half shut → snapped shut once; hold closed. Game decides when to reopen.",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "stable_alpha": false
+    },
+    {
+      "id": "shyleaf",
+      "display_name": "Shyleaf",
+      "frames": [
+        "shyleaf_01",
+        "shyleaf_02",
+        "shyleaf_03",
+        "shyleaf_04"
+      ],
+      "mode": "reversible",
+      "preview_ms": [
+        450,
+        220,
+        180,
+        700
+      ],
+      "canvas": [
+        16,
+        14
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stable_points": [
+        [
+          7,
+          13
+        ]
+      ],
+      "notes": "Fold forward from spread to flat, unfold backward; hold either end. Game supplies the contact trigger.",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "stable_alpha": false
+    },
+    {
+      "id": "rainlily",
+      "display_name": "Rainlily",
+      "frames": [
+        "rainlily_01",
+        "rainlily_02",
+        "rainlily_03",
+        "rainlily_04"
+      ],
+      "mode": "reversible",
+      "preview_ms": [
+        450,
+        240,
+        240,
+        800
+      ],
+      "canvas": [
+        11,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stable_points": [
+        [
+          5,
+          12
+        ]
+      ],
+      "notes": "Open forward and close backward; hold either endpoint. Trigger and timing belong to the game.",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "stable_alpha": false
+    },
+    {
+      "id": "spore_puff",
+      "display_name": "Spore puff",
+      "frames": [
+        "spore_puff_01",
+        "spore_puff_02",
+        "spore_puff_03",
+        "spore_puff_04"
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        600,
+        280,
+        180,
+        900
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stable_points": [
+        [
+          8,
+          15
+        ]
+      ],
+      "notes": "Burst once and hold the collapsed cap. Only the burst pose contains detached spores. Regrowth is external.",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "stable_alpha": false
+    },
+    {
+      "id": "lantern_cap",
+      "display_name": "Lantern cap",
+      "frames": [
+        "lantern_cap_01",
+        "lantern_cap_02",
+        "lantern_cap_03",
+        "lantern_cap_04"
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        400,
+        400,
+        400,
+        400
+      ],
+      "canvas": [
+        12,
+        13
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stable_points": [
+        [
+          6,
+          12
+        ]
+      ],
+      "notes": "Loop the four gill-light levels. Cap, stalk, root and silhouette stay fixed. No baked glow halo.",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "stable_alpha": true
+    },
+    {
+      "id": "moonbloom",
+      "display_name": "Moonbloom",
+      "frames": [
+        "moonbloom_01",
+        "moonbloom_02",
+        "moonbloom_03",
+        "moonbloom_04"
+      ],
+      "mode": "reversible",
+      "preview_ms": [
+        450,
+        240,
+        240,
+        800
+      ],
+      "canvas": [
+        13,
+        14
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "stable_points": [
+        [
+          6,
+          13
+        ]
+      ],
+      "notes": "Open forward at night and close backward by day; hold endpoints. The game controls day/night lighting.",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "stable_alpha": false
+    }
+  ],
+  "source_files": [
+    "source/pixel_maps.json",
+    "source/contract.json",
+    "source/render_native.py",
+    "source/SOURCE_README.txt"
+  ],
+  "notes": "30 plants: 24 static cell assets plus 6 four-frame animated sprite plants. All native PNGs are grounded and binary-transparent. Each biome adds eight colours to the forest palette."
+}

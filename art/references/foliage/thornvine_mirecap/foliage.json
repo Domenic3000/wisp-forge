@@ -1,0 +1,2314 @@
+{
+  "schema_version": 1,
+  "name": "Thornvine Jungle & Mirecap Grove",
+  "asset_count": 30,
+  "still_count": 24,
+  "animated_count": 6,
+  "native_png_count": 48,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/atlas_ids.png",
+    "size": [
+      146,
+      85
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "coordinates": {
+    "rect": "x/y/w/h in atlas pixel units; x/y refer to the top-left pixel",
+    "ground_anchor_pixel": "x/y pixel indices in the native frame; the actual root pixel on the bottom row",
+    "ground_anchor_edge": "pixel-edge coordinates at the root pixel bottom center: [root_x+0.5, frame_height]"
+  },
+  "assets": [
+    {
+      "id": "jungle_grass_short",
+      "display_name": "Short broad grass",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        5,
+        4
+      ],
+      "ground_anchor_pixel": [
+        2,
+        3
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        4
+      ],
+      "frames": [
+        {
+          "id": "jungle_grass_short",
+          "file": "native/jungle_grass_short.png",
+          "phase": "Still",
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 5,
+            "h": 4
+          },
+          "ground_anchor_pixel": [
+            2,
+            3
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            4
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "jungle_grass_tall",
+      "display_name": "Tall broad grass",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        8,
+        7
+      ],
+      "ground_anchor_pixel": [
+        4,
+        6
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "jungle_grass_tall",
+          "file": "native/jungle_grass_tall.png",
+          "phase": "Still",
+          "rect": {
+            "x": 9,
+            "y": 2,
+            "w": 8,
+            "h": 7
+          },
+          "ground_anchor_pixel": [
+            4,
+            6
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            7
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "jungle_grass_droop",
+      "display_name": "Drooping grass tuft",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        11,
+        8
+      ],
+      "ground_anchor_pixel": [
+        5,
+        7
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "jungle_grass_droop",
+          "file": "native/jungle_grass_droop.png",
+          "phase": "Still",
+          "rect": {
+            "x": 19,
+            "y": 2,
+            "w": 11,
+            "h": 8
+          },
+          "ground_anchor_pixel": [
+            5,
+            7
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            8
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "elephant_ear",
+      "display_name": "Elephant ear",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        13,
+        12
+      ],
+      "ground_anchor_pixel": [
+        6,
+        11
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "elephant_ear",
+          "file": "native/elephant_ear.png",
+          "phase": "Still",
+          "rect": {
+            "x": 32,
+            "y": 2,
+            "w": 13,
+            "h": 12
+          },
+          "ground_anchor_pixel": [
+            6,
+            11
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            12
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "jungle_fern",
+      "display_name": "Arching jungle fern",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        11,
+        14
+      ],
+      "ground_anchor_pixel": [
+        3,
+        13
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "jungle_fern",
+          "file": "native/jungle_fern.png",
+          "phase": "Still",
+          "rect": {
+            "x": 47,
+            "y": 2,
+            "w": 11,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            3,
+            13
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            14
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "thorn_bramble",
+      "display_name": "Thorn bramble",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        12,
+        7
+      ],
+      "ground_anchor_pixel": [
+        5,
+        6
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "thorn_bramble",
+          "file": "native/thorn_bramble.png",
+          "phase": "Still",
+          "rect": {
+            "x": 60,
+            "y": 2,
+            "w": 12,
+            "h": 7
+          },
+          "ground_anchor_pixel": [
+            5,
+            6
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            7
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "creeping_vine",
+      "display_name": "Creeping vine",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        14,
+        4
+      ],
+      "ground_anchor_pixel": [
+        7,
+        3
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        4
+      ],
+      "frames": [
+        {
+          "id": "creeping_vine",
+          "file": "native/creeping_vine.png",
+          "phase": "Still",
+          "rect": {
+            "x": 74,
+            "y": 2,
+            "w": 14,
+            "h": 4
+          },
+          "ground_anchor_pixel": [
+            7,
+            3
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            4
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "fireblossom",
+      "display_name": "Fireblossom",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        5,
+        8
+      ],
+      "ground_anchor_pixel": [
+        2,
+        7
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "fireblossom",
+          "file": "native/fireblossom.png",
+          "phase": "Still",
+          "rect": {
+            "x": 90,
+            "y": 2,
+            "w": 5,
+            "h": 8
+          },
+          "ground_anchor_pixel": [
+            2,
+            7
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            8
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "violet_orchid",
+      "display_name": "Violet orchid",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        5,
+        9
+      ],
+      "ground_anchor_pixel": [
+        2,
+        8
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "violet_orchid",
+          "file": "native/violet_orchid.png",
+          "phase": "Still",
+          "rect": {
+            "x": 97,
+            "y": 2,
+            "w": 5,
+            "h": 9
+          },
+          "ground_anchor_pixel": [
+            2,
+            8
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            9
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "pitcher_plant",
+      "display_name": "Pitcher plant",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        6,
+        8
+      ],
+      "ground_anchor_pixel": [
+        2,
+        7
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "pitcher_plant",
+          "file": "native/pitcher_plant.png",
+          "phase": "Still",
+          "rect": {
+            "x": 104,
+            "y": 2,
+            "w": 6,
+            "h": 8
+          },
+          "ground_anchor_pixel": [
+            2,
+            7
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            8
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "buttress_root",
+      "display_name": "Buttress root",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        12,
+        6
+      ],
+      "ground_anchor_pixel": [
+        5,
+        5
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        6
+      ],
+      "frames": [
+        {
+          "id": "buttress_root",
+          "file": "native/buttress_root.png",
+          "phase": "Still",
+          "rect": {
+            "x": 112,
+            "y": 2,
+            "w": 12,
+            "h": 6
+          },
+          "ground_anchor_pixel": [
+            5,
+            5
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            6
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "vine_stump",
+      "display_name": "Moss and vine stump",
+      "biome": "thornvine_jungle",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        10,
+        8
+      ],
+      "ground_anchor_pixel": [
+        4,
+        7
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "vine_stump",
+          "file": "native/vine_stump.png",
+          "phase": "Still",
+          "rect": {
+            "x": 126,
+            "y": 2,
+            "w": 10,
+            "h": 8
+          },
+          "ground_anchor_pixel": [
+            4,
+            7
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            8
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "snapjaw",
+      "display_name": "Snapjaw",
+      "biome": "thornvine_jungle",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        16,
+        16
+      ],
+      "ground_anchor_pixel": [
+        7,
+        15
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "snapjaw_01",
+          "file": "native/snapjaw_01.png",
+          "phase": "Open",
+          "rect": {
+            "x": 2,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            7,
+            15
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            16
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "snapjaw_02",
+          "file": "native/snapjaw_02.png",
+          "phase": "Twitch",
+          "rect": {
+            "x": 20,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            7,
+            15
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            16
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "snapjaw_03",
+          "file": "native/snapjaw_03.png",
+          "phase": "Half shut",
+          "rect": {
+            "x": 38,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            7,
+            15
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            16
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "snapjaw_04",
+          "file": "native/snapjaw_04.png",
+          "phase": "Snapped shut",
+          "rect": {
+            "x": 56,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            7,
+            15
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            16
+          ],
+          "intentional_particle_components": []
+        }
+      ],
+      "strip": "strips/snapjaw.png",
+      "strip_size": [
+        64,
+        16
+      ],
+      "frame_count": 4,
+      "mode": "once_hold",
+      "preview_ms": [
+        500,
+        160,
+        90,
+        700
+      ],
+      "preview_timing_source": "chosen adjustable defaults",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "notes": "Play open → twitch → half shut → snapped shut once; hold closed. Game decides when to reopen."
+    },
+    {
+      "id": "shyleaf",
+      "display_name": "Shyleaf",
+      "biome": "thornvine_jungle",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        16,
+        14
+      ],
+      "ground_anchor_pixel": [
+        7,
+        13
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "shyleaf_01",
+          "file": "native/shyleaf_01.png",
+          "phase": "Spread",
+          "rect": {
+            "x": 74,
+            "y": 18,
+            "w": 16,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "shyleaf_02",
+          "file": "native/shyleaf_02.png",
+          "phase": "Curling",
+          "rect": {
+            "x": 92,
+            "y": 18,
+            "w": 16,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "shyleaf_03",
+          "file": "native/shyleaf_03.png",
+          "phase": "Folding",
+          "rect": {
+            "x": 110,
+            "y": 18,
+            "w": 16,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "shyleaf_04",
+          "file": "native/shyleaf_04.png",
+          "phase": "Folded flat",
+          "rect": {
+            "x": 128,
+            "y": 18,
+            "w": 16,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "intentional_particle_components": []
+        }
+      ],
+      "strip": "strips/shyleaf.png",
+      "strip_size": [
+        64,
+        14
+      ],
+      "frame_count": 4,
+      "mode": "reversible",
+      "preview_ms": [
+        450,
+        220,
+        180,
+        700
+      ],
+      "preview_timing_source": "chosen adjustable defaults",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "notes": "Fold forward from spread to flat, unfold backward; hold either end. Game supplies the contact trigger."
+    },
+    {
+      "id": "rainlily",
+      "display_name": "Rainlily",
+      "biome": "thornvine_jungle",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        11,
+        13
+      ],
+      "ground_anchor_pixel": [
+        5,
+        12
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        13
+      ],
+      "frames": [
+        {
+          "id": "rainlily_01",
+          "file": "native/rainlily_01.png",
+          "phase": "Closed bud",
+          "rect": {
+            "x": 2,
+            "y": 36,
+            "w": 11,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            5,
+            12
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            13
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "rainlily_02",
+          "file": "native/rainlily_02.png",
+          "phase": "Parting",
+          "rect": {
+            "x": 15,
+            "y": 36,
+            "w": 11,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            5,
+            12
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            13
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "rainlily_03",
+          "file": "native/rainlily_03.png",
+          "phase": "Opening",
+          "rect": {
+            "x": 28,
+            "y": 36,
+            "w": 11,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            5,
+            12
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            13
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "rainlily_04",
+          "file": "native/rainlily_04.png",
+          "phase": "Fully open",
+          "rect": {
+            "x": 41,
+            "y": 36,
+            "w": 11,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            5,
+            12
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            13
+          ],
+          "intentional_particle_components": []
+        }
+      ],
+      "strip": "strips/rainlily.png",
+      "strip_size": [
+        44,
+        13
+      ],
+      "frame_count": 4,
+      "mode": "reversible",
+      "preview_ms": [
+        450,
+        240,
+        240,
+        800
+      ],
+      "preview_timing_source": "chosen adjustable defaults",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "notes": "Open forward and close backward; hold either endpoint. Trigger and timing belong to the game."
+    },
+    {
+      "id": "purple_moss_small",
+      "display_name": "Small purple moss",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        5,
+        3
+      ],
+      "ground_anchor_pixel": [
+        2,
+        2
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        3
+      ],
+      "frames": [
+        {
+          "id": "purple_moss_small",
+          "file": "native/purple_moss_small.png",
+          "phase": "Still",
+          "rect": {
+            "x": 54,
+            "y": 36,
+            "w": 5,
+            "h": 3
+          },
+          "ground_anchor_pixel": [
+            2,
+            2
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            3
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "purple_moss_tall",
+      "display_name": "Tall purple moss",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        7,
+        4
+      ],
+      "ground_anchor_pixel": [
+        3,
+        3
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        4
+      ],
+      "frames": [
+        {
+          "id": "purple_moss_tall",
+          "file": "native/purple_moss_tall.png",
+          "phase": "Still",
+          "rect": {
+            "x": 61,
+            "y": 36,
+            "w": 7,
+            "h": 4
+          },
+          "ground_anchor_pixel": [
+            3,
+            3
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            4
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "moss_mound",
+      "display_name": "Moss mound with threads",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        9,
+        5
+      ],
+      "ground_anchor_pixel": [
+        3,
+        4
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        5
+      ],
+      "frames": [
+        {
+          "id": "moss_mound",
+          "file": "native/moss_mound.png",
+          "phase": "Still",
+          "rect": {
+            "x": 70,
+            "y": 36,
+            "w": 9,
+            "h": 5
+          },
+          "ground_anchor_pixel": [
+            3,
+            4
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            5
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "veil_fern",
+      "display_name": "Veil fern",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        9,
+        8
+      ],
+      "ground_anchor_pixel": [
+        4,
+        7
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "veil_fern",
+          "file": "native/veil_fern.png",
+          "phase": "Still",
+          "rect": {
+            "x": 81,
+            "y": 36,
+            "w": 9,
+            "h": 8
+          },
+          "ground_anchor_pixel": [
+            4,
+            7
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            8
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "spore_stalks",
+      "display_name": "Spore stalks",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        5,
+        10
+      ],
+      "ground_anchor_pixel": [
+        2,
+        9
+      ],
+      "ground_anchor_edge": [
+        2.5,
+        10
+      ],
+      "frames": [
+        {
+          "id": "spore_stalks",
+          "file": "native/spore_stalks.png",
+          "phase": "Still",
+          "rect": {
+            "x": 92,
+            "y": 36,
+            "w": 5,
+            "h": 10
+          },
+          "ground_anchor_pixel": [
+            2,
+            9
+          ],
+          "ground_anchor_edge": [
+            2.5,
+            10
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "teal_tendrils",
+      "display_name": "Glowing teal tendrils",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        7,
+        6
+      ],
+      "ground_anchor_pixel": [
+        3,
+        5
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        6
+      ],
+      "frames": [
+        {
+          "id": "teal_tendrils",
+          "file": "native/teal_tendrils.png",
+          "phase": "Still",
+          "rect": {
+            "x": 99,
+            "y": 36,
+            "w": 7,
+            "h": 6
+          },
+          "ground_anchor_pixel": [
+            3,
+            5
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            6
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "red_mushrooms",
+      "display_name": "Three red caps",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        6,
+        5
+      ],
+      "ground_anchor_pixel": [
+        3,
+        4
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        5
+      ],
+      "frames": [
+        {
+          "id": "red_mushrooms",
+          "file": "native/red_mushrooms.png",
+          "phase": "Still",
+          "rect": {
+            "x": 108,
+            "y": 36,
+            "w": 6,
+            "h": 5
+          },
+          "ground_anchor_pixel": [
+            3,
+            4
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            5
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "cream_mushrooms",
+      "display_name": "Cream-stalked mushrooms",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        8,
+        9
+      ],
+      "ground_anchor_pixel": [
+        3,
+        8
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "cream_mushrooms",
+          "file": "native/cream_mushrooms.png",
+          "phase": "Still",
+          "rect": {
+            "x": 116,
+            "y": 36,
+            "w": 8,
+            "h": 9
+          },
+          "ground_anchor_pixel": [
+            3,
+            8
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            9
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "inkcap",
+      "display_name": "Inkcap",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        4,
+        7
+      ],
+      "ground_anchor_pixel": [
+        1,
+        6
+      ],
+      "ground_anchor_edge": [
+        1.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "inkcap",
+          "file": "native/inkcap.png",
+          "phase": "Still",
+          "rect": {
+            "x": 126,
+            "y": 36,
+            "w": 4,
+            "h": 7
+          },
+          "ground_anchor_pixel": [
+            1,
+            6
+          ],
+          "ground_anchor_edge": [
+            1.5,
+            7
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "puffballs",
+      "display_name": "Two puffballs",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        6,
+        4
+      ],
+      "ground_anchor_pixel": [
+        3,
+        3
+      ],
+      "ground_anchor_edge": [
+        3.5,
+        4
+      ],
+      "frames": [
+        {
+          "id": "puffballs",
+          "file": "native/puffballs.png",
+          "phase": "Still",
+          "rect": {
+            "x": 132,
+            "y": 36,
+            "w": 6,
+            "h": 4
+          },
+          "ground_anchor_pixel": [
+            3,
+            3
+          ],
+          "ground_anchor_edge": [
+            3.5,
+            4
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "rotten_stub",
+      "display_name": "Rotten stub and shelf fungus",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        9,
+        7
+      ],
+      "ground_anchor_pixel": [
+        4,
+        6
+      ],
+      "ground_anchor_edge": [
+        4.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "rotten_stub",
+          "file": "native/rotten_stub.png",
+          "phase": "Still",
+          "rect": {
+            "x": 2,
+            "y": 51,
+            "w": 9,
+            "h": 7
+          },
+          "ground_anchor_pixel": [
+            4,
+            6
+          ],
+          "ground_anchor_edge": [
+            4.5,
+            7
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "moss_log",
+      "display_name": "Log under purple moss",
+      "biome": "mirecap_grove",
+      "kind": "cell_still",
+      "category": "Cell plant",
+      "size": [
+        16,
+        6
+      ],
+      "ground_anchor_pixel": [
+        7,
+        5
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        6
+      ],
+      "frames": [
+        {
+          "id": "moss_log",
+          "file": "native/moss_log.png",
+          "phase": "Still",
+          "rect": {
+            "x": 13,
+            "y": 51,
+            "w": 16,
+            "h": 6
+          },
+          "ground_anchor_pixel": [
+            7,
+            5
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            6
+          ],
+          "intentional_particle_components": []
+        }
+      ]
+    },
+    {
+      "id": "spore_puff",
+      "display_name": "Spore puff",
+      "biome": "mirecap_grove",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        16,
+        16
+      ],
+      "ground_anchor_pixel": [
+        8,
+        15
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "spore_puff_01",
+          "file": "native/spore_puff_01.png",
+          "phase": "At rest",
+          "rect": {
+            "x": 31,
+            "y": 51,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            8,
+            15
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            16
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "spore_puff_02",
+          "file": "native/spore_puff_02.png",
+          "phase": "Swelling",
+          "rect": {
+            "x": 49,
+            "y": 51,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            8,
+            15
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            16
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "spore_puff_03",
+          "file": "native/spore_puff_03.png",
+          "phase": "Bursting spores",
+          "rect": {
+            "x": 67,
+            "y": 51,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            8,
+            15
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            16
+          ],
+          "intentional_particle_components": [
+            [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            [
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                11,
+                3
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                12,
+                4
+              ]
+            ],
+            [
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                6
+              ]
+            ],
+            [
+              [
+                6,
+                5
+              ],
+              [
+                7,
+                5
+              ]
+            ],
+            [
+              [
+                9,
+                7
+              ],
+              [
+                10,
+                7
+              ]
+            ],
+            [
+              [
+                14,
+                6
+              ],
+              [
+                14,
+                7
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "spore_puff_04",
+          "file": "native/spore_puff_04.png",
+          "phase": "Burst and flat",
+          "rect": {
+            "x": 85,
+            "y": 51,
+            "w": 16,
+            "h": 16
+          },
+          "ground_anchor_pixel": [
+            8,
+            15
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            16
+          ],
+          "intentional_particle_components": []
+        }
+      ],
+      "strip": "strips/spore_puff.png",
+      "strip_size": [
+        64,
+        16
+      ],
+      "frame_count": 4,
+      "mode": "once_hold",
+      "preview_ms": [
+        600,
+        280,
+        180,
+        900
+      ],
+      "preview_timing_source": "chosen adjustable defaults",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "notes": "Burst once and hold the collapsed cap. Only the burst pose contains detached spores. Regrowth is external."
+    },
+    {
+      "id": "lantern_cap",
+      "display_name": "Lantern cap",
+      "biome": "mirecap_grove",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        12,
+        13
+      ],
+      "ground_anchor_pixel": [
+        6,
+        12
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        13
+      ],
+      "frames": [
+        {
+          "id": "lantern_cap_01",
+          "file": "native/lantern_cap_01.png",
+          "phase": "Dim",
+          "rect": {
+            "x": 103,
+            "y": 51,
+            "w": 12,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "lantern_cap_02",
+          "file": "native/lantern_cap_02.png",
+          "phase": "Brighter",
+          "rect": {
+            "x": 117,
+            "y": 51,
+            "w": 12,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "lantern_cap_03",
+          "file": "native/lantern_cap_03.png",
+          "phase": "Brightest",
+          "rect": {
+            "x": 131,
+            "y": 51,
+            "w": 12,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "lantern_cap_04",
+          "file": "native/lantern_cap_04.png",
+          "phase": "Fading",
+          "rect": {
+            "x": 2,
+            "y": 69,
+            "w": 12,
+            "h": 13
+          },
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "intentional_particle_components": []
+        }
+      ],
+      "strip": "strips/lantern_cap.png",
+      "strip_size": [
+        48,
+        13
+      ],
+      "frame_count": 4,
+      "mode": "loop",
+      "preview_ms": [
+        400,
+        400,
+        400,
+        400
+      ],
+      "preview_timing_source": "chosen adjustable defaults",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "notes": "Loop the four gill-light levels. Cap, stalk, root and silhouette stay fixed. No baked glow halo."
+    },
+    {
+      "id": "moonbloom",
+      "display_name": "Moonbloom",
+      "biome": "mirecap_grove",
+      "kind": "animated",
+      "category": "Animated plant",
+      "size": [
+        13,
+        14
+      ],
+      "ground_anchor_pixel": [
+        6,
+        13
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "moonbloom_01",
+          "file": "native/moonbloom_01.png",
+          "phase": "Closed",
+          "rect": {
+            "x": 16,
+            "y": 69,
+            "w": 13,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "moonbloom_02",
+          "file": "native/moonbloom_02.png",
+          "phase": "Parting",
+          "rect": {
+            "x": 31,
+            "y": 69,
+            "w": 13,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "moonbloom_03",
+          "file": "native/moonbloom_03.png",
+          "phase": "Opening",
+          "rect": {
+            "x": 46,
+            "y": 69,
+            "w": 13,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "intentional_particle_components": []
+        },
+        {
+          "id": "moonbloom_04",
+          "file": "native/moonbloom_04.png",
+          "phase": "Fully open",
+          "rect": {
+            "x": 61,
+            "y": 69,
+            "w": 13,
+            "h": 14
+          },
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "intentional_particle_components": []
+        }
+      ],
+      "strip": "strips/moonbloom.png",
+      "strip_size": [
+        52,
+        14
+      ],
+      "frame_count": 4,
+      "mode": "reversible",
+      "preview_ms": [
+        450,
+        240,
+        240,
+        800
+      ],
+      "preview_timing_source": "chosen adjustable defaults",
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "notes": "Open forward at night and close backward by day; hold endpoints. The game controls day/night lighting."
+    }
+  ],
+  "biomes": [
+    {
+      "id": "thornvine_jungle",
+      "display_name": "Thornvine Jungle",
+      "plants": [
+        "jungle_grass_short",
+        "jungle_grass_tall",
+        "jungle_grass_droop",
+        "elephant_ear",
+        "jungle_fern",
+        "thorn_bramble",
+        "creeping_vine",
+        "fireblossom",
+        "violet_orchid",
+        "pitcher_plant",
+        "buttress_root",
+        "vine_stump",
+        "snapjaw",
+        "shyleaf",
+        "rainlily"
+      ],
+      "plant_count": 15,
+      "native_frame_count": 24,
+      "base_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "allowed_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "actual_used_palette_ids": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "actual_new_palette_ids": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "actual_new_colour_count": 7,
+      "atlas": {
+        "file": "thornvine_jungle_atlas.png",
+        "indexed_file": "indexed/thornvine_jungle_ids.png",
+        "size": [
+          108,
+          67
+        ],
+        "gutter": 2,
+        "rects": {
+          "jungle_grass_short": {
+            "x": 2,
+            "y": 2,
+            "w": 5,
+            "h": 4
+          },
+          "jungle_grass_tall": {
+            "x": 9,
+            "y": 2,
+            "w": 8,
+            "h": 7
+          },
+          "jungle_grass_droop": {
+            "x": 19,
+            "y": 2,
+            "w": 11,
+            "h": 8
+          },
+          "elephant_ear": {
+            "x": 32,
+            "y": 2,
+            "w": 13,
+            "h": 12
+          },
+          "jungle_fern": {
+            "x": 47,
+            "y": 2,
+            "w": 11,
+            "h": 14
+          },
+          "thorn_bramble": {
+            "x": 60,
+            "y": 2,
+            "w": 12,
+            "h": 7
+          },
+          "creeping_vine": {
+            "x": 74,
+            "y": 2,
+            "w": 14,
+            "h": 4
+          },
+          "fireblossom": {
+            "x": 90,
+            "y": 2,
+            "w": 5,
+            "h": 8
+          },
+          "violet_orchid": {
+            "x": 97,
+            "y": 2,
+            "w": 5,
+            "h": 9
+          },
+          "pitcher_plant": {
+            "x": 2,
+            "y": 18,
+            "w": 6,
+            "h": 8
+          },
+          "buttress_root": {
+            "x": 10,
+            "y": 18,
+            "w": 12,
+            "h": 6
+          },
+          "vine_stump": {
+            "x": 24,
+            "y": 18,
+            "w": 10,
+            "h": 8
+          },
+          "snapjaw_01": {
+            "x": 36,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "snapjaw_02": {
+            "x": 54,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "snapjaw_03": {
+            "x": 72,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "snapjaw_04": {
+            "x": 90,
+            "y": 18,
+            "w": 16,
+            "h": 16
+          },
+          "shyleaf_01": {
+            "x": 2,
+            "y": 36,
+            "w": 16,
+            "h": 14
+          },
+          "shyleaf_02": {
+            "x": 20,
+            "y": 36,
+            "w": 16,
+            "h": 14
+          },
+          "shyleaf_03": {
+            "x": 38,
+            "y": 36,
+            "w": 16,
+            "h": 14
+          },
+          "shyleaf_04": {
+            "x": 56,
+            "y": 36,
+            "w": 16,
+            "h": 14
+          },
+          "rainlily_01": {
+            "x": 74,
+            "y": 36,
+            "w": 11,
+            "h": 13
+          },
+          "rainlily_02": {
+            "x": 87,
+            "y": 36,
+            "w": 11,
+            "h": 13
+          },
+          "rainlily_03": {
+            "x": 2,
+            "y": 52,
+            "w": 11,
+            "h": 13
+          },
+          "rainlily_04": {
+            "x": 15,
+            "y": 52,
+            "w": 11,
+            "h": 13
+          }
+        }
+      }
+    },
+    {
+      "id": "mirecap_grove",
+      "display_name": "Mirecap Grove",
+      "plants": [
+        "purple_moss_small",
+        "purple_moss_tall",
+        "moss_mound",
+        "veil_fern",
+        "spore_stalks",
+        "teal_tendrils",
+        "red_mushrooms",
+        "cream_mushrooms",
+        "inkcap",
+        "puffballs",
+        "rotten_stub",
+        "moss_log",
+        "spore_puff",
+        "lantern_cap",
+        "moonbloom"
+      ],
+      "plant_count": 15,
+      "native_frame_count": 24,
+      "base_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "allowed_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "actual_used_palette_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "actual_new_palette_ids": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "actual_new_colour_count": 8,
+      "atlas": {
+        "file": "mirecap_grove_atlas.png",
+        "indexed_file": "indexed/mirecap_grove_ids.png",
+        "size": [
+          99,
+          64
+        ],
+        "gutter": 2,
+        "rects": {
+          "purple_moss_small": {
+            "x": 2,
+            "y": 2,
+            "w": 5,
+            "h": 3
+          },
+          "purple_moss_tall": {
+            "x": 9,
+            "y": 2,
+            "w": 7,
+            "h": 4
+          },
+          "moss_mound": {
+            "x": 18,
+            "y": 2,
+            "w": 9,
+            "h": 5
+          },
+          "veil_fern": {
+            "x": 29,
+            "y": 2,
+            "w": 9,
+            "h": 8
+          },
+          "spore_stalks": {
+            "x": 40,
+            "y": 2,
+            "w": 5,
+            "h": 10
+          },
+          "teal_tendrils": {
+            "x": 47,
+            "y": 2,
+            "w": 7,
+            "h": 6
+          },
+          "red_mushrooms": {
+            "x": 56,
+            "y": 2,
+            "w": 6,
+            "h": 5
+          },
+          "cream_mushrooms": {
+            "x": 64,
+            "y": 2,
+            "w": 8,
+            "h": 9
+          },
+          "inkcap": {
+            "x": 74,
+            "y": 2,
+            "w": 4,
+            "h": 7
+          },
+          "puffballs": {
+            "x": 80,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          "rotten_stub": {
+            "x": 88,
+            "y": 2,
+            "w": 9,
+            "h": 7
+          },
+          "moss_log": {
+            "x": 2,
+            "y": 14,
+            "w": 16,
+            "h": 6
+          },
+          "spore_puff_01": {
+            "x": 20,
+            "y": 14,
+            "w": 16,
+            "h": 16
+          },
+          "spore_puff_02": {
+            "x": 38,
+            "y": 14,
+            "w": 16,
+            "h": 16
+          },
+          "spore_puff_03": {
+            "x": 56,
+            "y": 14,
+            "w": 16,
+            "h": 16
+          },
+          "spore_puff_04": {
+            "x": 74,
+            "y": 14,
+            "w": 16,
+            "h": 16
+          },
+          "lantern_cap_01": {
+            "x": 2,
+            "y": 32,
+            "w": 12,
+            "h": 13
+          },
+          "lantern_cap_02": {
+            "x": 16,
+            "y": 32,
+            "w": 12,
+            "h": 13
+          },
+          "lantern_cap_03": {
+            "x": 30,
+            "y": 32,
+            "w": 12,
+            "h": 13
+          },
+          "lantern_cap_04": {
+            "x": 44,
+            "y": 32,
+            "w": 12,
+            "h": 13
+          },
+          "moonbloom_01": {
+            "x": 58,
+            "y": 32,
+            "w": 13,
+            "h": 14
+          },
+          "moonbloom_02": {
+            "x": 73,
+            "y": 32,
+            "w": 13,
+            "h": 14
+          },
+          "moonbloom_03": {
+            "x": 2,
+            "y": 48,
+            "w": 13,
+            "h": 14
+          },
+          "moonbloom_04": {
+            "x": 17,
+            "y": 48,
+            "w": 13,
+            "h": 14
+          }
+        }
+      }
+    }
+  ]
+}

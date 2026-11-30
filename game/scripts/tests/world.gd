@@ -963,3 +963,66 @@ func _test_foliage() -> void:
 	_ok("drawn foliage grows in the starting forest: its own colours, heights and plants, standing, and swaying in the wind", ok,
 		"%d cells (%d of them wood), %d of animated plants, about %d plants, %d colours, heights %s, %d loose%s; wind passed %s; leaves %s; %d sample pixels changed leaning left then right; pictures foliage.png, foliage2.png" % [cells, wood, anim,
 		plants.size(), colours.size(), str(heights.keys()), loose, ("; " + ", ".join(bad.slice(0, 5))) if not bad.is_empty() else "", wind_ok, leaf_ok, moved])
+	# batch 2 (29 Nov): Thornvine Jungle's and Mirecap Grove's own plants, in their own colours, read off the GPU at the
+	# middle of each (no need to go there: the whole planet is made), and the new triggers and glow in the tables
+	var glsl: String = Defs.Foliage.glsl()
+	var kinds := {}
+	for pp in Defs.Foliage.PLANTS:
+		if pp.has("frames"):
+			kinds[String(pp["anim"])] = true
+	var tables_ok: bool = kinds.has("near") and kinds.has("rain") and kinds.has("night") and not glsl.contains("FOL_GLOW_S = uvec2(0u, 0u)") \
+		and Defs.Foliage.palette().size() <= 64 and kinds.size() == Defs.Foliage.ANIM_KINDS.size()
+	for st in [["jungle", "Thornvine Jungle"], ["grove", "Mirecap Grove"]]:
+		var mc := _biome_mid_col(st[0])
+		if mc < 0:
+			_ok("drawn foliage grows in %s" % st[1], false, "this planet has no %s" % st[1])
+			continue
+		var mine := {}
+		var fpal: Array = Defs.Foliage.palette()
+		for pp in Defs.Foliage.PLANTS:
+			if String(pp["set"]) == st[0]:
+				for chh in pp["pal"]:
+					mine[Defs.Foliage._index_of(String(pp["pal"][chh]), fpal)] = true
+		var n2 := 0
+		var own := 0
+		var an2 := 0
+		var wd2 := 0
+		var pl2 := {}
+		var bad2 := []
+		for k in 30:
+			var c: int = posmod(mc - 300 + k * 20, Defs.NS)
+			if bs.biome(c) != st[0]:
+				continue
+			var rr2: Dictionary = g.gpu.read_rect(c, bs.ground_row(c) - 16, 20, 17)
+			var bg2: PackedInt32Array = rr2["bg"]
+			for i in bg2.size():
+				var v: int = bg2[i]
+				var m2 := v & 255
+				if m2 == Defs.FOLIANIM:
+					an2 += 1
+					var ap: Dictionary = Defs.Foliage.PLANTS[_fol_anim_plant((v >> 26) & 15)]
+					if String(ap["set"]) != st[0]:
+						bad2.append("a %s in the %s" % [ap["id"], st[0]])
+					continue
+				if m2 != Defs.FOLIAGE and m2 != Defs.FOLIWOOD:
+					continue
+				n2 += 1
+				if m2 == Defs.FOLIWOOD:
+					wd2 += 1
+				if mine.has((v >> 16) & 63):
+					own += 1
+				pl2["%d:%d" % [int((c + i % 20) / 6), (v >> 26) & 15]] = true
+		var ok2: bool = n2 >= 40 and own * 10 >= n2 * 9 and pl2.size() >= 6 and bad2.is_empty() and tables_ok
+		_ok("drawn foliage grows in %s: its own plants in its own colours" % st[1], ok2,
+			"%d cells (%d wood, %d in this biome's colours), %d of animated plants, about %d plants; triggers %s, glow and palette (%d colours) %s%s" % [n2, wd2, own, an2,
+			pl2.size(), str(kinds.keys()), Defs.Foliage.palette().size() - 1, tables_ok, ("; " + ", ".join(bad2.slice(0, 5))) if not bad2.is_empty() else ""])
+
+## the PLANTS index of animated plant k (its number in a FOLIANIM cell)
+func _fol_anim_plant(k: int) -> int:
+	var n := 0
+	for i in Defs.Foliage.PLANTS.size():
+		if Defs.Foliage.PLANTS[i].has("frames"):
+			if n == k:
+				return i
+			n += 1
+	return 0

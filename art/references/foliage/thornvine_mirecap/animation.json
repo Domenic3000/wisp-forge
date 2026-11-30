@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "animations": [
+    {
+      "id": "snapjaw",
+      "display_name": "Snapjaw",
+      "frames": [
+        "snapjaw_01",
+        "snapjaw_02",
+        "snapjaw_03",
+        "snapjaw_04"
+      ],
+      "mode": "once_hold",
+      "canvas": [
+        16,
+        16
+      ],
+      "preview_ms": [
+        500,
+        160,
+        90,
+        700
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "strip": "strips/snapjaw.png",
+      "notes": "Play open → twitch → half shut → snapped shut once; hold closed. Game decides when to reopen."
+    },
+    {
+      "id": "shyleaf",
+      "display_name": "Shyleaf",
+      "frames": [
+        "shyleaf_01",
+        "shyleaf_02",
+        "shyleaf_03",
+        "shyleaf_04"
+      ],
+      "mode": "reversible",
+      "canvas": [
+        16,
+        14
+      ],
+      "preview_ms": [
+        450,
+        220,
+        180,
+        700
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "strip": "strips/shyleaf.png",
+      "notes": "Fold forward from spread to flat, unfold backward; hold either end. Game supplies the contact trigger."
+    },
+    {
+      "id": "rainlily",
+      "display_name": "Rainlily",
+      "frames": [
+        "rainlily_01",
+        "rainlily_02",
+        "rainlily_03",
+        "rainlily_04"
+      ],
+      "mode": "reversible",
+      "canvas": [
+        11,
+        13
+      ],
+      "preview_ms": [
+        450,
+        240,
+        240,
+        800
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "strip": "strips/rainlily.png",
+      "notes": "Open forward and close backward; hold either endpoint. Trigger and timing belong to the game."
+    },
+    {
+      "id": "spore_puff",
+      "display_name": "Spore puff",
+      "frames": [
+        "spore_puff_01",
+        "spore_puff_02",
+        "spore_puff_03",
+        "spore_puff_04"
+      ],
+      "mode": "once_hold",
+      "canvas": [
+        16,
+        16
+      ],
+      "preview_ms": [
+        600,
+        280,
+        180,
+        900
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "strip": "strips/spore_puff.png",
+      "notes": "Burst once and hold the collapsed cap. Only the burst pose contains detached spores. Regrowth is external."
+    },
+    {
+      "id": "lantern_cap",
+      "display_name": "Lantern cap",
+      "frames": [
+        "lantern_cap_01",
+        "lantern_cap_02",
+        "lantern_cap_03",
+        "lantern_cap_04"
+      ],
+      "mode": "loop",
+      "canvas": [
+        12,
+        13
+      ],
+      "preview_ms": [
+        400,
+        400,
+        400,
+        400
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "strip": "strips/lantern_cap.png",
+      "notes": "Loop the four gill-light levels. Cap, stalk, root and silhouette stay fixed. No baked glow halo."
+    },
+    {
+      "id": "moonbloom",
+      "display_name": "Moonbloom",
+      "frames": [
+        "moonbloom_01",
+        "moonbloom_02",
+        "moonbloom_03",
+        "moonbloom_04"
+      ],
+      "mode": "reversible",
+      "canvas": [
+        13,
+        14
+      ],
+      "preview_ms": [
+        450,
+        240,
+        240,
+        800
+      ],
+      "runtime": {
+        "source": "external",
+        "notes": "Preview pacing is a chosen adjustable default. Game owns triggers, regrowth and lighting."
+      },
+      "strip": "strips/moonbloom.png",
+      "notes": "Open forward at night and close backward by day; hold endpoints. The game controls day/night lighting."
+    }
+  ]
+}

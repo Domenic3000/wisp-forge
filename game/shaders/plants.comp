@@ -45,13 +45,13 @@ void main() {
 	uint c = world.cells[i];
 	uint t = c & 255u;
 	uint fr = uint(pc.b.y);
-	// a dandelion (foliage.gd "brush") lets its seeds go once the mage comes within a few cells of its root, and holds
+	// a dandelion or a spore puff (foliage.gd "brush") lets its seeds go once the mage comes within a few cells of its root, and holds
 	// its spent head after (bit 21; render.comp `folAnimPx` draws it). Every cell of it works out the same root
 	// (its place in the picture: x 16-19, mirrored 20, y 22-25), so the whole plant turns at once
 	if (bgm == M_FOLIANIM && (ab & 0x200000u) == 0u) {
 		int fpl = FOL_ANIM[(ab >> 26) & 15u];
 		uint ffl = FOL_FLAG[fpl];
-		if (((ffl >> 3) & 3u) == 1u) {
+		if (((ffl >> 3) & 7u) == 1u) {
 			int fh = int((FOL_DIM[fpl] >> 8) & 255u);
 			int fix = int((ab >> 16) & 15u), fiy = int((ab >> 22) & 15u);
 			int fdx = (int((ffl >> 8) & 255u) - fix) * ((ab & 0x100000u) != 0u ? -1 : 1);

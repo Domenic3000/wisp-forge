@@ -1,0 +1,967 @@
+{
+  "status": "pass",
+  "schema": "native-pixel-assets/1",
+  "name": "thornvine-mirecap-foliage",
+  "frame_count": 48,
+  "animation_count": 6,
+  "declared_palette_count": 31,
+  "actual_opaque_color_count": 27,
+  "max_opaque_colours": 31,
+  "frames": {
+    "jungle_grass_short": {
+      "file": "native/jungle_grass_short.png",
+      "size": [
+        5,
+        4
+      ],
+      "empty": false,
+      "opaque_pixels": 12,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        12
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "334c2a36ca6bd7dd13b51ba202fc0d48b7fc04f63c838f6e0657dd5196ecd2d1"
+    },
+    "jungle_grass_tall": {
+      "file": "native/jungle_grass_tall.png",
+      "size": [
+        8,
+        7
+      ],
+      "empty": false,
+      "opaque_pixels": 25,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        25
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "24daac354f410aa28876a1761321990c79c3190fe4cbcd3b3a4d2a320cd1ae3f"
+    },
+    "jungle_grass_droop": {
+      "file": "native/jungle_grass_droop.png",
+      "size": [
+        11,
+        8
+      ],
+      "empty": false,
+      "opaque_pixels": 38,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        38
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "cc481cbedfc7e636ee7d1abfb566d52ed0b48f585739c61a6cbe25d5c36e61a8"
+    },
+    "elephant_ear": {
+      "file": "native/elephant_ear.png",
+      "size": [
+        13,
+        12
+      ],
+      "empty": false,
+      "opaque_pixels": 69,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        69
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "aabde1907200cd68f134ae6e2c84944192a49238b42c98c8aea4c374aa655e09"
+    },
+    "jungle_fern": {
+      "file": "native/jungle_fern.png",
+      "size": [
+        11,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 53,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        53
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "2b3a1d2aeb6406ed17d14f4c13e8b2c93007626f5324d4d2cc0cbfe2b2283bc5"
+    },
+    "thorn_bramble": {
+      "file": "native/thorn_bramble.png",
+      "size": [
+        12,
+        7
+      ],
+      "empty": false,
+      "opaque_pixels": 37,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        37
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "955d20dce2fe16f861594719417669a0f242f176ee62148e479ebe54c26006ec"
+    },
+    "creeping_vine": {
+      "file": "native/creeping_vine.png",
+      "size": [
+        14,
+        4
+      ],
+      "empty": false,
+      "opaque_pixels": 30,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        30
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "695c22004b0af5830f5d9bfef7e49baebf57b35bdda6c626bf4eca6ff6af239a"
+    },
+    "fireblossom": {
+      "file": "native/fireblossom.png",
+      "size": [
+        5,
+        8
+      ],
+      "empty": false,
+      "opaque_pixels": 17,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        17
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "50ecfc8ce9208439e40c1be679e0d0c317ac8ba04363d8cedffa102577b815f7"
+    },
+    "violet_orchid": {
+      "file": "native/violet_orchid.png",
+      "size": [
+        5,
+        9
+      ],
+      "empty": false,
+      "opaque_pixels": 18,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        18
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "9db97d6c08b87deb882bc0fe7454b21bc102d0efe0ab8dd4b87d353654a059cd"
+    },
+    "pitcher_plant": {
+      "file": "native/pitcher_plant.png",
+      "size": [
+        6,
+        8
+      ],
+      "empty": false,
+      "opaque_pixels": 28,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        28
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "ae201054ae87e65c9b2eda47b5e81758d0feefbff60e9e36b5663fddab246236"
+    },
+    "buttress_root": {
+      "file": "native/buttress_root.png",
+      "size": [
+        12,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 40,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        40
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "b50c82edbfed949d52c51a4e52c2217bbf0f4b9dbc18052ba0e86024b2a8bd39"
+    },
+    "vine_stump": {
+      "file": "native/vine_stump.png",
+      "size": [
+        10,
+        8
+      ],
+      "empty": false,
+      "opaque_pixels": 49,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        49
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "821945376a373951969ade4a84e99a21dbe688af621f9bcb78c3170ee6c41dc4"
+    },
+    "snapjaw_01": {
+      "file": "native/snapjaw_01.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 102,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        102
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "9d093ad82417115748ede59d5198f3e1e672fe82f1a4ca9baaac1aa98eed8f18"
+    },
+    "snapjaw_02": {
+      "file": "native/snapjaw_02.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 98,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        98
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3fe254726b50ae81aa3b59546832613c2f8aa9e487bdde278b89502ec1e52970"
+    },
+    "snapjaw_03": {
+      "file": "native/snapjaw_03.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 96,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        96
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3a83c61cf3f7481fd55bc141dbc6d154517589bb100440c7611516deea8fa934"
+    },
+    "snapjaw_04": {
+      "file": "native/snapjaw_04.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 91,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        91
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "0a381c3ace81435e5a64db32f29bbe309bbc95250f23ca86c7de3c58c8ee9bdd"
+    },
+    "shyleaf_01": {
+      "file": "native/shyleaf_01.png",
+      "size": [
+        16,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 71,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        71
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a380a64dbae56a3f47046fb485fe87fbae1d545226c3c98d6372e154cc9d049f"
+    },
+    "shyleaf_02": {
+      "file": "native/shyleaf_02.png",
+      "size": [
+        16,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 60,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        60
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3ee2c403e029c73cf3d4e409d510520ea26ee651a98d10412272074c110eb414"
+    },
+    "shyleaf_03": {
+      "file": "native/shyleaf_03.png",
+      "size": [
+        16,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 44,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        44
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "969dca40cdadb4ab8353630217b7012963cf0a8aa7e116d5a4fafc90839bee1c"
+    },
+    "shyleaf_04": {
+      "file": "native/shyleaf_04.png",
+      "size": [
+        16,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 23,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        23
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "20cdcabfeb38df9361c5137d13c9d9fa07a658f3ac569de0abecf952edd961ce"
+    },
+    "rainlily_01": {
+      "file": "native/rainlily_01.png",
+      "size": [
+        11,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 26,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        26
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "ab5161c88a78402f40eb51bdd05596fdf82aeda49811dbd2b1fa29f7d625c017"
+    },
+    "rainlily_02": {
+      "file": "native/rainlily_02.png",
+      "size": [
+        11,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 33,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        33
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "ef0d39f33f3497ae8aad5c44be582ad2b0194860c38f805d6c2d5d983e2ed74d"
+    },
+    "rainlily_03": {
+      "file": "native/rainlily_03.png",
+      "size": [
+        11,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 35,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        35
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "fb13c67eebda93469dd0512b6d596423e4aed62dd96aedf0b9df9a0c99dd6ca4"
+    },
+    "rainlily_04": {
+      "file": "native/rainlily_04.png",
+      "size": [
+        11,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 54,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        54
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "44762952afee113297b4c7e01f4c0883767f45052ecb364f4490f9e95916c345"
+    },
+    "purple_moss_small": {
+      "file": "native/purple_moss_small.png",
+      "size": [
+        5,
+        3
+      ],
+      "empty": false,
+      "opaque_pixels": 12,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        12
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3c908a6333baa47ffd9b568f04a2a53ca95894b9beded39c97e78708fc78b046"
+    },
+    "purple_moss_tall": {
+      "file": "native/purple_moss_tall.png",
+      "size": [
+        7,
+        4
+      ],
+      "empty": false,
+      "opaque_pixels": 21,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        21
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "6082f1718456b6b7171345a96979512560eb8762b91c0b2b9e51acae37665ea2"
+    },
+    "moss_mound": {
+      "file": "native/moss_mound.png",
+      "size": [
+        9,
+        5
+      ],
+      "empty": false,
+      "opaque_pixels": 32,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        32
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "bbe6f0b684fb3e6145281324c3b6cd962ff15f25acdc6aa6ed516a7dfccd7ddb"
+    },
+    "veil_fern": {
+      "file": "native/veil_fern.png",
+      "size": [
+        9,
+        8
+      ],
+      "empty": false,
+      "opaque_pixels": 32,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        32
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "ab340b1348f324f22aa5be0210f3b31156ffb85e17deb245cc4a350e7491db4e"
+    },
+    "spore_stalks": {
+      "file": "native/spore_stalks.png",
+      "size": [
+        5,
+        10
+      ],
+      "empty": false,
+      "opaque_pixels": 21,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        21
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "7f346e20171df24cc600df796310a4cf024802070361038661116b94f3030180"
+    },
+    "teal_tendrils": {
+      "file": "native/teal_tendrils.png",
+      "size": [
+        7,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 15,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        15
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "20606dfcf0a5d840687a60b0f289a4259ee36d27feef6094d02b5350c0625409"
+    },
+    "red_mushrooms": {
+      "file": "native/red_mushrooms.png",
+      "size": [
+        6,
+        5
+      ],
+      "empty": false,
+      "opaque_pixels": 17,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        17
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "dcd89a07bd1757540209e2e6e087d2ccbca943f2b8c84eed86845e0196a49927"
+    },
+    "cream_mushrooms": {
+      "file": "native/cream_mushrooms.png",
+      "size": [
+        8,
+        9
+      ],
+      "empty": false,
+      "opaque_pixels": 34,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        34
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "24eb287a10a4d6b8a6e1f6528f1507b0b10c2a581d2949cac2f49c4fd805adf7"
+    },
+    "inkcap": {
+      "file": "native/inkcap.png",
+      "size": [
+        4,
+        7
+      ],
+      "empty": false,
+      "opaque_pixels": 16,
+      "opaque_color_count": 5,
+      "component_sizes": [
+        16
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "06044c52b8d557ee9491c6cc2a31acfab27bf8147469510c0164762c922aee2a"
+    },
+    "puffballs": {
+      "file": "native/puffballs.png",
+      "size": [
+        6,
+        4
+      ],
+      "empty": false,
+      "opaque_pixels": 16,
+      "opaque_color_count": 3,
+      "component_sizes": [
+        16
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "c99d8fc8e6aa0d5062e00f572b62f972995020ecbdb064f36d9e3ac8c3d1f7fb"
+    },
+    "rotten_stub": {
+      "file": "native/rotten_stub.png",
+      "size": [
+        9,
+        7
+      ],
+      "empty": false,
+      "opaque_pixels": 40,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        40
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "f33018971ffe4c723b513fb1510e9b73b1a540bf41a2719ab75b1a59fc91b12f"
+    },
+    "moss_log": {
+      "file": "native/moss_log.png",
+      "size": [
+        16,
+        6
+      ],
+      "empty": false,
+      "opaque_pixels": 69,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        69
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "bd330ad1434760741c4883bbd3eb06a40fbca6bd46bc5702987eeb5de7b4f428"
+    },
+    "spore_puff_01": {
+      "file": "native/spore_puff_01.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 63,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        63
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a06f8726146b92709689105d270648a76c9dc11a59dfa5560966be4d2113cc38"
+    },
+    "spore_puff_02": {
+      "file": "native/spore_puff_02.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 100,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        100
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "f72afd6134755c1646596f1de2b83a7374dd42f6e794436ad7df9a0d9a998af0"
+    },
+    "spore_puff_03": {
+      "file": "native/spore_puff_03.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 59,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        42,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "declared_detached_components": 7,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "4cbe1a1a36ff9973553c8aa149f8f7f668bad9bde59cebf9c264a3596d0242b3"
+    },
+    "spore_puff_04": {
+      "file": "native/spore_puff_04.png",
+      "size": [
+        16,
+        16
+      ],
+      "empty": false,
+      "opaque_pixels": 31,
+      "opaque_color_count": 4,
+      "component_sizes": [
+        31
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "40cbdb51d91b1bb310b7a375b6c3e4f20f0024a3db8d35cee3ee5496cf8c32f8"
+    },
+    "lantern_cap_01": {
+      "file": "native/lantern_cap_01.png",
+      "size": [
+        12,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 76,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        76
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "c9ee67221dbfdd5c15e74115823909b07ae1ef10c93c6e4382eec214d8aee69f"
+    },
+    "lantern_cap_02": {
+      "file": "native/lantern_cap_02.png",
+      "size": [
+        12,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 76,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        76
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "3f5a7253acc8f7328306802121d3af2a9b08ab2385cd2c3b8123d99352ad419c"
+    },
+    "lantern_cap_03": {
+      "file": "native/lantern_cap_03.png",
+      "size": [
+        12,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 76,
+      "opaque_color_count": 9,
+      "component_sizes": [
+        76
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "8564fc534145c56366265bc3ef65785dfded8cc900fd0b5103eebae3089b8794"
+    },
+    "lantern_cap_04": {
+      "file": "native/lantern_cap_04.png",
+      "size": [
+        12,
+        13
+      ],
+      "empty": false,
+      "opaque_pixels": 76,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        76
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "09be40ec516850ece766de9c6c1dd153576d120a323a3162906542058df23e33"
+    },
+    "moonbloom_01": {
+      "file": "native/moonbloom_01.png",
+      "size": [
+        13,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 33,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        33
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "755b2ad74f7364cad4f954283f04116b8eb2f4aa41c556dd038b28f9791c9e17"
+    },
+    "moonbloom_02": {
+      "file": "native/moonbloom_02.png",
+      "size": [
+        13,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 40,
+      "opaque_color_count": 6,
+      "component_sizes": [
+        40
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "13bfd8c65c5bcdf9997c9da00d46300c8989a63e1674996e6aa4f1a5f157fcec"
+    },
+    "moonbloom_03": {
+      "file": "native/moonbloom_03.png",
+      "size": [
+        13,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 55,
+      "opaque_color_count": 7,
+      "component_sizes": [
+        55
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "a50f18e4ee1a30ef4e7b303e5d5aafd1dc50b4c34f3735036424086ae2fbfe0d"
+    },
+    "moonbloom_04": {
+      "file": "native/moonbloom_04.png",
+      "size": [
+        13,
+        14
+      ],
+      "empty": false,
+      "opaque_pixels": 70,
+      "opaque_color_count": 8,
+      "component_sizes": [
+        70
+      ],
+      "declared_detached_components": 0,
+      "grounded": true,
+      "anchor_checked": true,
+      "source_bounds_checked": true,
+      "pixel_sha256": "833623fc471768b37f75fe12da77c18c6f716d3303df1ec24844b5a5a0f7abdc"
+    }
+  },
+  "animations": {
+    "snapjaw": {
+      "mode": "once_hold",
+      "exposures": 4,
+      "canvas": [
+        16,
+        16
+      ],
+      "preview_total_ms": 1450,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 1
+    },
+    "shyleaf": {
+      "mode": "reversible",
+      "exposures": 4,
+      "canvas": [
+        16,
+        14
+      ],
+      "preview_total_ms": 1550,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 1
+    },
+    "rainlily": {
+      "mode": "reversible",
+      "exposures": 4,
+      "canvas": [
+        11,
+        13
+      ],
+      "preview_total_ms": 1730,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 1
+    },
+    "spore_puff": {
+      "mode": "once_hold",
+      "exposures": 4,
+      "canvas": [
+        16,
+        16
+      ],
+      "preview_total_ms": 1960,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 1
+    },
+    "lantern_cap": {
+      "mode": "loop",
+      "exposures": 4,
+      "canvas": [
+        12,
+        13
+      ],
+      "preview_total_ms": 1600,
+      "stable_alpha_checked": true,
+      "stable_points_checked": 1
+    },
+    "moonbloom": {
+      "mode": "reversible",
+      "exposures": 4,
+      "canvas": [
+        13,
+        14
+      ],
+      "preview_total_ms": 1730,
+      "stable_alpha_checked": false,
+      "stable_points_checked": 1
+    }
+  },
+  "duplicate_images": [],
+  "source_files_checked": [
+    "pixel_maps.json",
+    "contract.json",
+    "render_native.py",
+    "SOURCE_README.txt"
+  ],
+  "source_bounds_note": "Provided bounds were checked for containment; a PNG alone cannot establish genuine pre-crop evidence.",
+  "export_checks": {
+    "canonical_pngs_exact": true,
+    "atlas_rectangles_exact": true,
+    "composed_cells_and_strips_exact": true,
+    "gif_exposures_and_colours_exact": true,
+    "viewer_embedded_data_exact": true,
+    "explicit_source_copies_exact": true
+  }
+}

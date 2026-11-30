@@ -1,0 +1,77 @@
+// Drawn foliage's animated plants and glow (foliage.gd), shared by render.comp (the picture) and light.comp (the light
+// a glowing plant gives off), so both see the same frame. Needs common, world, params and bglayer before it.
+
+// stable world-cell coordinates for texture patterns (the cell's column in surface-shell units, row)
+ivec2 cellCoord(vec2 p) {
+	float r = length(p);
+	int y = clamp(int(floor(R_TOP - r)), -ORBIT_ROWS, ROWS - 1);
+	int s = shellOf(y);
+	int x = min(int(angleOf(p) / TAU * float(SH_N(s))), SH_N(s) - 1);
+	return ivec2((x * NS) / SH_N(s), y);
+}
+
+// An animated drawn plant's pixel now (foliage.gd ANIM_KINDS): the cell keeps where in its picture it is (x 16-19,
+// mirrored 20, spent 21, y 22-25, which plant 26-29); the frame is the moment's:
+// - "day" opens with the daylight at the cell (the Daybloom); "night" is the other way round (the Moonbloom)
+// - "loop" pulses (`ticks` a frame, each plant on its own beat: the Glow Bellflower, the Lantern Cap)
+// - "brush" (the Dandelion, the Spore Puff) loosens as the mage comes near, lets go while the mage is close once spent
+//   (plants.comp marks it), then holds its spent look
+// - "near" (batch 2, the Snapjaw and the Shyleaf) closes a frame at a time as the mage comes within 8, 5 and 3 cells
+//   of its root, and opens again as they go
+// - "rain" (the Rainlily) opens as the rain comes, a frame at a time, and closes as it stops
+// 0 where this frame has nothing. tm: the time in ticks (P.p[0].x).
+uint folAnimPx(uint a, ivec2 cw, vec2 cp, float tm) {
+	int pl = FOL_ANIM[(a >> 26) & 15u];
+	uint fl = FOL_FLAG[pl], dim = FOL_DIM[pl];
+	int w = int(dim & 255u), h = int((dim >> 8) & 255u);
+	int ix = int((a >> 16) & 15u), iy = int((a >> 22) & 15u);
+	int dx = (int((fl >> 8) & 255u) - ix) * ((a & 0x100000u) != 0u ? -1 : 1);
+	uint kind = (fl >> 3) & 7u;
+	int f = 0;
+	if (kind == 0u || kind == 5u) {
+		float day = clamp(dot(normalize(cp), sunDir()) * 1.6 + 0.15, 0.0, 1.0);
+		f = int(clamp((day - 0.2) * 5.0, 0.0, 3.0));
+		if (kind == 5u) f = 3 - f;
+	} else if (kind == 2u) {
+		f = int(floor(tm / float(max((fl >> 16) & 255u, 1u)) + float(hashu(uint(cw.x + dx) * 2654435761u) & 3u))) & 3;
+	} else if (kind == 4u) {
+		f = int(clamp(P.p[3].z * 8.0, 0.0, 3.0));
+	} else {
+		// the root, in the world, and how near the mage is to it
+		vec2 root = cp + (float(h - 1 - iy)) * -normalize(cp) + float(dx) * vec2(-cp.y, cp.x) / max(length(cp), 1.0);
+		vec2 mp = P.p[6].zw;
+		vec2 nu = mp / max(length(mp), 1.0);
+		vec2 dd = root - mp;
+		float up = dot(dd, nu);
+		float near = length(dd - nu * up);
+		bool by = abs(up) < 14.0;
+		if (kind == 3u) f = !by ? 0 : (near < 3.0 ? 3 : (near < 5.0 ? 2 : (near < 8.0 ? 1 : 0)));
+		else if ((a & 0x200000u) != 0u) f = (by && near < 7.0) ? 2 : 3;
+		else f = (by && near < 9.0) ? 1 : 0;
+	}
+	int idx = int(dim >> 16) + f * w * h + iy * w + ix;
+	return (FOL_PX[idx >> 2] >> (8 * (idx & 3))) & 255u;
+}
+
+// whether palette colour ci shines in a glow mask (foliage.gd "glow": FOL_GLOW_S for still plants, FOL_GLOW_A[k] for
+// animated plant k)
+bool folGlows(uvec2 m, uint ci) {
+	return ((ci < 32u ? (m.x >> ci) : (m.y >> (ci - 32u))) & 1u) != 0u;
+}
+
+// the light a drawn plant's background cell gives off (0 for most): the glowing colours of the frame of the moment
+vec3 folGlowAt(int qi, vec2 q) {
+	if (qi < 0) return vec3(0.0);
+	uint a = aux.a[qi];
+	uint m = a & 255u;
+	if ((a & BG_WALL) != 0u) return vec3(0.0);
+	if (m == M_FOLIAGE) {
+		uint ci = (a >> 16) & 63u;
+		return folGlows(FOL_GLOW_S, ci) ? FOL_PAL[ci] : vec3(0.0);
+	}
+	if (m == M_FOLIANIM) {
+		uint ci = folAnimPx(a, cellCoord(q), q, P.p[0].x);
+		return (ci != 0u && folGlows(FOL_GLOW_A[(a >> 26) & 15u], ci)) ? FOL_PAL[ci] : vec3(0.0);
+	}
+	return vec3(0.0);
+}

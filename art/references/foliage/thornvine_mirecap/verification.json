@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "plants": 30,
+  "native_frames": 48,
+  "stills": 24,
+  "animated_plants": 6,
+  "frames_per_animation": 4,
+  "native_source_maps_match": true,
+  "original_forest_palette_preserved": true,
+  "biome_atlas_crops_match": true,
+  "new_colours_per_biome": {
+    "thornvine_jungle": 7,
+    "mirecap_grove": 8
+  },
+  "animated_sizes": {
+    "snapjaw": [
+      16,
+      16
+    ],
+    "shyleaf": [
+      16,
+      14
+    ],
+    "rainlily": [
+      11,
+      13
+    ],
+    "spore_puff": [
+      16,
+      16
+    ],
+    "lantern_cap": [
+      12,
+      13
+    ],
+    "moonbloom": [
+      13,
+      14
+    ]
+  },
+  "intentional_detached_particles": [
+    "spore_puff_03"
+  ],
+  "viewer_shyleaf_controls": "Fold / Unfold",
+  "preview_timing_source": "chosen adjustable defaults"
+}

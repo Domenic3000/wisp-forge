@@ -11,6 +11,7 @@
 #include "bglayer"
 #include "clouds"
 #include "seen"
+#include "foliage"
 layout(std430, set = 0, binding = 4) restrict readonly buffer LightIn { vec4 l[]; } li;
 layout(std430, set = 0, binding = 6) restrict writeonly buffer View { uint px[]; } view;
 layout(local_size_x = 16, local_size_y = 16) in;
@@ -33,14 +34,7 @@ vec4 lightAt(vec2 px, int LW, int LH, float LS) {
 
 vec3 ramp(uint t, int l) { return palColor(t, uint(clamp(l, 0, 3))); }
 
-// stable world-cell coordinates for texture patterns (the cell's column in surface-shell units, row)
-ivec2 cellCoord(vec2 p) {
-	float r = length(p);
-	int y = clamp(int(floor(R_TOP - r)), -ORBIT_ROWS, ROWS - 1);
-	int s = shellOf(y);
-	int x = min(int(angleOf(p) / TAU * float(SH_N(s))), SH_N(s) - 1);
-	return ivec2((x * NS) / SH_N(s), y);
-}
+// (cellCoord, the stable world-cell coordinates for texture patterns: inc/foliage.comp)
 
 bool solidC(uint c) { return isBlock(c & 255u); }
 
@@ -272,39 +266,7 @@ int folShift(uint a, vec2 cp, vec2 pr) {
 	return lean >= 0.5 ? 1 : (lean <= -0.5 ? -1 : 0);
 }
 
-// An animated drawn plant's pixel now (foliage.gd: Daybloom, Dandelion, Glow Bellflower): the cell keeps where in its
-// picture it is (x 16-19, mirrored 20, spent 21, y 22-25, which plant 26-29); the frame is the moment's: "day" opens
-// with the daylight at the cell, "loop" pulses (`ticks` a frame, each plant on its own beat), "brush" (the dandelion)
-// loosens as the mage comes near, lets its seeds fly while the mage is close once spent (plants.comp marks it), then
-// holds its spent head. 0 where this frame has nothing.
-uint folAnimPx(uint a, ivec2 cw, vec2 cp) {
-	int pl = FOL_ANIM[(a >> 26) & 15u];
-	uint fl = FOL_FLAG[pl], dim = FOL_DIM[pl];
-	int w = int(dim & 255u), h = int((dim >> 8) & 255u);
-	int ix = int((a >> 16) & 15u), iy = int((a >> 22) & 15u);
-	int dx = (int((fl >> 8) & 255u) - ix) * ((a & 0x100000u) != 0u ? -1 : 1);
-	uint kind = (fl >> 3) & 3u;
-	int f = 0;
-	if (kind == 0u) {
-		float day = clamp(dot(normalize(cp), sunDir()) * 1.6 + 0.15, 0.0, 1.0);
-		f = int(clamp((day - 0.2) * 5.0, 0.0, 3.0));
-	} else if (kind == 2u) {
-		f = int(floor(TIME / float(max((fl >> 16) & 255u, 1u)) + float(hashu(uint(cw.x + dx) * 2654435761u) & 3u))) & 3;
-	} else {
-		// the root, in the world, and how near the mage is to it
-		vec2 root = cp + (float(h - 1 - iy)) * -normalize(cp) + float(dx) * vec2(-cp.y, cp.x) / max(length(cp), 1.0);
-		vec2 mp = P.p[6].zw;
-		vec2 nu = mp / max(length(mp), 1.0);
-		vec2 dd = root - mp;
-		float up = dot(dd, nu);
-		float near = length(dd - nu * up);
-		bool by = abs(up) < 14.0;
-		if ((a & 0x200000u) != 0u) f = (by && near < 7.0) ? 2 : 3;
-		else f = (by && near < 9.0) ? 1 : 0;
-	}
-	int idx = int(dim >> 16) + f * w * h + iy * w + ix;
-	return (FOL_PX[idx >> 2] >> (8 * (idx & 3))) & 255u;
-}
+// (an animated drawn plant's pixel now, `folAnimPx`: inc/foliage.comp, shared with light.comp)
 
 // Trees, bushes and cacti, shaded from their shape: light from the upper left, so top and left
 // edges catch it and the right side and undersides fall into shadow. Leaves clump, bark has
@@ -735,10 +697,18 @@ void main() {
 			// foliage cell that leans away shows what's behind it
 			// an animated drawn plant shows the moment's frame: its pixel there, or nothing (then it's drawn as a still,
 			// with no height, so it holds still)
+			// (a glowing colour of a drawn plant, foliage.gd "glow", is drawn lit by itself, as a glowshroom is)
+			bool fglow = false, fanim = false;
+			uint aab = 0u;
 			if (b == M_FOLIANIM && (ab & BG_WALL) == 0u) {
-				uint ci = folAnimPx(ab, w, pos);
+				uint ci = folAnimPx(ab, w, pos, TIME);
+				fanim = true;
 				if (ci == 0u) { b = 0u; ab = 0u; }
-				else { b = M_FOLIAGE; ab = 0xC0000000u | (ci << 16) | (ab & 0xFF00u) | M_FOLIAGE; }
+				else {
+					fglow = folGlows(FOL_GLOW_A[(ab >> 26) & 15u], ci);
+					b = M_FOLIAGE; ab = 0xC0000000u | (ci << 16) | (ab & 0xFF00u) | M_FOLIAGE;
+					aab = ab;
+				}
 			}
 			if (b == M_FOLIAGE || b == 0u) {
 				vec2 pr = screenToWorld(px + vec2(1.0, 0.0)) - pos;
@@ -753,6 +723,8 @@ void main() {
 				}
 				if (sab != 0u) { ab = sab; b = M_FOLIAGE; }
 				else if (b == M_FOLIAGE) { ab = 0u; b = 0u; }
+				// (an animated plant's own pixel keeps its glow; a still plant's, here or leaning in, its colour's)
+				if (b == M_FOLIAGE && !(fanim && ab == aab)) fglow = folGlows(FOL_GLOW_S, (ab >> 16) & 63u);
 			}
 			if (b != 0u) {
 				uint bu = 0u, bd = 0u, bl = 0u, br = 0u;
@@ -772,7 +744,7 @@ void main() {
 				} else {
 					bg = bgObjColor(b, ab, w, (c >> 8) & 255u, bu, bd, bl, br, cu, cd);
 				}
-				bgf = SELFL[b] == 1u ? 1 : 0;
+				bgf = SELFL[b] == 1u || (b == M_FOLIAGE && fglow) ? 1 : 0;
 			}
 			else if (r > sa.x) { bg = skyColor(pos, r, sa.x, px, th); bgf = 2; }
 			else { bg = wallColor(r, sa, sb, w, cu, cl, cr); bgf = 0; }

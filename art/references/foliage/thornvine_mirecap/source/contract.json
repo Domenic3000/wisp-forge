@@ -1,0 +1,648 @@
+{
+  "schema": "native-pixel-assets/1",
+  "palette": [
+    {
+      "id": 1,
+      "role": "outline",
+      "hex": "#1e2b22",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 2,
+      "role": "leaf_dark",
+      "hex": "#31543a",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 3,
+      "role": "leaf_mid",
+      "hex": "#4f7a44",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 4,
+      "role": "leaf_light",
+      "hex": "#7fa653",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 5,
+      "role": "leaf_sun",
+      "hex": "#b5cd78",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 6,
+      "role": "bark_dark",
+      "hex": "#493b2d",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 7,
+      "role": "bark_mid",
+      "hex": "#75543b",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 8,
+      "role": "bark_light",
+      "hex": "#a67b50",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 9,
+      "role": "tan",
+      "hex": "#d2ad79",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 10,
+      "role": "cream",
+      "hex": "#f3e8ca",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 11,
+      "role": "coral_dark",
+      "hex": "#b94d55",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 12,
+      "role": "coral",
+      "hex": "#ee8b80",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 13,
+      "role": "blue",
+      "hex": "#699ed0",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 14,
+      "role": "purple_dark",
+      "hex": "#73558e",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 15,
+      "role": "lavender",
+      "hex": "#b296cd",
+      "source": "forest_batch_1"
+    },
+    {
+      "id": 16,
+      "role": "jungle_deep",
+      "hex": "#173e32",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 17,
+      "role": "jungle_jade",
+      "hex": "#28654b",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 18,
+      "role": "jungle_emerald",
+      "hex": "#40986a",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 19,
+      "role": "jungle_vein",
+      "hex": "#71c78b",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 20,
+      "role": "ember_dark",
+      "hex": "#8f352f",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 21,
+      "role": "ember_red",
+      "hex": "#df4f2c",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 22,
+      "role": "ember_orange",
+      "hex": "#ff9b40",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 23,
+      "role": "orchid_pale",
+      "hex": "#d8c0ed",
+      "source": "thornvine_jungle"
+    },
+    {
+      "id": 24,
+      "role": "grove_outline",
+      "hex": "#35273f",
+      "source": "mirecap_grove"
+    },
+    {
+      "id": 25,
+      "role": "moss_dark",
+      "hex": "#523657",
+      "source": "mirecap_grove"
+    },
+    {
+      "id": 26,
+      "role": "moss_purple",
+      "hex": "#85507d",
+      "source": "mirecap_grove"
+    },
+    {
+      "id": 27,
+      "role": "moss_light",
+      "hex": "#b77fa2",
+      "source": "mirecap_grove"
+    },
+    {
+      "id": 28,
+      "role": "pale_lilac",
+      "hex": "#d9c4df",
+      "source": "mirecap_grove"
+    },
+    {
+      "id": 29,
+      "role": "teal_dark",
+      "hex": "#205350",
+      "source": "mirecap_grove"
+    },
+    {
+      "id": 30,
+      "role": "teal_mid",
+      "hex": "#3b9b91",
+      "source": "mirecap_grove"
+    },
+    {
+      "id": 31,
+      "role": "teal_glow",
+      "hex": "#83e6cb",
+      "source": "mirecap_grove"
+    }
+  ],
+  "pixel_symbols": "0123456789abcdefghijklmnopqrstuv",
+  "transparent_symbol": ".",
+  "notes": "Each pixel map must contain exactly H strings of exactly W characters. Dots or 0 are transparent. Index 1..31 uses corresponding digit/letter. Keep exact native sizes. All grounded, occupied root in bottom row. All four animated frames same root and canvas. Only intentional spores can be detached; declare exact sets after visual review.",
+  "biomes": {
+    "thornvine_jungle": {
+      "display_name": "Thornvine Jungle",
+      "allowed_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "new_palette_ids": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "plants": [
+        {
+          "id": "jungle_grass_short",
+          "name": "Short broad grass",
+          "size": [
+            5,
+            4
+          ],
+          "frames": 1
+        },
+        {
+          "id": "jungle_grass_tall",
+          "name": "Tall broad grass",
+          "size": [
+            8,
+            7
+          ],
+          "frames": 1
+        },
+        {
+          "id": "jungle_grass_droop",
+          "name": "Drooping grass tuft",
+          "size": [
+            11,
+            8
+          ],
+          "frames": 1
+        },
+        {
+          "id": "elephant_ear",
+          "name": "Elephant ear",
+          "size": [
+            13,
+            12
+          ],
+          "frames": 1
+        },
+        {
+          "id": "jungle_fern",
+          "name": "Arching jungle fern",
+          "size": [
+            11,
+            14
+          ],
+          "frames": 1
+        },
+        {
+          "id": "thorn_bramble",
+          "name": "Thorn bramble",
+          "size": [
+            12,
+            7
+          ],
+          "frames": 1
+        },
+        {
+          "id": "creeping_vine",
+          "name": "Creeping vine",
+          "size": [
+            14,
+            4
+          ],
+          "frames": 1
+        },
+        {
+          "id": "fireblossom",
+          "name": "Fireblossom",
+          "size": [
+            5,
+            8
+          ],
+          "frames": 1
+        },
+        {
+          "id": "violet_orchid",
+          "name": "Violet orchid",
+          "size": [
+            5,
+            9
+          ],
+          "frames": 1
+        },
+        {
+          "id": "pitcher_plant",
+          "name": "Pitcher plant",
+          "size": [
+            6,
+            8
+          ],
+          "frames": 1
+        },
+        {
+          "id": "buttress_root",
+          "name": "Buttress root",
+          "size": [
+            12,
+            6
+          ],
+          "frames": 1
+        },
+        {
+          "id": "vine_stump",
+          "name": "Moss and vine stump",
+          "size": [
+            10,
+            8
+          ],
+          "frames": 1
+        },
+        {
+          "id": "snapjaw",
+          "name": "Snapjaw",
+          "size": [
+            16,
+            16
+          ],
+          "frames": 4,
+          "root": [
+            7,
+            15
+          ],
+          "poses": [
+            "Open",
+            "Twitch",
+            "Half shut",
+            "Snapped shut"
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            500,
+            160,
+            90,
+            700
+          ]
+        },
+        {
+          "id": "shyleaf",
+          "name": "Shyleaf",
+          "size": [
+            16,
+            14
+          ],
+          "frames": 4,
+          "root": [
+            7,
+            13
+          ],
+          "poses": [
+            "Spread",
+            "Curling",
+            "Folding",
+            "Folded flat"
+          ],
+          "mode": "reversible",
+          "preview_ms": [
+            450,
+            220,
+            180,
+            700
+          ]
+        },
+        {
+          "id": "rainlily",
+          "name": "Rainlily",
+          "size": [
+            11,
+            13
+          ],
+          "frames": 4,
+          "root": [
+            5,
+            12
+          ],
+          "poses": [
+            "Closed bud",
+            "Parting",
+            "Opening",
+            "Fully open"
+          ],
+          "mode": "reversible",
+          "preview_ms": [
+            450,
+            240,
+            240,
+            800
+          ]
+        }
+      ]
+    },
+    "mirecap_grove": {
+      "display_name": "Mirecap Grove",
+      "allowed_palette_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "new_palette_ids": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "plants": [
+        {
+          "id": "purple_moss_small",
+          "name": "Small purple moss",
+          "size": [
+            5,
+            3
+          ],
+          "frames": 1
+        },
+        {
+          "id": "purple_moss_tall",
+          "name": "Tall purple moss",
+          "size": [
+            7,
+            4
+          ],
+          "frames": 1
+        },
+        {
+          "id": "moss_mound",
+          "name": "Moss mound with threads",
+          "size": [
+            9,
+            5
+          ],
+          "frames": 1
+        },
+        {
+          "id": "veil_fern",
+          "name": "Veil fern",
+          "size": [
+            9,
+            8
+          ],
+          "frames": 1
+        },
+        {
+          "id": "spore_stalks",
+          "name": "Spore stalks",
+          "size": [
+            5,
+            10
+          ],
+          "frames": 1
+        },
+        {
+          "id": "teal_tendrils",
+          "name": "Glowing teal tendrils",
+          "size": [
+            7,
+            6
+          ],
+          "frames": 1
+        },
+        {
+          "id": "red_mushrooms",
+          "name": "Three red caps",
+          "size": [
+            6,
+            5
+          ],
+          "frames": 1
+        },
+        {
+          "id": "cream_mushrooms",
+          "name": "Cream-stalked mushrooms",
+          "size": [
+            8,
+            9
+          ],
+          "frames": 1
+        },
+        {
+          "id": "inkcap",
+          "name": "Inkcap",
+          "size": [
+            4,
+            7
+          ],
+          "frames": 1
+        },
+        {
+          "id": "puffballs",
+          "name": "Two puffballs",
+          "size": [
+            6,
+            4
+          ],
+          "frames": 1
+        },
+        {
+          "id": "rotten_stub",
+          "name": "Rotten stub and shelf fungus",
+          "size": [
+            9,
+            7
+          ],
+          "frames": 1
+        },
+        {
+          "id": "moss_log",
+          "name": "Log under purple moss",
+          "size": [
+            16,
+            6
+          ],
+          "frames": 1
+        },
+        {
+          "id": "spore_puff",
+          "name": "Spore puff",
+          "size": [
+            16,
+            16
+          ],
+          "frames": 4,
+          "root": [
+            8,
+            15
+          ],
+          "poses": [
+            "At rest",
+            "Swelling",
+            "Bursting spores",
+            "Burst and flat"
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            600,
+            280,
+            180,
+            900
+          ]
+        },
+        {
+          "id": "lantern_cap",
+          "name": "Lantern cap",
+          "size": [
+            12,
+            13
+          ],
+          "frames": 4,
+          "root": [
+            6,
+            12
+          ],
+          "poses": [
+            "Dim",
+            "Brighter",
+            "Brightest",
+            "Fading"
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            400,
+            400,
+            400,
+            400
+          ]
+        },
+        {
+          "id": "moonbloom",
+          "name": "Moonbloom",
+          "size": [
+            13,
+            14
+          ],
+          "frames": 4,
+          "root": [
+            6,
+            13
+          ],
+          "poses": [
+            "Closed",
+            "Parting",
+            "Opening",
+            "Fully open"
+          ],
+          "mode": "reversible",
+          "preview_ms": [
+            450,
+            240,
+            240,
+            800
+          ]
+        }
+      ]
+    }
+  }
+}

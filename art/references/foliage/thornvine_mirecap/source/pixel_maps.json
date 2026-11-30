@@ -1,0 +1,1372 @@
+{
+  "schema": "authored-pixel-maps/1",
+  "transparent": ".",
+  "symbols": "0123456789abcdefghijklmnopqrstuv",
+  "frames": [
+    {
+      "id": "jungle_grass_short",
+      "size": [
+        5,
+        4
+      ],
+      "rows": [
+        "i..i.",
+        "ji.ji",
+        ".ijhi",
+        "..hh."
+      ],
+      "root": [
+        2,
+        3
+      ],
+      "plant": "jungle_grass_short",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "jungle_grass_tall",
+      "size": [
+        8,
+        7
+      ],
+      "rows": [
+        "....i...",
+        "..i.ij..",
+        ".ij.hi..",
+        ".hi.hi.i",
+        "..hiijjh",
+        "...hhih.",
+        "....hh.."
+      ],
+      "root": [
+        4,
+        6
+      ],
+      "plant": "jungle_grass_tall",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "jungle_grass_droop",
+      "size": [
+        11,
+        8
+      ],
+      "rows": [
+        ".......ij..",
+        "......ijhi.",
+        "..iji.hi.h.",
+        ".ijhh.hi...",
+        "ij..hi.hii.",
+        "h...hhij.ji",
+        ".....hhi..h",
+        ".....hh...."
+      ],
+      "root": [
+        5,
+        7
+      ],
+      "plant": "jungle_grass_droop",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "elephant_ear",
+      "size": [
+        13,
+        12
+      ],
+      "rows": [
+        ".......ii.ii.",
+        "......ijjihji",
+        "......ijjjjhi",
+        ".hh.hh.ijjhhi",
+        "hiihihi.ihhi.",
+        "hijiihi..h...",
+        ".hiihhi..h...",
+        "..ihhi..h....",
+        "...hh...h....",
+        "....h...h....",
+        ".....hjh.....",
+        "......hh....."
+      ],
+      "root": [
+        6,
+        11
+      ],
+      "plant": "elephant_ear",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "jungle_fern",
+      "size": [
+        11,
+        14
+      ],
+      "rows": [
+        ".......ii..",
+        ".....ii.hj.",
+        "...i..jj..h",
+        "...i.h..i..",
+        "....jj..i..",
+        "....h.i....",
+        ".iih..i....",
+        "...jj......",
+        "...h.i.hhj.",
+        "iih..ihj..i",
+        "..jj.j..i.i",
+        "i.h.ii..i..",
+        ".iijhi.....",
+        "..hh......."
+      ],
+      "root": [
+        3,
+        13
+      ],
+      "plant": "jungle_fern",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "thorn_bramble",
+      "size": [
+        12,
+        7
+      ],
+      "rows": [
+        "..9.........",
+        "...7.69..7.9",
+        ".9.86766..7.",
+        "..7.68769.7.",
+        "..ji6.76.87.",
+        ".7h.6.ij7..7",
+        "7....hh....."
+      ],
+      "root": [
+        5,
+        6
+      ],
+      "plant": "thorn_bramble",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "creeping_vine",
+      "size": [
+        14,
+        4
+      ],
+      "rows": [
+        ".ij...ji...ij.",
+        ".hh...hh...hh.",
+        "..hi.hh.hijh..",
+        "hhh.hh.hh..hhh"
+      ],
+      "root": [
+        7,
+        3
+      ],
+      "plant": "creeping_vine",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "fireblossom",
+      "size": [
+        5,
+        8
+      ],
+      "rows": [
+        ".l.l.",
+        "lmaml",
+        ".lml.",
+        "..k..",
+        "..h..",
+        ".ih..",
+        "..hi.",
+        "..h.."
+      ],
+      "root": [
+        2,
+        7
+      ],
+      "plant": "fireblossom",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "violet_orchid",
+      "size": [
+        5,
+        9
+      ],
+      "rows": [
+        ".f.f.",
+        "fnanf",
+        ".fef.",
+        "..f..",
+        "..h..",
+        "..h..",
+        ".ih..",
+        "..hi.",
+        "..h.."
+      ],
+      "root": [
+        2,
+        8
+      ],
+      "plant": "violet_orchid",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "pitcher_plant",
+      "size": [
+        6,
+        8
+      ],
+      "rows": [
+        "...bjb",
+        "...b1i",
+        "bjb.hh",
+        "b1i.h.",
+        "hii.h.",
+        ".ih.h.",
+        ".hh.h.",
+        "..hhh."
+      ],
+      "root": [
+        2,
+        7
+      ],
+      "plant": "pitcher_plant",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "buttress_root",
+      "size": [
+        12,
+        6
+      ],
+      "rows": [
+        "......876...",
+        "....78986...",
+        "...778786...",
+        "..788.7866..",
+        ".6876..7866.",
+        "6866666.7876"
+      ],
+      "root": [
+        5,
+        5
+      ],
+      "plant": "buttress_root",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "vine_stump",
+      "size": [
+        10,
+        8
+      ],
+      "rows": [
+        "...8888...",
+        "..899iji..",
+        "..877hhh..",
+        "..67667h..",
+        "..687hj6..",
+        "..jih676..",
+        "..hhh676..",
+        ".hhh767h66"
+      ],
+      "root": [
+        4,
+        7
+      ],
+      "plant": "vine_stump",
+      "pose": "Still",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "snapjaw_01",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        ".........ih.....",
+        ".....i..hjjjjh..",
+        ".....hhjjbbbbah.",
+        "....hjjbbbahha..",
+        "...hjbab..a.....",
+        "...jhba.........",
+        "...hbbb......a..",
+        "...hhbba...aba..",
+        "...hhhhabbbahhh.",
+        "....hiihhhhhii..",
+        ".....hhiiiiih...",
+        "...ijih.........",
+        ".....hi...iji...",
+        ".....hhi.i......",
+        ".....ihhi.......",
+        "......hhh......."
+      ],
+      "root": [
+        7,
+        15
+      ],
+      "plant": "snapjaw",
+      "pose": "Open",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "snapjaw_02",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        "................",
+        ".........ih.....",
+        ".....i..hjjjjh..",
+        ".....hhjjbbbbah.",
+        "....hjjbbbahha..",
+        "...hjbab..a.....",
+        "...hbba......a..",
+        "...hhbba...aba..",
+        "...hhhhabbbahhh.",
+        "....hiihhhhhii..",
+        ".....hhiiiiih...",
+        "...ijih.........",
+        ".....hi...iji...",
+        ".....hhi.i......",
+        ".....ihhi.......",
+        "......hhh......."
+      ],
+      "root": [
+        7,
+        15
+      ],
+      "plant": "snapjaw",
+      "pose": "Twitch",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "snapjaw_03",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        "................",
+        "................",
+        "..........h.....",
+        ".....hhhjjjhhh..",
+        "....hjjjhhhjjh..",
+        "...hjhbbbbbbbbh.",
+        "...hhba...a..a..",
+        "...hhbba...abb..",
+        "...hhhhbbbbbhhh.",
+        "....hiihhhhhii..",
+        ".....hhiiiiih...",
+        "...ijih.........",
+        ".....hi...iji...",
+        ".....hhi.i......",
+        ".....ihhi.......",
+        "......hhh......."
+      ],
+      "root": [
+        7,
+        15
+      ],
+      "plant": "snapjaw",
+      "pose": "Half shut",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "snapjaw_04",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        "................",
+        "................",
+        "................",
+        ".......hihhh....",
+        "....hjjjjjjjh...",
+        "....iiiiiiiiiih.",
+        "...hbbbiiibibbh.",
+        "....hhbbbbbbiih.",
+        "...hhhihbhiihh..",
+        "....hhhiiihhh...",
+        ".....hhh........",
+        "...ijih.........",
+        ".....hi...iji...",
+        ".....hhi.i......",
+        ".....ihhi.......",
+        "......hhh......."
+      ],
+      "root": [
+        7,
+        15
+      ],
+      "plant": "snapjaw",
+      "pose": "Snapped shut",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "shyleaf_01",
+      "size": [
+        16,
+        14
+      ],
+      "rows": [
+        "................",
+        "................",
+        "...j..j...j.....",
+        ".h.i..iihii.....",
+        "..j..j..i....j..",
+        "jii.ijiihiiji...",
+        "...j..j.j...ihh.",
+        ".jiihijihij.j.j.",
+        "....i...i..iii..",
+        ".....j..j.j..j..",
+        "...jiih.hhiii...",
+        "......hh.h......",
+        "......hhhh......",
+        ".......hh......."
+      ],
+      "root": [
+        7,
+        13
+      ],
+      "plant": "shyleaf",
+      "pose": "Spread",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "shyleaf_02",
+      "size": [
+        16,
+        14
+      ],
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "...j...hj.......",
+        "...ij.jih.j.....",
+        "..j.ijj.ijihjj..",
+        "..ij.iii.ij.i.j.",
+        "....i..jiii.jii.",
+        "..jii.i.j..i....",
+        ".....ji.h.j.ij..",
+        "......ihih.i....",
+        "......hhhh.j....",
+        ".......hh......."
+      ],
+      "root": [
+        7,
+        13
+      ],
+      "plant": "shyleaf",
+      "pose": "Curling",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "shyleaf_03",
+      "size": [
+        16,
+        14
+      ],
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "........j.......",
+        "...i.jjh.jhjj...",
+        "..jjj.hijiji.ij.",
+        "...iii..h..hj...",
+        ".....jihihj..j..",
+        "...jiihhhh.ii...",
+        ".......hh......."
+      ],
+      "root": [
+        7,
+        13
+      ],
+      "plant": "shyleaf",
+      "pose": "Folding",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "shyleaf_04",
+      "size": [
+        16,
+        14
+      ],
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "....ij.....ij...",
+        "...jh.i..ijijij.",
+        "..h..jhhhhj..h..",
+        ".......hh......."
+      ],
+      "root": [
+        7,
+        13
+      ],
+      "plant": "shyleaf",
+      "pose": "Folded flat",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "rainlily_01",
+      "size": [
+        11,
+        13
+      ],
+      "rows": [
+        "...........",
+        ".....f.....",
+        "....nan....",
+        "....dnd....",
+        "....dnd....",
+        ".....d.....",
+        ".....h.....",
+        ".....h.....",
+        "..j..h..j..",
+        "..i..h..i..",
+        "...i.h.i...",
+        "....ihi....",
+        ".....h....."
+      ],
+      "root": [
+        5,
+        12
+      ],
+      "plant": "rainlily",
+      "pose": "Closed bud",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "rainlily_02",
+      "size": [
+        11,
+        13
+      ],
+      "rows": [
+        "...........",
+        "....f.f....",
+        "....nan....",
+        "...nadan...",
+        "...ddndd...",
+        "....ddd....",
+        ".....h.....",
+        ".....h.....",
+        "..j..h..j..",
+        "..i..h..i..",
+        "...i.h.i...",
+        "....ihi....",
+        ".....h....."
+      ],
+      "root": [
+        5,
+        12
+      ],
+      "plant": "rainlily",
+      "pose": "Parting",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "rainlily_03",
+      "size": [
+        11,
+        13
+      ],
+      "rows": [
+        "...........",
+        "...........",
+        "..n..n..n..",
+        "..an.n.na..",
+        "...annna...",
+        "...ddadd...",
+        "....ddd....",
+        ".....h.....",
+        "..j..h..j..",
+        "..i..h..i..",
+        "...i.h.i...",
+        "....ihi....",
+        ".....h....."
+      ],
+      "root": [
+        5,
+        12
+      ],
+      "plant": "rainlily",
+      "pose": "Opening",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "rainlily_04",
+      "size": [
+        11,
+        13
+      ],
+      "rows": [
+        "...........",
+        ".....a.....",
+        ".aa.aaa.aa.",
+        ".naaaaaaan.",
+        "..nna9aan..",
+        "..aadadaa..",
+        ".dddaaaddd.",
+        ".....d.....",
+        "..j..h..j..",
+        "..i..h..i..",
+        "...i.h.i...",
+        "....ihi....",
+        ".....h....."
+      ],
+      "root": [
+        5,
+        12
+      ],
+      "plant": "rainlily",
+      "pose": "Fully open",
+      "biome": "thornvine_jungle"
+    },
+    {
+      "id": "purple_moss_small",
+      "plant": "purple_moss_small",
+      "size": [
+        5,
+        3
+      ],
+      "rows": [
+        ".r.r.",
+        "rqrqr",
+        "pqpqp"
+      ],
+      "root": [
+        2,
+        2
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "purple_moss_tall",
+      "plant": "purple_moss_tall",
+      "size": [
+        7,
+        4
+      ],
+      "rows": [
+        "..r.r..",
+        ".rqrqr.",
+        "rqeqrqr",
+        "pqpqpqp"
+      ],
+      "root": [
+        3,
+        3
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "moss_mound",
+      "plant": "moss_mound",
+      "size": [
+        9,
+        5
+      ],
+      "rows": [
+        "..rrr....",
+        ".rqqsrq..",
+        "rqqqqqqr.",
+        "pqqpqpqqr",
+        "p.pp.pp.p"
+      ],
+      "root": [
+        3,
+        4
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "veil_fern",
+      "plant": "veil_fern",
+      "size": [
+        9,
+        8
+      ],
+      "rows": [
+        ".....ss..",
+        "..ssff.s.",
+        ".sf.fsf.s",
+        "s.f.sfs.s",
+        "..fsfe.f.",
+        ".s.fef...",
+        "...fe....",
+        "...oe...."
+      ],
+      "root": [
+        4,
+        7
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "spore_stalks",
+      "plant": "spore_stalks",
+      "size": [
+        5,
+        10
+      ],
+      "rows": [
+        "..s..",
+        ".sqs.",
+        "..e..",
+        "s.e..",
+        "q.e.s",
+        "f.e.q",
+        ".fee.",
+        "..e..",
+        ".pep.",
+        "..p.."
+      ],
+      "root": [
+        2,
+        9
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "teal_tendrils",
+      "plant": "teal_tendrils",
+      "size": [
+        7,
+        6
+      ],
+      "rows": [
+        "....vv.",
+        ".vv...u",
+        "v...vu.",
+        ".vu.u..",
+        "..utu..",
+        "...t..."
+      ],
+      "root": [
+        3,
+        5
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "red_mushrooms",
+      "plant": "red_mushrooms",
+      "size": [
+        6,
+        5
+      ],
+      "rows": [
+        ".c....",
+        "cbb.c.",
+        ".a.cbb",
+        "cbb.a.",
+        ".a9a9."
+      ],
+      "root": [
+        3,
+        4
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "cream_mushrooms",
+      "plant": "cream_mushrooms",
+      "size": [
+        8,
+        9
+      ],
+      "rows": [
+        "..aaa...",
+        ".asssa..",
+        ".9fff9..",
+        "...a....",
+        "...a.aa.",
+        "...aasss",
+        "...a9ff9",
+        "...a..a.",
+        "..9a99a."
+      ],
+      "root": [
+        3,
+        8
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "inkcap",
+      "plant": "inkcap",
+      "size": [
+        4,
+        7
+      ],
+      "rows": [
+        ".p..",
+        ".pq.",
+        "opqo",
+        "opqo",
+        "o.oo",
+        ".a..",
+        ".9.."
+      ],
+      "root": [
+        1,
+        6
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "puffballs",
+      "plant": "puffballs",
+      "size": [
+        6,
+        4
+      ],
+      "rows": [
+        ".aa...",
+        "as9.aa",
+        "9s9as9",
+        ".9.99."
+      ],
+      "root": [
+        3,
+        3
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "rotten_stub",
+      "plant": "rotten_stub",
+      "size": [
+        9,
+        7
+      ],
+      "rows": [
+        "..889....",
+        ".8a988...",
+        ".67876...",
+        ".6787aaa.",
+        "aa67a9ff9",
+        "9f6776...",
+        ".66676..."
+      ],
+      "root": [
+        4,
+        6
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "moss_log",
+      "plant": "moss_log",
+      "size": [
+        16,
+        6
+      ],
+      "rows": [
+        "....rrr.........",
+        "..rqrqqqrr......",
+        ".qqqppqpqqp888..",
+        "7ppp777q6679aa97",
+        "777776677778a767",
+        ".6666666666666.."
+      ],
+      "root": [
+        7,
+        5
+      ],
+      "pose": "Still",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "spore_puff_01",
+      "plant": "spore_puff",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "......sssss.....",
+        "....saaafsss....",
+        "...saaassssfs...",
+        "...saafaafssf...",
+        "...ssaassssff...",
+        "....ssssssff....",
+        ".....sssfff.....",
+        ".......sss......",
+        ".......psp......"
+      ],
+      "root": [
+        8,
+        15
+      ],
+      "pose": "At rest",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "spore_puff_02",
+      "plant": "spore_puff",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "......ssss......",
+        "....saaafsss....",
+        "...saaassssss...",
+        "..saaasfssssfs..",
+        "..saasaaassssf..",
+        "..ssaaassfsssf..",
+        "..saaassssssff..",
+        "...sssfssssff...",
+        "....ssssssff....",
+        ".....sssfff.....",
+        ".......sss......",
+        ".......psp......"
+      ],
+      "root": [
+        8,
+        15
+      ],
+      "pose": "Swelling",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "spore_puff_03",
+      "plant": "spore_puff",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        "................",
+        ".......aa.......",
+        ".......a........",
+        "...ss......ss...",
+        "...s........s...",
+        "......aa........",
+        ".ff...........f.",
+        ".........ss...f.",
+        "................",
+        "...s........s...",
+        "...fsppppppsf...",
+        "...saappppsss...",
+        "....saasssss....",
+        ".....ffffff.....",
+        ".......sss......",
+        ".......psp......"
+      ],
+      "root": [
+        8,
+        15
+      ],
+      "pose": "Bursting spores",
+      "detached_components": [
+        [
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            11,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        [
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        [
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            7
+          ]
+        ],
+        [
+          [
+            9,
+            7
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      ],
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "spore_puff_04",
+      "plant": "spore_puff",
+      "size": [
+        16,
+        16
+      ],
+      "rows": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "...sffppppffs...",
+        "...sappppppss...",
+        "....faasssff....",
+        ".......psp......"
+      ],
+      "root": [
+        8,
+        15
+      ],
+      "pose": "Burst and flat",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "lantern_cap_01",
+      "plant": "lantern_cap",
+      "size": [
+        12,
+        13
+      ],
+      "rows": [
+        ".....ppp....",
+        "...qrrrqq...",
+        "..qrrrqroq..",
+        ".qrrqqqqqoo.",
+        "pqrqrqrqrqoo",
+        ".tttttttttt.",
+        "..tttttttt..",
+        "....tttt....",
+        ".....ff.....",
+        ".....ss.....",
+        ".....fs.....",
+        "....ffff....",
+        "....ppspp..."
+      ],
+      "root": [
+        6,
+        12
+      ],
+      "pose": "Dim",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "lantern_cap_02",
+      "plant": "lantern_cap",
+      "size": [
+        12,
+        13
+      ],
+      "rows": [
+        ".....ppp....",
+        "...qrrrqq...",
+        "..qrrrqroq..",
+        ".qrrqqqqqoo.",
+        "pqrqrqrqrqoo",
+        ".tuutvvtuut.",
+        "..tuutvuut..",
+        "....tuuu....",
+        ".....ff.....",
+        ".....ss.....",
+        ".....fs.....",
+        "....ffff....",
+        "....ppspp..."
+      ],
+      "root": [
+        6,
+        12
+      ],
+      "pose": "Brighter",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "lantern_cap_03",
+      "plant": "lantern_cap",
+      "size": [
+        12,
+        13
+      ],
+      "rows": [
+        ".....ppp....",
+        "...qrrrqq...",
+        "..qrrrqroq..",
+        ".qrrqqqqqoo.",
+        "pqrqrqrqrqoo",
+        ".tvatvatavt.",
+        "..tvvtavvt..",
+        "....tvvv....",
+        ".....ff.....",
+        ".....ss.....",
+        ".....fs.....",
+        "....ffff....",
+        "....ppspp..."
+      ],
+      "root": [
+        6,
+        12
+      ],
+      "pose": "Brightest",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "lantern_cap_04",
+      "plant": "lantern_cap",
+      "size": [
+        12,
+        13
+      ],
+      "rows": [
+        ".....ppp....",
+        "...qrrrqq...",
+        "..qrrrqroq..",
+        ".qrrqqqqqoo.",
+        "pqrqrqrqrqoo",
+        ".ttutuututt.",
+        "..ttutuutt..",
+        "....tuut....",
+        ".....ff.....",
+        ".....ss.....",
+        ".....fs.....",
+        "....ffff....",
+        "....ppspp..."
+      ],
+      "root": [
+        6,
+        12
+      ],
+      "pose": "Fading",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "moonbloom_01",
+      "plant": "moonbloom",
+      "size": [
+        13,
+        14
+      ],
+      "rows": [
+        ".............",
+        "......s......",
+        ".....aas.....",
+        ".....aaf.....",
+        ".....fff.....",
+        ".....fff.....",
+        "......u......",
+        "......u......",
+        "......u......",
+        "......u..u...",
+        "...vu.u.ut...",
+        "....vuu.t....",
+        ".....uut.....",
+        ".....tut....."
+      ],
+      "root": [
+        6,
+        13
+      ],
+      "pose": "Closed",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "moonbloom_02",
+      "plant": "moonbloom",
+      "size": [
+        13,
+        14
+      ],
+      "rows": [
+        ".............",
+        "....ss.ss....",
+        "....aafaa....",
+        "....sasas....",
+        ".....fff.....",
+        ".....fff.....",
+        "......u......",
+        "......u......",
+        "......u......",
+        "......u..u...",
+        "...vu.u.ut...",
+        "....vuu.t....",
+        ".....uut.....",
+        ".....tut....."
+      ],
+      "root": [
+        6,
+        13
+      ],
+      "pose": "Parting",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "moonbloom_03",
+      "plant": "moonbloom",
+      "size": [
+        13,
+        14
+      ],
+      "rows": [
+        ".............",
+        "...ss...ss...",
+        "..saas.saas..",
+        "..saa555aas..",
+        "...sfaaafs...",
+        "....fsssf....",
+        ".....fsf.....",
+        "......u......",
+        "......u......",
+        "......u..u...",
+        "...vu.u.ut...",
+        "....vuu.t....",
+        ".....uut.....",
+        ".....tut....."
+      ],
+      "root": [
+        6,
+        13
+      ],
+      "pose": "Opening",
+      "biome": "mirecap_grove"
+    },
+    {
+      "id": "moonbloom_04",
+      "plant": "moonbloom",
+      "size": [
+        13,
+        14
+      ],
+      "rows": [
+        "......s......",
+        ".....sas.....",
+        ".....aas.....",
+        ".sas.fff.sas.",
+        ".saasa9fsaas.",
+        "..sssfffsss..",
+        "...sasesas...",
+        "...sasusas...",
+        "....f.u.f....",
+        "......u..u...",
+        "...vu.u.ut...",
+        "....vuu.t....",
+        ".....uut.....",
+        ".....tut....."
+      ],
+      "root": [
+        6,
+        13
+      ],
+      "pose": "Fully open",
+      "biome": "mirecap_grove"
+    }
+  ]
+}

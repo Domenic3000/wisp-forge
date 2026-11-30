@@ -7,6 +7,7 @@
 #include "surf_ro"
 #include "bglayer"
 #include "seen"
+#include "foliage"
 layout(std430, set = 0, binding = 4) restrict writeonly buffer LightOut { vec4 l[]; } lo;
 layout(local_size_x = 16, local_size_y = 16) in;
 
@@ -77,6 +78,8 @@ void main() {
 		uint cc = qi < 0 ? 0u : world.cells[qi];
 		uint vt = (cc & 255u) != 0u ? (cc & 255u) : bgAtIdx(qi);
 		em += GLOW[vt];
+		// (a glowing drawn plant, foliage.gd "glow": its shining colours of the moment, in the open)
+		if ((cc & 255u) == 0u && (vt == M_FOLIAGE || vt == M_FOLIANIM)) em += folGlowAt(qi, q) * 0.8;
 	}
 	L += em * (16.0 / float(LS * LS)) * 0.16;
 

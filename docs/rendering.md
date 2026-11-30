@@ -110,7 +110,14 @@ Notes for development sessions on this part of the game. The rules that apply ev
   nothing where that frame is empty). "day" (Daybloom): closed at night, open by day, by the daylight at the cell
   (`dot(up, sunDir)`, fully open from 0.8). "loop" (Glow Bellflower): a frame every `ticks` (24, the user's 400 ms),
   each plant on its own beat. "brush" (Dandelion): the puff loosens (frame 2) with the mage within 9 cells of its root;
-  spent, its seeds fly (frame 3) while the mage is within 7, then it holds the spent head (frame 4).
+  spent, its seeds fly (frame 3) while the mage is within 7, then it holds the spent head (frame 4). Batch 2 (29 Nov):
+  "near" (Snapjaw, Shyleaf) closes a frame at a time as the mage comes within 8, 5 and 3 cells of its root (and 14 up
+  or down) and opens again as they go; "rain" (Rainlily) opens with the rain (P.p[3].z x 8: fully open from 0.375);
+  "night" (Moonbloom) is "day" the other way round. `folAnimPx` and `cellCoord` are in inc/foliage.comp, shared with
+  light.comp, so the picture and the light agree on the frame.
+- Glow (batch 2): a drawn plant's "glow" colours (foliage.gd; FOL_GLOW_S, FOL_GLOW_A) are drawn lit by themselves
+  (like a glowshroom), and light.comp adds 0.8 x each shining pixel's colour to the light around it (`folGlowAt`, only
+  where nothing stands in front). The Lantern Cap's gills light up and fade with its loop; the Moonbloom's petals glow.
 - `folShift`: each foliage cell leans -1, 0 or 1 picture pixels: the wind (main `wind`, sent as P.p[5].z, + toward
   screen right) and gusts running along the ground (two sines, about 3.7 s and 10 s), times its height above the
   plant's foot / 4, so the bottom two rows hold still and tall stems sway even in calm weather; and away from the mage
