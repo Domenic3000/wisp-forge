@@ -270,7 +270,26 @@ func run() -> void:
 		elif only == "rimefang":
 			_go(g.player.pos)
 			await _frames(60)
-			await _test_guardian_art("tundra", "rimefang")
+			await _test_guardian_art("tundra", "rimefang", [["charge wind-up", "charge", "windup", 20, "_wu"], ["charging", "charge", "go", 20, "_c"],
+				["rain wind-up", "rain", "windup", 20, "_hw1"], ["the ice rain", "rain", "go", 20, "_hw2"], ["just after a spit", "spit", "recover", 2, "_sp"],
+				["the roar", "roar", "recover", 2, "_ro"]])
+		elif only == "sunmane":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_guardian_art("savanna", "sunmane", [["charge wind-up", "charge", "windup", 20, "_wu"], ["charging", "charge", "go", 20, "_c"],
+				["slam wind-up", "slam", "windup", 20, "_sl1"], ["the slam's leap", "slam", "go", 20, "_sl1"], ["the landing", "slam", "recover", 2, "_sl2"],
+				["roar wind-up", "roar", "windup", 20, "_ro1"], ["the roar", "roar", "recover", 2, "_ro2"]])
+		elif only == "mycelord":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_guardian_art("grove", "mycelord", [["cloud wind-up", "cloud", "windup", 20, "_cl1"], ["the cloud let go", "cloud", "recover", 2, "_cl2"],
+				["ground burst wind-up", "erupt", "windup", 20, "_gb1"], ["the ground burst", "erupt", "go", 20, "_gb2"],
+				["spit wind-up", "spit", "windup", 20, "_sp1"], ["the spit", "spit", "recover", 2, "_sp2"]])
+		elif only == "skarn":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_guardian_art("mountain", "skarn", [["dive wind-up", "dive", "windup", 25, "_w1"], ["diving", "dive", "go", 20, "_d"],
+				["gust wind-up", "gust", "windup", 20, "_gu1"], ["the gust", "gust", "recover", 2, "_gu2"], ["dropping rocks", "rain", "go", 20, "_rd"]])
 		elif only == "viper":
 			_go(g.player.pos)
 			await _frames(60)

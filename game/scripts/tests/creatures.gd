@@ -2810,30 +2810,33 @@ func _test_brambelthorn() -> void:
 	_go(start_pos)
 
 
-## A guardian on four legs in the user's frames (30 Nov, `_guardian_frame`: Rimefang first): called at its altar and
-## fought as every guardian is (`_test_guardians` for its biome), then a long fight by you, its frames gathered
-## (enraged for the last part), and each of its states set up and its frame read. Picture <name>.png. Run alone
-## ("rimefang").
-func _test_guardian_art(bio: String, n: String) -> void:
+## A guardian in the user's frames (30 Nov: Rimefang, Sunmane, the Mycelord, Skarn): called at its altar and fought as
+## every guardian is (`_test_guardians` for its biome), then a long fight by you, its frames gathered (enraged for the
+## last part), and each of the states in `checks` ([what, move, act, ticks since it began (recover) or left (windup),
+## the frame's ending]) set up and its frame read (overlay `_boss_frame`). Picture <name>.png. Run alone ("rimefang",
+## "sunmane", "mycelord", "skarn").
+func _test_guardian_art(bio: String, n: String, checks: Array) -> void:
 	await _test_guardians([bio])
 	g.test_god = true
 	g.test_calm = false
 	g.enemies.clear()
 	g.projs.clear()
+	g.boss_clouds.clear()
 	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 40, 220, 90, 4)
 	var you_a: float = float(st.x + 20) / float(Defs.NS) * TAU
 	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
 	var gu_a: float = float(st.x + 110) / float(Defs.NS) * TAU
-	var gu = g.spawn_enemy("boss_" + bio, Vector2(cos(gu_a), sin(gu_a)) * (g.gpu.surf_at(gu_a).x + 16.0))
+	var air: float = 40.0 if String(Defs.BOSSES[bio]["go"]) == "fly" else 16.0
+	var gu = g.spawn_enemy("boss_" + bio, Vector2(cos(gu_a), sin(gu_a)) * (g.gpu.surf_at(gu_a).x + air))
 	gu.awake = true
 	var seen := {}
 	var shot := false
 	for f in 2100:
 		if f == 1500:
 			gu.hp = gu.max_hp * 0.4
-		var key: String = g.overlay._guardian_frame(gu, n)
+		var key: String = g.overlay._boss_frame(gu)
 		seen[key.trim_prefix(n)] = true
-		if not shot and (key.ends_with("_hw2") or key.ends_with("_c3") or key.ends_with("_sl2")):
+		if not shot and f > 200 and gu.act == "go":
 			shot = true
 			await _frames(1)
 			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join(n + ".png"))
@@ -2842,43 +2845,35 @@ func _test_guardian_art(bio: String, n: String) -> void:
 	var keys := seen.keys()
 	keys.sort()
 	var bad := []
-	var chk := func(what: String, got: String, want: String) -> void:
-		if got != n + want:
-			bad.append("%s showed %s" % [what, got])
 	gu.leaping = false
 	gu.air_on = false
 	gu.vx = 0.0
-	gu.act = "windup"
-	gu.act_len = 30
-	gu.act_t = 20
-	gu.move = "charge"
-	chk.call("charge wind-up", g.overlay._guardian_frame(gu, n), "_wu")
-	gu.act = "go"
-	chk.call("charging", g.overlay._guardian_frame(gu, n).left(len(n) + 2), "_c")
-	for mv in [["rain", "_hw1", "_hw2", ""], ["spit", "_wu", "", "_sp"], ["slam", "_sl1", "_sl1", "_sl2"], ["roar", "_ro", "", "_ro"]]:
-		if not g.overlay.tex.has(n + String(mv[1])):
-			continue
-		gu.move = mv[0]
-		gu.act = "windup"
-		chk.call(mv[0] + " wind-up", g.overlay._guardian_frame(gu, n), mv[1])
-		if mv[2] != "":
-			gu.act = "go"
-			chk.call(mv[0] + " going", g.overlay._guardian_frame(gu, n), mv[2])
-		if mv[3] != "":
-			gu.act = "recover"
-			gu.act_len = 30
-			gu.act_t = 28
-			chk.call(mv[0] + " just after", g.overlay._guardian_frame(gu, n), mv[3])
+	gu.asleep = false
+	gu.pose = ""
+	gu.doing = ""
+	for c in checks:
+		gu.move = c[1]
+		gu.act = c[2]
+		gu.act_len = 30
+		gu.act_t = (30 - int(c[3])) if c[2] == "recover" else int(c[3])
+		var got: String = g.overlay._boss_frame(gu)
+		if not got.begins_with(n + String(c[4])):
+			bad.append("%s showed %s" % [c[0], got])
 	gu.act = ""
 	gu.move = ""
 	gu.asleep = true
-	chk.call("asleep", g.overlay._guardian_frame(gu, n), "_s")
+	var zz: String = g.overlay._boss_frame(gu)
+	if not zz.begins_with(n + "_s"):
+		bad.append("asleep showed %s" % zz)
 	gu.asleep = false
-	var ok: bool = bad.is_empty() and keys.any(func(k): return String(k).begins_with("_w")) and keys.any(func(k): return String(k).begins_with("_c") or String(k).begins_with("_hw") or String(k).begins_with("_sl") or String(k) == "_sp")
-	_ok("%s fights in the user's frames: walks, winds up, and each of its moves" % Defs.BOSSES[bio]["name"], ok,
+	var calm := ["", "_i2", "_r", "_s", "_s1", "_s2", "_p1", "_p2"]
+	var moving: bool = keys.any(func(k): return String(k).begins_with("_w") or String(k).begins_with("_f") or String(k).begins_with("_g"))
+	var attacking: bool = keys.any(func(k): return not calm.has(String(k)) and not String(k).begins_with("_w") and not String(k).begins_with("_f"))
+	_ok("%s fights in the user's frames: moves, winds up, and each of its moves" % Defs.BOSSES[bio]["name"], bad.is_empty() and moving and attacking,
 		"in a fight %s%s; picture %s.png" % [", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else "", n])
 	g.enemies.clear()
 	g.projs.clear()
+	g.boss_clouds.clear()
 	_go(start_pos)
 
 

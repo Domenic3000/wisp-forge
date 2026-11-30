@@ -841,10 +841,11 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink",
 	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
 	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound",
-	"boss_marsh": "bogmother", "boss_forest": "brambel", "boss_tundra": "rimefang"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"boss_marsh": "bogmother", "boss_forest": "brambel", "boss_tundra": "rimefang", "boss_grove": "mycelord",
+	"boss_savanna": "sunmane", "boss_mountain": "skarn"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn guardians on four legs (and any drawn the same way): foe type -> the name its frames go by
 ## (`_guardian_frame`)
-const HAND_GUARDIANS := {"boss_tundra": "rimefang"}
+const HAND_GUARDIANS := {"boss_tundra": "rimefang", "boss_savanna": "sunmane", "boss_grove": "mycelord"}
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -871,6 +872,7 @@ const HAND_HANGERS := {"c_shardbat": true, "c_rimebat": true}
 ## each hand-drawn flier's timings in ticks, from its spec: asleep, perched and flying a frame, the dive a frame, and
 ## where in the wind-up (the share of it still to go) the second wind-up frame comes in
 const BIRD_TICKS := {
+	"skarn": {"s": 54, "p": 25, "f": 6.5, "d": 10, "w": 0.5, "glide": 300, "g": 18},   # (30 Nov, Skarn's spec: 900, 420, 110, 170, 300 ms)
 	"shardbat": {"s": 60, "p": 42, "f": 6.6, "d": 6, "w": 0.5},       # (30 Nov, its spec: 1000, 700, 110, 100 ms)
 	"rimebat": {"s": 39, "p": 27, "f": 6.0, "d": 8, "w": 0.5},        # (30 Nov, its spec: 650, 450, 100, 130 ms)
 	"vulture": {"s": 54, "p": 42, "f": 9.6, "d": 6, "w": 0.5, "glide": 300, "g": 30},  # (30 Nov, its spec: 900, 700, 160, 100, 500 ms; it soars)
@@ -1064,35 +1066,67 @@ func _guardian_frame(e, n: String) -> String:
 	var mk: String = String(e.move).rstrip("0123456789")
 	var ro: String = n + ("_ro1" if tex.has(n + "_ro1") else "_ro")
 	if e.act == "windup":
+		if mk == "cloud" and tex.has(n + "_cl1"):
+			return n + "_cl1"
+		if mk == "erupt" and tex.has(n + "_gb1"):
+			return n + "_gb1"
+		if mk == "spit" and tex.has(n + "_sp1"):
+			return n + "_sp1"
 		if mk == "rain" and tex.has(n + "_hw1"):
 			return n + "_hw1"
 		if mk == "slam" and tex.has(n + "_sl1"):
 			return n + "_sl1"
 		if mk == "roar" and tex.has(ro):
 			return ro
-		return n + "_wu"
+		return n + ("_wu" if tex.has(n + "_wu") else "")
 	if e.act == "go":
-		if mk == "charge":
+		if mk == "charge" and tex.has(n + "_c1"):
 			return n + "_c%d" % (1 + (t / 6) % 4)
+		if mk == "erupt" and tex.has(n + "_gb2"):
+			return n + "_gb2"
 		if mk == "rain" and tex.has(n + "_hw2"):
 			return n + "_hw2"
 		if mk == "slam" and tex.has(n + "_sl1"):
 			return n + "_sl1"
 	if e.act == "recover":
 		var since: int = e.act_len - e.act_t
+		if mk == "spit" and since < 10 and tex.has(n + "_sp2"):
+			return n + "_sp2"
 		if mk == "spit" and since < 10 and tex.has(n + "_sp"):
 			return n + "_sp"
+		if mk == "cloud" and since < 12 and tex.has(n + "_cl2"):
+			return n + "_cl2"
+		if mk == "erupt" and since < 20 and tex.has(n + "_gb2"):
+			return n + "_gb2"
 		if mk == "slam" and since < 14 and tex.has(n + "_sl2"):
 			return n + "_sl2"
 		if mk == "roar" and since < 24 and tex.has(ro):
 			return n + ("_ro2" if tex.has(n + "_ro2") else "_ro")
 		if since < 16:
 			return n + "_r"
-	if e.leaping or e.air_on:
+	if (e.leaping or e.air_on) and tex.has(n + "_c3"):
 		return n + "_c3"
 	if absf(e.vx) > 0.1:
 		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
 	return n + ("_i2" if (t / 23) % 2 == 1 else "")
+
+## Skarn's frame (30 Nov, the user's sheet, 72 x 48; timings from its spec): its gust, the great wingbeat drawn back
+## through the wind-up and the blast just after (14 ticks); dropping its rocks (the rain), talons open; else as any
+## hand-drawn bird (`_bird_frame`: flying, gliding as it soars and circles, winding up and diving, perched), asleep in
+## its one frame.
+func _skarn_frame(e) -> String:
+	var mk: String = String(e.move).rstrip("0123456789")
+	if e.asleep:
+		return "skarn_s1"
+	if mk == "gust":
+		if e.act == "windup":
+			return "skarn_gu1"
+		if e.act == "recover" and e.act_len - e.act_t < 14:
+			return "skarn_gu2"
+	if mk == "rain" and e.act == "go":
+		return "skarn_rd"
+	var k: String = _bird_frame(e, "skarn")
+	return "skarn_s1" if k.begins_with("skarn_s") else k
 
 ## Brambelthorn's frame (30 Nov, the user's sheets, 88 x 92, normal and below half health enraged (`brambelr`), the same
 ## row, frame and moment; timings from its spec in ticks): asleep, rooted still; winding up each move in its own first
@@ -1375,6 +1409,8 @@ func _boss_frame(e) -> String:
 		return _brambel_frame(e)
 	if HAND_GUARDIANS.has(e.type):
 		return _guardian_frame(e, HAND_GUARDIANS[e.type])
+	if e.type == "boss_mountain":
+		return _skarn_frame(e)
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):

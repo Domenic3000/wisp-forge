@@ -1,0 +1,430 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "rect [x,y,w,h], origin in pixel-edge coordinates from top left",
+  "palette": {
+    "transparent_id": 0,
+    "opaque": {
+      "ink": "#291F29",
+      "dark": "#473039",
+      "umber": "#624033",
+      "brown": "#815039",
+      "russet": "#9E613E",
+      "copper": "#B97C4C",
+      "tan": "#CD9865",
+      "buff": "#BA9B78",
+      "sand": "#D6BD95",
+      "cream": "#EFDBB4",
+      "ivory": "#FFF0CC",
+      "bronze": "#95612E",
+      "gold": "#DB9F43",
+      "sun": "#FFD673",
+      "fire": "#FF6B20",
+      "hot": "#FFDA69"
+    }
+  },
+  "creatures": {
+    "skarn": {
+      "name": "Skarn",
+      "biome": "mountain",
+      "facing": "right",
+      "frame_size": [
+        72,
+        48
+      ],
+      "sheet": "sheet.png",
+      "animations": {
+        "fly": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "frames/fly_01.png",
+              "rect": [
+                0,
+                0,
+                72,
+                48
+              ],
+              "pose": "Wings high",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                6,
+                1,
+                66,
+                41
+              ]
+            },
+            {
+              "file": "frames/fly_02.png",
+              "rect": [
+                72,
+                0,
+                72,
+                48
+              ],
+              "pose": "Drive",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                2,
+                11,
+                71,
+                39
+              ]
+            },
+            {
+              "file": "frames/fly_03.png",
+              "rect": [
+                144,
+                0,
+                72,
+                48
+              ],
+              "pose": "Wings low",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                8,
+                9,
+                68,
+                41
+              ]
+            },
+            {
+              "file": "frames/fly_04.png",
+              "rect": [
+                216,
+                0,
+                72,
+                48
+              ],
+              "pose": "Return",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                10,
+                7,
+                66,
+                39
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            24
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            120,
+            90,
+            120,
+            100
+          ]
+        },
+        "glide": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "frames/glide_01.png",
+              "rect": [
+                0,
+                48,
+                72,
+                48
+              ],
+              "pose": "Spread",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                1,
+                6,
+                71,
+                39
+              ]
+            },
+            {
+              "file": "frames/glide_02.png",
+              "rect": [
+                72,
+                48,
+                72,
+                48
+              ],
+              "pose": "Primary flex",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                2,
+                7,
+                71,
+                39
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            24
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            300,
+            300
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "frames/wind_up_01.png",
+              "rect": [
+                0,
+                96,
+                72,
+                48
+              ],
+              "pose": "Air brake",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                10,
+                2,
+                65,
+                45
+              ]
+            },
+            {
+              "file": "frames/wind_up_02.png",
+              "rect": [
+                72,
+                96,
+                72,
+                48
+              ],
+              "pose": "Tuck and pitch",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                9,
+                4,
+                66,
+                37
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            24
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            180
+          ]
+        },
+        "dive": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "frames/dive_01.png",
+              "rect": [
+                0,
+                144,
+                72,
+                48
+              ],
+              "pose": "Enter stoop",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                14,
+                2,
+                64,
+                39
+              ]
+            },
+            {
+              "file": "frames/dive_02.png",
+              "rect": [
+                72,
+                144,
+                72,
+                48
+              ],
+              "pose": "Steepen",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                18,
+                1,
+                61,
+                43
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            24
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            140,
+            200
+          ]
+        },
+        "gust": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "frames/gust_01.png",
+              "rect": [
+                0,
+                192,
+                72,
+                48
+              ],
+              "pose": "Gather air",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                7,
+                0,
+                67,
+                46
+              ]
+            },
+            {
+              "file": "frames/gust_02.png",
+              "rect": [
+                72,
+                192,
+                72,
+                48
+              ],
+              "pose": "Power downstroke",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                10,
+                7,
+                69,
+                47
+              ],
+              "game_event_hint_on_entry": "release_wing_gust"
+            }
+          ],
+          "origin": [
+            36,
+            24
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            130
+          ]
+        },
+        "rock_drop": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "frames/rock_drop_01.png",
+              "rect": [
+                0,
+                240,
+                72,
+                48
+              ],
+              "pose": "Open talons",
+              "grounded": false,
+              "occupied_bounds_xyxy": [
+                1,
+                5,
+                69,
+                41
+              ],
+              "game_event_hint_on_entry": "release_rock",
+              "release_origin_px": [
+                44,
+                37
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            24
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            200
+          ]
+        },
+        "perched": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "frames/perched_01.png",
+              "rect": [
+                0,
+                288,
+                72,
+                48
+              ],
+              "pose": "Watch",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                21,
+                11,
+                58,
+                48
+              ]
+            },
+            {
+              "file": "frames/perched_02.png",
+              "rect": [
+                72,
+                288,
+                72,
+                48
+              ],
+              "pose": "Breathe",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                21,
+                9,
+                58,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            420,
+            420
+          ]
+        },
+        "asleep": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "rect": [
+                0,
+                336,
+                72,
+                48
+              ],
+              "pose": "Head tucked",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                21,
+                16,
+                52,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            900
+          ]
+        }
+      }
+    }
+  },
+  "timing": "Adjustable preview durations. Game state selects poses and triggers rock release and the gust blast."
+}

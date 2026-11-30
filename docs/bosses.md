@@ -206,6 +206,11 @@ Notes for development sessions on this part of the game. The rules that apply ev
 - Rimefang (tundra): 72 x 44, overlay `_guardian_frame` (HAND_GUARDIANS), the picker for any guardian on four legs:
   walk, wind-up, charge, a howl through its ice rain, a spit, a slam, a roar, recover, asleep, each where it has the
   frames. Test "rimefang" (`_test_guardian_art`: its `_test_guardians` run, a fight, its states).
+- Sunmane (savanna, 72 x 48) and the Mycelord (grove, 56 x 72) go through `_guardian_frame` too (its spore cloud
+  `_cl1..2`, ground burst `_gb1..2` and two-frame spit `_sp1..2`); Skarn (mountain, 72 x 48) through `_skarn_frame`: its
+  gust and rock drop, else `_bird_frame` (BIRD_TICKS "skarn"). The sheets are turned into sprites by
+  art/work/bosses/build_guardian_sheet.py. Tests "sunmane", "mycelord", "skarn" (`_test_guardian_art` now reads
+  `_boss_frame` and takes each guardian's own states to check).
 - Brambelthorn (forest), renamed from Bramblehorn: the user's sheets, 88 x 92, normal and enraged (`brambelr`, below
   half health, `e.raged`), overlay `_brambel_frame`. His moves now (Defs.BOSSES "forest"): charge, erupt (root burst),
   slam, spit (his rose cannon: one "rosebolt"), spit2 (thorn spit: five "thorndart"s), cloud (petal storm: "petal", in

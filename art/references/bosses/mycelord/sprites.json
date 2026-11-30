@@ -1,0 +1,385 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "rect [x,y,w,h], origin in pixel-edge coordinates from top left",
+  "palette": {
+    "transparent_id": 0,
+    "opaque": {
+      "ink": "#241D34",
+      "deep": "#382440",
+      "aubergine": "#4E2E53",
+      "plum": "#6B3D70",
+      "violet": "#895297",
+      "mauve": "#AA71AD",
+      "lilac": "#C893C2",
+      "blush": "#DEB4D0",
+      "shadowspot": "#AB8995",
+      "ochre": "#D1AC9E",
+      "cream": "#F2D7B2",
+      "pale": "#FFF0D0",
+      "gill": "#234B52",
+      "jade": "#297D79",
+      "teal": "#44B8A4",
+      "aqua": "#79E8CB",
+      "spark": "#C9FFE4"
+    }
+  },
+  "creatures": {
+    "mycelord": {
+      "name": "The Mycelord",
+      "biome": "grove",
+      "facing": "right",
+      "frame_size": [
+        56,
+        72
+      ],
+      "sheet": "sheet.png",
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                56,
+                72
+              ],
+              "pose": "Resting",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                7,
+                5,
+                50,
+                72
+              ]
+            },
+            {
+              "file": "frames/idle_02.png",
+              "rect": [
+                56,
+                0,
+                56,
+                72
+              ],
+              "pose": "Gill breath",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                7,
+                4,
+                50,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            570,
+            570
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "frames/walk_01.png",
+              "rect": [
+                0,
+                72,
+                56,
+                72
+              ],
+              "pose": "Plant",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                7,
+                6,
+                51,
+                72
+              ]
+            },
+            {
+              "file": "frames/walk_02.png",
+              "rect": [
+                56,
+                72,
+                56,
+                72
+              ],
+              "pose": "Carry weight",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                7,
+                4,
+                50,
+                72
+              ]
+            },
+            {
+              "file": "frames/walk_03.png",
+              "rect": [
+                112,
+                72,
+                56,
+                72
+              ],
+              "pose": "Opposite plant",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                7,
+                6,
+                50,
+                72
+              ]
+            },
+            {
+              "file": "frames/walk_04.png",
+              "rect": [
+                168,
+                72,
+                56,
+                72
+              ],
+              "pose": "Drag and lift",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                7,
+                4,
+                50,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            240,
+            220,
+            240,
+            220
+          ]
+        },
+        "spore_cloud": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "frames/spore_cloud_01.png",
+              "rect": [
+                0,
+                144,
+                56,
+                72
+              ],
+              "pose": "Swell the cap",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                6,
+                1,
+                49,
+                72
+              ]
+            },
+            {
+              "file": "frames/spore_cloud_02.png",
+              "rect": [
+                56,
+                144,
+                56,
+                72
+              ],
+              "pose": "Vent spores",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                1,
+                10,
+                56,
+                72
+              ],
+              "game_event_hint_on_entry": "release_spore_cloud"
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            340,
+            200
+          ]
+        },
+        "ground_burst": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "frames/ground_burst_01.png",
+              "rect": [
+                0,
+                216,
+                56,
+                72
+              ],
+              "pose": "Lift root arms",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                6,
+                4,
+                51,
+                72
+              ]
+            },
+            {
+              "file": "frames/ground_burst_02.png",
+              "rect": [
+                56,
+                216,
+                56,
+                72
+              ],
+              "pose": "Plunge and erupt",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                2,
+                20,
+                55,
+                72
+              ],
+              "game_event_hint_on_entry": "erupt_mycelium",
+              "event_placement": "target_ground"
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            310,
+            260
+          ]
+        },
+        "spit": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "frames/spit_01.png",
+              "rect": [
+                0,
+                288,
+                56,
+                72
+              ],
+              "pose": "Gather spores",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                4,
+                5,
+                47,
+                72
+              ]
+            },
+            {
+              "file": "frames/spit_02.png",
+              "rect": [
+                56,
+                288,
+                56,
+                72
+              ],
+              "pose": "Release",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                8,
+                6,
+                56,
+                72
+              ],
+              "game_event_hint_on_entry": "spit_spore",
+              "release_origin_px": [
+                50,
+                34
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            130
+          ]
+        },
+        "recover": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "frames/recover_01.png",
+              "rect": [
+                0,
+                360,
+                56,
+                72
+              ],
+              "pose": "Sag and settle",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                8,
+                12,
+                51,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            340
+          ]
+        },
+        "asleep": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "frames/asleep_01.png",
+              "rect": [
+                0,
+                432,
+                56,
+                72
+              ],
+              "pose": "Cap lowered",
+              "grounded": true,
+              "occupied_bounds_xyxy": [
+                3,
+                19,
+                48,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            1100
+          ]
+        }
+      }
+    }
+  },
+  "timing": "Adjustable preview durations. Game state selects poses and triggers spore clouds, target-ground mycelium and spore projectiles."
+}
