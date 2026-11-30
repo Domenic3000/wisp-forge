@@ -49,8 +49,8 @@ static func make(seed: int, biome: String, dungeon: String) -> Dictionary:
 		"sentinel":
 			# a halberd: a lunging thrust, a leap and a landing slam, a thrown spectral spear
 			d.merge({"w": 14.0, "h": 30.0, "go": "walk", "speed": 1.0, "mouth": [10.0, 24.0],
-				"moves": {"lunge": {"v": 4.2}, "slam": {"far": true}, "spit": {"proj": "arrow", "n": 1, "spread": 0.0}, "summon": minions},
-				"rage": {"spit2": {"proj": "arrow", "n": 3, "spread": 0.12}}})
+				"moves": {"lunge": {"v": 4.2}, "slam": {"far": true}, "spit": {"proj": "spear", "n": 1, "spread": 0.0}, "summon": minions},
+				"rage": {"spit2": {"proj": "spear", "n": 3, "spread": 0.12}}})
 		"seer":
 			# a broken staff: a volley of the biome's shots, shards called down, a veil of spirit fog
 			d.merge({"w": 14.0, "h": 30.0, "go": "walk", "speed": 0.7, "mouth": [12.0, 36.0],

@@ -57,6 +57,8 @@ func _ready() -> void:
 		_gaps[hk] = _gaps[HAND_DRAWN[hk]]
 		_bounds[hk] = _bounds[HAND_DRAWN[hk]]
 	tex["door_open_30"] = ImageTexture.create_from_image(_door_open_image(30))
+	# (a spear with no thrower's colours: the bone crypt's, its default accent)
+	tex["fx_spear"] = ImageTexture.create_from_image(KeeperArt.spear("bone", Color("#68d9d1")))
 
 ## The summoned forge beside you (main `forge_at`, `forge_vis`): it rises out of the ground as it comes and
 ## sinks as it fades, its violet flame flickering on its own clock (`forge_t`)
@@ -1705,6 +1707,7 @@ func _boss_art(e) -> bool:
 		for kk in kf:
 			_make_tex(e.type + "_" + kk, kf[kk])
 			_gaps[e.type + "_" + kk] += 1.0
+		tex[e.type + "_spear"] = ImageTexture.create_from_image(KeeperArt.spear(String(kb["crypt"]), Color(String(kb["accent"]))))
 		_boss_made[e.type] = true
 		return true
 	if HAND_DRAWN.has(e.type):
@@ -2591,8 +2594,12 @@ func _draw_all() -> void:
 		if Defs.PROJ.has(pr["type"]) and Defs.PROJ[pr["type"]].has("spr") and pr["owner"] != "player":
 			# (30 Nov, Brambelthorn's rose bolt and thorn darts: the user's own pictures, turned along their flight,
 			# a bolt's two frames taking turns)
+			# (30 Nov, the foes' shots, the user's own: balls upright tumbling in their own frames, shards and the
+			# Sentinel's spear turned along their flight, the spear in its thrower's colours)
 			var sl: Array = Defs.PROJ[pr["type"]]["spr"]
-			var skey: String = sl[(game.frame / 6) % sl.size()]
+			var skey: String = sl[(game.frame / int(Defs.PROJ[pr["type"]].get("tick", 6))) % sl.size()]
+			if pr.has("skin") and tex.has(String(pr["skin"]) + "_spear"):
+				skey = String(pr["skin"]) + "_spear"
 			var pv: Vector2 = pr["vel"]
 			var pp: Vector2 = pr["pos"]
 			var ps: Vector2 = game.world_to_screen(pp)
@@ -2600,7 +2607,8 @@ func _draw_all() -> void:
 			var pt: Texture2D = tex[skey]
 			var plc: Color = _lit(ps)
 			plc = Color(maxf(plc.r, 0.75), maxf(plc.g, 0.75), maxf(plc.b, 0.75))
-			draw_set_transform(ps, atan2(pd2.y, pd2.x), Vector2.ONE / float(game.zoom))
+			var turn: bool = bool(Defs.PROJ[pr["type"]].get("turn", true))
+			draw_set_transform(ps.floor() if not turn else ps, atan2(pd2.y, pd2.x) if turn else 0.0, Vector2.ONE / float(game.zoom))
 			draw_texture(pt, -(pt.get_size() * 0.5).floor(), plc)
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			continue
@@ -2632,12 +2640,13 @@ func _draw_all() -> void:
 	# the skiff (over its riders: the hull hides their legs, the canopy is glass)
 	_draw_skiff()
 	tq = _part("draw: skiff", tq)
-	# wisp companion
+	# wisp companion (30 Nov, the user's own: a little blue spirit flame, four frames of 110 ms)
 	var ws: Vector2 = game.world_to_screen(game.wisp)
 	var wf := ws.floor()
-	draw_rect(Rect2(wf - Vector2(1, 0), Vector2(3, 1)), Color8(90, 170, 255, 200))
-	draw_rect(Rect2(wf - Vector2(0, 1), Vector2(1, 3)), Color8(90, 170, 255, 200))
-	draw_rect(Rect2(wf, Vector2.ONE), Color8(245, 252, 255))
+	var wtx: Texture2D = tex["wisp%d" % (1 + (game.frame / 7) % 4)]
+	draw_set_transform(wf, 0.0, Vector2.ONE / float(game.zoom))
+	draw_texture(wtx, -(wtx.get_size() * 0.5).floor())
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if game.wisp_ward_t <= 0 and game.player.items.has("wisp_ward"):
 		# (the Wisp Ward ready: a faint ring round the wisp)
 		var wr := 3.0 + 0.5 * sin(float(game.frame) * 0.08)

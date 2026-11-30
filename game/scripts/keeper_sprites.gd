@@ -90,3 +90,5 @@ const CRYPTS := {
 	"rot": ["#22241F", "#101713", "#343D2C", "#596345", "#90966D", "#414839", "#6C7358", "#A4A78A", "#80714F", "#B7AA78", "#DDD2A0", "#62513A", "#958057", "#C8B582", "#5A7532", "#A6D85C", "#D7EDB6"],
 	"ember": ["#281B21", "#140E14", "#4A2C35", "#75404A", "#A46662", "#423C40", "#706368", "#A5928D", "#8A685A", "#BF9B81", "#E8C8AB", "#724831", "#AB7045", "#DEA76E", "#8A492C", "#FF8752", "#FFC9B1"],
 }
+## the Sentinel's thrown spear (30 Nov, the user's own: 16 x 5, its head to the right), in the same slots
+const SPEAR := ["..........aa....", ".........agpqa..", "mnnmmnnmmnghppqa", "aaaaaaaaaaggaa..", "..........aa...."]

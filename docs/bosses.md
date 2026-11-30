@@ -144,6 +144,16 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the start in a chamber's bounds (asleep with you outside, wakes with you in, moves, in bounds, clear of the ground,
   falls, relic), and a relic's mods in `gear`; pictures `heart_<kind>.png`.
 
+## Foes' shots (30 Nov)
+- The user's own sprites for the shots (art/work/fx_build.py from art/references/fx/): venom, mudball, ice, rock,
+  sandball, spore as Defs.SPRITES "fx_*" and Defs.PROJ "spr" (with "tick", ticks a frame from their timings, and
+  "turn": the round ones upright in their own tumble frames, the ice shard and spears turned along their flight);
+  the Sentinel's thrown "spear" (a PROJ like the arrow: its light, its hit) in its thrower's crypt and accent
+  (FoeAI `shoot` marks a keeper's shot with its "skin"; overlay makes "<warden>_spear" with KeeperArt.spear; the
+  spear's slots are keeper_sprites.gd SPEAR, appended by fx_build.py). The wisp is the user's too ("wisp1".."4",
+  four frames of 7 ticks: overlay's companion, title_scene.gd). Test: "art" (every shot's frames loaded, one of each
+  hung in front of the mage: fx_shots.png).
+
 ## Wardens
 - The Fallen Keepers (30 Nov; the story says a warden is a fallen keeper, and the user chose "Fallen keepers" over
   the old creature bodies): wardens.gd `make` picks one of the user's three builds by the dungeon's seed (the Knight,

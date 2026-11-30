@@ -1,0 +1,101 @@
+{
+  "venom_glob": {
+    "strip": "strips/venom_glob.png",
+    "size": [
+      6,
+      6
+    ],
+    "frames": 2,
+    "frame_ms": 130,
+    "loop": true,
+    "pivot": [
+      3.0,
+      3.0
+    ]
+  },
+  "mud_ball": {
+    "strip": "strips/mud_ball.png",
+    "size": [
+      7,
+      7
+    ],
+    "frames": 2,
+    "frame_ms": 140,
+    "loop": true,
+    "pivot": [
+      3.5,
+      3.5
+    ]
+  },
+  "ice_shard": {
+    "strip": "strips/ice_shard.png",
+    "size": [
+      9,
+      5
+    ],
+    "frames": 1,
+    "frame_ms": null,
+    "loop": false,
+    "pivot": [
+      4.5,
+      2.5
+    ],
+    "orientation": "Right (+X) at zero rotation. Rotate to velocity."
+  },
+  "rock": {
+    "strip": "strips/rock.png",
+    "size": [
+      7,
+      7
+    ],
+    "frames": 2,
+    "frame_ms": 150,
+    "loop": true,
+    "pivot": [
+      3.5,
+      3.5
+    ]
+  },
+  "sand_ball": {
+    "strip": "strips/sand_ball.png",
+    "size": [
+      6,
+      6
+    ],
+    "frames": 2,
+    "frame_ms": 110,
+    "loop": true,
+    "pivot": [
+      3.0,
+      3.0
+    ]
+  },
+  "spore": {
+    "strip": "strips/spore.png",
+    "size": [
+      5,
+      5
+    ],
+    "frames": 2,
+    "frame_ms": 180,
+    "loop": true,
+    "pivot": [
+      2.5,
+      2.5
+    ]
+  },
+  "wisp": {
+    "strip": "strips/wisp.png",
+    "size": [
+      9,
+      9
+    ],
+    "frames": 4,
+    "frame_ms": 110,
+    "loop": true,
+    "pivot": [
+      4.5,
+      4.5
+    ]
+  }
+}

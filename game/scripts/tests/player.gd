@@ -2019,6 +2019,27 @@ func _test_art() -> void:
 	ar_p.floating = ar_saved[3]
 	ar_p.cast_frame = ar_saved[4]
 	ar_p.input.aim = ar_saved[5]
+	# (30 Nov, the foes' shots and the wisp, the user's own) every shot's frames and the wisp's are loaded; one of each
+	# shot hung in the air in front of him for a picture (fx_shots.png)
+	for ar_pk in Defs.PROJ:
+		for ar_sk in Defs.PROJ[ar_pk].get("spr", []):
+			if not g.overlay.tex.has(String(ar_sk)):
+				ar_bad.append("no picture %s" % ar_sk)
+	for ar_wk in 4:
+		if not g.overlay.tex.has("wisp%d" % (ar_wk + 1)):
+			ar_bad.append("no wisp%d" % (ar_wk + 1))
+	var ar_a: float = atan2(g.player.pos.y, g.player.pos.x)
+	var ar_up: Vector2 = g.player.pos.normalized()
+	var ar_shots := ["venom", "mudball", "ice", "rock", "sandball", "spore", "spear", "arrow"]
+	var ar_projs0: Array = g.projs.duplicate()
+	g.projs.clear()
+	for ar_si in ar_shots.size():
+		var ar_sp: Vector2 = g.player.pos + g.basis_r(ar_a) * (16.0 + 9.0 * float(ar_si)) + ar_up * (6.0 + 5.0 * float(ar_si % 2))
+		g.projs.append({"type": ar_shots[ar_si], "pos": ar_sp, "vel": g.basis_r(ar_a) * 0.001 - ar_up * 0.0005, "life": 9999, "owner": "enemy"})
+	g.time = g.towns.time_for_hour(g.player.pos, 12.0)
+	await _frames(2)
+	_shot("fx_shots.png")
+	g.projs = ar_projs0
 	var ar_want := {"walk": "mage_walk", "back": "mage_back", "stop": "mage_stop", "jump": "mage_jump", "fall": "mage_fall",
 		"float": "mage_float", "cast up": "mage_castup", "cast": "mage_cast2"}
 	for ar_w in ar_want:

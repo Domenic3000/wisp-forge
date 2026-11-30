@@ -31,6 +31,7 @@ var _shoot := []               # a shooting star: [x, y, vx, vy, age] in scene p
 var _next_shoot := 5.0
 var _motes := []               # [x, y, vy, age, life]
 var _rng := RandomNumberGenerator.new()
+var _wisp_tex := []
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -239,10 +240,18 @@ func _draw_wisp(s: float, src: float, dst: Vector2) -> void:
 	var p := (head + Vector2(120.0, -40.0)).lerp(circ, k)
 	var a := clampf(_wisp_t / 0.5, 0.0, 1.0)
 	var r := _px_rect(p, s, src, dst)
-	draw_circle(r.get_center(), s * 3.0, Color(0.5, 0.85, 1.0, 0.22 * a))
-	draw_rect(Rect2(r.position - Vector2(s, 0), Vector2(s * 3, s)), Color(0.55, 0.85, 1.0, a))
-	draw_rect(Rect2(r.position - Vector2(0, s), Vector2(s, s * 3)), Color(0.55, 0.85, 1.0, a))
-	draw_rect(r, Color(0.96, 1.0, 1.0, a))
+	draw_circle(r.get_center(), s * 4.0, Color(0.5, 0.85, 1.0, 0.18 * a))
+	# (the user's own wisp, 30 Nov: four frames of 110 ms)
+	if _wisp_tex.is_empty():
+		# (Defs looked up as the autoload it is, so this script compiles on its own: title_screen preloads it)
+		var defs = get_node_or_null("/root/Defs")
+		if defs == null:
+			return
+		for wi in 4:
+			_wisp_tex.append(defs.sprite_texture("wisp%d" % (wi + 1)))
+	var wt: Texture2D = _wisp_tex[int(_t / 0.11) % 4]
+	var wsz := wt.get_size()
+	draw_texture_rect(wt, Rect2(r.position - (wsz * 0.5).floor() * s, wsz * s), false, Color(1, 1, 1, a))
 
 ## the bolt he casts at Verdance as a journey starts: from the gem down to the planet, jagged, white in the middle and
 ## violet round it, a flash where it lands; fading over half a second (then held faint while the world loads)

@@ -3798,7 +3798,7 @@ func _update_projectiles() -> void:
 			_impact(pr, hit, hit_enemy, hit_m)
 			projs.remove_at(k)
 			continue
-		if pr["type"] == "arrow":
+		if pr["type"] == "arrow" or pr["type"] == "spear":
 			lights.append([pos, float(pd["light"]), pd["col"] * 0.85])
 			continue                  # an arrow glows faintly (spectral green) but doesn't spark
 		var col: Color = Defs.SPELLS[pr["type"]]["color"] if Defs.SPELLS.has(pr["type"]) else pd.get("col", Color(1, 0.35, 0.12))
@@ -3880,7 +3880,7 @@ func _impact(pr: Dictionary, hit: bool, e, hit_m) -> void:
 					en.slow = int(200 * rk)
 			if e != null:
 				_hurt_enemy(e, pd["dmg"], kb, 0.0)
-		"arrow":
+		"arrow", "spear":
 			if hit_m != null:
 				var av: Vector2 = pr["vel"]
 				var ha := atan2(hit_m.pos.y, hit_m.pos.x)

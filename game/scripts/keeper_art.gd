@@ -17,6 +17,20 @@ static func palette(crypt: String, accent: Color) -> Array:
 	cols[16] = li
 	return cols
 
+## the Sentinel's thrown spear in a crypt's colours and accent (the user's own, 16 x 5, its head to the right)
+static func spear(crypt: String, accent: Color) -> Image:
+	var pal := palette(crypt, accent)
+	var rows: Array = SPR.SPEAR
+	var img := Image.create(String(rows[0]).length() + 2, rows.size() + 2, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y in rows.size():
+		var line: String = rows[y]
+		for x in line.length():
+			var ch := line.unicode_at(x)
+			if ch != 46:
+				img.set_pixel(x + 1, y + 1, pal[ch - 97])
+	return img
+
 static func frames(build: String, crypt: String, accent: Color) -> Dictionary:
 	var pal := palette(crypt, accent)
 	var poses: Dictionary = SPR.BUILDS[build]

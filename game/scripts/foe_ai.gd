@@ -217,6 +217,8 @@ static func shoot(g, e, tgt, proj: String, n: int, spread: float, lead: float) -
 	var dir := (aim - from).normalized()
 	for k in n:
 		g._spawn_proj(proj, from, dir.rotated((float(k) - float(n - 1) * 0.5) * spread) * sp, "enemy")
+		if e.d.has("def") and e.d["def"]["body"].has("keeper"):
+			g.projs.back()["skin"] = e.type          # (a keeper's spear in its own colours: overlay)
 	g.audio.play("bow" if proj == "arrow" else "fire", from, 0.5)
 
 ## The swoop (bats): it hangs still a moment, screeching, then dives straight at you, then climbs away.
