@@ -1,0 +1,29 @@
+{
+  "seed": 6606,
+  "colors": {
+    "outline": "#28202d",
+    "eye": "#251d29",
+    "mouth": "#734b43",
+    "metal_shadow": "#565467",
+    "metal": "#9699a6",
+    "metal_light": "#e0ddd5",
+    "skin_shadow": "#aa7560",
+    "skin": "#dfac86",
+    "skin_light": "#f4cfaa",
+    "hair_shadow": "#49302c",
+    "hair": "#805336",
+    "hair_light": "#b7834c",
+    "shirt_shadow": "#764337",
+    "shirt": "#b16b47",
+    "shirt_light": "#d89b65",
+    "pants_shadow": "#382a2e",
+    "pants": "#65503f",
+    "pants_light": "#8a7355",
+    "accessory_shadow": "#85633c",
+    "accessory": "#bc9256",
+    "accessory_light": "#e1bd7c",
+    "leather_shadow": "#482a29",
+    "leather": "#805039",
+    "leather_light": "#ac7850"
+  }
+}

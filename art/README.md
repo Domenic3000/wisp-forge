@@ -376,7 +376,15 @@ recovery; after a lunge, the recovery 10; for 30 ticks after it catches a frog (
 crawling, four frames by distance; still, the two idle frames 20 ticks each. Test: "viper" (tests/creatures.gd
 `_test_viper`).
 
-## The villagers (28 Nov)
+## The villagers (28 Nov; 23 x 24 since 30 Nov)
+**At 23 x 24 (30 Nov).** With the doors at 28 and the mage's redesign at about 25 tall, the user: "do you tnink the
+villagers, and door ways are a little short now?", then "give me the new table for the villagers", and sent both
+families redrawn at 23 x 24 (the standing figure 23 tall, soles on the bottom row, the same 19 poses, palette slots
+and schema; `art/references/villagers/23x24/`, `art/references/guards/23x24/`). `build_villagers24.py` writes
+folk_sprites.gd from them; the guards' attack is the user's own now (31 wide, the weapon reaching out on the right;
+padded 8 on the left so it's centred on the same feet, 39 wide), not guard_draw.py's. A villager's body stays 17 tall
+(towns.gd `_add`; at 20, two folk put on one spot never stepped apart); the picture stands on its feet. The 19 x 21 sets and their notes below are kept for history.
+
 The user's own family (`art/references/villagers/`: six roles, 19 x 21 frames, the same 19 poses each, palette-ID
 atlases and a palette schema). `build_villagers.py` writes `game/scripts/folk_sprites.gd` (each pose as rows of
 palette slots) and the palette families; folk_art.gd `frames` draws a person in their own colours from their seed

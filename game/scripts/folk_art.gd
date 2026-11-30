@@ -48,7 +48,8 @@ const POSES := {
 ## mail, and a spear held upright (thrust out level in "jab")
 const TABARD := ["#8a2a2a", "#2a4a8a", "#2a6a3a", "#7a5a1a", "#5a2a6a"]
 
-## The user's own villagers (28 Nov: six roles drawn with palette slots, folk_sprites.gd): which of them a person of
+## The user's own villagers (28 Nov: six roles drawn with palette slots, folk_sprites.gd; redrawn at 23 x 24 on 30 Nov,
+## a touch shorter than the mage, with the doors at 28): which of them a person of
 ## this role is. Ordinary folk are townsfolk, a third of them farmers (by their seed); keepers by their trade; the folk
 ## of outposts and stations ("" or "outpost") the outpost folk. A guard (28 Nov, the user's guard: the same person with
 ## a spear and shield or a sword and shield, by their seed) has a four-frame attack (overlay `_folk_frame`).
@@ -99,8 +100,9 @@ static func _drawn_frames(fseed: int, ar: String) -> Dictionary:
 	var out := {}
 	for pk in poses:
 		var rows: Array = poses[pk]
-		# (a guard's attack frames are wider than the rest, the feet in the same place: centred the same)
-		var img := Image.create(String(rows[0]).length(), H, false, Image.FORMAT_RGBA8)
+		# (a guard's attack frames are wider than the rest, the feet in the same place: centred the same; the user's
+		# frames are 23 x 24 since 30 Nov, the grown ones still 19 x 21: each picture as tall as its rows)
+		var img := Image.create(String(rows[0]).length(), rows.size(), false, Image.FORMAT_RGBA8)
 		img.fill(Color(0, 0, 0, 0))
 		for y in rows.size():
 			var line: String = rows[y]

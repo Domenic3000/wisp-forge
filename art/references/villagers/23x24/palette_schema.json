@@ -1,0 +1,614 @@
+{
+  "schema": "wisp-forge-villager-palette/1",
+  "encoding": {
+    "format": "RGBA8",
+    "red": "palette ID",
+    "green": 0,
+    "blue": 0,
+    "alpha": [
+      0,
+      255
+    ],
+    "transparent_rgb": "ignore"
+  },
+  "slot_to_id": {
+    "outline": 1,
+    "skin_shadow": 2,
+    "skin": 3,
+    "skin_light": 4,
+    "hair_shadow": 5,
+    "hair": 6,
+    "hair_light": 7,
+    "shirt_shadow": 8,
+    "shirt": 9,
+    "shirt_light": 10,
+    "pants_shadow": 11,
+    "pants": 12,
+    "pants_light": 13,
+    "accessory_shadow": 14,
+    "accessory": 15,
+    "accessory_light": 16,
+    "leather_shadow": 17,
+    "leather": 18,
+    "leather_light": 19,
+    "metal_shadow": 20,
+    "metal": 21,
+    "metal_light": 22,
+    "eye": 23,
+    "mouth": 24
+  },
+  "id_to_slot": {
+    "1": "outline",
+    "2": "skin_shadow",
+    "3": "skin",
+    "4": "skin_light",
+    "5": "hair_shadow",
+    "6": "hair",
+    "7": "hair_light",
+    "8": "shirt_shadow",
+    "9": "shirt",
+    "10": "shirt_light",
+    "11": "pants_shadow",
+    "12": "pants",
+    "13": "pants_light",
+    "14": "accessory_shadow",
+    "15": "accessory",
+    "16": "accessory_light",
+    "17": "leather_shadow",
+    "18": "leather",
+    "19": "leather_light",
+    "20": "metal_shadow",
+    "21": "metal",
+    "22": "metal_light",
+    "23": "eye",
+    "24": "mouth"
+  },
+  "families": {
+    "skin": [
+      {
+        "name": "light warm",
+        "shadow": "#aa7560",
+        "base": "#dfac86",
+        "light": "#f4cfaa"
+      },
+      {
+        "name": "rosy",
+        "shadow": "#a36457",
+        "base": "#d7957c",
+        "light": "#edb79a"
+      },
+      {
+        "name": "golden tan",
+        "shadow": "#926041",
+        "base": "#c68d60",
+        "light": "#e4b483"
+      },
+      {
+        "name": "olive brown",
+        "shadow": "#754e3b",
+        "base": "#a57654",
+        "light": "#c49a70"
+      },
+      {
+        "name": "warm brown",
+        "shadow": "#6a3f31",
+        "base": "#9a6246",
+        "light": "#c18b61"
+      },
+      {
+        "name": "deep brown",
+        "shadow": "#49302b",
+        "base": "#744c3d",
+        "light": "#9d7154"
+      }
+    ],
+    "hair": [
+      {
+        "name": "black",
+        "shadow": "#211d27",
+        "base": "#38323c",
+        "light": "#5b535f"
+      },
+      {
+        "name": "dark brown",
+        "shadow": "#35282b",
+        "base": "#5e3d32",
+        "light": "#8d6241"
+      },
+      {
+        "name": "brown",
+        "shadow": "#49302c",
+        "base": "#805336",
+        "light": "#b7834c"
+      },
+      {
+        "name": "auburn",
+        "shadow": "#602f2b",
+        "base": "#a65335",
+        "light": "#d0834e"
+      },
+      {
+        "name": "blond",
+        "shadow": "#8a6945",
+        "base": "#c4a66b",
+        "light": "#e5cf94"
+      },
+      {
+        "name": "grey",
+        "shadow": "#57525d",
+        "base": "#8c8790",
+        "light": "#bbb5be"
+      },
+      {
+        "name": "white",
+        "shadow": "#8d8791",
+        "base": "#cdc8c4",
+        "light": "#eee6d9"
+      },
+      {
+        "name": "chestnut",
+        "shadow": "#4d292c",
+        "base": "#7e4540",
+        "light": "#b77755"
+      }
+    ],
+    "shirt": [
+      {
+        "name": "blue",
+        "shadow": "#30475f",
+        "base": "#4e789b",
+        "light": "#82a8bd"
+      },
+      {
+        "name": "sage",
+        "shadow": "#3c5343",
+        "base": "#668465",
+        "light": "#99b58a"
+      },
+      {
+        "name": "burgundy",
+        "shadow": "#633541",
+        "base": "#9c5966",
+        "light": "#c78b93"
+      },
+      {
+        "name": "violet",
+        "shadow": "#4f3b61",
+        "base": "#7a658d",
+        "light": "#ae94bb"
+      },
+      {
+        "name": "teal",
+        "shadow": "#2e5157",
+        "base": "#4a8182",
+        "light": "#7ab5ad"
+      },
+      {
+        "name": "rust",
+        "shadow": "#764337",
+        "base": "#b16b47",
+        "light": "#d89b65"
+      },
+      {
+        "name": "linen",
+        "shadow": "#80735c",
+        "base": "#b6a98a",
+        "light": "#ddd4b6"
+      },
+      {
+        "name": "indigo",
+        "shadow": "#333951",
+        "base": "#535d85",
+        "light": "#8991b2"
+      }
+    ],
+    "pants": [
+      {
+        "name": "brown",
+        "shadow": "#382a2e",
+        "base": "#65503f",
+        "light": "#8a7355"
+      },
+      {
+        "name": "slate",
+        "shadow": "#2c2939",
+        "base": "#4e4d60",
+        "light": "#76768a"
+      },
+      {
+        "name": "navy",
+        "shadow": "#252b3c",
+        "base": "#3b4a63",
+        "light": "#61758c"
+      },
+      {
+        "name": "olive",
+        "shadow": "#34342b",
+        "base": "#575b40",
+        "light": "#7e835c"
+      },
+      {
+        "name": "umber",
+        "shadow": "#422a2d",
+        "base": "#724736",
+        "light": "#9b6b4b"
+      },
+      {
+        "name": "charcoal",
+        "shadow": "#252331",
+        "base": "#41404d",
+        "light": "#676371"
+      }
+    ],
+    "accessory": [
+      {
+        "name": "canvas",
+        "shadow": "#8a7357",
+        "base": "#bcaa84",
+        "light": "#e0d1a7"
+      },
+      {
+        "name": "moss",
+        "shadow": "#4c5738",
+        "base": "#829059",
+        "light": "#b1bf7a"
+      },
+      {
+        "name": "brick",
+        "shadow": "#6c3a39",
+        "base": "#a86352",
+        "light": "#d79a75"
+      },
+      {
+        "name": "slate blue",
+        "shadow": "#3b4c64",
+        "base": "#647f9d",
+        "light": "#98b4c7"
+      },
+      {
+        "name": "plum",
+        "shadow": "#53394d",
+        "base": "#855c78",
+        "light": "#b58aa0"
+      },
+      {
+        "name": "ochre",
+        "shadow": "#85633c",
+        "base": "#bc9256",
+        "light": "#e1bd7c"
+      }
+    ],
+    "leather": [
+      {
+        "name": "dark leather",
+        "shadow": "#30252b",
+        "base": "#594032",
+        "light": "#876043"
+      },
+      {
+        "name": "warm leather",
+        "shadow": "#482a29",
+        "base": "#805039",
+        "light": "#ac7850"
+      },
+      {
+        "name": "worn leather",
+        "shadow": "#514033",
+        "base": "#8a7050",
+        "light": "#b39a70"
+      }
+    ]
+  },
+  "fixed_colors": {
+    "outline": "#28202d",
+    "eye": "#251d29",
+    "mouth": "#734b43",
+    "metal_shadow": "#565467",
+    "metal": "#9699a6",
+    "metal_light": "#e0ddd5"
+  },
+  "group_order": [
+    "skin",
+    "hair",
+    "shirt",
+    "pants",
+    "accessory",
+    "leather"
+  ],
+  "prng": {
+    "algorithm": "xorshift32",
+    "seed_type": "uint32",
+    "zero_seed_fallback": 1831565813,
+    "initialization": "state = seed & 0xffffffff; replace zero with zero_seed_fallback",
+    "next": [
+      "state ^= (state << 13) & 0xffffffff",
+      "state ^= state >> 17",
+      "state ^= (state << 5) & 0xffffffff",
+      "state &= 0xffffffff"
+    ],
+    "choice": "For each group in group_order, choose family[next() % family.length].",
+    "shades": "Map choice.shadow/base/light to group_shadow/group/group_light."
+  },
+  "person_color_rule": "Resolve once from a persistent person seed, then reuse for every frame.",
+  "viewer_configuration": {
+    "palette_ids": {
+      "outline": 1,
+      "skin_shadow": 2,
+      "skin": 3,
+      "skin_light": 4,
+      "hair_shadow": 5,
+      "hair": 6,
+      "hair_light": 7,
+      "shirt_shadow": 8,
+      "shirt": 9,
+      "shirt_light": 10,
+      "pants_shadow": 11,
+      "pants": 12,
+      "pants_light": 13,
+      "accessory_shadow": 14,
+      "accessory": 15,
+      "accessory_light": 16,
+      "leather_shadow": 17,
+      "leather": 18,
+      "leather_light": 19,
+      "metal_shadow": 20,
+      "metal": 21,
+      "metal_light": 22,
+      "eye": 23,
+      "mouth": 24
+    },
+    "families": {
+      "skin": [
+        {
+          "name": "light warm",
+          "shadow": "#aa7560",
+          "base": "#dfac86",
+          "light": "#f4cfaa"
+        },
+        {
+          "name": "rosy",
+          "shadow": "#a36457",
+          "base": "#d7957c",
+          "light": "#edb79a"
+        },
+        {
+          "name": "golden tan",
+          "shadow": "#926041",
+          "base": "#c68d60",
+          "light": "#e4b483"
+        },
+        {
+          "name": "olive brown",
+          "shadow": "#754e3b",
+          "base": "#a57654",
+          "light": "#c49a70"
+        },
+        {
+          "name": "warm brown",
+          "shadow": "#6a3f31",
+          "base": "#9a6246",
+          "light": "#c18b61"
+        },
+        {
+          "name": "deep brown",
+          "shadow": "#49302b",
+          "base": "#744c3d",
+          "light": "#9d7154"
+        }
+      ],
+      "hair": [
+        {
+          "name": "black",
+          "shadow": "#211d27",
+          "base": "#38323c",
+          "light": "#5b535f"
+        },
+        {
+          "name": "dark brown",
+          "shadow": "#35282b",
+          "base": "#5e3d32",
+          "light": "#8d6241"
+        },
+        {
+          "name": "brown",
+          "shadow": "#49302c",
+          "base": "#805336",
+          "light": "#b7834c"
+        },
+        {
+          "name": "auburn",
+          "shadow": "#602f2b",
+          "base": "#a65335",
+          "light": "#d0834e"
+        },
+        {
+          "name": "blond",
+          "shadow": "#8a6945",
+          "base": "#c4a66b",
+          "light": "#e5cf94"
+        },
+        {
+          "name": "grey",
+          "shadow": "#57525d",
+          "base": "#8c8790",
+          "light": "#bbb5be"
+        },
+        {
+          "name": "white",
+          "shadow": "#8d8791",
+          "base": "#cdc8c4",
+          "light": "#eee6d9"
+        },
+        {
+          "name": "chestnut",
+          "shadow": "#4d292c",
+          "base": "#7e4540",
+          "light": "#b77755"
+        }
+      ],
+      "shirt": [
+        {
+          "name": "blue",
+          "shadow": "#30475f",
+          "base": "#4e789b",
+          "light": "#82a8bd"
+        },
+        {
+          "name": "sage",
+          "shadow": "#3c5343",
+          "base": "#668465",
+          "light": "#99b58a"
+        },
+        {
+          "name": "burgundy",
+          "shadow": "#633541",
+          "base": "#9c5966",
+          "light": "#c78b93"
+        },
+        {
+          "name": "violet",
+          "shadow": "#4f3b61",
+          "base": "#7a658d",
+          "light": "#ae94bb"
+        },
+        {
+          "name": "teal",
+          "shadow": "#2e5157",
+          "base": "#4a8182",
+          "light": "#7ab5ad"
+        },
+        {
+          "name": "rust",
+          "shadow": "#764337",
+          "base": "#b16b47",
+          "light": "#d89b65"
+        },
+        {
+          "name": "linen",
+          "shadow": "#80735c",
+          "base": "#b6a98a",
+          "light": "#ddd4b6"
+        },
+        {
+          "name": "indigo",
+          "shadow": "#333951",
+          "base": "#535d85",
+          "light": "#8991b2"
+        }
+      ],
+      "pants": [
+        {
+          "name": "brown",
+          "shadow": "#382a2e",
+          "base": "#65503f",
+          "light": "#8a7355"
+        },
+        {
+          "name": "slate",
+          "shadow": "#2c2939",
+          "base": "#4e4d60",
+          "light": "#76768a"
+        },
+        {
+          "name": "navy",
+          "shadow": "#252b3c",
+          "base": "#3b4a63",
+          "light": "#61758c"
+        },
+        {
+          "name": "olive",
+          "shadow": "#34342b",
+          "base": "#575b40",
+          "light": "#7e835c"
+        },
+        {
+          "name": "umber",
+          "shadow": "#422a2d",
+          "base": "#724736",
+          "light": "#9b6b4b"
+        },
+        {
+          "name": "charcoal",
+          "shadow": "#252331",
+          "base": "#41404d",
+          "light": "#676371"
+        }
+      ],
+      "accessory": [
+        {
+          "name": "canvas",
+          "shadow": "#8a7357",
+          "base": "#bcaa84",
+          "light": "#e0d1a7"
+        },
+        {
+          "name": "moss",
+          "shadow": "#4c5738",
+          "base": "#829059",
+          "light": "#b1bf7a"
+        },
+        {
+          "name": "brick",
+          "shadow": "#6c3a39",
+          "base": "#a86352",
+          "light": "#d79a75"
+        },
+        {
+          "name": "slate blue",
+          "shadow": "#3b4c64",
+          "base": "#647f9d",
+          "light": "#98b4c7"
+        },
+        {
+          "name": "plum",
+          "shadow": "#53394d",
+          "base": "#855c78",
+          "light": "#b58aa0"
+        },
+        {
+          "name": "ochre",
+          "shadow": "#85633c",
+          "base": "#bc9256",
+          "light": "#e1bd7c"
+        }
+      ],
+      "leather": [
+        {
+          "name": "dark leather",
+          "shadow": "#30252b",
+          "base": "#594032",
+          "light": "#876043"
+        },
+        {
+          "name": "warm leather",
+          "shadow": "#482a29",
+          "base": "#805039",
+          "light": "#ac7850"
+        },
+        {
+          "name": "worn leather",
+          "shadow": "#514033",
+          "base": "#8a7050",
+          "light": "#b39a70"
+        }
+      ]
+    },
+    "fixed_colors": {
+      "outline": "#28202d",
+      "eye": "#251d29",
+      "mouth": "#734b43",
+      "metal_shadow": "#565467",
+      "metal": "#9699a6",
+      "metal_light": "#e0ddd5"
+    },
+    "group_order": [
+      "skin",
+      "hair",
+      "shirt",
+      "pants",
+      "accessory",
+      "leather"
+    ],
+    "zero_seed_fallback": 1831565813
+  }
+}

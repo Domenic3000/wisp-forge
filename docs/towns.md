@@ -13,7 +13,7 @@ Notes for development sessions on this part of the game. The rules that apply ev
   house their `job`; `MAX_FOLK`), each put where `want_place(v, hour)` says: home asleep 22-6, some still in bed
   before 7, the job 9-16 (three in four), the tavern of an evening if there is one, else the street. `hour_at(p)`
   is the local hour (noon = sun overhead; `time_for_hour` for tests). main `Villager` (a Body): seed -> look
-  (folk_art.gd `frames`: a 19 x 21 figure from parts, the same draws from the seed as the old 13-wide one; every
+  (folk_art.gd `frames`: the user's own 23 x 24 figures since 30 Nov, art/README.md "The villagers"; else a 19 x 21 figure from parts, the same draws from the seed as the old 13-wide one; every
   frame is the same parts in a pose from `POSES`, overlay caches "folk_<seed>_<frame>" and `_folk_frame` picks:
   user, 26 Nov, "villagers are still basic animations": a four-step walk with the body down a pixel at each
   stride, running from a foe with both arms up, talking with a hand out then at the chest, a keeper waving as you

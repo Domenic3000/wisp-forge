@@ -264,7 +264,7 @@ func _add(t: Dictionary, h: Dictionary, job: Dictionary, fseed: int, role: Strin
 	v.job = job
 	v.name = FolkArt.name_for(fseed)
 	v.w = 7.0
-	v.h = 17.0
+	v.h = 17.0             # (the body; the picture stands on its feet, 24 tall since 30 Nov: 20 here kept two folk on one spot)
 	v.step_h = 3
 	v.idle_t = randi_range(30, 200)
 	v.facing = 1 if randf() < 0.5 else -1
