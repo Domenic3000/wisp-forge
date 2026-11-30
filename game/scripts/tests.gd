@@ -263,6 +263,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_bogmother()
+		elif only == "brambelthorn":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_brambelthorn()
 		elif only == "viper":
 			_go(g.player.pos)
 			await _frames(60)

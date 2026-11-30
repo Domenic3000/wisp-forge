@@ -715,7 +715,8 @@ static func _strike(g, e, tgt, dx: float, dy: float, dist: float, k: String, pr:
 				FoeAI.puff(g, m.pos, e.d["def"]["col"])
 			FoeAI.start(e, "recover", 30)
 		"cloud":
-			g.boss_clouds.append({"pos": tgt.pos, "r": float(pr.get("r", 22.0)), "t": int(pr.get("t", 300)), "col": e.d["def"].get("col", Color(0.8, 0.5, 1.0))})
+			g.boss_clouds.append({"pos": tgt.pos, "r": float(pr.get("r", 22.0)), "t": int(pr.get("t", 300)), "col": pr.get("col", e.d["def"].get("col", Color(0.8, 0.5, 1.0))),
+				"petal": pr.get("petal", false)})
 			FoeAI.start(e, "recover", 24)
 		"dive":
 			e.aim = (tgt.pos - e.pos).normalized()
@@ -897,7 +898,13 @@ static func update_clouds(g) -> void:
 		c["t"] = int(c["t"]) - 1
 		var p: Vector2 = c["pos"]
 		var r: float = c["r"]
-		if randf() < 0.7:
+		if c.get("petal", false):
+			# (Brambelthorn's petal storm, 30 Nov: petals in his rose's colours whirling round it)
+			var pa: float = float(g.frame) * 0.09 + randf() * TAU
+			var po: Vector2 = Vector2(cos(pa), sin(pa)) * r * (0.3 + randf() * 0.7)
+			g._particle(p + po, Vector2(-sin(pa), cos(pa)) * 0.9 + Vector2(randf() - 0.5, randf() - 0.5) * 0.3, 30 + randi() % 20,
+				[Color("#742341"), Color("#a7334d"), Color("#f37b7c")][randi() % 3], false, 0.0)
+		elif randf() < 0.7:
 			var o := Vector2(randf() - 0.5, randf() - 0.5) * r * 2.0
 			if o.length() < r:
 				g._particle(p + o, Vector2(randf() - 0.5, randf() - 0.5) * 0.15, 40 + randi() % 30, c["col"], true, 0.0)

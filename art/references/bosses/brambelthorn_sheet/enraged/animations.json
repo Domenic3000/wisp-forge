@@ -1,0 +1,696 @@
+{
+  "name": "Brambelthorn \u00b7 Enraged",
+  "frame_size": [
+    88,
+    92
+  ],
+  "directory": "enraged",
+  "sheet": "sheet.png",
+  "facing": "right",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": [
+        {
+          "file": "frames/idle_01.png",
+          "pose": "Heart resting",
+          "rect": [
+            0,
+            0,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            5,
+            3,
+            76,
+            92
+          ]
+        },
+        {
+          "file": "frames/idle_02.png",
+          "pose": "Heart pulse",
+          "rect": [
+            88,
+            0,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            5,
+            3,
+            76,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "loop",
+      "preview_ms": [
+        380,
+        380
+      ]
+    },
+    "walk": {
+      "row": 1,
+      "frames": [
+        {
+          "file": "frames/walk_01.png",
+          "pose": "Wide plant",
+          "rect": [
+            0,
+            92,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            2,
+            3,
+            74,
+            92
+          ]
+        },
+        {
+          "file": "frames/walk_02.png",
+          "pose": "Heavy transfer",
+          "rect": [
+            88,
+            92,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            2,
+            2,
+            74,
+            92
+          ]
+        },
+        {
+          "file": "frames/walk_03.png",
+          "pose": "Opposite plant",
+          "rect": [
+            176,
+            92,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            8,
+            3,
+            72,
+            92
+          ]
+        },
+        {
+          "file": "frames/walk_04.png",
+          "pose": "Lift",
+          "rect": [
+            264,
+            92,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            10,
+            2,
+            77,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        160,
+        160,
+        160,
+        160
+      ]
+    },
+    "wind_up": {
+      "row": 2,
+      "frames": [
+        {
+          "file": "frames/wind_up_01.png",
+          "pose": "Lower the mask",
+          "rect": [
+            0,
+            184,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            4,
+            11,
+            81,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        350
+      ]
+    },
+    "charge": {
+      "row": 3,
+      "frames": [
+        {
+          "file": "frames/charge_01.png",
+          "pose": "Drive",
+          "rect": [
+            0,
+            276,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            6,
+            8,
+            84,
+            92
+          ]
+        },
+        {
+          "file": "frames/charge_02.png",
+          "pose": "Gather",
+          "rect": [
+            88,
+            276,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            19,
+            7,
+            82,
+            92
+          ]
+        },
+        {
+          "file": "frames/charge_03.png",
+          "pose": "Stamp",
+          "rect": [
+            176,
+            276,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            16,
+            7,
+            83,
+            92
+          ]
+        },
+        {
+          "file": "frames/charge_04.png",
+          "pose": "Transfer",
+          "rect": [
+            264,
+            276,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            2,
+            6,
+            84,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "movement",
+      "preview_ms": [
+        110,
+        85,
+        110,
+        85
+      ]
+    },
+    "root_burst": {
+      "row": 4,
+      "frames": [
+        {
+          "file": "frames/root_burst_01.png",
+          "pose": "Plunge",
+          "rect": [
+            0,
+            368,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            11,
+            15,
+            75,
+            92
+          ]
+        },
+        {
+          "file": "frames/root_burst_02.png",
+          "pose": "Hold and erupt",
+          "rect": [
+            88,
+            368,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            9,
+            16,
+            81,
+            92
+          ],
+          "event_on_entry": {
+            "id": "root_eruption",
+            "placement": "target_ground"
+          }
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        190,
+        370
+      ]
+    },
+    "slam": {
+      "row": 5,
+      "frames": [
+        {
+          "file": "frames/slam_01.png",
+          "pose": "Crouch",
+          "rect": [
+            0,
+            460,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            4,
+            15,
+            76,
+            92
+          ]
+        },
+        {
+          "file": "frames/slam_02.png",
+          "pose": "Leap with rose overhead",
+          "rect": [
+            88,
+            460,
+            88,
+            92
+          ],
+          "grounded": false,
+          "occupied_bounds_xyxy": [
+            5,
+            3,
+            76,
+            79
+          ]
+        },
+        {
+          "file": "frames/slam_03.png",
+          "pose": "Smash",
+          "rect": [
+            176,
+            460,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            14,
+            17,
+            81,
+            92
+          ],
+          "event_on_entry": {
+            "id": "slam_impact",
+            "placement": "rose_ground",
+            "local_px": [
+              67,
+              91
+            ]
+          }
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        240,
+        200,
+        240
+      ]
+    },
+    "roar": {
+      "row": 6,
+      "frames": [
+        {
+          "file": "frames/roar_01.png",
+          "pose": "Inhale",
+          "rect": [
+            0,
+            552,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            2,
+            4,
+            77,
+            92
+          ]
+        },
+        {
+          "file": "frames/roar_02.png",
+          "pose": "Throw back mask and flare",
+          "rect": [
+            88,
+            552,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            3,
+            1,
+            74,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        210,
+        330
+      ]
+    },
+    "rose_cannon": {
+      "row": 7,
+      "frames": [
+        {
+          "file": "frames/rose_cannon_01.png",
+          "pose": "Aim and charge",
+          "rect": [
+            0,
+            644,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            18,
+            6,
+            79,
+            92
+          ]
+        },
+        {
+          "file": "frames/rose_cannon_02.png",
+          "pose": "Fire",
+          "rect": [
+            88,
+            644,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            18,
+            7,
+            88,
+            92
+          ],
+          "event_on_entry": {
+            "id": "fire_rose_bolt",
+            "placement": "rose",
+            "local_px": [
+              84,
+              43
+            ]
+          }
+        },
+        {
+          "file": "frames/rose_cannon_03.png",
+          "pose": "Recoil",
+          "rect": [
+            176,
+            644,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            15,
+            7,
+            70,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        360,
+        90,
+        230
+      ]
+    },
+    "petal_storm": {
+      "row": 8,
+      "frames": [
+        {
+          "file": "frames/petal_storm_01.png",
+          "pose": "Raise",
+          "rect": [
+            0,
+            736,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            5,
+            6,
+            76,
+            92
+          ]
+        },
+        {
+          "file": "frames/petal_storm_02.png",
+          "pose": "Spin",
+          "rect": [
+            88,
+            736,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            19,
+            3,
+            80,
+            92
+          ]
+        },
+        {
+          "file": "frames/petal_storm_03.png",
+          "pose": "Fling",
+          "rect": [
+            176,
+            736,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            15,
+            8,
+            85,
+            92
+          ],
+          "event_on_entry": {
+            "id": "release_petals",
+            "placement": "rose",
+            "local_px": [
+              81,
+              48
+            ]
+          }
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        220,
+        130,
+        170
+      ]
+    },
+    "thorn_spit": {
+      "row": 9,
+      "frames": [
+        {
+          "file": "frames/thorn_spit_01.png",
+          "pose": "Draw back mask",
+          "rect": [
+            0,
+            828,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            5,
+            6,
+            75,
+            92
+          ]
+        },
+        {
+          "file": "frames/thorn_spit_02.png",
+          "pose": "Spit",
+          "rect": [
+            88,
+            828,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            4,
+            12,
+            81,
+            92
+          ],
+          "event_on_entry": {
+            "id": "fire_thorn_dart",
+            "placement": "mask_mouth",
+            "local_px": [
+              71,
+              44
+            ]
+          }
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "once_hold",
+      "preview_ms": [
+        240,
+        150
+      ]
+    },
+    "recover": {
+      "row": 10,
+      "frames": [
+        {
+          "file": "frames/recover_01.png",
+          "pose": "Settle",
+          "rect": [
+            0,
+            920,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            12,
+            9,
+            74,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        280
+      ]
+    },
+    "asleep": {
+      "row": 11,
+      "frames": [
+        {
+          "file": "frames/asleep_01.png",
+          "pose": "Rooted sleep",
+          "rect": [
+            0,
+            1012,
+            88,
+            92
+          ],
+          "grounded": true,
+          "occupied_bounds_xyxy": [
+            9,
+            4,
+            71,
+            92
+          ]
+        }
+      ],
+      "origin": [
+        44,
+        92
+      ],
+      "mode": "hold",
+      "preview_ms": [
+        900
+      ]
+    }
+  }
+}

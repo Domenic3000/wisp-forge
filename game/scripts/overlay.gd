@@ -841,7 +841,7 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_vulture": "vulture", "c_sandviper": "sandviper", "c_skink": "skink",
 	"c_prismbeetle": "prismbeetle", "c_shardbat": "shardbat", "c_glowworm": "glowworm", "c_icecrawler": "icecrawler",
 	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound",
-	"boss_marsh": "bogmother"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"boss_marsh": "bogmother", "boss_forest": "brambel"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
 const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
@@ -1047,6 +1047,73 @@ func _bogmother_frame(e) -> String:
 	if e.off_t > 1:
 		return n + ("_h2" if e.vy < 0.0 else "_h3")
 	return n + ("_i2" if (t / 27) % 2 == 1 else "")
+
+## Brambelthorn's frame (30 Nov, the user's sheets, 88 x 92, normal and below half health enraged (`brambelr`), the same
+## row, frame and moment; timings from its spec in ticks): asleep, rooted still; winding up each move in its own first
+## pose (head down for the charge, the plunge for the root burst, crouched for the slam, the rose charging for the
+## cannon, raised for the petal storm, the head drawn back for the thorns, the roar's first); charging, the stampede
+## (6 ticks a frame); the slam's leap, airborne; then just after each, its own: the smash (14 ticks), held planted (22),
+## the shot then the recoil (6, then to 20), spun then flung (8, 18), the spit (9), the roar (20); else settling (17);
+## walking by how far he's gone; else his heart pulsing (23 ticks a frame).
+func _brambel_frame(e) -> String:
+	var n := "brambelr" if e.raged else "brambel"
+	var t: int = game.frame + int(e.phase * 977.0)
+	if e.asleep or (e.act == "" and e.pose == "sleep" and not e.air_on):
+		return n + "_s"
+	var mv: String = String(e.move)
+	var mk: String = mv.rstrip("0123456789")
+	var thorns: bool = mv == "spit2"
+	if e.act == "windup":
+		match mk:
+			"charge":
+				return n + "_wu"
+			"erupt":
+				return n + "_rb1"
+			"slam":
+				return n + "_sl1"
+			"spit":
+				return n + ("_ts1" if thorns else "_rc1")
+			"cloud":
+				return n + "_ps1"
+			"roar":
+				return n + "_ro1"
+		return n + "_wu"
+	if e.act == "go":
+		if mk == "charge":
+			return n + "_c%d" % (1 + (t / 6) % 4)
+		if mk == "slam":
+			return n + "_sl2"
+		if mk == "erupt":
+			return n + "_rb2"
+	if e.act == "recover":
+		var since: int = e.act_len - e.act_t
+		match mk:
+			"slam":
+				if since < 14:
+					return n + "_sl3"
+			"erupt":
+				if since < 22:
+					return n + "_rb2"
+			"spit":
+				if thorns and since < 9:
+					return n + "_ts2"
+				if not thorns and since < 6:
+					return n + "_rc2"
+				if not thorns and since < 20:
+					return n + "_rc3"
+			"cloud":
+				if since < 8:
+					return n + "_ps2"
+				if since < 18:
+					return n + "_ps3"
+			"roar":
+				if since < 20:
+					return n + "_ro2"
+		if since < 17:
+			return n + "_r"
+	if absf(e.vx) > 0.1:
+		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
+	return n + ("_i2" if (t / 23) % 2 == 1 else "")
 
 ## A crawling spitter's frame (30 Nov, the user's Glow Worm, drawn hanging from the roof, and Cinder Slug; any drawn
 ## the same way: `<n>` idle 1, `<n>_i2`, `_c1..4` crawling, `_wu1..2` the wind-up, `_sp` the spit, `_r` recovering,
@@ -1258,6 +1325,8 @@ func _boss_frame(e) -> String:
 		return _spitter_frame(e, HAND_SPITTERS[e.type])
 	if e.type == "boss_marsh":
 		return _bogmother_frame(e)
+	if e.type == "boss_forest":
+		return _brambel_frame(e)
 	if e.type == "c_rootcrawler":
 		return _rootcrawler_frame(e)
 	if HAND_GRAZERS.has(e.type):
@@ -2199,6 +2268,22 @@ func _draw_all() -> void:
 			draw_set_transform(asp, atan2(ad.y, ad.x), Vector2.ONE / float(game.zoom))
 			# (its head at the arrow's point: the texture's last column, past a 1-pixel border)
 			draw_texture(at, Vector2(-(at.get_width() - 1.0), -at.get_height() * 0.5), lc)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			continue
+		if Defs.PROJ.has(pr["type"]) and Defs.PROJ[pr["type"]].has("spr") and pr["owner"] != "player":
+			# (30 Nov, Brambelthorn's rose bolt and thorn darts: the user's own pictures, turned along their flight,
+			# a bolt's two frames taking turns)
+			var sl: Array = Defs.PROJ[pr["type"]]["spr"]
+			var skey: String = sl[(game.frame / 6) % sl.size()]
+			var pv: Vector2 = pr["vel"]
+			var pp: Vector2 = pr["pos"]
+			var ps: Vector2 = game.world_to_screen(pp)
+			var pd2: Vector2 = game.world_to_screen(pp + pv.normalized()) - ps
+			var pt: Texture2D = tex[skey]
+			var plc: Color = _lit(ps)
+			plc = Color(maxf(plc.r, 0.75), maxf(plc.g, 0.75), maxf(plc.b, 0.75))
+			draw_set_transform(ps, atan2(pd2.y, pd2.x), Vector2.ONE / float(game.zoom))
+			draw_texture(pt, -(pt.get_size() * 0.5).floor(), plc)
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			continue
 		if Defs.SPELL_FX.has(pr["type"]):

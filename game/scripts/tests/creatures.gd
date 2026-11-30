@@ -987,7 +987,7 @@ func _test_pursuit() -> void:
 		roused = roused and o8b.provoked and o8b.awake
 	var ok8: bool = called.size() > 0 and roused and BossAI._call_type(e8) != ""
 	pu_good = pu_good and ok8
-	pu_lines.append("Bramblehorn calls %s: %s" % [BossAI._call_type(e8), ("%d came, roused" % called.size()) if ok8 else "(!) %d came, roused %s" % [called.size(), roused]])
+	pu_lines.append("Brambelthorn calls %s: %s" % [BossAI._call_type(e8), ("%d came, roused" % called.size()) if ok8 else "(!) %d came, roused %s" % [called.size(), roused]])
 	for o8c in g.enemies.duplicate():
 		if o8c == e8 or called.has(o8c):
 			g.enemies.erase(o8c)
@@ -2742,6 +2742,71 @@ func _test_bogmother() -> void:
 	_ok("the bog mother hops, slams, spits and calls slimes in the user's frames", bad.is_empty() and hop_ok and move_ok,
 		"in a fight %s%s; picture bogmother.png" % [", ".join(keys), ("; " + ", ".join(bad)) if not bad.is_empty() else ""])
 	g.enemies.clear()
+	_go(start_pos)
+
+
+## Brambelthorn in the user's frames (30 Nov, `_brambel_frame`): called at his altar and fought as every guardian is
+## (`_test_guardians` for the forest), then a long fight by you: his frames gathered, his rose bolts, thorn darts and
+## petal storm seen; and below half health, the enraged sheet. Pictures brambelthorn.png, brambelthorn2.png. Run alone
+## ("brambelthorn").
+func _test_brambelthorn() -> void:
+	await _test_guardians(["forest"])
+	g.test_god = true
+	g.test_calm = false
+	g.enemies.clear()
+	g.projs.clear()
+	g.boss_clouds.clear()
+	var st: Vector2i = _clear_stretch(Build.cell_of(start_pos).x + 40, 220, 90, 4)
+	var you_a: float = float(st.x + 20) / float(Defs.NS) * TAU
+	_go(Vector2(cos(you_a), sin(you_a)) * (g.gpu.surf_at(you_a).x + 6.0))
+	var bt_a: float = float(st.x + 110) / float(Defs.NS) * TAU
+	var bt = g.spawn_enemy("boss_forest", Vector2(cos(bt_a), sin(bt_a)) * (g.gpu.surf_at(bt_a).x + 20.0))
+	bt.awake = true
+	var seen := {}
+	var bolts := 0
+	var darts := 0
+	var petals := 0
+	var shot := false
+	var shot2 := false
+	for f in 2400:
+		if f == 1500:
+			bt.hp = bt.max_hp * 0.4                 # (below half: enraged)
+		var key: String = g.overlay._brambel_frame(bt)
+		seen[key] = true
+		for pr in g.projs:
+			if pr["type"] == "rosebolt":
+				bolts = 1
+			elif pr["type"] == "thorndart":
+				darts = 1
+		for c in g.boss_clouds:
+			if c.get("petal", false):
+				petals = 1
+		if (key.ends_with("_rc2") or key.ends_with("_sl3")) and not shot:
+			shot = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("brambelthorn.png"))
+		if key.begins_with("brambelr") and f > 1700 and not shot2:
+			shot2 = true
+			await _frames(1)
+			g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("brambelthorn2.png"))
+		g.player.hp = g.player.max_hp
+		await _frames(1)
+	var keys := seen.keys()
+	keys.sort()
+	var norm := keys.filter(func(k): return String(k).begins_with("brambel_"))
+	var rage := keys.filter(func(k): return String(k).begins_with("brambelr"))
+	var kinds := {}
+	for k in keys:
+		var part: String = String(k).trim_prefix("brambelr").trim_prefix("brambel").trim_prefix("_").rstrip("0123456789")
+		kinds[part] = true
+	var ok: bool = kinds.has("w") and kinds.has("c") and (kinds.has("rb") or kinds.has("sl")) and (kinds.has("rc") or kinds.has("ts") or kinds.has("ps")) \
+		and (bolts + darts + petals) >= 2 and not rage.is_empty()
+	_ok("brambelthorn walks, charges, bursts roots, slams, shoots his rose cannon, spits thorns and sends a petal storm, enraged below half health, in the user's frames", ok,
+		"poses %s; rose bolts %s, thorn darts %s, petal storm %s; %d enraged frames; frames %s; pictures brambelthorn.png, brambelthorn2.png" % [
+		", ".join(kinds.keys()), bolts > 0, darts > 0, petals > 0, rage.size(), ", ".join(keys)])
+	g.enemies.clear()
+	g.projs.clear()
+	g.boss_clouds.clear()
 	_go(start_pos)
 
 

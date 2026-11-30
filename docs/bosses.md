@@ -203,6 +203,13 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the wind-up and the leap, spread wide as she lands), spit (drawing in, mouth open), summon (the sac swelling, full),
   recover, asleep. Test "bogmother" (her `_test_guardians` run, then a fight and her states).
 
+- Brambelthorn (forest), renamed from Bramblehorn: the user's sheets, 88 x 92, normal and enraged (`brambelr`, below
+  half health, `e.raged`), overlay `_brambel_frame`. His moves now (Defs.BOSSES "forest"): charge, erupt (root burst),
+  slam, spit (his rose cannon: one "rosebolt"), spit2 (thorn spit: five "thorndart"s), cloud (petal storm: "petal", in
+  his rose's colours, boss_ai `update_clouds`), and enraged roar. A projectile with "spr" (Defs.PROJ) is drawn from
+  those pictures turned along its flight (overlay). Test "brambelthorn". The instanced arena and his own anti-cheese
+  below are still to build.
+
 ## Brambelthorn's fight (agreed 28 Nov, to build)
 - The forest guardian Bramblehorn is renamed Brambelthorn (user: "yes we can rename him"), drawn by the code version
   in art/ (art/README.md). He is about 96 pixels tall to the mage's 24: his body needs about 40 x 80 cells.
