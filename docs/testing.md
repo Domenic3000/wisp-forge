@@ -60,6 +60,8 @@ Notes for development sessions on this part of the game. The rules that apply ev
   within 4 was to be found on terrain 2, and it came down by a house's roof; it asks for 120 within 6 now (it's 64
   wide). "every biome and depth has creatures" failed again in the full run only (eight barely moved toward you;
   alone, all 48 pass), as noted above.
+- (1 Dec) A full run after the drawing pass: 183 of 184; the felled tree lost 540 of its 652 wood, from two
+  changes to falling pieces that were taken out (docs/performance.md); alone it then passed twice (235, 177 lost).
 - (1 Dec) The sky events' eruption waits up to 240 frames more for bombs still in the air before it's judged: the
   vent is the highest spot nearby, and bombs falling into a valley had all still been up after the 260 frames.
 - (25 Nov) The pirates check failed once in a full run on the scrap count round a beaten ship (1, wanting 2: how

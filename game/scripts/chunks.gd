@@ -935,8 +935,7 @@ func update() -> void:
 		var steps := clampi(int(ceil(speed / 1.2)), 1, 6)
 		# a crown crushes against the ground once a frame (it rebuilds the whole piece, so not every step)
 		var tc0 := Time.get_ticks_usec()
-		# (every third frame: each crush rebuilds the piece and its pictures; 1 Dec, performance)
-		if not c.soft.is_empty() and c.age > 2 and c.age % 3 == 0:
+		if not c.soft.is_empty() and c.age > 2:
 			_crush(c, _axes(c))
 		g.prof_add("fall: crush", Time.get_ticks_usec() - tc0)
 		tc0 = Time.get_ticks_usec()
@@ -1049,9 +1048,9 @@ func _step(c: Chunk, dt: float) -> void:
 	var cp := Vector2.ZERO
 	var ng := Vector2.ZERO
 	var lsum := Vector2.ZERO
-	# (1 Dec, performance: the way out from at most 16 of the contacts, evenly spread, the grid read in line; a big
-	# tree lying along the ground had ~90, each 24 calls)
-	var cstride := maxi(1, cs.size() / 16)
+	# (1 Dec, performance: the grid read in line; a big tree lying along the ground had ~90 contacts, each 24 calls.
+	# Taking the way out from only some of them was tried and changed how felled trees landed: the felled tree's
+	# check lost more of its wood to splinters, so every contact counts, as before)
 	var nl := 0
 	var grid := _grid
 	var gs := _gs
@@ -1061,8 +1060,6 @@ func _step(c: Chunk, dt: float) -> void:
 	for ci in cs.size():
 		var w: Vector2 = cs[ci]
 		cp += w
-		if ci % cstride != 0:
-			continue
 		var l: Vector2 = g.to_grid(w)
 		lsum += l
 		nl += 1

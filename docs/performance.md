@@ -113,15 +113,17 @@ Notes for development sessions on this part of the game. The rules that apply ev
   - In the editor build every call on an object takes a shared lock (CLAUDE.md), so `_make`, `_rebuild`,
     `textures`, `_remove` and `_settle` copy the piece's arrays into locals and write back once.
   - Falling: `_contacts` turns the piece's frame straight into the collision grid's once a call (`_grid_frame`)
-    and looks up the other pieces (`_occ`, built only then) only with more than one falling; `_step` works its way
-    out from at most 16 of the contacts with the grid read in line; a crown crushes every third frame (each crush
-    rebuilds the piece); `_splinter` finds its nearest cells with a native sort.
+    and looks up the other pieces (`_occ`, built only then) only with more than one falling; `_step` reads the grid
+    round each contact in line; `_crush` uses `_grid_frame`; `_splinter` finds its nearest cells with a native
+    sort. All compute what they did before. (Two that didn't, a crown crushed every third frame and the way out
+    from 16 sampled contacts, changed how felled trees landed: the felled tree's check lost 461 and 540 of its 652
+    wood in two of four runs, against about 200; both were taken out, 1 Dec.)
   - ui.gd `_update_satchel`: the closed pouch is keyed only on what it shows (it had been keyed on every count in
     the satchel, so digging tore it down and made it again every frame); open, the full key every 4th frame.
   - The bench's line now gives the engine's own drawing (pre-draw to post-draw). A frame of it is about 5.5 ms of
     the game's own work, 3.8 of the overlay's and effects' drawing callbacks, 0.6 of the engine's drawing.
 - Drawing (1 Dec; user: "Yea ok you can do the sprite drawing work. We can hold off on the engine work for now"):
-  busy scene 10.40 ms on average, 95% under 14.20 -> 9.34 and 12.44.
+  busy scene 10.40 ms on average, 95% under 14.20 -> 9.10 and 11.93.
   - Not draw calls: Godot merges `draw_rect`s into batches itself (the engine's drawing is ~0.6 ms a frame).
     Gathering the effects' pixels into one `draw_multiline_colors` was tried and was slower (spell effects
     1.23 -> 1.84 ms: the script work a pixel grew), so it was taken out. What costs is the script's work per
