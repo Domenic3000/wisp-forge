@@ -372,7 +372,7 @@ func _take_tree(m, wp: Vector2, R: Array, big := false) -> void:
 static func _pkey(b: int) -> int:
 	var f := (b >> 16) & 0xFFFF
 	var m := b & 255
-	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM:
+	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM and not Defs.UG_MATS.has(m):
 		return f & 0xE00F
 	return f
 
@@ -566,7 +566,7 @@ func _loose_fg(v: int) -> bool:
 
 func _loose_bg(a: int) -> bool:
 	var bm := a & 255
-	if bm == 0 or (a & 0x80000000) != 0 or (a & BG_ANCHOR) != 0:
+	if bm == 0 or (a & 0x80000000) != 0 or (a & BG_ANCHOR) != 0 or Defs.UG_MATS.has(bm):
 		return false
 	return ((a >> 8) & 63) > Defs.SPAN[bm]
 

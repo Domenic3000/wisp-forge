@@ -21,10 +21,13 @@ uint cellC(ivec3 q) { return q.x < 0 ? 0u : world.cells[cellIdx(q.x, q.y, q.z)];
 // (a drawn tree's, the user's flora kit, 30 Nov: bits 20-28 are each cell's colour, so only 16-19 and the top three
 // bits name the tree (0xA000 a standing tree, 0xE000 its crown fallen); 0x40000 keeps those apart again)
 bool drawnM(uint m) { return m == M_FOLIAGE || m == M_FOLIWOOD; }
-bool drawnTree(uint a) { return (a & 0xA0000000u) == 0xA0000000u && !drawnM(a & 255u) && (a & 255u) != M_FOLIANIM; }
+bool drawnTree(uint a) { return (a & 0xA0000000u) == 0xA0000000u && !drawnM(a & 255u) && (a & 255u) != M_FOLIANIM && !ugM(a & 255u); }
+// (kit 2's undergrowth, 30 Nov: a still's cells are named by their slot, bits 30-31, 0x100000 apart from every other id;
+// an animated one's by which plant, 26-30, 0x200000)
 uint plantId(uint a) {
-	if ((a & 0x80000000u) == 0u) return 0u;
 	uint m = a & 255u;
+	if (ugM(m)) return m == M_FOLIANIM2 ? (0x200000u | ((a >> 26) & 31u)) : (0x100000u | (a >> 30));
+	if ((a & 0x80000000u) == 0u) return 0u;
 	if (drawnTree(a)) return 0x40000u | ((a >> 16) & 0xE00Fu);
 	return drawnM(m) ? (0x10000u | (a >> 26)) : (m == M_FOLIANIM ? (0x20000u | (a >> 26)) : (a >> 16));
 }
@@ -74,7 +77,7 @@ void main() {
 		// touching ground holds it; so does growing up out of mud or water (marsh willows, reeds, kelp).
 		// A tree is only held by its wood: a crown resting on a slope doesn't keep a cut tree up.
 		// Falling things (leaf litter, timber, raindrops) brushing past don't count either.
-		bool tree = (ab >> 30) == 2u;
+		bool tree = (ab >> 30) == 2u && !ugM(bgm);
 		bool grounded;
 		if (tree) {
 			uint tD = cD & 255u;
@@ -111,14 +114,14 @@ void main() {
 			// better: two leaning palms' trunks overlap in a desert grove, and the one that lost its trunk to the other kept its
 			// crown by a 57-cell path, which came loose as you came near, 30 Nov)
 			bool weak = drawnTree(ab) && ns >= 30u;
-			if (pc.b.z == 1 && (ns >= 62u || weak) && id != 0u) {
+			if (pc.b.z == 1 && (ns >= 62u || weak) && id != 0u && !ugM(bgm)) {
 				uint cls = ab >> 30;
 				uint bestS = 61u, bestA = 0u;
 				ivec3 qs[8] = ivec3[8](qU, qD, qL, qR, qUL, qUR, qDL, qDR);
 				for (int k = 0; k < 8; k++) {
 					if (qs[k].x < 0) continue;
 					uint na = aux.a[cellIdx(qs[k].x, qs[k].y, qs[k].z)];
-					if ((na & 255u) == 0u || (na & BG_WALL) != 0u || (na >> 30) != cls || plantId(na) == id) continue;
+					if ((na & 255u) == 0u || (na & BG_WALL) != 0u || (na >> 30) != cls || plantId(na) == id || ugM(na & 255u)) continue;
 					uint s2 = (na >> 8) & 63u;
 					if (s2 < bestS) { bestS = s2; bestA = na; }
 				}
@@ -137,7 +140,7 @@ void main() {
 			// holding it is trimmed away: the tip of a vine or a twig too far out to carry, or a scrap
 			// with no plant beside it to take it. Support only ever rises from nothing during the
 			// knitting, so by then a cell at 62 really is that far from its ground)
-			if (pc.b.w == 1 && ns >= 62u && (ab & 0x80000000u) != 0u) { aux.a[i] = 0u; return; }
+			if (pc.b.w == 1 && ns >= 62u && ((ab & 0x80000000u) != 0u || ugM(bgm))) { aux.a[i] = 0u; return; }
 			aux.a[i] = (ab & ~0x3f00u) | (ns << 8);
 			return;
 		}
@@ -145,7 +148,7 @@ void main() {
 		// a felled tree or bush (a plant with an id) waits a moment for scripts/chunks.gd to lift it out
 		// whole and let it topple (grid.comp reports it); one nobody lifts out (far from any mage)
 		// breaks up bit by bit. A building's vines and moss crumble gently.
-		bool fast = (ab & 0x80000000u) != 0u;
+		bool fast = (ab & 0x80000000u) != 0u && !ugM(bgm);      // (kit 2's undergrowth crumbles: nothing lifts it)
 		if (ns != olds) { ab = (ab & ~0x3f00u) | (ns << 8); aux.a[i] = ab; }
 		if (ns >= 62u && olds >= 62u && rnd3(uint(i), fr, 41u) < (fast ? 0.0005 : 0.08)) {
 			// nothing holds it up any more: it breaks loose as falling debris

@@ -1,0 +1,19 @@
+	# The surge, Thalassor's and Marelle's water bolt, the user's own (30 Nov: 8 x 6, two flickers, facing right)
+	"fx_surge1": {"own_outline": true, "gap": 0, "rows": [
+			"........",
+			".bd.def.",
+			"..cdeeff",
+			"bccdabfe",
+			".bcccdd.",
+			"...bbb..",
+		],
+		"pal": {"a": "#173950", "b": "#255c81", "c": "#2f87aa", "d": "#52adc0", "e": "#88dcd7", "f": "#d7f5dd"}},
+	"fx_surge2": {"own_outline": true, "gap": 0, "rows": [
+			"...bd...",
+			".bccdef.",
+			"..ccdeff",
+			"bcddabfe",
+			".bcccdd.",
+			"..bbb...",
+		],
+		"pal": {"a": "#173950", "b": "#255c81", "c": "#2f87aa", "d": "#52adc0", "e": "#88dcd7", "f": "#d7f5dd"}},

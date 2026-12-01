@@ -53,6 +53,7 @@ var world_buf: RID
 var aux_buf: RID         # background layer (trees, plants, back walls)
 var sites_buf: RID       # building sites, so no trees grow inside them
 var tree_buf: RID        # the drawn trees' pixels (tree_art.gd), read by gen.comp
+var ug_buf: RID          # kit 2's undergrowth (undergrowth.gd): its palette, glow and pixels, for gen, render and light
 const MAX_SITES := 160
 var params_buf: RID
 var surf_buf: RID
@@ -149,6 +150,8 @@ func _alloc() -> bool:
 	rd.buffer_clear(sites_buf, 0, (MAX_SITES + 1) * 16)
 	var tdata: PackedByteArray = load("res://scripts/tree_art.gd").data()
 	tree_buf = rd.storage_buffer_create(tdata.size(), tdata)
+	var udata: PackedByteArray = load("res://scripts/undergrowth.gd").data()
+	ug_buf = rd.storage_buffer_create(udata.size(), udata)
 	params_buf = rd.storage_buffer_create(NPARAM * 16)
 	surf_buf = rd.storage_buffer_create(Defs.NS * 32)
 	counts_buf = rd.storage_buffer_create(Defs.CNT * MAXP * 4)   # Defs.CNT counters per player
@@ -224,7 +227,7 @@ func _mkset(nm: String, pairs: Array) -> RID:
 
 func _make_static_sets() -> void:
 	sets["surface"] = _mkset("surface", [[1, params_buf], [2, surf_buf]])
-	sets["gen"] = _mkset("gen", [[0, world_buf], [1, params_buf], [2, surf_buf], [8, aux_buf], [9, sites_buf], [13, tree_buf]])
+	sets["gen"] = _mkset("gen", [[0, world_buf], [1, params_buf], [2, surf_buf], [8, aux_buf], [9, sites_buf], [13, tree_buf], [14, ug_buf]])
 	sets["react"] = _mkset("react", [[0, world_buf], [1, params_buf], [2, surf_buf], [8, aux_buf]])
 	sets["move"] = _mkset("move", [[0, world_buf]])
 	sets["boundary"] = _mkset("boundary", [[0, world_buf]])
@@ -265,10 +268,10 @@ func resize(w: int, h: int) -> void:
 	nav_off = Defs.CNT * MAXP * 4 + LW * LH * 16 + PW * PH * 4
 	rb_off = [0, Defs.CNT * MAXP * 4, Defs.CNT * MAXP * 4 + LW * LH * 16, nav_off + NG * NGP * MAXP]
 	rb_buf = rd.storage_buffer_create(rb_off[3] + GS * GS * MAXP)
-	sets["light"] = _mkset("light", [[0, world_buf], [1, params_buf], [2, surf_buf], [4, light_a], [8, aux_buf], [12, seen_buf]])
+	sets["light"] = _mkset("light", [[0, world_buf], [1, params_buf], [2, surf_buf], [4, light_a], [8, aux_buf], [12, seen_buf], [14, ug_buf]])
 	sets["blur_h"] = _mkset("blur", [[4, light_a], [5, light_b]])
 	sets["blur_v"] = _mkset("blur", [[4, light_b], [5, light_a]])
-	sets["render"] = _mkset("render", [[0, world_buf], [1, params_buf], [2, surf_buf], [4, light_a], [6, view_buf], [8, aux_buf], [12, seen_buf]])
+	sets["render"] = _mkset("render", [[0, world_buf], [1, params_buf], [2, surf_buf], [4, light_a], [6, view_buf], [8, aux_buf], [12, seen_buf], [14, ug_buf]])
 
 # ------------------------------------------------------------------ helpers --
 func setp(slot: int, v: Vector4) -> void:
@@ -1005,7 +1008,7 @@ func cleanup() -> void:
 	for nm in shaders:
 		rd.free_rid(shaders[nm]["pipeline"])
 		rd.free_rid(shaders[nm]["shader"])
-	for b in [world_buf, aux_buf, sites_buf, tree_buf, params_buf, surf_buf, counts_buf, grid_buf, light_a, light_b, view_buf, rb_buf, shells_buf, nav_buf, seen_buf]:
+	for b in [world_buf, aux_buf, sites_buf, tree_buf, ug_buf, params_buf, surf_buf, counts_buf, grid_buf, light_a, light_b, view_buf, rb_buf, shells_buf, nav_buf, seen_buf]:
 		if b.is_valid():
 			rd.free_rid(b)
 	rd.free()
@@ -1013,7 +1016,7 @@ func cleanup() -> void:
 	# (so a fresh init() on another device, for a planet of another size, starts clean)
 	sets = {}
 	shaders = {}
-	world_buf = RID(); aux_buf = RID(); sites_buf = RID(); tree_buf = RID(); params_buf = RID(); surf_buf = RID(); counts_buf = RID()
+	world_buf = RID(); aux_buf = RID(); sites_buf = RID(); tree_buf = RID(); ug_buf = RID(); params_buf = RID(); surf_buf = RID(); counts_buf = RID()
 	grid_buf = RID(); light_a = RID(); light_b = RID(); view_buf = RID(); rb_buf = RID(); shells_buf = RID(); nav_buf = RID()
 	grid = PackedByteArray()
 	grid_off = 0

@@ -11,6 +11,7 @@
 #include "bglayer"
 #include "clouds"
 #include "seen"
+#include "ugart"
 #include "foliage"
 layout(std430, set = 0, binding = 4) restrict readonly buffer LightIn { vec4 l[]; } li;
 layout(std430, set = 0, binding = 6) restrict writeonly buffer View { uint px[]; } view;
@@ -250,8 +251,10 @@ vec3 fgColor(uint t, uint c, ivec2 w, uint cu, uint cd, uint cl, uint cr) {
 // picture pixels (-1, 0 or 1) for a cell at cp, `pr` being one picture pixel to the right in the world: the wind
 // (main `wind`, P.p[5].z, + toward screen right) with gusts running along the ground, more the higher the cell is
 // above its plant's foot (bits 22-25; the bottom two rows hold still), and away from the mage brushing through
+// (kit 2's FOLIAGE2 keeps its height in bits 26-29, 30 Nov)
+bool folSways(uint m) { return m == M_FOLIAGE || m == M_FOLIAGE2; }
 int folShift(uint a, vec2 cp, vec2 pr) {
-	float hgt = float((a >> 22) & 15u);
+	float hgt = float((a & 255u) == M_FOLIAGE2 ? (a >> 26) & 15u : (a >> 22) & 15u);
 	if (hgt < 2.0) return 0;
 	float side = dot(camR(), pr) >= 0.0 ? 1.0 : -1.0;
 	float u = float(cellCoord(cp).x);
@@ -274,6 +277,8 @@ int folShift(uint a, vec2 cp, vec2 pr) {
 vec3 plantColor(uint b, uint ab, ivec2 w, uint bu, uint bd, uint bl, uint br) {
 	// (drawn foliage, foliage.gd: each cell its own colour from the art)
 	if (b == M_FOLIAGE || b == M_FOLIWOOD) return FOL_PAL[(ab >> 16) & 63u];
+	// (kit 2's undergrowth, 30 Nov: its colour, bits 16-25, from undergrowth.gd's palette)
+	if (b == M_FOLIAGE2 || b == M_FOLIWOOD2 || b == M_FOLISTONE2) return ugCol((ab >> 16) & 1023u);
 	// (a drawn tree's cell, the user's flora kit, 30 Nov: its own colour, bits 20-28; burnt to coal it's coal's)
 	if ((ab & 0xA0000000u) == 0xA0000000u && (b == M_WOOD || b == M_LEAF || b == M_ROOT || b == M_CACTUS || b == M_SNOW || b == M_STALK || b == M_CAP)) {
 		uint tc = (ab >> 20) & 511u;
@@ -715,25 +720,40 @@ void main() {
 					aab = ab;
 				}
 			}
-			if (b == M_FOLIAGE || b == 0u) {
+			// (kit 2's animated plant the same way, as a FOLIAGE2 cell; 30 Nov)
+			if (b == M_FOLIANIM2 && (ab & BG_WALL) == 0u) {
+				uint ci = ugAnimPx(ab, w, pos, TIME);
+				fanim = true;
+				if (ci == 0u) { b = 0u; ab = 0u; }
+				else {
+					fglow = ugGlows(ci);
+					b = M_FOLIAGE2; ab = (ci << 16) | (ab & 0xFF00u) | M_FOLIAGE2;
+					aab = ab;
+				}
+			}
+			// (a kit 2 still's unseen cell, holding a loose piece up: colour 0, never drawn)
+			if ((b == M_FOLIAGE2 || b == M_FOLIWOOD2 || b == M_FOLISTONE2) && ((ab >> 16) & 1023u) == 0u) { b = 0u; ab = 0u; }
+			if (folSways(b) || b == 0u) {
 				vec2 pr = screenToWorld(px + vec2(1.0, 0.0)) - pos;
 				uint sab = 0u;
-				if (b == M_FOLIAGE && folShift(ab, pos, pr) == 0) sab = ab;
+				if (folSways(b) && folShift(ab, pos, pr) == 0) sab = ab;
 				else {
 					vec2 pl = screenToWorld(px + vec2(-1.0, 0.0)), pq = screenToWorld(px + vec2(1.0, 0.0));
 					int il = idxAt(pl), iq = idxAt(pq);
 					uint al = il < 0 ? 0u : aux.a[il], aq = iq < 0 ? 0u : aux.a[iq];
-					if ((al & 255u) == M_FOLIAGE && (al & BG_WALL) == 0u && folShift(al, pl, pr) == 1) sab = al;
-					else if ((aq & 255u) == M_FOLIAGE && (aq & BG_WALL) == 0u && folShift(aq, pq, pr) == -1) sab = aq;
+					if (folSways(al & 255u) && (al & BG_WALL) == 0u && folShift(al, pl, pr) == 1) sab = al;
+					else if (folSways(aq & 255u) && (aq & BG_WALL) == 0u && folShift(aq, pq, pr) == -1) sab = aq;
 				}
-				if (sab != 0u) { ab = sab; b = M_FOLIAGE; }
-				else if (b == M_FOLIAGE) { ab = 0u; b = 0u; }
+				if (sab != 0u) { ab = sab; b = sab & 255u; }
+				else if (folSways(b)) { ab = 0u; b = 0u; }
 				// (an animated plant's own pixel keeps its glow; a still plant's, here or leaning in, its colour's)
 				if (b == M_FOLIAGE && !(fanim && ab == aab)) fglow = folGlows(FOL_GLOW_S, (ab >> 16) & 63u);
+				if (b == M_FOLIAGE2 && !(fanim && ab == aab)) fglow = ugGlows((ab >> 16) & 1023u);
 			}
 			if (b != 0u) {
 				uint bu = 0u, bd = 0u, bl = 0u, br = 0u;
 				bool plant = (b == M_LEAF || b == M_WOOD || b == M_ROOT || b == M_CACTUS || b == M_COAL || b == M_CAP || b == M_STALK || b == M_DRYGRASS || b == M_FOLIAGE || b == M_FOLIWOOD
+					|| b == M_FOLIAGE2 || b == M_FOLIWOOD2 || b == M_FOLISTONE2
 					|| (b == M_SNOW && (ab & 0xA0000000u) == 0xA0000000u)) && (ab & BG_WALL) == 0u;     // (a drawn tree's snow)
 				if (plant) {
 					bu = bgAtPos(screenToWorld(px + vec2(0.0, -1.0))); bd = bgAtPos(screenToWorld(px + vec2(0.0, 1.0)));
@@ -750,7 +770,7 @@ void main() {
 				} else {
 					bg = bgObjColor(b, ab, w, (c >> 8) & 255u, bu, bd, bl, br, cu, cd);
 				}
-				bgf = SELFL[b] == 1u || (b == M_FOLIAGE && fglow) ? 1 : 0;
+				bgf = SELFL[b] == 1u || (folSways(b) && fglow) ? 1 : 0;
 			}
 			else if (r > sa.x) { bg = skyColor(pos, r, sa.x, px, th); bgf = 2; }
 			else { bg = wallColor(r, sa, sb, w, cu, cl, cr); bgf = 0; }

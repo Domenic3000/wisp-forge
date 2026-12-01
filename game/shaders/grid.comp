@@ -46,7 +46,7 @@ void main() {
 		if (di * di + dj * dj < 150.0 * 150.0) {
 			int pi2 = idxAt(pos);
 			uint ap = pi2 < 0 ? 0u : aux.a[pi2];
-			if ((ap & 0x80000000u) != 0u && (ap & 255u) != 0u && ((ap >> 8) & 63u) >= 62u) {
+			if ((ap & 0x80000000u) != 0u && (ap & 255u) != 0u && !ugM(ap & 255u) && ((ap >> 8) & 63u) >= 62u) {
 				atomicAdd(counts.n[cb + C_FELL_N], 1u);
 				uint hp = hashu(uint(i) * 3571u ^ uint(j) * 7919u ^ uint(P.p[0].y)) & 0xfffu;
 				atomicMax(counts.n[cb + C_FELL], (hp << 20) | (uint(j) << 10) | uint(i));
@@ -95,7 +95,7 @@ void main() {
 		uint bgf = 0u;
 		if (bm == M_DECOR || bm == M_TORCH || bm == M_OPENCHEST) bgf = 0x40u;
 		else if (bm != 0u && (ab & BG_WALL) != 0u) bgf = 0x80u;
-		else if (bm != 0u && bm != M_ROOT && (ab & 0xC0000000u) == 0x80000000u) bgf = 0xC0u;   // a tree (building over it would fell it; a bush or roots are just covered)
+		else if (bm != 0u && bm != M_ROOT && !ugM(bm) && (ab & 0xC0000000u) == 0x80000000u) bgf = 0xC0u;   // a tree (building over it would fell it; a bush or roots are just covered)
 		pk |= (t | bgf) << (8 * q);
 	}
 	grid.g[goff + j * (GS / 4) + gx4] = pk;

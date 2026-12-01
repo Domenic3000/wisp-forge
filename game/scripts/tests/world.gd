@@ -635,7 +635,8 @@ func _test_terrain4() -> void:
 					n += 1
 			return n
 		g.stamps.append(dst.duplicate())
-		await _frames(6)
+		# (counted as soon as it's in: a 28-tall doorway's sand spills out of the open door within a few frames; 30 Nov)
+		await _frames(2)
 		var sand0: int = count_in.call(Defs.SAND)
 		var sk = g.spawn_enemy("skeleton", dp + g.basis_r(atan2(dp.y, dp.x)) * 60.0 + dp.normalized() * 6.0)
 		await _frames(80)
@@ -1071,3 +1072,97 @@ func _fol_anim_plant(k: int) -> int:
 				return i
 			n += 1
 	return 0
+
+## Kit 2's undergrowth (30 Nov, undergrowth.gd; the user's "Modular_Biome_Flora_2"): in every biome of the planet that has
+## a set, the ground's undergrowth is that biome's own plants: FOLIAGE2 / FOLIWOOD2 / FOLISTONE2 cells in its colours,
+## each with a height of at most 15 (0 for what holds still), FOLIANIM2 cells naming one of its animated plants and a
+## place inside that plant's picture; standing (hardly any loose); leaves, wood and stone as they should be. A picture of
+## each biome's ground (undergrowth_<biome>.png). Run alone ("undergrowth").
+func _test_undergrowth() -> void:
+	var bs = g.builds
+	var U = Defs.Undergrowth
+	var home: Vector2 = g.player.pos
+	var ud: PackedByteArray = U.data()
+	var here := {"desert": "sunscar_dunes", "marsh": "murkfen_bog", "mountain": "greyspire_peaks", "tundra": "rimefrost_steppe",
+		"ashland": "cinderwaste", "savanna": "goldgrass_savanna", "basalt": "basalt_columns", "saltflats": "saltglass_flats",
+		"mangrove": "sunken_mangroves", "crystalfields": "crystal_fields", "elder": "elder_canopy", "meadow": "flower_meadows"}
+	var mats_ok: bool = Defs.BGDEBRIS[Defs.FOLIAGE2] == Defs.LITTER and Defs.BGDEBRIS[Defs.FOLIWOOD2] == Defs.TIMBER \
+		and Defs.BGDEBRIS[Defs.FOLISTONE2] == Defs.GRAVEL and Defs.PLACE[Defs.FOLIAGE2] == 0 and Defs.NM <= 112 \
+		and U.PLANTS.size() == U.DIM.size() and U.ANIM.size() <= 32
+	var seen := 0
+	for bio in here:
+		var mc := _biome_mid_col(bio)
+		if mc < 0:
+			continue
+		seen += 1
+		var folder: String = here[bio]
+		# this biome's colours (every frame of every one of its plants)
+		var mine := {}
+		for pl in U.PLANTS.size():
+			if not String(U.PLANTS[pl]).begins_with(folder + "/"):
+				continue
+			var dm: int = U.DIM[pl]
+			var nf := 4 if (int(U.FLAG[pl]) & 4) != 0 else 1
+			for k in (dm & 255) * ((dm >> 8) & 255) * nf:
+				var q: int = int(U.OFF[pl]) + k
+				var wd: int = ud.decode_u32((1056 + (q >> 1)) * 4)
+				var cv: int = (wd & 0xFFFF) if (q & 1) == 0 else (wd >> 16)
+				if cv != 0:
+					mine[cv] = true
+		var n := 0
+		var own := 0
+		var by_mat := {}
+		var anim := 0
+		var loose := 0
+		var plants := {}
+		var bad := []
+		for k in 30:
+			var c: int = posmod(mc - 300 + k * 20, Defs.NS)
+			if bs.biome(c) != bio:
+				continue
+			var gr: int = bs.ground_row(c)
+			var rr: Dictionary = g.gpu.read_rect(c, gr - 22, 20, 23)
+			var bgs: PackedInt32Array = rr["bg"]
+			for i in bgs.size():
+				var v: int = bgs[i]
+				var m := v & 255
+				if not Defs.UG_MATS.has(m):
+					continue
+				n += 1
+				by_mat[Defs.NAMES[m]] = int(by_mat.get(Defs.NAMES[m], 0)) + 1
+				if ((v >> 8) & 63) >= 62:
+					loose += 1
+				if m == Defs.FOLIANIM2:
+					anim += 1
+					var ak := (v >> 26) & 31
+					if ak >= U.ANIM.size():
+						bad.append("animated plant %d" % ak)
+						continue
+					var apl: int = U.ANIM[ak]
+					var adm: int = U.DIM[apl]
+					if not String(U.PLANTS[apl]).begins_with(folder + "/"):
+						bad.append("a %s here" % U.PLANTS[apl])
+					elif ((v >> 16) & 31) >= (adm & 255) or ((v >> 21) & 31) >= ((adm >> 8) & 255):
+						bad.append("a place outside its picture")
+					else:
+						own += 1
+					plants["a%d:%d" % [int((c + i % 20) / 9), ak]] = true
+					continue
+				var ci := (v >> 16) & 1023
+				if mine.has(ci):
+					own += 1
+				elif ci != 0:
+					bad.append("colour %d" % ci)
+				plants["%d:%d" % [int((c + i % 20) / 9), (v >> 30) & 3]] = true
+		var ok: bool = n >= 30 and own * 10 >= n * 9 and plants.size() >= 4 and loose * 20 <= n and bad.is_empty() and mats_ok
+		# a picture of its ground
+		var ang: float = (float(mc) + 0.5) / float(Defs.NS) * TAU
+		_go(Vector2(cos(ang), sin(ang)) * (g.gpu.surf_at(ang).x + 12.0))
+		await _frames(40)
+		g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("undergrowth_%s.png" % bio))
+		_ok("kit 2's undergrowth grows in the %s: its own plants in its own colours, standing" % bio, ok,
+			"%d cells %s (%d in its own plants), %d animated, about %d plants, %d loose; materials %s%s; picture undergrowth_%s.png" % [n, str(by_mat), own, anim,
+			plants.size(), loose, mats_ok, ("; " + ", ".join(bad.slice(0, 5))) if not bad.is_empty() else "", bio])
+	_ok("kit 2's undergrowth: the test planet has biomes with sets", seen >= 2, "%d of them" % seen)
+	_go(home)
+	await _frames(40)

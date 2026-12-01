@@ -5,6 +5,7 @@
 #include "params"
 #include "surf_ro"
 #include "bglayer"
+#include "ugart"
 // building sites (surface-shell column ranges) where no trees grow: s[0].x = count, s[1 + k] = (x0, x1, 0, 0)
 layout(std430, set = 0, binding = 9) restrict readonly buffer Sites { vec4 s[]; } sites;
 // the drawn trees (tree_art.gd, the user's flora kit, 30 Nov): [variant count, species count, per species (first |
@@ -807,6 +808,44 @@ bool folSlot(int set, int bb, out int pl, out float cx) {
 	return true;
 }
 
+// ---- kit 2's undergrowth (undergrowth.gd, 30 Nov; the user's "Modular_Biome_Flora_2"): each biome's plants stood on
+// the ground in 9-cell slots, as the drawn foliage above, each plant taking its set from the biome at its own middle
+// (so one standing over a border is whole); mountains and tundra share a flora type: on the snow it's the steppe's ----
+#define UG_SLOT 9.0
+#define UG_REACH 2
+int ugSetAt(float th) {
+	vec4 ca = surfA(mod(th, TAU));
+	int ft = int(biomeB(int(ca.y)).w) >> 4;
+	bool snow = uint(biomeA(int(ca.y)).z) == M_SNOW;
+	for (int k = 0; k < UG_SET_N; k++) {
+		int f = UG_SET_FT[k];
+		if ((f & 255) != ft) continue;
+		int sm = f >> 8;
+		if (sm == 0 || (sm == 1) != snow) return k;
+	}
+	return -1;
+}
+bool ugHas(int ft) {
+	for (int k = 0; k < UG_SET_N; k++) if ((UG_SET_FT[k] & 255) == ft) return true;
+	return false;
+}
+// the slot's plant, if it has one: where its middle stands
+bool ugSlot(int bb, out int pl, out float cx) {
+	pl = 0;
+	cx = (float(bb) + 0.5) * UG_SLOT + (h2(ivec2(bb, 743), SEED) - 0.5) * UG_SLOT * 0.6;
+	int set = ugSetAt(cx / RS0);
+	if (set < 0 || h2(ivec2(bb, 741), SEED) > UG_SET_DENS[set]) return false;
+	uint want = uint(h2(ivec2(bb, 742), SEED) * 255.0);
+	pl = int(UG_ITEM[UG_SET_B[set] - 1] & 255u);
+	for (int k = UG_SET_A[set]; k < UG_SET_B[set]; k++) if (((UG_ITEM[k] >> 8) & 255u) >= want) { pl = int(UG_ITEM[k] & 255u); break; }
+	return true;
+}
+// an animated plant's number among them (UG_ANIM), which its cells keep
+uint ugAnimOf(int pl) {
+	for (int k = 0; k < UG_ANIM_N; k++) if (UG_ANIM[k] == pl) return uint(k);
+	return 0u;
+}
+
 // Rootlets (27 Nov; user: "foliage that goes a bit underground and doesnt just cut off so they are more belivable and
 // part of the world"): under the small plants, threads of root (front cells, so they show) reach down into the soil
 // below its top row: a tap root and a fan of fibres under a bush, a single thread under a tuft, wide and shallow under
@@ -822,6 +861,23 @@ uint rootlets(float r, float th, int floraType) {
 	if (d < 1.0 || d > 9.0) return 0u;
 	if (onSite(th, 1.0)) return 0u;
 	float hc = h2(ivec2(col, int(floor(d)) + 400), SEED);
+	// (kit 2's undergrowth: the same, a thread under each plant's root)
+	if (ugHas(floraType)) {
+		int ub = int(floor(arc / UG_SLOT));
+		for (int k = -1; k <= 1; k++) {
+			int pl; float cx;
+			if (!ugSlot(ub + k, pl, cx)) continue;
+			if ((UG_FLAG[pl] & 3u) == 2u) continue;             // (stone has no roots)
+			uint dim = UG_DIM[pl];
+			bool flip = h2(ivec2(ub + k, 744), SEED) < 0.5;
+			float w = float(dim & 255u), rc = float((dim >> 16) & 255u);
+			float rx = cx - w * 0.5 + (flip ? w - 1.0 - rc : rc) + 0.5;
+			float bd = floor(surfA(mod(rx / RS0, TAU)).x) - r;
+			float tap = 1.0 + floor(h2(ivec2(ub + k, 745), SEED) * 4.0);
+			if (bd >= 1.0 && bd <= tap && abs(arc - rx - sin(bd * 0.9 + float(ub + k)) * 0.6) < 0.55 && hc < 0.85) return M_ROOT;
+		}
+		return 0u;
+	}
 	// (drawn foliage: a thread of root under each plant, wandering down 1-4 cells)
 	int fset = folSetOf(floraType);
 	if (fset >= 0) {
@@ -1086,6 +1142,45 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 		if (hr5 < 0.4 && dy < 1.0 + floor(hr5 * 5.0)) return hr5 < 0.18 ? M_DRYGRASS : M_LEAF;
 		return 0u;
 	}
+	// kit 2's undergrowth (30 Nov): FOLIAGE2 (or FOLIWOOD2, FOLISTONE2) cells keep their colour (bits 0-9 of the id: 137
+	// colours; 0 an unseen cell holding a loose piece up), height above the foot (10-13; 0 for what holds still) and the
+	// slot's name (14-15, so neighbours stay apart); an animated plant's FOLIANIM2 cells keep where in its picture they
+	// are (x 0-4, y from the top 5-9, mirrored already), which animated plant (10-14) and whether it's mirrored (15)
+	// (where the biome has scenery of its own, basalt columns, salt pillars, crystal spires, a meadow's hedgerows and
+	// walls, that stands behind the plants; its small undergrowth, the salt heaps and the meadow's tufts, is theirs now)
+	bool ugScenery = false;
+	if (ugHas(floraType)) {
+		int ub = int(floor(arc / UG_SLOT));
+		int up = int(dy);
+		for (int k = -UG_REACH; k <= UG_REACH; k++) {
+			if (inWater || dy >= 31.0) break;                       // (the tallest is 20)
+			int pl; float cx;
+			if (!ugSlot(ub + k, pl, cx)) continue;
+			uint dim = UG_DIM[pl];
+			uint fl = UG_FLAG[pl];
+			int w = int(dim & 255u), h = int((dim >> 8) & 255u);
+			if (up >= h) continue;
+			int ix = int(floor(arc - cx + float(w) * 0.5));
+			if (ix < 0 || ix >= w) continue;
+			bool flip = h2(ivec2(ub + k, 744), SEED) < 0.5;
+			if (flip) ix = w - 1 - ix;
+			int iy = h - 1 - up;
+			if ((fl & 4u) != 0u) {
+				if (ugPx(pl, 4, ix, iy) == 0u) continue;
+				floraId = uint(ix) | (uint(iy) << 5) | (ugAnimOf(pl) << 10) | (flip ? 0x8000u : 0u);
+				return M_FOLIANIM2;
+			}
+			uint ci = ugPx(pl, 0, ix, iy);
+			if (ci == 0u) continue;
+			if (ci == 1023u) ci = 0u;
+			floraId = ci | (((fl & 8u) != 0u || ci == 0u ? 0u : uint(min(up, 15))) << 10) | ((uint(ub + k) & 3u) << 14);
+			uint um = fl & 3u;
+			return um == 1u ? M_FOLIWOOD2 : (um == 2u ? M_FOLISTONE2 : M_FOLIAGE2);
+		}
+		floraId = 0u;
+		if (floraType != 11 && floraType != 13 && floraType != 15 && floraType != 17) return 0u;
+		ugScenery = true;
+	}
 	// drawn foliage: where the flora type has a drawn set, its undergrowth is the user's plants, each picture stood on
 	// the ground with every column of it on that column's own ground (so it follows a slope and nothing hangs loose),
 	// mirrored at random; FOLIAGE cells keep their colour (bits 0-5 of the id), height above the foot (6-9) and which
@@ -1251,7 +1346,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 		float bw8b = 5.0;
 		int b8b = int(floor(arc / bw8b));
 		float hb8 = h2(ivec2(b8b, 181), SEED);
-		if (hb8 < 0.35) {
+		if (hb8 < 0.35 && !ugScenery) {
 			float cx8 = (float(b8b) + 0.5) * bw8b;
 			float hs8 = 1.0 + floor(hb8 * 9.0);
 			if (dy < hs8 && abs(arc - cx8) < (hs8 - dy) * 0.8 + 0.4) { floraId = 0u; return M_SANDSTONE; }
@@ -1320,7 +1415,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			}
 		}
 		float hr = h2(ivec2(col, 180), SEED);
-		if (hr < 0.55 && dy < 1.0 + floor(hr * 7.0)) return M_LEAF;
+		if (hr < 0.55 && dy < 1.0 + floor(hr * 7.0) && !ugScenery) return M_LEAF;
 	}
 	if (floraType == 4) {
 		float hr = h2(ivec2(col, 80), SEED);

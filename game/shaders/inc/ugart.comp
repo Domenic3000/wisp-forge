@@ -1,0 +1,21 @@
+// ---- binding 14: kit 2's undergrowth (undergrowth.gd, 30 Nov; the user's "Modular_Biome_Flora_2"), read by gen.comp
+// (the pictures), render.comp and light.comp (the colours, the glow, an animated plant's frames). Words 0-1023 the
+// palette (0xRRGGBB, 0 empty), 1024-1055 which colours shine, then the pixels, two a word (UG_OFF, UG_DIM: Defs) ----
+layout(std430, set = 0, binding = 14) restrict readonly buffer UgArt { uint u[]; } UGA;
+#define UG_PX0 1056u
+
+// plant pl's pixel at (x, y) (from the top left) in frame f: a palette index, 0 empty (a still's unseen holding cell
+// 1023; an animated plant's fifth frame, 4, is where its cells are, 1 an unseen holding cell)
+uint ugPx(int pl, int f, int x, int y) {
+	uint dim = UG_DIM[pl];
+	int w = int(dim & 255u), h = int((dim >> 8) & 255u);
+	if (x < 0 || y < 0 || x >= w || y >= h) return 0u;
+	uint k = UG_OFF[pl] + uint(f * w * h + y * w + x);
+	uint wd = UGA.u[UG_PX0 + (k >> 1)];
+	return (k & 1u) == 0u ? (wd & 0xFFFFu) : (wd >> 16);
+}
+vec3 ugCol(uint ci) {
+	uint c = UGA.u[min(ci, 1023u)];
+	return vec3(float((c >> 16) & 255u), float((c >> 8) & 255u), float(c & 255u)) / 255.0;
+}
+bool ugGlows(uint ci) { return ci > 0u && ci < 1023u && ((UGA.u[1024u + (ci >> 5)] >> (ci & 31u)) & 1u) != 0u; }

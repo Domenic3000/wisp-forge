@@ -294,3 +294,37 @@ Notes for development sessions on this part of the game. The rules that apply ev
   off a site) instead of stopping in a straight wall at 40; a mouth is taken only 30+ from a site (the first steep spot
   in a slot could be by a site, and the slot's cave was lost). Test "terrain4" now counts hollows 2-9 under steep mountain
   ground away from sites (only a side cave's mouth is that shallow now): 5 against terrain 3's 0.
+
+## Kit 2's undergrowth (30 Nov; the user's "Modular_Biome_Flora_2", its `undergrowth/`: 12 biomes, each ten still plants and two animated; user of kit 1: "can we use this for the foliage?", of kit 2's particles: "the particles on this flora set look much better")
+- art/work/flora/build_undergrowth.py writes game/scripts/undergrowth.gd: 142 plants (the bog's split lily pads and
+  frogbit raft float on water: left for plants on water), one palette of 137 colours, each plant's pixels, how it plays,
+  and each biome's set. The pixels and palette are a buffer (gpu_world `ug_buf`, binding 14, for gen, render and light:
+  shaders/inc/ugart.comp `ugPx`, `ugCol`, `ugGlows`); only the small tables (UG_DIM, UG_OFF, UG_FLAG, UG_ANIM, the sets)
+  are in the GLSL prefix (`Undergrowth.glsl()`).
+- Sets by flora type: desert (3) Sunscar Dunes, marsh (4) Murkfen Bog, mountain and tundra (2, the same type) Greyspire
+  Peaks off the snow and Rimefrost Steppe on it (the biome's top is snow), ashland and the Cloud Sea (5) Cinderwaste,
+  savanna (8), basalt and slag (11) Basalt Columns, salt flats (13), mangroves (14), crystal fields (15), elder (16),
+  meadow (17). Densities 0.35 (dunes, salt) to 0.75 (meadow) a 9-cell slot (`UG_SLOT`, reach 2: the widest is 31); an
+  animated plant has under half a still's weight, and the termite mound, nurse log, blackened stump, crab burrow and
+  smoking vent are rarer.
+- gen.comp `flora()`: where the column's flora type has a set, its undergrowth is these (in place of the old bushes and
+  tufts), each plant taking its set from the biome at its own middle (`ugSetAt`), so one over a border stays whole; as
+  the drawn foliage, every column of the picture on its own ground, mirrored at random; `rootlets()` threads a root
+  under each one's root column (not under stone).
+- Four new background materials, so worlds made before keep reading their old cells (no new GEN_VERSION: their
+  undergrowth is the old until the Worldsong regrows it): FOLIAGE2 87 (leaves), FOLIWOOD2 88 (logs, stumps, driftwood,
+  roots: Timber), FOLISTONE2 89 (crystal clusters, salt crust and knuckles, living stones, scoria, a termite mound:
+  Gravel), FOLIANIM2 90. A still's cell: colour bits 16-25, height above the foot 26-29 (0 for what holds still: wood,
+  stone, cacti, fungi), its slot's name 30-31; an animated one's: x 16-20 and y 21-25 in its picture (mirrored already),
+  which animated plant 26-30, mirrored 31. Those top bits aren't a plant id, so whatever reads bit 31 or bits 30-31 as
+  one skips them (common.comp `ugM`): plants.comp `plantId` (0x100000 | the slot's name; 0x200000 | the animated
+  plant), its tree test, knitting (they're never knit), its trimming and crumbling (they crumble: nothing lifts them),
+  grid.comp (no felling, not a tree to build over), chunks.gd `_pkey` and `_loose_bg`, tests `_tkey`.
+- render.comp: a FOLIAGE2 cell's colour from the palette, swaying as the drawn foliage (`folSways`, `folShift` reads its
+  height); FOLIANIM2 draws the moment's frame (inc/foliage.comp `ugAnimPx`): the kit's "reversible" flowers (crocus,
+  poppy, edelweiss, pitcher, anemone, torch aloe, brine pink) open with the daylight, its loops go round and its
+  ping-pongs play 1 2 3 4 3 2, at the kit's timings (the mean, in ticks), each plant on its own beat. Glow: the bright
+  colours only cinderwaste's embers (banked buds, ember shrub, smoking vent, scoria rosette, sulfur cups), the heat
+  calyx and the singing quartz use shine (light.comp too).
+- Test "undergrowth" (`_test_undergrowth`): each biome of the test planet with a set has its own plants in its own
+  colours, standing; a picture of each (saves/shots/undergrowth_<biome>.png).

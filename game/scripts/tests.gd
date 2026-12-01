@@ -203,6 +203,10 @@ func run() -> void:
 			_go(g.player.pos)
 			await _frames(60)
 			await _test_foliage()
+		elif only == "undergrowth":
+			_go(g.player.pos)
+			await _frames(60)
+			await _test_undergrowth()
 		elif only == "terrain4":
 			await _test_terrain4()
 		elif only == "stampdiag":
@@ -283,6 +287,61 @@ func run() -> void:
 			await _test_guardian_art("savanna", "sunmane", [["charge wind-up", "charge", "windup", 20, "_wu"], ["charging", "charge", "go", 20, "_c"],
 				["slam wind-up", "slam", "windup", 20, "_sl1"], ["the slam's leap", "slam", "go", 20, "_sl1"], ["the landing", "slam", "recover", 2, "_sl2"],
 				["roar wind-up", "roar", "windup", 20, "_ro1"], ["the roar", "roar", "recover", 2, "_ro2"]])
+		elif only == "guardians2":
+			# (30 Nov, the user's Guardian_Sheets: the eight other worlds' guardians, each through its moves)
+			_go(g.player.pos)
+			await _frames(60)
+			var wyrm := [["dive wind-up", "dive", "windup", 20, "_wu"], ["the plunge", "dive", "go", 2, "_dv1"], ["the dive's reach", "dive", "go", 20, "_dv2"],
+				["spit wind-up", "spit", "windup", 20, "_sp1"], ["the spit", "spit", "recover", 2, "_sp2"], ["the call", "summon", "windup", 20, "_su1"],
+				["called", "summon", "recover", 2, "_su2"], ["tail sweep wind-up", "gust", "windup", 20, "_gu1"], ["the tail sweep", "gust", "recover", 2, "_gu2"]]
+			await _test_guardian_art("ocean", "thalassor", wyrm, ["_w"])
+			await _test_guardian_art("kelp", "marelle", wyrm, ["_w"])
+			await _test_guardian_art("basalt", "basalthor", [["slam wind-up", "slam", "windup", 20, "_sl1"], ["the landing", "slam", "recover", 2, "_sl2"],
+				["erupt wind-up", "erupt", "windup", 20, "_gb1"], ["the eruption", "erupt", "go", 20, "_gb2"], ["spit wind-up", "spit", "windup", 20, "_sp1"],
+				["the spit", "spit", "recover", 2, "_sp2"], ["fire rain wind-up", "rain", "windup", 20, "_hw1"], ["the fire rain", "rain", "go", 20, "_hw2"]])
+			await _test_guardian_art("saltflats", "brinemaw", [["slam wind-up", "slam", "windup", 20, "_sl1"], ["the landing", "slam", "recover", 2, "_sl2"],
+				["spit wind-up", "spit", "windup", 20, "_sp1"], ["the spit", "spit", "recover", 2, "_sp2"], ["the call", "summon", "windup", 20, "_su1"],
+				["called", "summon", "recover", 2, "_su2"], ["sand rain wind-up", "rain", "windup", 20, "_hw1"], ["the sand rain", "rain", "go", 20, "_hw2"],
+				["crouched to hop", "", "", 0, "_h1", {"crouch_t": 5}]], ["_h"])
+			await _test_guardian_art("mangrove", "rootmother", [["root burst wind-up", "erupt", "windup", 20, "_gb1"], ["the root burst", "erupt", "go", 20, "_gb2"],
+				["spit wind-up", "spit", "windup", 20, "_sp1"], ["the spit", "spit", "recover", 2, "_sp2"], ["the call", "summon", "windup", 20, "_su1"],
+				["called", "summon", "recover", 2, "_su2"], ["spore cloud wind-up", "cloud", "windup", 20, "_cl1"], ["the spore cloud", "cloud", "recover", 2, "_cl2"]])
+			await _test_guardian_art("crystalfields", "prismara", [["charge wind-up", "charge", "windup", 20, "_wu"], ["charging", "charge", "go", 20, "_c"],
+				["crystal rain wind-up", "rain", "windup", 20, "_hw1"], ["the crystal rain", "rain", "go", 20, "_hw2"], ["spit wind-up", "spit", "windup", 20, "_sp1"],
+				["the spit", "spit", "recover", 2, "_sp2"], ["roar wind-up", "roar", "windup", 20, "_ro1"], ["the roar", "roar", "recover", 2, "_ro2"]])
+			await _test_guardian_art("elder", "mossjaw", [["charge wind-up", "charge", "windup", 20, "_wu"], ["charging", "charge", "go", 20, "_c"],
+				["slam wind-up", "slam", "windup", 20, "_sl1"], ["the landing", "slam", "recover", 2, "_sl2"], ["roar wind-up", "roar", "windup", 20, "_ro1"],
+				["the roar", "roar", "recover", 2, "_ro2"], ["erupt wind-up", "erupt", "windup", 20, "_gb1"], ["the eruption", "erupt", "go", 20, "_gb2"]])
+			await _test_guardian_art("meadow", "bombyla", [["dive wind-up, early", "dive", "windup", 100, "_wu"], ["dive wind-up, late", "dive", "windup", 20, "_wu2"],
+				["the plunge", "dive", "go", 2, "_dv1"], ["the dive's reach", "dive", "go", 20, "_dv2"], ["gust wind-up", "gust", "windup", 100, "_gu1"],
+				["the gust", "gust", "recover", 2, "_gu2"], ["the call", "summon", "windup", 20, "_su1"], ["called", "summon", "recover", 2, "_su2"],
+				["spore spit wind-up", "spit", "windup", 20, "_sp1"], ["the spore spit", "spit", "recover", 2, "_sp2"]], ["_w"])
+			# their summoned creatures (the same pack): every frame their family asks for is drawn, they're drawn whole
+			# (the eels no longer grown in segments), and each one is summoned by its guardian
+			var mn_fam := {"hop": ["", "_i2", "_c", "_h1", "_h2", "_k1", "_k2", "_m", "_s"],
+				"charge": ["", "_i2", "_w1", "_w2", "_w3", "_w4", "_wu", "_c1", "_c2", "_c3", "_c4", "_r", "_s"],
+				"bird": ["", "_f2", "_f3", "_f4", "_w1", "_w2", "_d1", "_d2", "_p1", "_p2", "_s1", "_s2"]}
+			var mn_lines := []
+			var mn_ok := true
+			for mn in [["c_salthopper", "hop"], ["c_mirecroc", "charge"], ["c_reefeel", "charge"], ["c_kelpserpent", "charge"], ["c_bumblewing", "bird"]]:
+				var mn_mt: String = mn[0]
+				var mn_nm: String = String(Defs.CREATURES[mn_mt.substr(2)].get("name", mn_mt)) if Defs.CREATURES.has(mn_mt.substr(2)) else "?"
+				var mn_art: String = g.overlay.HAND_DRAWN.get(mn_mt, "")
+				var mn_miss := []
+				for mn_suf in mn_fam[mn[1]]:
+					if not Defs.SPRITES.has(mn_art + mn_suf):
+						mn_miss.append(mn_art + mn_suf)
+				var mn_body: Dictionary = Defs.CREATURES[mn_mt.substr(2)]["body"] if Defs.CREATURES.has(mn_mt.substr(2)) else {}
+				var mn_whole: bool = String(mn_body.get("plan", "")) != "serpent" or mn_body.get("whole", false)
+				var mn_called := false
+				for mn_bk in Defs.BOSSES:
+					var mn_sm: Dictionary = Defs.BOSSES[mn_bk].get("moves", {}).get("summon", {})
+					if String(mn_sm.get("type", "")) == mn_mt:
+						mn_called = true
+				if mn_art == "" or not mn_miss.is_empty() or not mn_whole or not mn_called:
+					mn_ok = false
+				mn_lines.append("%s (%s): %s%s%s" % [mn_nm, mn_art, "drawn whole" if mn_whole else "in segments", ", missing " + ", ".join(mn_miss) if not mn_miss.is_empty() else "", "" if mn_called else ", summoned by no one"])
+			_ok("the guardians' summoned creatures are the user's own sheets", mn_ok, "; ".join(mn_lines))
 		elif only == "kragmor":
 			_go(g.player.pos)
 			await _frames(60)
@@ -1235,8 +1294,10 @@ func run() -> void:
 	# ---- build mode: a back wall, a table and a door go up where the mage points ----
 	var bg_ang: float = g.spawn_angle - 0.06      # away from where the platform test builds
 	# (on level open ground near there: the ground's roughness changes with the planet's terrain set)
-	var bg_st: Vector2i = _clear_stretch(int(fposmod(bg_ang, TAU) / TAU * Defs.NS) - 30, 60, 40, 2, 4, false, 6)
-	bg_ang = (float(bg_st.x) + 30.5) / float(Defs.NS) * TAU
+	# (90 wide: the drag test's back wall goes up 22-40 cells to one side and its block wall 30 to the other; 30 Nov,
+	# kit 2's bigger trees stood in the old 60's edge)
+	var bg_st: Vector2i = _clear_stretch(int(fposmod(bg_ang, TAU) / TAU * Defs.NS) - 45, 90, 40, 2, 4, false, 6)
+	bg_ang = (float(bg_st.x) + 45.5) / float(Defs.NS) * TAU
 	var bsurf: float = g.gpu.surf_at(bg_ang).x
 	_go(Vector2(cos(bg_ang), sin(bg_ang)) * (bsurf + 12.0))
 	await _frames(40)
@@ -1452,6 +1513,7 @@ func run() -> void:
 	await _test_harvest()
 	await _test_hand()
 	await _test_foliage()
+	await _test_undergrowth()
 	await _test_audio()
 	await _test_inworld()
 	await _test_spawns()
@@ -1637,16 +1699,21 @@ func run() -> void:
 		var used: int = inv0 - g.player.inv[mt]
 		var st: Dictionary = g.build_last_stamp
 		var n_in := 0
+		var others := {}
 		if not st.is_empty():
 			var rr: Dictionary = g.gpu.read_rect(int(st["x0"]), int(st["y0"]), int(st["w"]), int(st["h"]))
 			for v in (rr["bg"] if sh[4] else rr["fg"]):
 				if (v & 255) == mt and (not sh[4] or (v & 0x4000) != 0):
 					n_in += 1
+				elif sh[4] and (v & 255) != 0:
+					var on: String = Defs.NAMES[v & 255]
+					others[on] = int(others.get(on, 0)) + 1
 		var straight := false
 		if not st.is_empty():
 			# a block wall comes out 2 cells wide; the back wall fills its whole box
 			straight = (int(st["w"]) <= 3) if not sh[4] else (n_in >= int(st["w"]) * int(st["h"]) * 0.5)
-		shape_res.append("%s %s: preview %d cells (ok %s), %d used, %d in the world, box %s" % [Build.SHAPES[int(sh[2])], Defs.NAMES[mt], laid_prev, prev_ok, used, n_in, str([st.get("w"), st.get("h")])])
+		shape_res.append("%s %s: preview %d cells (ok %s), %d used, %d in the world, box %s%s" % [Build.SHAPES[int(sh[2])], Defs.NAMES[mt], laid_prev, prev_ok, used, n_in, str([st.get("w"), st.get("h")]),
+			(", already behind: %s" % str(others)) if not others.is_empty() else ""])
 		if not (prev_ok and used > 20 and n_in >= used * 0.9 and straight):
 			shape_ok = false
 	g.test_aim = Vector2.ZERO

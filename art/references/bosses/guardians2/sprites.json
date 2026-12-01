@@ -1,0 +1,4760 @@
+{
+  "schema": "wisp-forge-native-rows/1",
+  "coordinates": "rect [x,y,w,h], origin on frame edges; emitter_pixel [x,y] local to release cell, zero-based from top left; +x right, +y down",
+  "creatures": {
+    "thalassor": {
+      "name": "Thalassor",
+      "title": "The Tide Wyrm",
+      "biome": "Ocean worlds",
+      "facing": "right",
+      "frame_size": [
+        96,
+        40
+      ],
+      "origin": [
+        48,
+        40
+      ],
+      "sheet": "thalassor/sheet.png",
+      "indexed_sheet": "thalassor/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#142338",
+          "#203b59",
+          "#245674",
+          "#327e99",
+          "#3c2946",
+          "#445a91",
+          "#55abba",
+          "#8895c1",
+          "#94d8d4",
+          "#abbca6",
+          "#bd7882",
+          "#c58655",
+          "#e9e9c0",
+          "#ffc86c"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "thalassor/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                96,
+                40
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                1,
+                4,
+                89,
+                40
+              ]
+            },
+            {
+              "file": "thalassor/frames/idle_02.png",
+              "rect": [
+                96,
+                0,
+                96,
+                40
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                90,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "swim": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "thalassor/frames/swim_01.png",
+              "rect": [
+                0,
+                40,
+                96,
+                40
+              ],
+              "pose": "First bend",
+              "occupied_bounds_xyxy": [
+                1,
+                6,
+                96,
+                39
+              ]
+            },
+            {
+              "file": "thalassor/frames/swim_02.png",
+              "rect": [
+                96,
+                40,
+                96,
+                40
+              ],
+              "pose": "Wave travels",
+              "occupied_bounds_xyxy": [
+                0,
+                9,
+                96,
+                36
+              ]
+            },
+            {
+              "file": "thalassor/frames/swim_03.png",
+              "rect": [
+                192,
+                40,
+                96,
+                40
+              ],
+              "pose": "Opposite bend",
+              "occupied_bounds_xyxy": [
+                1,
+                7,
+                96,
+                36
+              ]
+            },
+            {
+              "file": "thalassor/frames/swim_04.png",
+              "rect": [
+                288,
+                40,
+                96,
+                40
+              ],
+              "pose": "Wave returns",
+              "occupied_bounds_xyxy": [
+                0,
+                5,
+                96,
+                37
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            165,
+            155,
+            165,
+            155
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "thalassor/frames/wind_up_01.png",
+              "rect": [
+                0,
+                80,
+                96,
+                40
+              ],
+              "pose": "Brace",
+              "occupied_bounds_xyxy": [
+                11,
+                1,
+                77,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            280
+          ]
+        },
+        "dive": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "thalassor/frames/dive_01.png",
+              "rect": [
+                0,
+                120,
+                96,
+                40
+              ],
+              "pose": "Launch",
+              "occupied_bounds_xyxy": [
+                3,
+                6,
+                92,
+                34
+              ]
+            },
+            {
+              "file": "thalassor/frames/dive_02.png",
+              "rect": [
+                96,
+                120,
+                96,
+                40
+              ],
+              "pose": "Full reach",
+              "occupied_bounds_xyxy": [
+                0,
+                6,
+                96,
+                35
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            150
+          ]
+        },
+        "spit": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "thalassor/frames/spit_01.png",
+              "rect": [
+                0,
+                160,
+                96,
+                40
+              ],
+              "pose": "Inhale",
+              "occupied_bounds_xyxy": [
+                4,
+                1,
+                82,
+                38
+              ]
+            },
+            {
+              "file": "thalassor/frames/spit_02.png",
+              "rect": [
+                96,
+                160,
+                96,
+                40
+              ],
+              "pose": "Release",
+              "occupied_bounds_xyxy": [
+                2,
+                6,
+                94,
+                40
+              ],
+              "game_event_hint_on_entry": "release_projectile",
+              "event_target": "mouth",
+              "emitter_pixel": [
+                91,
+                16
+              ],
+              "projectile": "surge"
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            165
+          ]
+        },
+        "summon": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "thalassor/frames/summon_01.png",
+              "rect": [
+                0,
+                200,
+                96,
+                40
+              ],
+              "pose": "Call",
+              "occupied_bounds_xyxy": [
+                5,
+                1,
+                85,
+                40
+              ]
+            },
+            {
+              "file": "thalassor/frames/summon_02.png",
+              "rect": [
+                96,
+                200,
+                96,
+                40
+              ],
+              "pose": "Answer",
+              "occupied_bounds_xyxy": [
+                2,
+                1,
+                84,
+                40
+              ],
+              "game_event_hint_on_entry": "summon",
+              "summon": "reef_eel"
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            280,
+            275
+          ]
+        },
+        "tail_sweep_gust": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "thalassor/frames/tail_sweep_gust_01.png",
+              "rect": [
+                0,
+                240,
+                96,
+                40
+              ],
+              "pose": "Coil",
+              "occupied_bounds_xyxy": [
+                9,
+                3,
+                88,
+                38
+              ]
+            },
+            {
+              "file": "thalassor/frames/tail_sweep_gust_02.png",
+              "rect": [
+                96,
+                240,
+                96,
+                40
+              ],
+              "pose": "Sweep",
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                91,
+                40
+              ],
+              "game_event_hint_on_entry": "tail_sweep_gust"
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            240,
+            190
+          ],
+          "enraged": true
+        },
+        "recover": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "thalassor/frames/recover_01.png",
+              "rect": [
+                0,
+                280,
+                96,
+                40
+              ],
+              "pose": "Settle",
+              "occupied_bounds_xyxy": [
+                3,
+                12,
+                94,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ]
+        },
+        "asleep": {
+          "row": 8,
+          "frames": [
+            {
+              "file": "thalassor/frames/asleep_01.png",
+              "rect": [
+                0,
+                320,
+                96,
+                40
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                16,
+                15,
+                71,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "marelle": {
+      "name": "Marelle",
+      "title": "The Kelp Wyrm",
+      "biome": "Kelp isles",
+      "facing": "right",
+      "frame_size": [
+        96,
+        40
+      ],
+      "origin": [
+        48,
+        40
+      ],
+      "sheet": "marelle/sheet.png",
+      "indexed_sheet": "marelle/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#1d2e30",
+          "#313e35",
+          "#432e3c",
+          "#446b5b",
+          "#455746",
+          "#628254",
+          "#83a962",
+          "#91a553",
+          "#b49763",
+          "#bb795c",
+          "#c86e48",
+          "#c9c777",
+          "#e1d6a1",
+          "#ffb361"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "marelle/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                96,
+                40
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                5,
+                0,
+                77,
+                40
+              ]
+            },
+            {
+              "file": "marelle/frames/idle_02.png",
+              "rect": [
+                96,
+                0,
+                96,
+                40
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                6,
+                1,
+                78,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "swim": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "marelle/frames/swim_01.png",
+              "rect": [
+                0,
+                40,
+                96,
+                40
+              ],
+              "pose": "First bend",
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                87,
+                38
+              ]
+            },
+            {
+              "file": "marelle/frames/swim_02.png",
+              "rect": [
+                96,
+                40,
+                96,
+                40
+              ],
+              "pose": "Wave travels",
+              "occupied_bounds_xyxy": [
+                6,
+                3,
+                87,
+                36
+              ]
+            },
+            {
+              "file": "marelle/frames/swim_03.png",
+              "rect": [
+                192,
+                40,
+                96,
+                40
+              ],
+              "pose": "Opposite bend",
+              "occupied_bounds_xyxy": [
+                2,
+                3,
+                86,
+                37
+              ]
+            },
+            {
+              "file": "marelle/frames/swim_04.png",
+              "rect": [
+                288,
+                40,
+                96,
+                40
+              ],
+              "pose": "Wave returns",
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                81,
+                39
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            165,
+            155,
+            165,
+            155
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "marelle/frames/wind_up_01.png",
+              "rect": [
+                0,
+                80,
+                96,
+                40
+              ],
+              "pose": "Brace",
+              "occupied_bounds_xyxy": [
+                4,
+                2,
+                73,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            280
+          ]
+        },
+        "dive": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "marelle/frames/dive_01.png",
+              "rect": [
+                0,
+                120,
+                96,
+                40
+              ],
+              "pose": "Launch",
+              "occupied_bounds_xyxy": [
+                1,
+                3,
+                86,
+                34
+              ]
+            },
+            {
+              "file": "marelle/frames/dive_02.png",
+              "rect": [
+                96,
+                120,
+                96,
+                40
+              ],
+              "pose": "Full reach",
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                94,
+                36
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            150
+          ]
+        },
+        "spit": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "marelle/frames/spit_01.png",
+              "rect": [
+                0,
+                160,
+                96,
+                40
+              ],
+              "pose": "Inhale",
+              "occupied_bounds_xyxy": [
+                4,
+                0,
+                76,
+                40
+              ]
+            },
+            {
+              "file": "marelle/frames/spit_02.png",
+              "rect": [
+                96,
+                160,
+                96,
+                40
+              ],
+              "pose": "Release",
+              "occupied_bounds_xyxy": [
+                8,
+                4,
+                90,
+                39
+              ],
+              "game_event_hint_on_entry": "release_projectile",
+              "event_target": "mouth",
+              "emitter_pixel": [
+                87,
+                19
+              ],
+              "projectile": "surge",
+              "enraged_projectile": "venom"
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            165
+          ]
+        },
+        "summon": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "marelle/frames/summon_01.png",
+              "rect": [
+                0,
+                200,
+                96,
+                40
+              ],
+              "pose": "Call",
+              "occupied_bounds_xyxy": [
+                3,
+                2,
+                73,
+                40
+              ]
+            },
+            {
+              "file": "marelle/frames/summon_02.png",
+              "rect": [
+                96,
+                200,
+                96,
+                40
+              ],
+              "pose": "Answer",
+              "occupied_bounds_xyxy": [
+                4,
+                1,
+                75,
+                40
+              ],
+              "game_event_hint_on_entry": "summon",
+              "summon": "kelp_serpent"
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            280,
+            275
+          ]
+        },
+        "tail_sweep_gust": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "marelle/frames/tail_sweep_gust_01.png",
+              "rect": [
+                0,
+                240,
+                96,
+                40
+              ],
+              "pose": "Coil",
+              "occupied_bounds_xyxy": [
+                4,
+                3,
+                78,
+                40
+              ]
+            },
+            {
+              "file": "marelle/frames/tail_sweep_gust_02.png",
+              "rect": [
+                96,
+                240,
+                96,
+                40
+              ],
+              "pose": "Sweep",
+              "occupied_bounds_xyxy": [
+                5,
+                0,
+                81,
+                40
+              ],
+              "game_event_hint_on_entry": "tail_sweep_gust"
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            240,
+            190
+          ],
+          "enraged": true
+        },
+        "recover": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "marelle/frames/recover_01.png",
+              "rect": [
+                0,
+                280,
+                96,
+                40
+              ],
+              "pose": "Settle",
+              "occupied_bounds_xyxy": [
+                7,
+                8,
+                86,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ]
+        },
+        "asleep": {
+          "row": 8,
+          "frames": [
+            {
+              "file": "marelle/frames/asleep_01.png",
+              "rect": [
+                0,
+                320,
+                96,
+                40
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                6,
+                12,
+                68,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            48,
+            40
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "basalthor": {
+      "name": "Basalthor",
+      "title": "The Pillar Titan",
+      "biome": "Basalt worlds",
+      "facing": "right",
+      "frame_size": [
+        72,
+        56
+      ],
+      "origin": [
+        36,
+        56
+      ],
+      "sheet": "basalthor/sheet.png",
+      "indexed_sheet": "basalthor/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#26212e",
+          "#302936",
+          "#3a3443",
+          "#4b4351",
+          "#635c68",
+          "#807985",
+          "#a19ca2",
+          "#b8afa6",
+          "#e78a4a",
+          "#ffd684"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "basalthor/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                72,
+                56
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                1,
+                6,
+                68,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/idle_02.png",
+              "rect": [
+                72,
+                0,
+                72,
+                56
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                1,
+                4,
+                68,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "basalthor/frames/walk_01.png",
+              "rect": [
+                0,
+                56,
+                72,
+                56
+              ],
+              "pose": "Contact",
+              "occupied_bounds_xyxy": [
+                1,
+                5,
+                68,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/walk_02.png",
+              "rect": [
+                72,
+                56,
+                72,
+                56
+              ],
+              "pose": "Pass",
+              "occupied_bounds_xyxy": [
+                2,
+                4,
+                69,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/walk_03.png",
+              "rect": [
+                144,
+                56,
+                72,
+                56
+              ],
+              "pose": "Opposite contact",
+              "occupied_bounds_xyxy": [
+                1,
+                6,
+                67,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/walk_04.png",
+              "rect": [
+                216,
+                56,
+                72,
+                56
+              ],
+              "pose": "Opposite pass",
+              "occupied_bounds_xyxy": [
+                0,
+                5,
+                67,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            135,
+            150,
+            135
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "basalthor/frames/wind_up_01.png",
+              "rect": [
+                0,
+                112,
+                72,
+                56
+              ],
+              "pose": "Brace",
+              "occupied_bounds_xyxy": [
+                0,
+                9,
+                68,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            280
+          ]
+        },
+        "slam": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "basalthor/frames/slam_01.png",
+              "rect": [
+                0,
+                168,
+                72,
+                56
+              ],
+              "pose": "Rise",
+              "occupied_bounds_xyxy": [
+                2,
+                4,
+                63,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/slam_02.png",
+              "rect": [
+                72,
+                168,
+                72,
+                56
+              ],
+              "pose": "Impact",
+              "occupied_bounds_xyxy": [
+                0,
+                10,
+                69,
+                56
+              ],
+              "game_event_hint_on_entry": "slam"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            255,
+            210
+          ]
+        },
+        "erupt": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "basalthor/frames/erupt_01.png",
+              "rect": [
+                0,
+                224,
+                72,
+                56
+              ],
+              "pose": "Prepare burst",
+              "occupied_bounds_xyxy": [
+                3,
+                2,
+                60,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/erupt_02.png",
+              "rect": [
+                72,
+                224,
+                72,
+                56
+              ],
+              "pose": "Ground burst",
+              "occupied_bounds_xyxy": [
+                2,
+                8,
+                68,
+                56
+              ],
+              "game_event_hint_on_entry": "erupt"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            265,
+            225
+          ]
+        },
+        "spit": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "basalthor/frames/spit_01.png",
+              "rect": [
+                0,
+                280,
+                72,
+                56
+              ],
+              "pose": "Inhale",
+              "occupied_bounds_xyxy": [
+                0,
+                4,
+                65,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/spit_02.png",
+              "rect": [
+                72,
+                280,
+                72,
+                56
+              ],
+              "pose": "Release",
+              "occupied_bounds_xyxy": [
+                1,
+                7,
+                72,
+                56
+              ],
+              "game_event_hint_on_entry": "release_projectile",
+              "event_target": "mouth",
+              "emitter_pixel": [
+                69,
+                24
+              ],
+              "projectile": "rock"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            165
+          ]
+        },
+        "fire_rain": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "basalthor/frames/fire_rain_01.png",
+              "rect": [
+                0,
+                336,
+                72,
+                56
+              ],
+              "pose": "Lift",
+              "occupied_bounds_xyxy": [
+                1,
+                3,
+                61,
+                56
+              ]
+            },
+            {
+              "file": "basalthor/frames/fire_rain_02.png",
+              "rect": [
+                72,
+                336,
+                72,
+                56
+              ],
+              "pose": "Call fire",
+              "occupied_bounds_xyxy": [
+                3,
+                0,
+                58,
+                56
+              ],
+              "game_event_hint_on_entry": "fire_rain"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            250,
+            310
+          ],
+          "enraged": true
+        },
+        "recover": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "basalthor/frames/recover_01.png",
+              "rect": [
+                0,
+                392,
+                72,
+                56
+              ],
+              "pose": "Settle",
+              "occupied_bounds_xyxy": [
+                0,
+                8,
+                68,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ]
+        },
+        "asleep": {
+          "row": 8,
+          "frames": [
+            {
+              "file": "basalthor/frames/asleep_01.png",
+              "rect": [
+                0,
+                448,
+                72,
+                56
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                8,
+                16,
+                63,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "brinemaw": {
+      "name": "Brinemaw",
+      "title": "The Salt Toad",
+      "biome": "Salt flats",
+      "facing": "right",
+      "frame_size": [
+        64,
+        48
+      ],
+      "origin": [
+        32,
+        48
+      ],
+      "sheet": "brinemaw/sheet.png",
+      "indexed_sheet": "brinemaw/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#312c37",
+          "#55404a",
+          "#627778",
+          "#753f45",
+          "#81544c",
+          "#81948c",
+          "#a56751",
+          "#a6b5a6",
+          "#bf885e",
+          "#d5aa77",
+          "#e5c79c",
+          "#f6b64b",
+          "#f8e7c4",
+          "#ffe18a",
+          "#fff4db"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "brinemaw/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                64,
+                48
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                5,
+                8,
+                61,
+                48
+              ]
+            },
+            {
+              "file": "brinemaw/frames/idle_02.png",
+              "rect": [
+                64,
+                0,
+                64,
+                48
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                5,
+                7,
+                61,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "hop": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "brinemaw/frames/hop_01.png",
+              "rect": [
+                0,
+                48,
+                64,
+                48
+              ],
+              "pose": "Crouch",
+              "occupied_bounds_xyxy": [
+                6,
+                13,
+                59,
+                48
+              ]
+            },
+            {
+              "file": "brinemaw/frames/hop_02.png",
+              "rect": [
+                64,
+                48,
+                64,
+                48
+              ],
+              "pose": "Air",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                63,
+                38
+              ]
+            },
+            {
+              "file": "brinemaw/frames/hop_03.png",
+              "rect": [
+                128,
+                48,
+                64,
+                48
+              ],
+              "pose": "Land",
+              "occupied_bounds_xyxy": [
+                3,
+                17,
+                63,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            200,
+            175
+          ]
+        },
+        "slam": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "brinemaw/frames/slam_01.png",
+              "rect": [
+                0,
+                96,
+                64,
+                48
+              ],
+              "pose": "Rise",
+              "occupied_bounds_xyxy": [
+                5,
+                1,
+                58,
+                48
+              ]
+            },
+            {
+              "file": "brinemaw/frames/slam_02.png",
+              "rect": [
+                64,
+                96,
+                64,
+                48
+              ],
+              "pose": "Impact",
+              "occupied_bounds_xyxy": [
+                2,
+                17,
+                64,
+                48
+              ],
+              "game_event_hint_on_entry": "slam"
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            255,
+            210
+          ]
+        },
+        "spit": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "brinemaw/frames/spit_01.png",
+              "rect": [
+                0,
+                144,
+                64,
+                48
+              ],
+              "pose": "Inhale",
+              "occupied_bounds_xyxy": [
+                5,
+                4,
+                57,
+                48
+              ]
+            },
+            {
+              "file": "brinemaw/frames/spit_02.png",
+              "rect": [
+                64,
+                144,
+                64,
+                48
+              ],
+              "pose": "Release",
+              "occupied_bounds_xyxy": [
+                5,
+                8,
+                64,
+                48
+              ],
+              "game_event_hint_on_entry": "release_projectile",
+              "event_target": "mouth",
+              "emitter_pixel": [
+                62,
+                21
+              ],
+              "projectile": "sand_ball"
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            165
+          ]
+        },
+        "summon": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "brinemaw/frames/summon_01.png",
+              "rect": [
+                0,
+                192,
+                64,
+                48
+              ],
+              "pose": "Call",
+              "occupied_bounds_xyxy": [
+                6,
+                7,
+                59,
+                48
+              ]
+            },
+            {
+              "file": "brinemaw/frames/summon_02.png",
+              "rect": [
+                64,
+                192,
+                64,
+                48
+              ],
+              "pose": "Answer",
+              "occupied_bounds_xyxy": [
+                6,
+                2,
+                61,
+                48
+              ],
+              "game_event_hint_on_entry": "summon",
+              "summon": "salt_hopper"
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            280,
+            275
+          ]
+        },
+        "sand_rain": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "brinemaw/frames/sand_rain_01.png",
+              "rect": [
+                0,
+                240,
+                64,
+                48
+              ],
+              "pose": "Gather",
+              "occupied_bounds_xyxy": [
+                5,
+                2,
+                58,
+                48
+              ]
+            },
+            {
+              "file": "brinemaw/frames/sand_rain_02.png",
+              "rect": [
+                64,
+                240,
+                64,
+                48
+              ],
+              "pose": "Call sand",
+              "occupied_bounds_xyxy": [
+                5,
+                1,
+                59,
+                48
+              ],
+              "game_event_hint_on_entry": "sand_rain"
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            235,
+            285
+          ],
+          "enraged": true
+        },
+        "recover": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "brinemaw/frames/recover_01.png",
+              "rect": [
+                0,
+                288,
+                64,
+                48
+              ],
+              "pose": "Settle",
+              "occupied_bounds_xyxy": [
+                4,
+                14,
+                61,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ]
+        },
+        "asleep": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "brinemaw/frames/asleep_01.png",
+              "rect": [
+                0,
+                336,
+                64,
+                48
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                4,
+                17,
+                55,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            32,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "rootmother": {
+      "name": "The Rootmother",
+      "title": "",
+      "biome": "Mangroves",
+      "facing": "right",
+      "frame_size": [
+        56,
+        72
+      ],
+      "origin": [
+        28,
+        72
+      ],
+      "sheet": "rootmother/sheet.png",
+      "indexed_sheet": "rootmother/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#282c33",
+          "#40504a",
+          "#413333",
+          "#566e55",
+          "#584038",
+          "#653d3b",
+          "#7b9161",
+          "#805742",
+          "#954d40",
+          "#a6bc77",
+          "#a87751",
+          "#bc684b",
+          "#c39564",
+          "#d18b59",
+          "#ddec96",
+          "#efc898",
+          "#f5dfb2"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "rootmother/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                56,
+                72
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                4,
+                3,
+                46,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/idle_02.png",
+              "rect": [
+                56,
+                0,
+                56,
+                72
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                3,
+                2,
+                46,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "rootmother/frames/walk_01.png",
+              "rect": [
+                0,
+                72,
+                56,
+                72
+              ],
+              "pose": "Contact",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                50,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/walk_02.png",
+              "rect": [
+                56,
+                72,
+                56,
+                72
+              ],
+              "pose": "Pass",
+              "occupied_bounds_xyxy": [
+                3,
+                4,
+                47,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/walk_03.png",
+              "rect": [
+                112,
+                72,
+                56,
+                72
+              ],
+              "pose": "Opposite contact",
+              "occupied_bounds_xyxy": [
+                1,
+                2,
+                47,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/walk_04.png",
+              "rect": [
+                168,
+                72,
+                56,
+                72
+              ],
+              "pose": "Opposite pass",
+              "occupied_bounds_xyxy": [
+                4,
+                4,
+                45,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            135,
+            150,
+            135
+          ]
+        },
+        "erupt": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "rootmother/frames/erupt_01.png",
+              "rect": [
+                0,
+                144,
+                56,
+                72
+              ],
+              "pose": "Prepare burst",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                53,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/erupt_02.png",
+              "rect": [
+                56,
+                144,
+                56,
+                72
+              ],
+              "pose": "Ground burst",
+              "occupied_bounds_xyxy": [
+                4,
+                12,
+                51,
+                72
+              ],
+              "game_event_hint_on_entry": "erupt"
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            265,
+            225
+          ]
+        },
+        "spit": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "rootmother/frames/spit_01.png",
+              "rect": [
+                0,
+                216,
+                56,
+                72
+              ],
+              "pose": "Inhale",
+              "occupied_bounds_xyxy": [
+                3,
+                5,
+                47,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/spit_02.png",
+              "rect": [
+                56,
+                216,
+                56,
+                72
+              ],
+              "pose": "Release",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                49,
+                72
+              ],
+              "game_event_hint_on_entry": "release_projectile",
+              "event_target": "mouth",
+              "emitter_pixel": [
+                44,
+                24
+              ],
+              "projectile": "mud_ball"
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            165
+          ]
+        },
+        "summon": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "rootmother/frames/summon_01.png",
+              "rect": [
+                0,
+                288,
+                56,
+                72
+              ],
+              "pose": "Call",
+              "occupied_bounds_xyxy": [
+                1,
+                3,
+                51,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/summon_02.png",
+              "rect": [
+                56,
+                288,
+                56,
+                72
+              ],
+              "pose": "Answer",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                54,
+                72
+              ],
+              "game_event_hint_on_entry": "summon",
+              "summon": "mire_croc"
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            280,
+            275
+          ]
+        },
+        "spore_cloud": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "rootmother/frames/spore_cloud_01.png",
+              "rect": [
+                0,
+                360,
+                56,
+                72
+              ],
+              "pose": "Swell",
+              "occupied_bounds_xyxy": [
+                4,
+                6,
+                45,
+                72
+              ]
+            },
+            {
+              "file": "rootmother/frames/spore_cloud_02.png",
+              "rect": [
+                56,
+                360,
+                56,
+                72
+              ],
+              "pose": "Puff",
+              "occupied_bounds_xyxy": [
+                1,
+                1,
+                56,
+                72
+              ],
+              "game_event_hint_on_entry": "spore_cloud"
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            300,
+            235
+          ],
+          "enraged": true
+        },
+        "recover": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "rootmother/frames/recover_01.png",
+              "rect": [
+                0,
+                432,
+                56,
+                72
+              ],
+              "pose": "Settle",
+              "occupied_bounds_xyxy": [
+                3,
+                8,
+                47,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ]
+        },
+        "asleep": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "rootmother/frames/asleep_01.png",
+              "rect": [
+                0,
+                504,
+                56,
+                72
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                4,
+                13,
+                46,
+                72
+              ]
+            }
+          ],
+          "origin": [
+            28,
+            72
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "prismara": {
+      "name": "Prismara",
+      "title": "The Crystal Hind",
+      "biome": "Crystal fields",
+      "facing": "right",
+      "frame_size": [
+        72,
+        56
+      ],
+      "origin": [
+        36,
+        56
+      ],
+      "sheet": "prismara/sheet.png",
+      "indexed_sheet": "prismara/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#242338",
+          "#36576d",
+          "#39354d",
+          "#44344c",
+          "#447e92",
+          "#524866",
+          "#66abb2",
+          "#76639a",
+          "#796c88",
+          "#a0dad0",
+          "#a998af",
+          "#bc87b4",
+          "#cfbed0",
+          "#e1ffeb",
+          "#eeaec3",
+          "#f1e1da",
+          "#ffe6a6"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "prismara/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                72,
+                56
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                8,
+                1,
+                63,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/idle_02.png",
+              "rect": [
+                72,
+                0,
+                72,
+                56
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                8,
+                1,
+                64,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "prismara/frames/walk_01.png",
+              "rect": [
+                0,
+                56,
+                72,
+                56
+              ],
+              "pose": "Contact",
+              "occupied_bounds_xyxy": [
+                8,
+                0,
+                64,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/walk_02.png",
+              "rect": [
+                72,
+                56,
+                72,
+                56
+              ],
+              "pose": "Pass",
+              "occupied_bounds_xyxy": [
+                8,
+                0,
+                63,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/walk_03.png",
+              "rect": [
+                144,
+                56,
+                72,
+                56
+              ],
+              "pose": "Opposite contact",
+              "occupied_bounds_xyxy": [
+                8,
+                2,
+                65,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/walk_04.png",
+              "rect": [
+                216,
+                56,
+                72,
+                56
+              ],
+              "pose": "Opposite pass",
+              "occupied_bounds_xyxy": [
+                8,
+                1,
+                64,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            135,
+            150,
+            135
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "prismara/frames/wind_up_01.png",
+              "rect": [
+                0,
+                112,
+                72,
+                56
+              ],
+              "pose": "Brace",
+              "occupied_bounds_xyxy": [
+                7,
+                9,
+                67,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            280
+          ]
+        },
+        "charge": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "prismara/frames/charge_01.png",
+              "rect": [
+                0,
+                168,
+                72,
+                56
+              ],
+              "pose": "Reach",
+              "occupied_bounds_xyxy": [
+                1,
+                9,
+                70,
+                51
+              ]
+            },
+            {
+              "file": "prismara/frames/charge_02.png",
+              "rect": [
+                72,
+                168,
+                72,
+                56
+              ],
+              "pose": "Catch",
+              "occupied_bounds_xyxy": [
+                4,
+                9,
+                69,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/charge_03.png",
+              "rect": [
+                144,
+                168,
+                72,
+                56
+              ],
+              "pose": "Gather",
+              "occupied_bounds_xyxy": [
+                4,
+                9,
+                66,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/charge_04.png",
+              "rect": [
+                216,
+                168,
+                72,
+                56
+              ],
+              "pose": "Drive",
+              "occupied_bounds_xyxy": [
+                1,
+                5,
+                69,
+                49
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            100,
+            90,
+            100,
+            90
+          ]
+        },
+        "crystal_rain": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "prismara/frames/crystal_rain_01.png",
+              "rect": [
+                0,
+                224,
+                72,
+                56
+              ],
+              "pose": "Lift",
+              "occupied_bounds_xyxy": [
+                7,
+                5,
+                64,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/crystal_rain_02.png",
+              "rect": [
+                72,
+                224,
+                72,
+                56
+              ],
+              "pose": "Call shards",
+              "occupied_bounds_xyxy": [
+                8,
+                1,
+                62,
+                56
+              ],
+              "game_event_hint_on_entry": "crystal_rain"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            235,
+            290
+          ]
+        },
+        "spit": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "prismara/frames/spit_01.png",
+              "rect": [
+                0,
+                280,
+                72,
+                56
+              ],
+              "pose": "Inhale",
+              "occupied_bounds_xyxy": [
+                7,
+                2,
+                60,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/spit_02.png",
+              "rect": [
+                72,
+                280,
+                72,
+                56
+              ],
+              "pose": "Release",
+              "occupied_bounds_xyxy": [
+                7,
+                7,
+                66,
+                56
+              ],
+              "game_event_hint_on_entry": "release_projectile",
+              "event_target": "mouth",
+              "emitter_pixel": [
+                63,
+                30
+              ],
+              "projectile": "ice_shard"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            165
+          ]
+        },
+        "roar": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "prismara/frames/roar_01.png",
+              "rect": [
+                0,
+                336,
+                72,
+                56
+              ],
+              "pose": "Draw breath",
+              "occupied_bounds_xyxy": [
+                7,
+                6,
+                61,
+                56
+              ]
+            },
+            {
+              "file": "prismara/frames/roar_02.png",
+              "rect": [
+                72,
+                336,
+                72,
+                56
+              ],
+              "pose": "Roar",
+              "occupied_bounds_xyxy": [
+                8,
+                1,
+                63,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            215,
+            310
+          ],
+          "enraged": true
+        },
+        "recover": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "prismara/frames/recover_01.png",
+              "rect": [
+                0,
+                392,
+                72,
+                56
+              ],
+              "pose": "Settle",
+              "occupied_bounds_xyxy": [
+                8,
+                7,
+                65,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ]
+        },
+        "asleep": {
+          "row": 8,
+          "frames": [
+            {
+              "file": "prismara/frames/asleep_01.png",
+              "rect": [
+                0,
+                448,
+                72,
+                56
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                8,
+                22,
+                56,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "old_mossjaw": {
+      "name": "Old Mossjaw",
+      "title": "The Elder Bear",
+      "biome": "Elder woods",
+      "facing": "right",
+      "frame_size": [
+        72,
+        56
+      ],
+      "origin": [
+        36,
+        56
+      ],
+      "sheet": "old_mossjaw/sheet.png",
+      "indexed_sheet": "old_mossjaw/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#272831",
+          "#38353a",
+          "#39323b",
+          "#514147",
+          "#536044",
+          "#705448",
+          "#899555",
+          "#926a4e",
+          "#a6b36b",
+          "#ad8c6c",
+          "#b68962",
+          "#d1b087",
+          "#fce3a2"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                72,
+                56
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                7,
+                9,
+                66,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/idle_02.png",
+              "rect": [
+                72,
+                0,
+                72,
+                56
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                7,
+                7,
+                66,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/walk_01.png",
+              "rect": [
+                0,
+                56,
+                72,
+                56
+              ],
+              "pose": "Contact",
+              "occupied_bounds_xyxy": [
+                5,
+                8,
+                66,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/walk_02.png",
+              "rect": [
+                72,
+                56,
+                72,
+                56
+              ],
+              "pose": "Pass",
+              "occupied_bounds_xyxy": [
+                8,
+                7,
+                67,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/walk_03.png",
+              "rect": [
+                144,
+                56,
+                72,
+                56
+              ],
+              "pose": "Opposite contact",
+              "occupied_bounds_xyxy": [
+                7,
+                10,
+                65,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/walk_04.png",
+              "rect": [
+                216,
+                56,
+                72,
+                56
+              ],
+              "pose": "Opposite pass",
+              "occupied_bounds_xyxy": [
+                6,
+                8,
+                65,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            135,
+            150,
+            135
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/wind_up_01.png",
+              "rect": [
+                0,
+                112,
+                72,
+                56
+              ],
+              "pose": "Brace",
+              "occupied_bounds_xyxy": [
+                6,
+                15,
+                65,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            280
+          ]
+        },
+        "charge": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/charge_01.png",
+              "rect": [
+                0,
+                168,
+                72,
+                56
+              ],
+              "pose": "Reach",
+              "occupied_bounds_xyxy": [
+                2,
+                12,
+                67,
+                55
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/charge_02.png",
+              "rect": [
+                72,
+                168,
+                72,
+                56
+              ],
+              "pose": "Catch",
+              "occupied_bounds_xyxy": [
+                6,
+                14,
+                67,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/charge_03.png",
+              "rect": [
+                144,
+                168,
+                72,
+                56
+              ],
+              "pose": "Gather",
+              "occupied_bounds_xyxy": [
+                8,
+                11,
+                66,
+                54
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/charge_04.png",
+              "rect": [
+                216,
+                168,
+                72,
+                56
+              ],
+              "pose": "Drive",
+              "occupied_bounds_xyxy": [
+                5,
+                7,
+                68,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            100,
+            90,
+            100,
+            90
+          ]
+        },
+        "slam": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/slam_01.png",
+              "rect": [
+                0,
+                224,
+                72,
+                56
+              ],
+              "pose": "Rise",
+              "occupied_bounds_xyxy": [
+                7,
+                4,
+                62,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/slam_02.png",
+              "rect": [
+                72,
+                224,
+                72,
+                56
+              ],
+              "pose": "Impact",
+              "occupied_bounds_xyxy": [
+                6,
+                16,
+                66,
+                56
+              ],
+              "game_event_hint_on_entry": "slam"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            255,
+            210
+          ]
+        },
+        "roar": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/roar_01.png",
+              "rect": [
+                0,
+                280,
+                72,
+                56
+              ],
+              "pose": "Draw breath",
+              "occupied_bounds_xyxy": [
+                8,
+                5,
+                61,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/roar_02.png",
+              "rect": [
+                72,
+                280,
+                72,
+                56
+              ],
+              "pose": "Roar",
+              "occupied_bounds_xyxy": [
+                9,
+                3,
+                60,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            215,
+            310
+          ]
+        },
+        "erupt": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/erupt_01.png",
+              "rect": [
+                0,
+                336,
+                72,
+                56
+              ],
+              "pose": "Prepare burst",
+              "occupied_bounds_xyxy": [
+                8,
+                5,
+                59,
+                56
+              ]
+            },
+            {
+              "file": "old_mossjaw/frames/erupt_02.png",
+              "rect": [
+                72,
+                336,
+                72,
+                56
+              ],
+              "pose": "Ground burst",
+              "occupied_bounds_xyxy": [
+                6,
+                14,
+                66,
+                56
+              ],
+              "game_event_hint_on_entry": "erupt"
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            265,
+            225
+          ],
+          "enraged": true
+        },
+        "recover": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/recover_01.png",
+              "rect": [
+                0,
+                392,
+                72,
+                56
+              ],
+              "pose": "Settle",
+              "occupied_bounds_xyxy": [
+                6,
+                12,
+                65,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            310
+          ]
+        },
+        "asleep": {
+          "row": 8,
+          "frames": [
+            {
+              "file": "old_mossjaw/frames/asleep_01.png",
+              "rect": [
+                0,
+                448,
+                72,
+                56
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                8,
+                25,
+                60,
+                56
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            56
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "queen_bombyla": {
+      "name": "Queen Bombyla",
+      "title": "Of the Thousand Blooms",
+      "biome": "Meadows",
+      "facing": "right",
+      "frame_size": [
+        72,
+        48
+      ],
+      "origin": [
+        36,
+        48
+      ],
+      "sheet": "queen_bombyla/sheet.png",
+      "indexed_sheet": "queen_bombyla/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#292334",
+          "#407977",
+          "#465268",
+          "#465568",
+          "#493044",
+          "#627e58",
+          "#694442",
+          "#728491",
+          "#739092",
+          "#7bb6a2",
+          "#883e60",
+          "#a45e37",
+          "#acbfaf",
+          "#cd697c",
+          "#d99138",
+          "#deead1",
+          "#f3b949",
+          "#ffb7aa",
+          "#ffe193",
+          "#fff2c2"
+        ]
+      },
+      "animations": {
+        "fly": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/fly_01.png",
+              "rect": [
+                0,
+                0,
+                72,
+                48
+              ],
+              "pose": "Lift",
+              "occupied_bounds_xyxy": [
+                3,
+                1,
+                65,
+                42
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/fly_02.png",
+              "rect": [
+                72,
+                0,
+                72,
+                48
+              ],
+              "pose": "Upstroke",
+              "occupied_bounds_xyxy": [
+                3,
+                3,
+                65,
+                37
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/fly_03.png",
+              "rect": [
+                144,
+                0,
+                72,
+                48
+              ],
+              "pose": "Drive",
+              "occupied_bounds_xyxy": [
+                4,
+                11,
+                66,
+                36
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/fly_04.png",
+              "rect": [
+                216,
+                0,
+                72,
+                48
+              ],
+              "pose": "Downstroke",
+              "occupied_bounds_xyxy": [
+                3,
+                10,
+                67,
+                42
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            125,
+            100,
+            125,
+            100
+          ]
+        },
+        "hover": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/hover_01.png",
+              "rect": [
+                0,
+                48,
+                72,
+                48
+              ],
+              "pose": "Open wings",
+              "occupied_bounds_xyxy": [
+                4,
+                2,
+                65,
+                44
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/hover_02.png",
+              "rect": [
+                72,
+                48,
+                72,
+                48
+              ],
+              "pose": "Return",
+              "occupied_bounds_xyxy": [
+                4,
+                6,
+                65,
+                43
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            185,
+            180
+          ]
+        },
+        "wind_up": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/wind_up_01.png",
+              "rect": [
+                0,
+                96,
+                72,
+                48
+              ],
+              "pose": "Brace",
+              "occupied_bounds_xyxy": [
+                5,
+                2,
+                62,
+                41
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/wind_up_02.png",
+              "rect": [
+                72,
+                96,
+                72,
+                48
+              ],
+              "pose": "Gather",
+              "occupied_bounds_xyxy": [
+                6,
+                4,
+                60,
+                44
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            280,
+            175
+          ]
+        },
+        "dive": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/dive_01.png",
+              "rect": [
+                0,
+                144,
+                72,
+                48
+              ],
+              "pose": "Launch",
+              "occupied_bounds_xyxy": [
+                3,
+                1,
+                71,
+                36
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/dive_02.png",
+              "rect": [
+                72,
+                144,
+                72,
+                48
+              ],
+              "pose": "Full reach",
+              "occupied_bounds_xyxy": [
+                2,
+                5,
+                71,
+                40
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            150
+          ]
+        },
+        "gust": {
+          "row": 4,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/gust_01.png",
+              "rect": [
+                0,
+                192,
+                72,
+                48
+              ],
+              "pose": "Gather wings",
+              "occupied_bounds_xyxy": [
+                4,
+                2,
+                64,
+                42
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/gust_02.png",
+              "rect": [
+                72,
+                192,
+                72,
+                48
+              ],
+              "pose": "Wing blast",
+              "occupied_bounds_xyxy": [
+                2,
+                11,
+                68,
+                38
+              ],
+              "game_event_hint_on_entry": "gust"
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            185,
+            200
+          ]
+        },
+        "summon": {
+          "row": 5,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/summon_01.png",
+              "rect": [
+                0,
+                240,
+                72,
+                48
+              ],
+              "pose": "Call",
+              "occupied_bounds_xyxy": [
+                4,
+                2,
+                64,
+                42
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/summon_02.png",
+              "rect": [
+                72,
+                240,
+                72,
+                48
+              ],
+              "pose": "Answer",
+              "occupied_bounds_xyxy": [
+                5,
+                1,
+                63,
+                42
+              ],
+              "game_event_hint_on_entry": "summon",
+              "summon": "bumblewing"
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            280,
+            275
+          ]
+        },
+        "spore_spit": {
+          "row": 6,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/spore_spit_01.png",
+              "rect": [
+                0,
+                288,
+                72,
+                48
+              ],
+              "pose": "Inhale",
+              "occupied_bounds_xyxy": [
+                4,
+                3,
+                62,
+                41
+              ]
+            },
+            {
+              "file": "queen_bombyla/frames/spore_spit_02.png",
+              "rect": [
+                72,
+                288,
+                72,
+                48
+              ],
+              "pose": "Release",
+              "occupied_bounds_xyxy": [
+                3,
+                7,
+                70,
+                41
+              ],
+              "game_event_hint_on_entry": "release_projectile",
+              "event_target": "mouth",
+              "emitter_pixel": [
+                64,
+                31
+              ],
+              "projectile": "spore"
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            260,
+            170
+          ],
+          "enraged": true
+        },
+        "asleep": {
+          "row": 7,
+          "frames": [
+            {
+              "file": "queen_bombyla/frames/asleep_01.png",
+              "rect": [
+                0,
+                336,
+                72,
+                48
+              ],
+              "pose": "Sleep",
+              "occupied_bounds_xyxy": [
+                4,
+                23,
+                68,
+                48
+              ]
+            }
+          ],
+          "origin": [
+            36,
+            48
+          ],
+          "mode": "hold",
+          "preview_ms": [
+            800
+          ]
+        }
+      }
+    },
+    "reef_eel": {
+      "name": "Reef Eel",
+      "title": "",
+      "biome": "Ocean worlds",
+      "facing": "right",
+      "frame_size": [
+        32,
+        16
+      ],
+      "origin": [
+        16,
+        16
+      ],
+      "sheet": "reef_eel/sheet.png",
+      "indexed_sheet": "reef_eel/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#162838",
+          "#214359",
+          "#326481",
+          "#3998a6",
+          "#72c1b9",
+          "#e38c69",
+          "#e9edce",
+          "#ffd684"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "reef_eel/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                32,
+                16
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                1,
+                2,
+                30,
+                14
+              ]
+            },
+            {
+              "file": "reef_eel/frames/idle_02.png",
+              "rect": [
+                32,
+                0,
+                32,
+                16
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                1,
+                1,
+                30,
+                13
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "swim": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "reef_eel/frames/swim_01.png",
+              "rect": [
+                0,
+                16,
+                32,
+                16
+              ],
+              "pose": "First bend",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                31,
+                15
+              ]
+            },
+            {
+              "file": "reef_eel/frames/swim_02.png",
+              "rect": [
+                32,
+                16,
+                32,
+                16
+              ],
+              "pose": "Wave travels",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                30,
+                14
+              ]
+            },
+            {
+              "file": "reef_eel/frames/swim_03.png",
+              "rect": [
+                64,
+                16,
+                32,
+                16
+              ],
+              "pose": "Opposite bend",
+              "occupied_bounds_xyxy": [
+                1,
+                2,
+                31,
+                14
+              ]
+            },
+            {
+              "file": "reef_eel/frames/swim_04.png",
+              "rect": [
+                96,
+                16,
+                32,
+                16
+              ],
+              "pose": "Wave returns",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                30,
+                15
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            165,
+            155,
+            165,
+            155
+          ]
+        },
+        "bite": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "reef_eel/frames/bite_01.png",
+              "rect": [
+                0,
+                32,
+                32,
+                16
+              ],
+              "pose": "Open",
+              "occupied_bounds_xyxy": [
+                2,
+                2,
+                26,
+                15
+              ]
+            },
+            {
+              "file": "reef_eel/frames/bite_02.png",
+              "rect": [
+                32,
+                32,
+                32,
+                16
+              ],
+              "pose": "Bite",
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                32,
+                13
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            155,
+            145
+          ]
+        },
+        "death": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "reef_eel/frames/death_01.png",
+              "rect": [
+                0,
+                48,
+                32,
+                16
+              ],
+              "pose": "Falter",
+              "occupied_bounds_xyxy": [
+                2,
+                4,
+                28,
+                16
+              ]
+            },
+            {
+              "file": "reef_eel/frames/death_02.png",
+              "rect": [
+                32,
+                48,
+                32,
+                16
+              ],
+              "pose": "Fall still",
+              "occupied_bounds_xyxy": [
+                2,
+                7,
+                29,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            360
+          ]
+        }
+      }
+    },
+    "kelp_serpent": {
+      "name": "Kelp Serpent",
+      "title": "",
+      "biome": "Kelp isles",
+      "facing": "right",
+      "frame_size": [
+        32,
+        16
+      ],
+      "origin": [
+        16,
+        16
+      ],
+      "sheet": "kelp_serpent/sheet.png",
+      "indexed_sheet": "kelp_serpent/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#222f32",
+          "#324c44",
+          "#4c6744",
+          "#799149",
+          "#acb568",
+          "#c78c50",
+          "#e6da93",
+          "#fbc774"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "kelp_serpent/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                32,
+                16
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                1,
+                1,
+                29,
+                14
+              ]
+            },
+            {
+              "file": "kelp_serpent/frames/idle_02.png",
+              "rect": [
+                32,
+                0,
+                32,
+                16
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                1,
+                0,
+                29,
+                13
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "swim": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "kelp_serpent/frames/swim_01.png",
+              "rect": [
+                0,
+                16,
+                32,
+                16
+              ],
+              "pose": "First bend",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                30,
+                16
+              ]
+            },
+            {
+              "file": "kelp_serpent/frames/swim_02.png",
+              "rect": [
+                32,
+                16,
+                32,
+                16
+              ],
+              "pose": "Wave travels",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                29,
+                14
+              ]
+            },
+            {
+              "file": "kelp_serpent/frames/swim_03.png",
+              "rect": [
+                64,
+                16,
+                32,
+                16
+              ],
+              "pose": "Opposite bend",
+              "occupied_bounds_xyxy": [
+                1,
+                2,
+                30,
+                14
+              ]
+            },
+            {
+              "file": "kelp_serpent/frames/swim_04.png",
+              "rect": [
+                96,
+                16,
+                32,
+                16
+              ],
+              "pose": "Wave returns",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                29,
+                15
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            165,
+            155,
+            165,
+            155
+          ]
+        },
+        "bite": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "kelp_serpent/frames/bite_01.png",
+              "rect": [
+                0,
+                32,
+                32,
+                16
+              ],
+              "pose": "Open",
+              "occupied_bounds_xyxy": [
+                2,
+                1,
+                25,
+                15
+              ]
+            },
+            {
+              "file": "kelp_serpent/frames/bite_02.png",
+              "rect": [
+                32,
+                32,
+                32,
+                16
+              ],
+              "pose": "Bite",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                31,
+                13
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            155,
+            145
+          ]
+        },
+        "death": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "kelp_serpent/frames/death_01.png",
+              "rect": [
+                0,
+                48,
+                32,
+                16
+              ],
+              "pose": "Falter",
+              "occupied_bounds_xyxy": [
+                2,
+                3,
+                27,
+                16
+              ]
+            },
+            {
+              "file": "kelp_serpent/frames/death_02.png",
+              "rect": [
+                32,
+                48,
+                32,
+                16
+              ],
+              "pose": "Fall still",
+              "occupied_bounds_xyxy": [
+                2,
+                6,
+                28,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            16,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            360
+          ]
+        }
+      }
+    },
+    "salt_hopper": {
+      "name": "Salt Hopper",
+      "title": "",
+      "biome": "Salt flats",
+      "facing": "right",
+      "frame_size": [
+        20,
+        16
+      ],
+      "origin": [
+        10,
+        16
+      ],
+      "sheet": "salt_hopper/sheet.png",
+      "indexed_sheet": "salt_hopper/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#302f40",
+          "#594651",
+          "#825863",
+          "#b87e78",
+          "#dec0a5",
+          "#ecb04f",
+          "#eee2cb"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "salt_hopper/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                20,
+                16
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                19,
+                16
+              ]
+            },
+            {
+              "file": "salt_hopper/frames/idle_02.png",
+              "rect": [
+                20,
+                0,
+                20,
+                16
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                19,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            10,
+            16
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "hop": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "salt_hopper/frames/hop_01.png",
+              "rect": [
+                0,
+                16,
+                20,
+                16
+              ],
+              "pose": "Crouch",
+              "occupied_bounds_xyxy": [
+                0,
+                4,
+                18,
+                16
+              ]
+            },
+            {
+              "file": "salt_hopper/frames/hop_02.png",
+              "rect": [
+                20,
+                16,
+                20,
+                16
+              ],
+              "pose": "Air",
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                20,
+                14
+              ]
+            },
+            {
+              "file": "salt_hopper/frames/hop_03.png",
+              "rect": [
+                40,
+                16,
+                20,
+                16
+              ],
+              "pose": "Land",
+              "occupied_bounds_xyxy": [
+                0,
+                5,
+                20,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            10,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            200,
+            175
+          ]
+        },
+        "death": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "salt_hopper/frames/death_01.png",
+              "rect": [
+                0,
+                32,
+                20,
+                16
+              ],
+              "pose": "Falter",
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                19,
+                16
+              ]
+            },
+            {
+              "file": "salt_hopper/frames/death_02.png",
+              "rect": [
+                20,
+                32,
+                20,
+                16
+              ],
+              "pose": "Fall still",
+              "occupied_bounds_xyxy": [
+                0,
+                6,
+                18,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            10,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            360
+          ]
+        }
+      }
+    },
+    "mire_croc": {
+      "name": "Mire Croc",
+      "title": "",
+      "biome": "Mangroves",
+      "facing": "right",
+      "frame_size": [
+        40,
+        16
+      ],
+      "origin": [
+        20,
+        16
+      ],
+      "sheet": "mire_croc/sheet.png",
+      "indexed_sheet": "mire_croc/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#212e31",
+          "#33463e",
+          "#53644a",
+          "#788653",
+          "#a1a768",
+          "#c0ad7b",
+          "#e7ba62",
+          "#f0e1ad"
+        ]
+      },
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "mire_croc/frames/idle_01.png",
+              "rect": [
+                0,
+                0,
+                40,
+                16
+              ],
+              "pose": "Rest",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                39,
+                16
+              ]
+            },
+            {
+              "file": "mire_croc/frames/idle_02.png",
+              "rect": [
+                40,
+                0,
+                40,
+                16
+              ],
+              "pose": "Breathe",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                39,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            20,
+            16
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            360,
+            400
+          ]
+        },
+        "walk": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "mire_croc/frames/walk_01.png",
+              "rect": [
+                0,
+                16,
+                40,
+                16
+              ],
+              "pose": "Contact",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                39,
+                16
+              ]
+            },
+            {
+              "file": "mire_croc/frames/walk_02.png",
+              "rect": [
+                40,
+                16,
+                40,
+                16
+              ],
+              "pose": "Pass",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                40,
+                16
+              ]
+            },
+            {
+              "file": "mire_croc/frames/walk_03.png",
+              "rect": [
+                80,
+                16,
+                40,
+                16
+              ],
+              "pose": "Opposite contact",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                39,
+                16
+              ]
+            },
+            {
+              "file": "mire_croc/frames/walk_04.png",
+              "rect": [
+                120,
+                16,
+                40,
+                16
+              ],
+              "pose": "Opposite pass",
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                38,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            20,
+            16
+          ],
+          "mode": "movement",
+          "preview_ms": [
+            150,
+            135,
+            150,
+            135
+          ]
+        },
+        "bite": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "mire_croc/frames/bite_01.png",
+              "rect": [
+                0,
+                32,
+                40,
+                16
+              ],
+              "pose": "Open",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                37,
+                16
+              ]
+            },
+            {
+              "file": "mire_croc/frames/bite_02.png",
+              "rect": [
+                40,
+                32,
+                40,
+                16
+              ],
+              "pose": "Bite",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                40,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            20,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            155,
+            145
+          ]
+        },
+        "death": {
+          "row": 3,
+          "frames": [
+            {
+              "file": "mire_croc/frames/death_01.png",
+              "rect": [
+                0,
+                48,
+                40,
+                16
+              ],
+              "pose": "Falter",
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                39,
+                16
+              ]
+            },
+            {
+              "file": "mire_croc/frames/death_02.png",
+              "rect": [
+                40,
+                48,
+                40,
+                16
+              ],
+              "pose": "Fall still",
+              "occupied_bounds_xyxy": [
+                0,
+                6,
+                39,
+                16
+              ]
+            }
+          ],
+          "origin": [
+            20,
+            16
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            360
+          ]
+        }
+      }
+    },
+    "bumblewing": {
+      "name": "Bumblewing",
+      "title": "",
+      "biome": "Meadows",
+      "facing": "right",
+      "frame_size": [
+        16,
+        14
+      ],
+      "origin": [
+        8,
+        14
+      ],
+      "sheet": "bumblewing/sheet.png",
+      "indexed_sheet": "bumblewing/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#312c42",
+          "#564150",
+          "#946041",
+          "#9bbdbe",
+          "#d49748",
+          "#e1f1dc",
+          "#f3c86d",
+          "#f9df8e"
+        ]
+      },
+      "animations": {
+        "fly": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "bumblewing/frames/fly_01.png",
+              "rect": [
+                0,
+                0,
+                16,
+                14
+              ],
+              "pose": "Lift",
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                16,
+                13
+              ]
+            },
+            {
+              "file": "bumblewing/frames/fly_02.png",
+              "rect": [
+                16,
+                0,
+                16,
+                14
+              ],
+              "pose": "Upstroke",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                16,
+                13
+              ]
+            },
+            {
+              "file": "bumblewing/frames/fly_03.png",
+              "rect": [
+                32,
+                0,
+                16,
+                14
+              ],
+              "pose": "Drive",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                16,
+                12
+              ]
+            },
+            {
+              "file": "bumblewing/frames/fly_04.png",
+              "rect": [
+                48,
+                0,
+                16,
+                14
+              ],
+              "pose": "Downstroke",
+              "occupied_bounds_xyxy": [
+                0,
+                2,
+                16,
+                13
+              ]
+            }
+          ],
+          "origin": [
+            8,
+            14
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            125,
+            100,
+            125,
+            100
+          ]
+        },
+        "sting": {
+          "row": 1,
+          "frames": [
+            {
+              "file": "bumblewing/frames/sting_01.png",
+              "rect": [
+                0,
+                14,
+                16,
+                14
+              ],
+              "pose": "Draw back",
+              "occupied_bounds_xyxy": [
+                2,
+                0,
+                16,
+                14
+              ]
+            },
+            {
+              "file": "bumblewing/frames/sting_02.png",
+              "rect": [
+                16,
+                14,
+                16,
+                14
+              ],
+              "pose": "Sting",
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                16,
+                14
+              ]
+            }
+          ],
+          "origin": [
+            8,
+            14
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            180,
+            145
+          ]
+        },
+        "death": {
+          "row": 2,
+          "frames": [
+            {
+              "file": "bumblewing/frames/death_01.png",
+              "rect": [
+                0,
+                28,
+                16,
+                14
+              ],
+              "pose": "Falter",
+              "occupied_bounds_xyxy": [
+                0,
+                3,
+                16,
+                14
+              ]
+            },
+            {
+              "file": "bumblewing/frames/death_02.png",
+              "rect": [
+                16,
+                28,
+                16,
+                14
+              ],
+              "pose": "Fall still",
+              "occupied_bounds_xyxy": [
+                1,
+                6,
+                16,
+                14
+              ]
+            }
+          ],
+          "origin": [
+            8,
+            14
+          ],
+          "mode": "once_hold",
+          "preview_ms": [
+            210,
+            360
+          ]
+        }
+      }
+    }
+  },
+  "projectiles": {
+    "surge": {
+      "name": "Surge",
+      "title": "Water bolt",
+      "biome": "Ocean worlds and kelp isles",
+      "facing": "right",
+      "frame_size": [
+        8,
+        6
+      ],
+      "origin": [
+        4,
+        3
+      ],
+      "sheet": "surge/sheet.png",
+      "indexed_sheet": "surge/sheet_indexed.png",
+      "palette": {
+        "transparent_id": 0,
+        "opaque": [
+          "#173950",
+          "#255c81",
+          "#2f87aa",
+          "#52adc0",
+          "#88dcd7",
+          "#d7f5dd"
+        ]
+      },
+      "animations": {
+        "flicker": {
+          "row": 0,
+          "frames": [
+            {
+              "file": "surge/frames/flicker_01.png",
+              "rect": [
+                0,
+                0,
+                8,
+                6
+              ],
+              "pose": "Flicker A",
+              "occupied_bounds_xyxy": [
+                0,
+                1,
+                8,
+                6
+              ]
+            },
+            {
+              "file": "surge/frames/flicker_02.png",
+              "rect": [
+                8,
+                0,
+                8,
+                6
+              ],
+              "pose": "Flicker B",
+              "occupied_bounds_xyxy": [
+                0,
+                0,
+                8,
+                6
+              ]
+            }
+          ],
+          "origin": [
+            4,
+            3
+          ],
+          "mode": "loop",
+          "preview_ms": [
+            95,
+            95
+          ]
+        }
+      }
+    }
+  }
+}

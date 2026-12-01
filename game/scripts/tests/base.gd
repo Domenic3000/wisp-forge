@@ -122,7 +122,7 @@ func _soft_stretch(from: int, w: int, h: int, level := 3) -> Vector2i:
 func _tkey(a: int) -> int:
 	var f := (a >> 16) & 0xFFFF
 	var m := a & 255
-	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM:
+	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM and not Defs.UG_MATS.has(m):
 		return f & 0xE00F
 	return f
 
@@ -215,7 +215,9 @@ func _clear_stretch(from: int, w: int, h: int, level := 3, below := 0, quiet := 
 				var rt: Dictionary = g.gpu.read_rect(c0 - trees, gmin - h, w + trees * 2, h + 24)
 				for v3 in rt["bg"]:
 					var bm3: int = v3 & 255
-					if bm3 == Defs.WOOD or bm3 == Defs.ROOT or bm3 == Defs.LEAF:
+					# (any tree: kit 2's are cactus, stalk and cap too, and a drawn tree's snow, 30 Nov)
+					if bm3 == Defs.WOOD or bm3 == Defs.ROOT or bm3 == Defs.LEAF or bm3 == Defs.CACTUS or bm3 == Defs.STALK \
+							or bm3 == Defs.CAP or (bm3 == Defs.SNOW and ((v3 >> 16) & 0xA000) == 0xA000):
 						clear = false
 						break
 				if not clear:

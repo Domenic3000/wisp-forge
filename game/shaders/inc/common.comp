@@ -16,7 +16,12 @@ uint withST(uint c, uint st) { return (c & 0xc0ffffffu) | (min(st, ST_MAX) << 24
 // changing a cell's material resets its structure state (not anchored, support 0)
 uint withFG(uint c, uint t, uint life) { return t | (c & 0xff00u) | (life << 16); }
 // what excavating a material puts in the satchel
-uint collectAs(uint t) { return (t == M_TIMBER || t == M_ROOT) ? M_WOOD : ((t == M_LITTER || t == M_FOLIAGE || t == M_FOLIANIM) ? M_LEAF : (t == M_FOLIWOOD ? M_WOOD : ((t == M_OPENCHEST || t == M_DECOR || t == M_WOODDOOR) ? M_PLANK : t))); }
+// (kit 2's undergrowth, 30 Nov: leaves, wood, or stone as gravel)
+// kit 2's undergrowth (undergrowth.gd, 30 Nov): its cells' top 16 bits are colour, height and the slot's name (or an
+// animated plant's place in its picture), not a plant id: nothing that reads bit 31 or bits 30-31 as one (a plant with
+// an id, a tree) may read these
+bool ugM(uint m) { return m == M_FOLIAGE2 || m == M_FOLIWOOD2 || m == M_FOLISTONE2 || m == M_FOLIANIM2; }
+uint collectAs(uint t) { return (t == M_TIMBER || t == M_ROOT) ? M_WOOD : ((t == M_LITTER || t == M_FOLIAGE || t == M_FOLIANIM || t == M_FOLIAGE2 || t == M_FOLIANIM2) ? M_LEAF : ((t == M_FOLIWOOD || t == M_FOLIWOOD2) ? M_WOOD : t == M_FOLISTONE2 ? M_GRAVEL : ((t == M_OPENCHEST || t == M_DECOR || t == M_WOODDOOR) ? M_PLANK : t))); }
 layout(push_constant, std430) uniform PC { ivec4 a; ivec4 b; vec4 c; vec4 d; } pc;
 // the planet's geometry and shell table (Defs.shell_table): per shell (first row, end row, columns,
 // offset in the world). Not compiled in, so the shaders are the same for every planet.

@@ -81,6 +81,9 @@ Notes for development sessions on this part of the game. The rules that apply ev
     foliage (FOLIAGE and FOLIWOOD cells, generation.md "Drawn foliage") splits them: 16-21 its colour, 22-25 its
     height above the plant's foot, 26-29 which plant, 30-31 = 3; an animated plant's (FOLIANIM): 16-19 x in its
     picture, 20 mirrored, 21 spent (a dandelion), 22-25 y from the top, 26-29 which animated plant, 30-31 = 3.
+    Kit 2's undergrowth (generation.md, 30 Nov) has its own materials: FOLIAGE2 / FOLIWOOD2 / FOLISTONE2 keep their
+    colour (16-25), height (26-29) and slot's name (30-31), FOLIANIM2 its x (16-20), y (21-25), animated plant (26-30)
+    and mirroring (31); not plant ids (common.comp `ugM`).
     `shaders/plants.comp` (6 passes per frame) only lets cells of the same plant hold each other up, and a
     tree is only held by its wood touching the ground, so a cut tree drops whole and fast. Resting on its own
     cell below OR diagonally below is free (sideways and hanging cost 1, 62 = loose), so a branch or crown two

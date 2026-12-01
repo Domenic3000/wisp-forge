@@ -916,17 +916,22 @@ const HAND_DRAWN := {"c_boar": "boar", "c_greenwing": "greenwing", "c_viper": "v
 	"c_rimebat": "rimebat", "c_cinderslug": "cinderslug", "c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound",
 	"boss_marsh": "bogmother", "boss_forest": "brambel", "boss_tundra": "rimefang", "boss_grove": "mycelord",
 	"boss_savanna": "sunmane", "boss_mountain": "skarn", "boss_jungle": "ssirra", "boss_desert": "dunewyrm",
-	"boss_ashland": "kragmor"}     # foe type -> its picture standing (a carcass is drawn with it)
+	"boss_ashland": "kragmor", "boss_ocean": "thalassor", "boss_kelp": "marelle", "boss_basalt": "basalthor",
+	"boss_saltflats": "brinemaw", "boss_mangrove": "rootmother", "boss_crystalfields": "prismara", "boss_elder": "mossjaw",
+	"boss_meadow": "bombyla", "c_salthopper": "salthopper", "c_mirecroc": "mirecroc", "c_reefeel": "reefeel",
+	"c_kelpserpent": "kelpserpent", "c_bumblewing": "bumblewing"}     # foe type -> its picture standing (a carcass is drawn with it)
 ## the hand-drawn guardians on four legs (and any drawn the same way): foe type -> the name its frames go by
 ## (`_guardian_frame`)
-const HAND_GUARDIANS := {"boss_tundra": "rimefang", "boss_savanna": "sunmane", "boss_grove": "mycelord", "boss_jungle": "ssirra", "boss_ashland": "kragmor"}
+const HAND_GUARDIANS := {"boss_tundra": "rimefang", "boss_savanna": "sunmane", "boss_grove": "mycelord", "boss_jungle": "ssirra", "boss_ashland": "kragmor",
+	"boss_ocean": "thalassor", "boss_kelp": "marelle", "boss_basalt": "basalthor", "boss_saltflats": "brinemaw",
+	"boss_mangrove": "rootmother", "boss_crystalfields": "prismara", "boss_elder": "mossjaw", "boss_meadow": "bombyla"}
 ## the hand-drawn frogs and toads: foe type -> the name its frames go by (`_hopper_frame`)
-const HAND_HOPPERS := {"c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
+const HAND_HOPPERS := {"c_salthopper": "salthopper", "c_reedfrog": "reedfrog", "c_redfrog": "redfrog", "c_bogtoad": "bogtoad", "c_stonetoad": "stonetoad",
 	"c_mycelite": "mycelite"}
 ## the hand-drawn walkers that burst into a cloud: foe type -> the name its frames go by (`_puffer_frame`)
 const HAND_PUFFERS := {"c_sporepuff": "sporepuff"}
 ## the hand-drawn walkers that charge you: foe type -> the name its frames go by (`_charger_frame`)
-const HAND_CHARGERS := {"c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram",
+const HAND_CHARGERS := {"c_mirecroc": "mirecroc", "c_reefeel": "reefeel", "c_kelpserpent": "kelpserpent", "c_crawler": "crawler", "c_mosslurker": "mosslurker", "c_frostwolf": "frostwolf", "c_ram": "ram",
 	"c_hyena": "hyena", "c_jackal": "jackal", "c_prismbeetle": "prismbeetle", "c_icecrawler": "icecrawler",
 	"c_ashbeetle": "ashbeetle", "c_magmahound": "magmahound"}
 ## the hand-drawn spitters that crawl (on the ground or the roof): foe type -> the name its frames go by
@@ -938,7 +943,7 @@ const HAND_GRAZERS := {"c_hare": "hare", "c_snowhare": "snowhare", "c_deer": "de
 ## the hand-drawn burrowers: foe type -> the name its frames go by (`_burrower_frame`, `_burrow_peek`)
 const HAND_BURROWERS := {"c_sandviper": "sandviper"}
 ## the hand-drawn birds: foe type -> the name its frames go by (`_bird_frame`)
-const HAND_BIRDS := {"c_greenwing": "greenwing", "c_glowmoth": "glowmoth", "c_snowowl": "snowowl", "c_craghawk": "craghawk",
+const HAND_BIRDS := {"c_bumblewing": "bumblewing", "c_greenwing": "greenwing", "c_glowmoth": "glowmoth", "c_snowowl": "snowowl", "c_craghawk": "craghawk",
 	"c_vulture": "vulture", "c_shardbat": "shardbat", "c_rimebat": "rimebat"}
 ## the hand-drawn birds that hang from a cave roof (their perched and asleep frames upside down, by the top row: drawn
 ## with that row on the roof)
@@ -1154,6 +1159,13 @@ func _guardian_frame(e, n: String) -> String:
 			return n + "_sl1"
 		if mk == "roar" and tex.has(ro):
 			return ro
+		# (30 Nov, the user's Guardian_Sheets: a call for help, a gust, and a two-frame wind-up)
+		if mk == "summon" and tex.has(n + "_su1"):
+			return n + "_su1"
+		if mk == "gust" and tex.has(n + "_gu1"):
+			return n + "_gu1"
+		if tex.has(n + "_wu2"):
+			return n + ("_wu" if e.act_t > e.act_len / 2 else "_wu2")
 		return n + ("_wu" if tex.has(n + "_wu") else "")
 	if e.act == "go":
 		if mk == "charge" and tex.has(n + "_c1"):
@@ -1167,6 +1179,9 @@ func _guardian_frame(e, n: String) -> String:
 		if mk == "lunge" and tex.has(n + "_st1"):
 			# (Ssirra's strike: the launch, then its full reach: 90 and 140 ms in its spec)
 			return n + ("_st1" if e.act_len - e.act_t < 5 else "_st2")
+		if mk == "dive" and tex.has(n + "_dv1"):
+			# (the wyrms' and the Queen's dive: the plunge, then its reach)
+			return n + ("_dv1" if e.act_len - e.act_t < 8 else "_dv2")
 	if e.act == "recover":
 		var since: int = e.act_len - e.act_t
 		if mk == "spit" and since < 10 and tex.has(n + "_sp2"):
@@ -1183,11 +1198,23 @@ func _guardian_frame(e, n: String) -> String:
 			return n + "_sl2"
 		if mk == "roar" and since < 24 and tex.has(ro):
 			return n + ("_ro2" if tex.has(n + "_ro2") else "_ro")
-		if since < 16:
+		if mk == "summon" and since < 28 and tex.has(n + "_su2"):
+			return n + "_su2"
+		if mk == "gust" and since < 24 and tex.has(n + "_gu2"):
+			return n + "_gu2"
+		if mk == "dive" and since < 10 and tex.has(n + "_dv2"):
+			return n + "_dv2"
+		if since < 16 and tex.has(n + "_r"):
 			return n + "_r"
+	# (a hopper, Brinemaw: crouched before a hop, rising and falling in it, as the Bog Mother)
+	if tex.has(n + "_h1"):
+		if e.crouch_t > 0:
+			return n + "_h1"
+		if e.off_t > 1:
+			return n + ("_h2" if e.vy < 0.0 else "_h3")
 	if (e.leaping or e.air_on) and tex.has(n + "_c3"):
 		return n + "_c3"
-	if absf(e.vx) > 0.1:
+	if absf(e.vx) > 0.1 and tex.has(n + "_w1"):
 		return n + "_w%d" % (1 + int(e.anim * 0.5) % 4)
 	return n + ("_i2" if (t / 23) % 2 == 1 else "")
 

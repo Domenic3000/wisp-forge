@@ -1,5 +1,5 @@
 // Drawn foliage's animated plants and glow (foliage.gd), shared by render.comp (the picture) and light.comp (the light
-// a glowing plant gives off), so both see the same frame. Needs common, world, params and bglayer before it.
+// a glowing plant gives off), so both see the same frame. Needs common, world, params, bglayer and ugart before it.
 
 // stable world-cell coordinates for texture patterns (the cell's column in surface-shell units, row)
 ivec2 cellCoord(vec2 p) {
@@ -53,6 +53,29 @@ uint folAnimPx(uint a, ivec2 cw, vec2 cp, float tm) {
 	return (FOL_PX[idx >> 2] >> (8 * (idx & 3))) & 255u;
 }
 
+// Kit 2's animated plants' pixel now (undergrowth.gd, 30 Nov; needs ugart): the cell keeps x 16-20 and y 21-25 in its
+// picture (x mirrored already), which animated plant 26-30, mirrored 31. "day" (0: the flowers that open, the kit's
+// "reversible") opens with the daylight at the cell, as the Daybloom; "loop" (2) goes round, "there and back" (6, the
+// kit's "pingpong") plays 1 2 3 4 3 2, each at its ticks a frame (the kit's timings), each plant on its own beat. A
+// palette index, 0 where this frame has nothing.
+uint ugAnimPx(uint a, ivec2 cw, vec2 cp, float tm) {
+	int pl = UG_ANIM[(a >> 26) & 31u];
+	uint fl = UG_FLAG[pl], dim = UG_DIM[pl];
+	int ix = int((a >> 16) & 31u), iy = int((a >> 21) & 31u);
+	int dx = (int((dim >> 16) & 255u) - ix) * ((a & 0x80000000u) != 0u ? -1 : 1);
+	uint kind = (fl >> 4) & 7u;
+	int f = 0;
+	if (kind == 0u) {
+		float day = clamp(dot(normalize(cp), sunDir()) * 1.6 + 0.15, 0.0, 1.0);
+		f = int(clamp((day - 0.2) * 5.0, 0.0, 3.0));
+	} else {
+		int t = int(floor(tm / float(max((fl >> 16) & 255u, 1u)))) + int(hashu(uint(cw.x + dx) * 2654435761u) & 7u);
+		if (kind == 6u) { t = t % 6; f = t < 4 ? t : 6 - t; }
+		else f = t & 3;
+	}
+	return ugPx(pl, f, ix, iy);
+}
+
 // whether palette colour ci shines in a glow mask (foliage.gd "glow": FOL_GLOW_S for still plants, FOL_GLOW_A[k] for
 // animated plant k)
 bool folGlows(uvec2 m, uint ci) {
@@ -72,6 +95,15 @@ vec3 folGlowAt(int qi, vec2 q) {
 	if (m == M_FOLIANIM) {
 		uint ci = folAnimPx(a, cellCoord(q), q, P.p[0].x);
 		return (ci != 0u && folGlows(FOL_GLOW_A[(a >> 26) & 15u], ci)) ? FOL_PAL[ci] : vec3(0.0);
+	}
+	// (kit 2's: a colour that shines, wherever it's used)
+	if (m == M_FOLIAGE2) {
+		uint ci = (a >> 16) & 1023u;
+		return ugGlows(ci) ? ugCol(ci) : vec3(0.0);
+	}
+	if (m == M_FOLIANIM2) {
+		uint ci = ugAnimPx(a, cellCoord(q), q, P.p[0].x);
+		return ugGlows(ci) ? ugCol(ci) : vec3(0.0);
 	}
 	return vec3(0.0);
 }

@@ -251,6 +251,22 @@ Notes for development sessions on this part of the game. The rules that apply ev
   Its "efire" bolts (anyone's: Basalthor's rain, the fire foes') are the user's 8 x 6 bolt, two flickers turned along
   their flight (Defs.PROJ "spr"), over their glow. Test "kragmor" (its altar check only where the planet has ashland;
   the test planet hasn't).
+- The other eight biome guardians (30 Nov, the user's "Guardian_Sheets": Thalassor ocean, Marelle kelp, Basalthor
+  basalt, Brinemaw saltflats, the Rootmother mangrove, Prismara crystalfields, Old Mossjaw elder, Queen Bombyla meadow;
+  references in art/references/bosses/guardians2, sprites by build_guardian_sheet.py) go through `_guardian_frame`
+  (HAND_GUARDIANS), which now also reads: summon `_su1..2`, gust (tail sweep) `_gu1..2`, a two-frame wind-up
+  (`_wu2` from halfway), a dive (`_dv1` for its first 8 ticks, then `_dv2`, and `_dv2` as it recovers), the hop
+  (Brinemaw: `_h1` crouched to hop or landing, `_h2` rising, `_h3` falling), a recovery `_r` only where the sheet has
+  one, and walking only where it has `_w1` (the wyrms swim with their idle). Each spit leaves its "mouth" (Defs.BOSSES,
+  from the feet facing right). Thalassor's and Marelle's surge is the user's 16 x 8 wave ("surge" in Defs.PROJ, two
+  frames, turned along its flight). Test "guardians2" (each one's states through `_test_guardian_art`, Brinemaw's
+  crouch too).
+- Their summoned creatures (same pack): the Reef Eel and Kelp Serpent (32 x 16; their bodies now `"whole"`, drawn from
+  the sheet instead of grown segments) and the Mire Croc (40 x 16) are HAND_CHARGERS (swim or walk four frames, the
+  bite's open as the wind-up and its snap as the recovery); the Salt Hopper (20 x 16) a HAND_HOPPER (crouch, air,
+  land; its croak and mouth from the idle); the Bumblewing (16 x 14) a HAND_BIRD (four wingbeats, the sting's draw
+  back as the wind-up and its strike as the dive). Their death rows aren't used yet: creatures don't play a death.
+  art/work/bosses/build_minions.py.
 - Brambelthorn (forest), renamed from Bramblehorn: the user's sheets, 88 x 92, normal and enraged (`brambelr`, below
   half health, `e.raged`), overlay `_brambel_frame`. His moves now (Defs.BOSSES "forest"): charge, erupt (root burst),
   slam, spit (his rose cannon: one "rosebolt"), spit2 (thorn spit: five "thorndart"s), cloud (petal storm: "petal", in
