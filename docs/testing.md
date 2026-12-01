@@ -53,6 +53,13 @@ Notes for development sessions on this part of the game. The rules that apply ev
   The sky events' eruption landed none of its 7 lava bombs in that run (4 of 7 alone, "sky"). The busy scene's
   frame time is up since kit 2's trees (13.9 ms on average, 95% under 27.2; it was about 8): most of it is lifting
   felled trees out (`lift: find`, peaks near 11 ms), the trees being up to about 2,000 cells now.
+- (1 Dec) After the performance pass (docs/performance.md) the busy scene passes in the full run (10.2 ms on
+  average, 95% under 14.3). Its next full run (181 of 184): the sky events' aurora gave nothing (the events before
+  it scar their spot, and a meteor's crater left the mage too deep for the open sky): each event now steps along
+  the stretch until the mage is under the open sky. The skiff slid 5.9 after settling: no 200-wide stretch level
+  within 4 was to be found on terrain 2, and it came down by a house's roof; it asks for 120 within 6 now (it's 64
+  wide). "every biome and depth has creatures" failed again in the full run only (eight barely moved toward you;
+  alone, all 48 pass), as noted above.
 - (25 Nov) The pirates check failed once in a full run on the scrap count round a beaten ship (1, wanting 2: how
   it breaks up is physics); it passed run alone.
 - (27 Nov, after terrain 2 reshaped the test planet) In two full runs a group of fliers (skyray, stormkite,

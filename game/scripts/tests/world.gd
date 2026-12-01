@@ -23,6 +23,15 @@ func _test_sky() -> void:
 		g.time = sk_night if String(Defs.SKY_EVENTS[sk_id]["when"]) == "night" else sk_day
 		_go(sk_at)
 		await _frames(10)
+		# (under the open sky: the events before scar the spot, a meteor's crater or a lava bomb's rock, and one left
+		# the mage in a crater too deep for the open sky, so the aurora gave nothing; step along until it's open;
+		# 1 Dec)
+		var sk_oc := 0
+		while not g._open_sky(g.player.pos) and sk_oc < 12:
+			sk_oc += 1
+			var sk_oa: float = sk_a + float((sk_oc + 1) / 2 * 8 * (1 if sk_oc % 2 == 1 else -1)) / float(Defs.NS) * TAU
+			_go(Vector2(cos(sk_oa), sin(sk_oa)) * (g.gpu.surf_at(sk_oa).x + 12.0))
+			await _frames(10)
 		g.start_sky_event(sk_id)
 		g.sky_t = 300                     # (straight to its full strength)
 		g._sky_next = 10

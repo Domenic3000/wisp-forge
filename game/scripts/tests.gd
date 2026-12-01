@@ -2824,8 +2824,10 @@ func run() -> void:
 		g.player.inv[int(sf_k)] += int(sf_rec["cost"][sf_k])
 	var sf_forged: bool = not sf_rec.is_empty() and g.craft(sf_rec) and g.items.has("skiff")
 	# (on a clear, level stretch: set down on a slope or loose ground, it once slid on after settling)
-	var sf_st := _clear_stretch(int(fposmod(g.spawn_angle, TAU) / TAU * Defs.NS) + 40, 200, 70, 4)
-	var sf_ang: float = (float(sf_st.x) + 100.5) / float(Defs.NS) * TAU
+	# (120 wide, level within 6: the skiff is 64; on terrain 2 no 200-wide stretch level within 4 was to be found, and
+	# it came down by a house's roof and slid; 1 Dec)
+	var sf_st := _clear_stretch(int(fposmod(g.spawn_angle, TAU) / TAU * Defs.NS) + 40, 120, 70, 6)
+	var sf_ang: float = (float(sf_st.x) + 60.5) / float(Defs.NS) * TAU
 	_go(Vector2(cos(sf_ang), sin(sf_ang)) * (g.gpu.surf_at(sf_ang).x + 12.0))
 	g.time = fposmod(sf_ang - g.spawn_angle + 1.1, TAU) / TAU * 25200.0
 	await _frames(40)
