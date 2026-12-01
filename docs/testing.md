@@ -60,6 +60,8 @@ Notes for development sessions on this part of the game. The rules that apply ev
   within 4 was to be found on terrain 2, and it came down by a house's roof; it asks for 120 within 6 now (it's 64
   wide). "every biome and depth has creatures" failed again in the full run only (eight barely moved toward you;
   alone, all 48 pass), as noted above.
+- (1 Dec) The sky events' eruption waits up to 240 frames more for bombs still in the air before it's judged: the
+  vent is the highest spot nearby, and bombs falling into a valley had all still been up after the 260 frames.
 - (25 Nov) The pirates check failed once in a full run on the scrap count round a beaten ship (1, wanting 2: how
   it breaks up is physics); it passed run alone.
 - (27 Nov, after terrain 2 reshaped the test planet) In two full runs a group of fliers (skyray, stormkite,

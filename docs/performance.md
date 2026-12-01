@@ -120,3 +120,17 @@ Notes for development sessions on this part of the game. The rules that apply ev
     the satchel, so digging tore it down and made it again every frame); open, the full key every 4th frame.
   - The bench's line now gives the engine's own drawing (pre-draw to post-draw). A frame of it is about 5.5 ms of
     the game's own work, 3.8 of the overlay's and effects' drawing callbacks, 0.6 of the engine's drawing.
+- Drawing (1 Dec; user: "Yea ok you can do the sprite drawing work. We can hold off on the engine work for now"):
+  busy scene 10.40 ms on average, 95% under 14.20 -> 9.34 and 12.44.
+  - Not draw calls: Godot merges `draw_rect`s into batches itself (the engine's drawing is ~0.6 ms a frame).
+    Gathering the effects' pixels into one `draw_multiline_colors` was tried and was slower (spell effects
+    1.23 -> 1.84 ms: the script work a pixel grew), so it was taken out. What costs is the script's work per
+    particle.
+  - The light for many things at once: gpu_world `light_f`, the frame's light grid as floats (one native
+    `to_float32_array` in `flush`), read in line by the weather's and the particles' drawing as `light_at` does,
+    with no call each (weather's drawing, timed now as "draw: weather", 0.92 -> 0.25 ms).
+  - weather.gd: the collision grid's frame worked out once a tick (`_grid_ready`), and `_solid` / `_hit` read it in
+    line: a drop had looked at 5-6 points a frame through ~6 calls each ("shots and particles" ~2.7 -> ~2.0 ms).
+  - main.gd `_update_particles`: a particle that goes out is replaced by the last (`remove_at` shifted the rest).
+  - Left: the spell effects (~1.5 ms for ~1,700 of them) and the mage's rig (~0.75 ms) are script work a pixel or
+    particle; the next real step for them is drawing on the GPU (particles as a MultiMesh or a shader).

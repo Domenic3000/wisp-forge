@@ -5338,9 +5338,15 @@ func _update_particles() -> void:
 		pos += v
 		p["pos"] = pos
 		p["vel"] = v
-		p["life"] = int(p["life"]) - 1
-		if int(p["life"]) <= 0:
-			parts.remove_at(k)
+		var lf: int = int(p["life"]) - 1
+		p["life"] = lf
+		if lf <= 0:
+			# (the last one, already moved this frame, takes its place: `remove_at` shifted every particle after it,
+			# up to 1,500 of them, for each one that went out; 1 Dec, performance)
+			var last := parts.size() - 1
+			if k != last:
+				parts[k] = parts[last]
+			parts.resize(last)
 
 func _update_wisp() -> void:
 	wisp_t += 0.05

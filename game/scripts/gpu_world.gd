@@ -722,6 +722,7 @@ func flush() -> void:
 	grid = all
 	grid_off = rb_off[3]
 	light_off = rb_off[1]
+	light_f = all.slice(rb_off[1], rb_off[2]).to_float32_array()
 	view_off = rb_off[2]
 	read_parts["read: unpack"] = Time.get_ticks_usec() - tq
 	tq = Time.get_ticks_usec()
@@ -816,6 +817,11 @@ func grid_bg(slot: int, i: int, j: int) -> int:
 	return grid[k] >> 6
 
 ## the light at a pixel of the picture (main.world_to_pic, screen_to_pic)
+## the light grid as floats (r, g, b, clear of fog a cell, LW x LH), made once a frame in one native call, for loops
+## that light many things (weather, particles) and read it in line as `light_at` does, with no call each (1 Dec,
+## performance; empty until the first frame)
+var light_f := PackedFloat32Array()
+
 func light_at(px: Vector2) -> Color:
 	var i := clampi(int(px.x / LS), 0, LW - 1)
 	var j := clampi(int(px.y / LS), 0, LH - 1)
@@ -1021,3 +1027,4 @@ func cleanup() -> void:
 	grid = PackedByteArray()
 	grid_off = 0
 	light_off = 0
+	light_f = PackedFloat32Array()

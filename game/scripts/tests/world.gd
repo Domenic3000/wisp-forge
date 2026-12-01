@@ -58,6 +58,17 @@ func _test_sky() -> void:
 			sk_tint = maxf(sk_tint, g.sky_tint.a)
 			if sk_f == int(sk_n * 0.6):
 				g.get_viewport().get_texture().get_image().save_png(sk_dir.path_join("sky_%s.png" % sk_id))
+		if sk_id == "eruption":
+			# (bombs still in the air land before it's judged: the vent is the highest spot nearby, so one falling into
+			# a valley is up well past the event's 260 frames, and none had landed by then in a run now and then; 1 Dec)
+			for sk_wb in 240:
+				var sk_fly := false
+				for sk_pr in g.projs:
+					if String(sk_pr["type"]) == "lavabomb":
+						sk_fly = true
+				if not sk_fly:
+					break
+				await _frames(1)
 		var st: Dictionary = g.sky_stats
 		match sk_id:
 			"meteors":

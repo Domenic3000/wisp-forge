@@ -94,22 +94,69 @@ func emit(kind: int, n: float, br: Vector2, bd: Vector2, wind: float) -> void:
 				var ep: Vector2 = game.screen_to_world(Vector2(randf() * w, h + 4.0))
 				spawn(EMBER, ep, -bd * randf_range(0.3, 0.7) + br * wind * 1.5, 200 + randi() % 120, randf() * TAU)
 
+## The collision grid in use, as main.gd `to_grid` / `type_at` read it, worked out once a tick (`_grid_ready`): a
+## drop had looked at 5-6 points a frame, each through about six calls (`type_at`, `to_grid` and its two turns of
+## the grid's axes, `gtype`, gpu `grid_type`), up to ~6,600 a frame in full rain (1 Dec, performance)
+var _wg0 := Vector2.ZERO
+var _wgr := Vector2.RIGHT
+var _wgd := Vector2.DOWN
+var _whalf := 0.0
+var _wgrid := PackedByteArray()
+var _wbase := 0
+var _wgs := 0
+var _wsol := PackedByteArray()     # by a cell's type: stops weather (solid, liquid, powder)
+
+func _grid_ready() -> void:
+	_wg0 = game.grid_g
+	_wgr = game.basis_r(game.grid_a)
+	_wgd = game.basis_d(game.grid_a)
+	_whalf = game.HALF
+	_wgrid = game.gpu.grid
+	_wgs = game.gpu.GS
+	_wbase = game.gpu.grid_off + game._gslot * _wgs * _wgs
+	if _wsol.is_empty():
+		_wsol.resize(64)
+		for t in range(1, 64):
+			var kd: int = Defs.KIND[t]
+			_wsol[t] = 1 if kd == Defs.K_SOLID or kd == Defs.K_LIQUID or kd == Defs.K_POWDER else 0
+
 func _solid(p: Vector2) -> bool:
-	var t: int = game.type_at(p)
-	return t > 0 and (Defs.KIND[t] == Defs.K_SOLID or Defs.KIND[t] == Defs.K_LIQUID or Defs.KIND[t] == Defs.K_POWDER)
+	var d := p - _wg0
+	var ix := int(floor(d.dot(_wgr) + _whalf))
+	var iy := int(floor(d.dot(_wgd) + _whalf))
+	if ix < 0 or iy < 0 or ix >= _wgs or iy >= _wgs:
+		return false
+	var k := _wbase + iy * _wgs + ix
+	return k < _wgrid.size() and _wsol[_wgrid[k] & 63] == 1
 
 ## where along p -> p + v it first meets something (0..1), or -1: in steps of a cell or so, so a fast
-## drop never passes through a thin roof
+## drop never passes through a thin roof (the grid read in line: `_grid_ready`)
 func _hit(p: Vector2, v: Vector2) -> float:
 	var n := maxi(1, int(ceil(v.length() / 1.2)))
+	var d := p - _wg0
+	var lx := d.dot(_wgr) + _whalf
+	var ly := d.dot(_wgd) + _whalf
+	var vx := v.dot(_wgr)
+	var vy := v.dot(_wgd)
+	var gs := _wgs
+	var gb := _wbase
+	var gr := _wgrid
+	var gsz := gr.size()
+	var sol := _wsol
 	for q in range(1, n + 1):
 		var f := float(q) / float(n)
-		if _solid(p + v * f):
+		var ix := int(floor(lx + vx * f))
+		var iy := int(floor(ly + vy * f))
+		if ix < 0 or iy < 0 or ix >= gs or iy >= gs:
+			continue
+		var k := gb + iy * gs + ix
+		if k < gsz and sol[gr[k] & 63] == 1:
 			return float(q - 1) / float(n)
 	return -1.0
 
 func tick() -> void:
 	_t += 1
+	_grid_ready()
 	var i := 0
 	while i < P.size():
 		L[i] -= 1
@@ -193,10 +240,21 @@ func _draw() -> void:
 		return
 	if game.space.active and not game.space.live:
 		return
+	var t_w := Time.get_ticks_usec()
 	var xf_ok: bool = game.screen_xf_ok()
 	var xf: Transform2D = game.screen_xf() if xf_ok else Transform2D.IDENTITY
 	var w := float(game.VW)
 	var h := float(game.VH)
+	# (the light read in line from the frame's floats, as gpu `light_at`, and the picture's place as the screen's plus
+	# its margin in the close view: a drop had cost two calls to find its place in the picture and one into the light;
+	# 1 Dec, performance)
+	var gv = game.gpu
+	var lfa: PackedFloat32Array = gv.light_f
+	var lw: int = gv.LW
+	var lh: int = gv.LH
+	var lsz := float(gv.LS)
+	var pm := Vector2(gv.PMX, gv.PMY)
+	var lok := lfa.size() >= lw * lh * 4
 	for i in P.size():
 		var sp: Vector2 = (xf * P[i]) if xf_ok else game.world_to_screen(P[i])
 		if sp.x < -8.0 or sp.y < -8.0 or sp.x > w + 8.0 or sp.y > h + 8.0:
@@ -204,7 +262,14 @@ func _draw() -> void:
 		var k := int(K[i])
 		var lc := Color(1, 1, 1)
 		if k != EMBER:
-			var lt: Color = game.gpu.light_at(game.screen_to_pic(sp))
+			var lt: Color
+			if lok:
+				var pic: Vector2 = (sp + pm) if xf_ok else game.screen_to_pic(sp)
+				var lk := (clampi(int(pic.y / lsz), 0, lh - 1) * lw + clampi(int(pic.x / lsz), 0, lw - 1)) * 4
+				lt = Color(minf(sqrt(maxf(lfa[lk], 0.0) + 0.008), 1.3), minf(sqrt(maxf(lfa[lk + 1], 0.0) + 0.008), 1.3),
+					minf(sqrt(maxf(lfa[lk + 2], 0.0) + 0.008), 1.3), clampf(lfa[lk + 3], 0.0, 1.0))
+			else:
+				lt = gv.light_at(game.screen_to_pic(sp))
 			var f := 0.06 + 0.94 * lt.a
 			lc = Color(clampf(lt.r, 0.2, 1.0) * f, clampf(lt.g, 0.2, 1.0) * f, clampf(lt.b, 0.2, 1.0) * f)
 		var fp := sp.floor()
@@ -267,3 +332,4 @@ func _draw() -> void:
 				draw_rect(Rect2(fp, Vector2.ONE), Color(0.75, 0.85, 1.0, 0.7) * Color(lc.r, lc.g, lc.b, 1.0))
 			CHIP:
 				draw_rect(Rect2(fp, Vector2.ONE), Color(0.95, 0.98, 1.0, 0.9) * Color(lc.r, lc.g, lc.b, 1.0))
+	game.prof_add("draw: weather", Time.get_ticks_usec() - t_w)

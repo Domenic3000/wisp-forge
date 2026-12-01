@@ -2726,15 +2726,29 @@ func _draw_all() -> void:
 	var pxf: Transform2D = game.screen_xf()
 	var paff: bool = game.screen_xf_ok()
 	var pm := Vector2(game.gpu.PMX, game.gpu.PMY)
+	# (its place on screen worked out once, and the light read in line from the frame's floats, as gpu `light_at`
+	# does; 1 Dec, performance)
+	var gv = game.gpu
+	var lfa: PackedFloat32Array = gv.light_f
+	var lw: int = gv.LW
+	var lh: int = gv.LH
+	var lsz := float(gv.LS)
+	var lok := lfa.size() >= lw * lh * 4
 	for p in game.parts:
 		var c2: Color = p["col"]
+		var psp: Vector2 = pxf * p["pos"] if paff else game.world_to_screen(p["pos"])
 		if not p["self"]:
-			var psp: Vector2 = pxf * p["pos"] if paff else game.world_to_screen(p["pos"])
-			var lc: Color = game.gpu.light_at(psp + pm)
+			var lc: Color
+			if lok:
+				var pic := psp + pm
+				var lk := (clampi(int(pic.y / lsz), 0, lh - 1) * lw + clampi(int(pic.x / lsz), 0, lw - 1)) * 4
+				lc = Color(minf(sqrt(maxf(lfa[lk], 0.0) + 0.008), 1.3), minf(sqrt(maxf(lfa[lk + 1], 0.0) + 0.008), 1.3),
+					minf(sqrt(maxf(lfa[lk + 2], 0.0) + 0.008), 1.3), clampf(lfa[lk + 3], 0.0, 1.0))
+			else:
+				lc = gv.light_at(psp + pm)
 			var lf := 0.04 + 0.96 * lc.a
 			c2 = c2 * Color(clampf(lc.r, 0.12, 1.0) * lf, clampf(lc.g, 0.12, 1.0) * lf, clampf(lc.b, 0.12, 1.0) * lf)
-		var psp2: Vector2 = pxf * p["pos"] if paff else game.world_to_screen(p["pos"])
-		draw_rect(Rect2(psp2.floor(), Vector2.ONE), c2)
+		draw_rect(Rect2(psp.floor(), Vector2.ONE), c2)
 	tq = _part("draw: particles", tq)
 	# reticle + reach circle (the normal pointer takes over above menus)
 	if game.ui.mouse_over_ui():
