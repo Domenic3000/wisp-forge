@@ -41,6 +41,16 @@ func _test_bench() -> void:
 	var bn_t0 := Time.get_ticks_usec()
 	var bn_gdraw := 0.0
 	var bn_gsim := 0.0
+	# (1 Dec: the engine's own drawing of the frame, pre-draw to post-draw; the overlay's and effects' drawing
+	# callbacks come before it, timed as "drawing sprites", "spell effects", "draw: particles")
+	var bn_drw := 0.0
+	var bn_du := {"pre": 0, "took": 0}
+	var bn_on_pre := func() -> void:
+		bn_du["pre"] = Time.get_ticks_usec()
+	var bn_on_post := func() -> void:
+		bn_du["took"] = Time.get_ticks_usec() - int(bn_du["pre"])
+	RenderingServer.frame_pre_draw.connect(bn_on_pre)
+	RenderingServer.frame_post_draw.connect(bn_on_post)
 	for bn_f in 600:
 		g.player.hp = g.player.max_hp
 		if bn_f % 20 == 0:
@@ -59,6 +69,7 @@ func _test_bench() -> void:
 		var bn_now := Time.get_ticks_usec()
 		bn_times.append(bn_now - bn_t0)
 		bn_gdraw += RenderingServer.viewport_get_measured_render_time_gpu(g.get_viewport().get_viewport_rid())
+		bn_drw += float(bn_du["took"]) / 1000.0
 		for bn_gk in g.gpu.gpu_us:
 			bn_gsim += float(g.gpu.gpu_us[bn_gk]) / 1000.0
 		if bn_now - bn_t0 > 50000 and bn_shown < 14:
@@ -76,6 +87,8 @@ func _test_bench() -> void:
 		for bn_s3 in g.prof:
 			bn_prev[bn_s3] = float(g.prof[bn_s3][3])
 		bn_t0 = bn_now
+	RenderingServer.frame_pre_draw.disconnect(bn_on_pre)
+	RenderingServer.frame_post_draw.disconnect(bn_on_post)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 	Engine.max_fps = 60
 	bn_times.sort()
@@ -108,7 +121,7 @@ func _test_bench() -> void:
 	print("[bench] %.2f ms a frame on average, 95%% under %.2f, the worst %.1f (the game's own %.1f); foes %d, particles %d, vfx %d; %s" % [bn_avg, bn_p95, bn_worst,
 		g.hitch_us / 1000.0, g.enemies.size(), g.parts.size(), g.vfx.count(), bn_txt])
 	_ok("a busy scene holds 60 fps with room to spare", bn_avg < 16.7 and bn_p95 < 25.0,
-		"%.2f ms on average, 95%% of frames under %.2f ms, the worst %.1f ms (GPU: drawing %.2f, simulation %.2f a frame); %d of 24 foes left; %s" % [bn_avg, bn_p95, bn_worst, bn_gdraw / 600.0, bn_gsim / 600.0, bn_alive, bn_txt])
+		"%.2f ms on average, 95%% of frames under %.2f ms, the worst %.1f ms (the engine's drawing %.2f a frame; GPU: drawing %.2f, simulation %.2f a frame); %d of 24 foes left; %s" % [bn_avg, bn_p95, bn_worst, bn_drw / 600.0, bn_gdraw / 600.0, bn_gsim / 600.0, bn_alive, bn_txt])
 	# the same busy scene at low quality (bigger pixels, fewer passes): what a weaker PC would choose
 	var bn_q0: String = g.settings["quality"]
 	var bn_low := func(f: int) -> void:

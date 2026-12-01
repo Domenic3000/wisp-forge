@@ -37,7 +37,8 @@ const BREAK_SPEED := 1.7          # an edge landing faster than this (cells a fr
 const SLEEP_V := 0.07
 const SLEEP_FRAMES := 20
 const MAX_AGE := 900
-const TREE_READ := Vector2i(170, 210)     # how much is read around a felled tree's reported cell
+const TREE_READ := Vector2i(190, 300)     # how much is read around a felled tree's reported cell (1 Dec: kit 2's trees
+										  # reach 129 up, 41 down and 73 to a side; at 170 x 210 a tall one was read again twice the size)
 const BLOCK_READ := Vector2i(240, 190)    # and around a creaking block
 const FRAG_MIN := 9.0             # fragment size (cells across) for small pieces; big ones break coarser
 const MAX_FRAGS := 26
@@ -151,16 +152,22 @@ func textures(c: Chunk) -> void:
 	bb.resize(w * h * 4)
 	var mnx := int(mn.x)
 	var mny := int(mn.y)
-	for k in c.ip.size():
-		var o: int = ((int(c.ip[k].y) - mny) * w + (int(c.ip[k].x) - mnx)) * 4
-		if c.fg[k] != 0:
-			var cf: Color = c.cf[k]
+	# (on locals: see `_rebuild`; 1 Dec)
+	var ipa: PackedVector2Array = c.ip
+	var fga: PackedInt32Array = c.fg
+	var bga: PackedInt32Array = c.bg
+	var cfa: PackedColorArray = c.cf
+	var cba: PackedColorArray = c.cb
+	for k in ipa.size():
+		var o: int = ((int(ipa[k].y) - mny) * w + (int(ipa[k].x) - mnx)) * 4
+		if fga[k] != 0:
+			var cf: Color = cfa[k]
 			bf[o] = int(clampf(cf.r, 0.0, 1.0) * 255.0 + 0.5)
 			bf[o + 1] = int(clampf(cf.g, 0.0, 1.0) * 255.0 + 0.5)
 			bf[o + 2] = int(clampf(cf.b, 0.0, 1.0) * 255.0 + 0.5)
 			bf[o + 3] = int(clampf(cf.a, 0.0, 1.0) * 255.0 + 0.5)
-		if c.bg[k] != 0:
-			var cb: Color = c.cb[k]
+		if bga[k] != 0:
+			var cb: Color = cba[k]
 			bb[o] = int(clampf(cb.r, 0.0, 1.0) * 255.0 + 0.5)
 			bb[o + 1] = int(clampf(cb.g, 0.0, 1.0) * 255.0 + 0.5)
 			bb[o + 2] = int(clampf(cb.b, 0.0, 1.0) * 255.0 + 0.5)
@@ -233,7 +240,7 @@ func detect(m, cn: PackedInt32Array) -> void:
 		# (a tree just lifted out is gone from the world by the next frame, so only a short pause here:
 		# a long one left the rest of a big tree, or the next tree felled, crumbling meanwhile)
 		if not _seen(wp, 20.0, 6):
-			_ask("tree", m, wp, TREE_READ, 0.6)
+			_ask("tree", m, wp, TREE_READ, 0.55)
 	if cn[Defs.C_CREAK_N] > 0 and list.size() < MAX_CHUNKS:
 		var u2: int = cn[Defs.C_CREAK] & 0xFFFFFFFF
 		var wp2: Vector2 = g.from_grid(Vector2((u2 & 1023) + 0.5, ((u2 >> 10) & 1023) + 0.5))
@@ -282,34 +289,38 @@ func _take_tree(m, wp: Vector2, R: Array, big := false) -> void:
 	var jj := cc.y - r0
 	if ii < 0 or ii >= w or jj < 0 or jj >= h:
 		return
-	var pid := _pkey(bgs[jj * w + ii])
-	if (pid & 0x8000) == 0:
+	var k0 := jj * w + ii
+	var pid := _pkey(bgs[k0])
+	if (pid & 0x8000) == 0 or (bgs[k0] & 255) == 0:
 		return
-	# the plant's cells (all of them in the block: a crown tangled with a neighbour's isn't always joined
-	# up through its own cells), and those still standing: joined to wood (or a stem) touching the ground
-	# (marks per cell of the block: 1 the plant's, 2 still standing, 3 loose and taken into a piece)
+	# the plant's cells joined (the 8 neighbours) to the one that came loose, and whether any of them still
+	# stands: wood (or a stem) touching the ground. (1 Dec, performance: this was a scan of the whole block, a
+	# function call a cell, 36 thousand cells, and 143 thousand when kit 2's tall trees reached past it and the block
+	# was read again twice the size: up to 11 ms a felled tree in the busy scene. The flood touches only the
+	# tree. Another loose bit of the same plant not joined to this one is reported by the GPU on its own and
+	# lifted after it.) Marks per cell of the block: 1 the plant's, 3 taken into a piece.
 	var mark := PackedByteArray()
 	mark.resize(w * h)
-	var mine := PackedInt32Array()
-	for k in w * h:
-		var b: int = bgs[k]
-		if _pkey(b) == pid and (b & 255) != 0:
-			mark[k] = 1
-			mine.append(k)
-	var q := PackedInt32Array()
+	var mine := _flood_plant(k0, pid, bgs, mark, w, h)
 	var bush := (pid >> 14) == 3          # a bush (or a fallen tree) is held by any of it on the ground
+	var leaf := Defs.LEAF
+	var snow := Defs.SNOW
+	var cap := Defs.CAP
 	for k in mine:
 		var bm: int = bgs[k] & 255
-		if not bush and (bm == Defs.LEAF or bm == Defs.SNOW or bm == Defs.CAP):
+		if not bush and (bm == leaf or bm == snow or bm == cap):
+			continue
+		# (in open air, nothing at its four sides or two below: `_grounded` can't hold it; checked here without a
+		# call, as most of a felled tree's cells hang in the air; 1 Dec, performance)
+		var gi := k % w
+		var gj := k / w
+		if (gi == 0 or (fgs[k - 1] & 255) == 0) and (gi == w - 1 or (fgs[k + 1] & 255) == 0) and (gj == 0 or (fgs[k - w] & 255) == 0) \
+				and (gj >= h - 1 or (fgs[k + w] & 255) == 0) and (gj >= h - 2 or (fgs[k + 2 * w] & 255) == 0):
 			continue
 		if _grounded(k, w, h, fgs, bush):
-			mark[k] = 2
-			q.append(k)
-	_spread(q, mark, w, h, 1, 2, null)
-	var loose := PackedInt32Array()
-	for k in mine:
-		if mark[k] == 1:
-			loose.append(k)
+			g.prof_add("lift: find", Time.get_ticks_usec() - tr)
+			return
+	var loose := mine
 	g.prof_add("lift: find", Time.get_ticks_usec() - tr)
 	if loose.is_empty():
 		return
@@ -375,6 +386,45 @@ static func _pkey(b: int) -> int:
 	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM and not Defs.UG_MATS.has(m):
 		return f & 0xE00F
 	return f
+
+## The cells of plant `pid` joined through each other (the 8 neighbours) to cell k0, marked 1 in `mark`; as
+## `_pkey(b) == pid` for a cell with a material, worked out in line (no call a cell)
+static var _fol_m := PackedByteArray()
+func _flood_plant(k0: int, pid: int, bgs: PackedInt32Array, mark: PackedByteArray, w: int, h: int) -> PackedInt32Array:
+	if _fol_m.is_empty():
+		_fol_m.resize(256)
+		for fm in [Defs.FOLIAGE, Defs.FOLIWOOD, Defs.FOLIANIM] + Defs.UG_MATS:
+			_fol_m[fm] = 1
+	var fol := _fol_m
+	var got := PackedInt32Array([k0])
+	mark[k0] = 1
+	var q := PackedInt32Array([k0])
+	while not q.is_empty():
+		var k: int = q[q.size() - 1]
+		q.resize(q.size() - 1)
+		var i := k % w
+		var j := k / w
+		var i0 := maxi(i - 1, 0)
+		var i1 := mini(i + 1, w - 1)
+		for nj in range(maxi(j - 1, 0), mini(j + 2, h)):
+			var row := nj * w
+			for ni in range(i0, i1 + 1):
+				var n := row + ni
+				if mark[n] != 0:
+					continue
+				var b: int = bgs[n]
+				var bm := b & 255
+				if bm == 0:
+					continue
+				var f := (b >> 16) & 0xFFFF
+				if (f & 0xA000) == 0xA000 and fol[bm] == 0:
+					f &= 0xE00F
+				if f != pid:
+					continue
+				mark[n] = 1
+				q.append(n)
+				got.append(n)
+	return got
 
 ## Flood through the 8 neighbours from the cells in `q`: cells marked `from` become `to` (and are
 ## added to `got`, if given).
@@ -583,6 +633,21 @@ func _make(ks: Array, R: Array, with_fg: bool, tree: bool) -> Chunk:
 	c.fam = _fam
 	var n := 0
 	var sum := Vector2.ZERO
+	# (1 Dec, performance: on local arrays written to the piece once, and a drawn tree's colour taken in line: in
+	# the editor build every call on an object takes a shared lock, and this was ~10 calls a cell, 15 ms for a
+	# 1,500-cell tree)
+	_tree_pal_ready()
+	var tpal := _tree_pal
+	var npal := tpal.size()
+	var none := Color(0, 0, 0, 0)
+	var la_ip := PackedVector2Array()
+	var la_key := {}
+	var la_fg := PackedInt32Array()
+	var la_bg := PackedInt32Array()
+	var la_cf := PackedColorArray()
+	var la_cb := PackedColorArray()
+	var wood := Defs.WOOD
+	var leaf := Defs.LEAF
 	for k in ks:
 		var f: int = fgs[k] if with_fg and _loose_fg(fgs[k]) else 0
 		var b: int = bgs[k] if (tree or _loose_bg(bgs[k])) else 0
@@ -590,16 +655,32 @@ func _make(ks: Array, R: Array, with_fg: bool, tree: bool) -> Chunk:
 			continue
 		# its pixel: x grows to the right on screen (columns grow the other way), y down
 		var ip := Vector2i(-(k % w), k / w)
-		c.ip.append(Vector2(ip))
-		c.key[ip] = n
-		c.fg.append(f)
-		c.bg.append(b)
-		c.cf.append(_colour_of(f, 0, R, k, false) if f != 0 else Color(0, 0, 0, 0))
-		c.cb.append(_colour_of(0, b, R, k, f != 0) if b != 0 else Color(0, 0, 0, 0))
+		la_ip.append(Vector2(ip))
+		la_key[ip] = n
+		la_fg.append(f)
+		la_bg.append(b)
+		la_cf.append(_colour_of(f, 0, R, k, false) if f != 0 else none)
+		if b == 0:
+			la_cb.append(none)
+		else:
+			# (a drawn tree's own colour, as `_colour_of`; anything else through it)
+			var tc := (b >> 20) & 511
+			var tm := b & 255
+			if f == 0 and (b & 0xA0000000) == 0xA0000000 and tc != 0 and tc <= npal and (tm == wood or tm == leaf or tm == Defs.ROOT
+					or tm == Defs.CACTUS or tm == Defs.SNOW or tm == Defs.STALK or tm == Defs.CAP):
+				la_cb.append(tpal[tc - 1])
+			else:
+				la_cb.append(_colour_of(0, b, R, k, f != 0))
 		sum += Vector2(ip)
 		n += 1
 	if n < 4:
 		return null
+	c.ip = la_ip
+	c.key = la_key
+	c.fg = la_fg
+	c.bg = la_bg
+	c.cf = la_cf
+	c.cb = la_cb
 	c.com = sum / float(n)
 	# its place: the centre of mass, in the frame at the angle where it broke loose
 	var kk: int = ks[0]
@@ -613,15 +694,24 @@ func _make(ks: Array, R: Array, with_fg: bool, tree: bool) -> Chunk:
 
 ## mass, turning inertia, outline (collision points) and pictures, from its pixels
 func _rebuild(c: Chunk) -> void:
-	var n := c.ip.size()
-	c.px.resize(n)
+	# (1 Dec, performance: the piece's arrays read into locals and written back once; in the editor build each
+	# `c.` takes a shared lock, and this went through the piece several times a cell)
+	var ipa: PackedVector2Array = c.ip
+	var fga: PackedInt32Array = c.fg
+	var bga: PackedInt32Array = c.bg
+	var com: Vector2 = c.com
+	var is_tree: bool = c.tree
+	var n := ipa.size()
+	var pxa := PackedVector2Array()
+	pxa.resize(n)
 	var I := 0.0
 	var rmax := 0.0
 	for k in n:
-		var v: Vector2 = c.ip[k] - c.com
-		c.px[k] = v
+		var v: Vector2 = ipa[k] - com
+		pxa[k] = v
 		I += v.length_squared() + 0.17
 		rmax = maxf(rmax, v.length())
+	c.px = pxa
 	c.mass = float(n)
 	c.inertia = maxf(I, 1.0)
 	c.radius = rmax + 1.0
@@ -635,7 +725,7 @@ func _rebuild(c: Chunk) -> void:
 	var mxx := -(1 << 30)
 	var mxy := -(1 << 30)
 	for k in n:
-		var q: Vector2 = c.ip[k]
+		var q: Vector2 = ipa[k]
 		mnx = mini(mnx, int(q.x))
 		mny = mini(mny, int(q.y))
 		mxx = maxi(mxx, int(q.x))
@@ -647,12 +737,15 @@ func _rebuild(c: Chunk) -> void:
 	var at := PackedInt32Array()
 	at.resize(n)
 	var nhard := 0
+	var leaf := Defs.LEAF
+	var snow := Defs.SNOW
+	var cap := Defs.CAP
 	for k in n:
-		var q2: Vector2 = c.ip[k]
+		var q2: Vector2 = ipa[k]
 		var i := (int(q2.y) - mny + 1) * bw + (int(q2.x) - mnx + 1)
 		at[k] = i
-		var bm: int = c.bg[k] & 255
-		var is_hard := not c.tree or c.fg[k] != 0 or (bm != Defs.LEAF and bm != Defs.SNOW and bm != Defs.CAP)
+		var bm: int = bga[k] & 255
+		var is_hard := not is_tree or fga[k] != 0 or (bm != leaf and bm != snow and bm != cap)
 		cell[i] = 2 if is_hard else 1
 		if is_hard:
 			nhard += 1
@@ -663,15 +756,16 @@ func _rebuild(c: Chunk) -> void:
 		if cell[i2] < hv:
 			continue
 		if cell[i2 + 1] < hv or cell[i2 - 1] < hv or cell[i2 + bw] < hv or cell[i2 - bw] < hv:
-			outline.append(c.px[k])
+			outline.append(pxa[k])
 	var stride := maxi(1, int(ceil(float(outline.size()) / float(MAX_PTS))))
-	c.pts = PackedVector2Array()
+	var pts := PackedVector2Array()
 	for k in range(0, outline.size(), stride):
-		c.pts.append(outline[k])
+		pts.append(outline[k])
+	c.pts = pts
 	# a tree's crown edge: leaves on the outside of the whole piece, checked each step for crushing
-	c.soft = PackedVector2Array()
-	c.soft_k = PackedInt32Array()
-	if c.tree:
+	var soft := PackedVector2Array()
+	var soft_k := PackedInt32Array()
+	if is_tree:
 		var edge := PackedInt32Array()
 		for k in n:
 			var i3: int = at[k]
@@ -681,13 +775,35 @@ func _rebuild(c: Chunk) -> void:
 				edge.append(k)
 		var st2 := maxi(1, int(ceil(float(edge.size()) / float(MAX_SOFT))))
 		for k in range(0, edge.size(), st2):
-			c.soft.append(c.px[edge[k]])
-			c.soft_k.append(edge[k])
+			soft.append(pxa[edge[k]])
+			soft_k.append(edge[k])
+	c.soft = soft
+	c.soft_k = soft_k
 	c.dirty = true
+
+## a drawn tree's colours (tree_art.gd PAL, 1-based as render.comp's TREE_PAL), as Colors
+static var _tree_pal := PackedColorArray()
+
+static func _tree_pal_ready() -> void:
+	if _tree_pal.is_empty():
+		for th in Defs.TreeArt.PAL:
+			_tree_pal.append(Color.html(th))
 
 ## A cell's colour as it was drawn on screen (divided by the light there), or its palette colour when
 ## it's hidden, off screen or too dark to tell.
 func _colour_of(f: int, b: int, R: Array, k: int, hidden: bool) -> Color:
+	# a drawn tree's cell (the user's flora kits) keeps its own colour, bits 20-28, and render.comp draws a plant in
+	# it as it is: so its exact colour at any quality, with no reading of the screen (1 Dec, performance: matching a
+	# 1,700-cell tree to the screen cell by cell was most of a 19 ms "lift: make"; and below high quality a felled
+	# drawn tree had come down in its materials' plain colours)
+	if f == 0 and (b & 0xA0000000) == 0xA0000000:
+		var tm := b & 255
+		if tm == Defs.WOOD or tm == Defs.LEAF or tm == Defs.ROOT or tm == Defs.CACTUS or tm == Defs.SNOW or tm == Defs.STALK or tm == Defs.CAP:
+			var tc := (b >> 20) & 511
+			if tc != 0:
+				_tree_pal_ready()
+				if tc <= _tree_pal.size():
+					return _tree_pal[tc - 1]
 	var w: int = R[2]
 	var col: int = int(R[0]) + k % w
 	var row: int = int(R[1]) + k / w
@@ -791,11 +907,13 @@ func update() -> void:
 		return
 	_occ.clear()
 	var settled := 0
-	for c in list:
-		var ax := _axes(c)
-		for v in c.pts:
-			var w := _to_world(c, ax, v)
-			_occ[Vector2i(w.floor())] = c
+	# (only looked at with more than one piece falling: `_contacts`)
+	if list.size() > 1:
+		for c in list:
+			var ax := _axes(c)
+			for v in c.pts:
+				var w := _to_world(c, ax, v)
+				_occ[Vector2i(w.floor())] = c
 	for ci in range(list.size() - 1, -1, -1):
 		var c: Chunk = list[ci]
 		c.age += 1
@@ -817,7 +935,8 @@ func update() -> void:
 		var steps := clampi(int(ceil(speed / 1.2)), 1, 6)
 		# a crown crushes against the ground once a frame (it rebuilds the whole piece, so not every step)
 		var tc0 := Time.get_ticks_usec()
-		if not c.soft.is_empty() and c.age > 2:
+		# (every third frame: each crush rebuilds the piece and its pictures; 1 Dec, performance)
+		if not c.soft.is_empty() and c.age > 2 and c.age % 3 == 0:
 			_crush(c, _axes(c))
 		g.prof_add("fall: crush", Time.get_ticks_usec() - tc0)
 		tc0 = Time.get_ticks_usec()
@@ -867,14 +986,51 @@ func _solid_at(w: Vector2, c: Chunk) -> bool:
 	# pieces that broke off together fall together for a moment without shoving each other apart
 	return not (o.fam == c.fam and c.age < 30)
 
-## the contact points (world) where a chunk overlaps something
+## the contact points (world) where a chunk overlaps something (as `_solid_at` for each point; 1 Dec, performance: a
+## piece's own frame turned straight into the collision grid's, worked out once a call, so a point costs no call on
+## an object, and the other pieces looked up only when there are others; a big tree falling took up to 10 ms a frame)
 func _contacts(c: Chunk, ax: Array) -> PackedVector2Array:
 	var out := PackedVector2Array()
+	var gm: Array = _grid_frame(c, ax)
+	var gx0: float = gm[0]
+	var gy0: float = gm[1]
+	var axx: float = gm[2]
+	var axy: float = gm[3]
+	var ayx: float = gm[4]
+	var ayy: float = gm[5]
+	var a0: Vector2 = ax[0]
+	var a1: Vector2 = ax[1]
+	var multi := list.size() > 1
+	var grid := _grid
+	var gs := _gs
+	var gb := _gbase
+	var gsz := grid.size()
+	var sol := _solid
 	for v in c.pts:
-		var w := _to_world(c, ax, v)
-		if _solid_at(w, c):
+		var ix := int(floor(gx0 + axx * v.x + ayx * v.y))
+		var iy := int(floor(gy0 + axy * v.x + ayy * v.y))
+		if ix < 0 or iy < 0 or ix >= gs or iy >= gs:
+			continue
+		var k := gb + iy * gs + ix
+		var w := c.pos + a0 * v.x + a1 * v.y
+		if k < gsz and sol[grid[k] & 63] == 1:
 			out.append(w)
+		elif multi:
+			var o = _occ.get(Vector2i(w.floor()), c)
+			if o != c and not (o.fam == c.fam and c.age < 30):
+				out.append(w)
 	return out
+
+## a piece's frame in the collision grid's: [x0, y0, x per local x, y per local x, x per local y, y per local y]
+## (a local point v is at x0 + v.x * [2] + v.y * [4], y0 + v.x * [3] + v.y * [5]; as main.gd `to_grid`)
+func _grid_frame(c: Chunk, ax: Array) -> Array:
+	var gr: Vector2 = g.basis_r(g.grid_a)
+	var gd: Vector2 = g.basis_d(g.grid_a)
+	var o: Vector2 = c.pos - g.grid_g
+	var hf: float = g.HALF
+	var a0: Vector2 = ax[0]
+	var a1: Vector2 = ax[1]
+	return [o.dot(gr) + hf, o.dot(gd) + hf, a0.dot(gr), a0.dot(gd), a1.dot(gr), a1.dot(gd)]
 
 func _step(c: Chunk, dt: float) -> void:
 	var up := c.pos.normalized()
@@ -893,18 +1049,36 @@ func _step(c: Chunk, dt: float) -> void:
 	var cp := Vector2.ZERO
 	var ng := Vector2.ZERO
 	var lsum := Vector2.ZERO
-	for w in cs:
+	# (1 Dec, performance: the way out from at most 16 of the contacts, evenly spread, the grid read in line; a big
+	# tree lying along the ground had ~90, each 24 calls)
+	var cstride := maxi(1, cs.size() / 16)
+	var nl := 0
+	var grid := _grid
+	var gs := _gs
+	var gb := _gbase
+	var gsz := grid.size()
+	var sol := _solid
+	for ci in cs.size():
+		var w: Vector2 = cs[ci]
 		cp += w
+		if ci % cstride != 0:
+			continue
 		var l: Vector2 = g.to_grid(w)
 		lsum += l
+		nl += 1
 		var ix := int(floor(l.x))
 		var iy := int(floor(l.y))
 		for dy in range(-2, 3):
+			var yy := iy + dy
+			if yy < 0 or yy >= gs:
+				continue
+			var rk := gb + yy * gs
 			for dx in range(-2, 3):
-				if (dx != 0 or dy != 0) and _gsolid(ix + dx, iy + dy):
+				var xx := ix + dx
+				if (dx != 0 or dy != 0) and xx >= 0 and xx < gs and rk + xx < gsz and sol[grid[rk + xx] & 63] == 1:
 					ng -= Vector2(dx, dy)
 	cp /= float(cs.size())
-	var lc: Vector2 = lsum / float(cs.size())
+	var lc: Vector2 = lsum / float(maxi(nl, 1))
 	var nrm: Vector2 = g.from_grid(lc + ng.normalized()) - g.from_grid(lc) if ng.length() > 0.01 else Vector2.ZERO
 	if nrm.length() < 0.01:
 		nrm = (c.pos - cp) if (c.pos - cp).length() > 0.01 else up
@@ -948,10 +1122,16 @@ func _step(c: Chunk, dt: float) -> void:
 ## down as leaves) instead of the crown sinking into the earth.
 func _crush(c: Chunk, ax: Array) -> void:
 	var gone := {}
+	var gm: Array = _grid_frame(c, ax)
+	var gx0: float = gm[0]
+	var gy0: float = gm[1]
+	var axx: float = gm[2]
+	var axy: float = gm[3]
+	var ayx: float = gm[4]
+	var ayy: float = gm[5]
 	for q in c.soft.size():
-		var w := _to_world(c, ax, c.soft[q])
-		var l: Vector2 = g.to_grid(w)
-		if _gsolid(int(floor(l.x)), int(floor(l.y))):
+		var v: Vector2 = c.soft[q]
+		if _gsolid(int(floor(gx0 + axx * v.x + ayx * v.y)), int(floor(gy0 + axy * v.x + ayy * v.y))):
 			gone[c.soft_k[q]] = true
 	if not gone.is_empty():
 		_remove(c, gone, ax)
@@ -966,13 +1146,19 @@ func _splinter(c: Chunk, cp: Vector2, sp: float) -> void:
 	# (a felled tree lands nearly whole: a few chips off its wood where it hits, its leaves shaken loose below;
 	# it lost up to a sixth of itself here, and the felled tree's check failed now and then on how hard it hit)
 	var n_off := clampi(int((sp - BREAK_SPEED) * 7.0) + 3, 3, maxi(3, c.px.size() / (40 if c.tree else 6)))
-	var by_d: Array = []
+	# (the n_off nearest: the n_off-th smallest distance from a native sort, then every cell within it; 1 Dec,
+	# performance: a sort of [distance, cell] pairs through a script function was ~5 ms for a big tree)
+	var ds := PackedFloat32Array()
+	ds.resize(c.px.size())
 	for k in c.px.size():
-		by_d.append([c.px[k].distance_squared_to(lc), k])
-	by_d.sort_custom(func(a, b): return a[0] < b[0])
+		ds[k] = c.px[k].distance_squared_to(lc)
+	var srt := ds.duplicate()
+	srt.sort()
+	var lim: float = srt[mini(n_off, srt.size()) - 1] if srt.size() > 0 else 0.0
 	var gone := {}
-	for e in by_d.slice(0, n_off):
-		gone[int(e[1])] = true
+	for k in ds.size():
+		if ds[k] <= lim and gone.size() < n_off:
+			gone[k] = true
 	if c.tree:
 		# leaves shake loose all over the crown
 		for k in c.px.size():
@@ -1006,14 +1192,20 @@ func _remove(c: Chunk, gone: Dictionary, ax: Array) -> void:
 	var keep_bg := PackedInt32Array()
 	var keep_cf := PackedColorArray()
 	var keep_cb := PackedColorArray()
-	for k in c.ip.size():
+	# (on locals: see `_rebuild`; 1 Dec)
+	var ipa: PackedVector2Array = c.ip
+	var fga: PackedInt32Array = c.fg
+	var bga: PackedInt32Array = c.bg
+	var cfa: PackedColorArray = c.cf
+	var cba: PackedColorArray = c.cb
+	for k in ipa.size():
 		if gone.has(k):
 			continue
-		keep_ip.append(c.ip[k])
-		keep_fg.append(c.fg[k])
-		keep_bg.append(c.bg[k])
-		keep_cf.append(c.cf[k])
-		keep_cb.append(c.cb[k])
+		keep_ip.append(ipa[k])
+		keep_fg.append(fga[k])
+		keep_bg.append(bga[k])
+		keep_cf.append(cfa[k])
+		keep_cb.append(cba[k])
 	c.ip = keep_ip
 	c.fg = keep_fg
 	c.bg = keep_bg
@@ -1027,9 +1219,11 @@ func _remove(c: Chunk, gone: Dictionary, ax: Array) -> void:
 		c.dirty = true
 		return
 	var sum := Vector2.ZERO
-	for k in c.ip.size():
-		c.key[Vector2i(c.ip[k])] = k
-		sum += c.ip[k]
+	var nkey := {}
+	for k in keep_ip.size():
+		nkey[Vector2i(keep_ip[k])] = k
+		sum += keep_ip[k]
+	c.key = nkey
 	# the centre of mass moves: keep the pixels where they are in the world
 	var nc := sum / float(c.ip.size())
 	c.pos = _to_world(c, ax, nc - c.com)
@@ -1116,18 +1310,28 @@ func _settle(c: Chunk) -> void:
 	data.resize(w2 * h2 * 2)
 	data.fill(-1)
 	var any := false
+	# (on locals, the piece's frame in line: see `_rebuild`; 1 Dec)
+	var skey: Dictionary = c.key
+	var sfg: PackedInt32Array = c.fg
+	var sbg: PackedInt32Array = c.bg
+	var scom: Vector2 = c.com
+	var spos: Vector2 = c.pos
+	var sa0: Vector2 = ax[0]
+	var sa1: Vector2 = ax[1]
+	var stree: bool = c.tree
 	for j in h2:
 		for i in w2:
 			var col := ref.x + cmin.x + i
 			var row := cmin.y + j
-			var lp := (_to_local(c, ax, cell_pos(col, row)) + c.com).round()
-			var k = c.key.get(Vector2i(lp), -1)
+			var sd: Vector2 = cell_pos(col, row) - spos
+			var lp := (Vector2(sd.dot(sa0), sd.dot(sa1)) + scom).round()
+			var k = skey.get(Vector2i(lp), -1)
 			if k < 0:
 				continue
 			var o := 2 * (j * w2 + i)
-			var f: int = c.fg[k]
-			var b: int = c.bg[k]
-			if c.tree:
+			var f: int = sfg[k]
+			var b: int = sbg[k]
+			if stree:
 				# a felled tree: its wood lands in front as logs (solid: you walk on them and chop
 				# them; anchored where they lie, so a log over a dip doesn't creak and break up),
 				# its crown stays in the background as a fallen plant

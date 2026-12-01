@@ -97,3 +97,26 @@ Notes for development sessions on this part of the game. The rules that apply ev
     (`textures`: `Image.create_from_data`, not a `set_pixelv` a cell), and sets at most two resting pieces down a
     frame (`update`). Its parts are timed: "fall: crush", "fall: moving", "fall: settle".
   - The progress save runs at frame % 3600 == 1800, half a minute off the autosave's start.
+- Kit 2's trees (1 Dec; user: "alright lets work on performance then", after the busy scene went from about 8 ms
+  to 13.9 on average, 95% under 27, with the trees up to ~2,000 cells): on the busy-scene bench alone, 13.35 ms on
+  average, 95% under 24.95, the worst 52.2 became 10.40, 14.20 and 19.1 (one 1,664-cell tree had taken 32.6 ms to
+  lift out, 12.5 finding it and 19.4 making its piece). Felling the trees check's 1,504-cell tree: the game's
+  longest frame 18-24 ms became 13.9.
+  - chunks.gd `_take_tree` floods out from the felled cell through that plant's own cells (`_flood_plant`, its id
+    worked out in line) instead of scanning the whole read block a function call a cell; another loose bit of the
+    same plant not joined to it is reported by the GPU on its own. A cell with nothing at its four sides or two
+    below is passed over without calling `_grounded`. TREE_READ is 190 x 300 (up 0.55), so a tall kit 2 tree
+    seldom needs the second read at twice the size.
+  - A drawn tree's cell takes its exact colour from tree_art.gd PAL (`_tree_pal`, render.comp draws a plant in it
+    as it is) instead of matching the screen cell by cell; at low quality a felled drawn tree had fallen in its
+    materials' plain colours.
+  - In the editor build every call on an object takes a shared lock (CLAUDE.md), so `_make`, `_rebuild`,
+    `textures`, `_remove` and `_settle` copy the piece's arrays into locals and write back once.
+  - Falling: `_contacts` turns the piece's frame straight into the collision grid's once a call (`_grid_frame`)
+    and looks up the other pieces (`_occ`, built only then) only with more than one falling; `_step` works its way
+    out from at most 16 of the contacts with the grid read in line; a crown crushes every third frame (each crush
+    rebuilds the piece); `_splinter` finds its nearest cells with a native sort.
+  - ui.gd `_update_satchel`: the closed pouch is keyed only on what it shows (it had been keyed on every count in
+    the satchel, so digging tore it down and made it again every frame); open, the full key every 4th frame.
+  - The bench's line now gives the engine's own drawing (pre-draw to post-draw). A frame of it is about 5.5 ms of
+    the game's own work, 3.8 of the overlay's and effects' drawing callbacks, 0.6 of the engine's drawing.

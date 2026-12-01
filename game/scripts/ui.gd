@@ -1745,7 +1745,7 @@ func _update_belt(g) -> void:
 ## when the satchel can't pay), and the chosen piece's cost.
 func _update_build_bar(g) -> void:
 	var piece: Dictionary = g.build_piece()
-	var key := "%d|%d|%s|%d|%d|%d|%s|%d|%d|%s|%d" % [g.build_cat, int(g.build_idx[g.build_cat]), _inv_key, g.build_w, g.build_floors, g.build_style, str(piece.get("cost", {})), g.build_shape, g.build_thick, str(g.build_prev.get("text", "")) + str(int(ceil(float(g.build_prev.get("mana", 0.0))))), g.build_rise]
+	var key := "%d|%d|%s|%d|%d|%d|%s|%d|%d|%s|%d" % [g.build_cat, int(g.build_idx[g.build_cat]), _inv_key_now(), g.build_w, g.build_floors, g.build_style, str(piece.get("cost", {})), g.build_shape, g.build_thick, str(g.build_prev.get("text", "")) + str(int(ceil(float(g.build_prev.get("mana", 0.0))))), g.build_rise]
 	if key == _build_key:
 		return
 	_build_key = key
@@ -2125,6 +2125,20 @@ func toggle_satchel() -> void:
 	_sfx("ui_click")
 
 func _update_satchel(g) -> void:
+	# (1 Dec, performance: the closed pouch shows only what Conjure places, the draughts and the coins, so only those
+	# are its key; it had been keyed on every count in the satchel, so while you dug, every frame built the whole key
+	# from all the materials and tore the pouch down and made it again. Open, the full key, looked at every 4th frame
+	# (and at once when it opens or something is discarded: `_inv_key` cleared).)
+	if not satchel_open:
+		var pk := "c|%d|%d|%d|%d|%d" % [g.mat, g.player.inv[g.mat] if g.mat > 0 else 0, int(g.items.get("potion", 0)),
+			int(g.items.get("coins", 0)), g.tier]
+		if pk == _inv_key:
+			return
+		_inv_key = pk
+		_rebuild_satchel(g)
+		return
+	if _inv_key != "" and g.frame % 4 != 0:
+		return
 	var ik := str(g.mat) + "|" + str(satchel_open) + "|" + str(g.tier) + "|" + str(int(g.items.get("coins", 0))) + "|"
 	for m in Defs.NM:
 		if g.player.inv[m] > 0:
@@ -2142,6 +2156,10 @@ func _update_satchel(g) -> void:
 	if ik == _inv_key:
 		return
 	_inv_key = ik
+	_rebuild_satchel(g)
+
+## the satchel's slots made again (`_update_satchel` when what it shows has changed)
+func _rebuild_satchel(g) -> void:
 	for c in satchel.get_children():
 		satchel.remove_child(c)
 		c.queue_free()
