@@ -47,7 +47,12 @@ Notes for development sessions on this part of the game. The rules that apply ev
   the same run the busy-scene frame check was over (95% under 26.5 ms against 25; 26.8 the run before): not yet
   looked into. The back wall drag check's stretch is now 90 wide (its rectangle went 40 to one side, past the old
   60's edge, where kit 2's bigger trees stood) and names what's already behind if it fails again; terrain 4's doorway
-  counts its sand 2 frames after pouring (at 6, most of a 28-tall doorway's had spilled out).
+  counts its sand 2 frames after pouring (at 6, most of a 28-tall doorway's had spilled out). The next full run
+  (181 of 184) found no 90-wide stretch near the start clear of kit 2's broad trees, and a trunk stood in the back
+  wall's box: a back wall goes up only where nothing is behind yet, so what was already there now counts as covered.
+  The sky events' eruption landed none of its 7 lava bombs in that run (4 of 7 alone, "sky"). The busy scene's
+  frame time is up since kit 2's trees (13.9 ms on average, 95% under 27.2; it was about 8): most of it is lifting
+  felled trees out (`lift: find`, peaks near 11 ms), the trees being up to about 2,000 cells now.
 - (25 Nov) The pirates check failed once in a full run on the scrap count round a beaten ship (1, wanting 2: how
   it breaks up is physics); it passed run alone.
 - (27 Nov, after terrain 2 reshaped the test planet) In two full runs a group of fliers (skyray, stormkite,

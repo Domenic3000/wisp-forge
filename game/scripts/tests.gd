@@ -1711,7 +1711,12 @@ func run() -> void:
 		var straight := false
 		if not st.is_empty():
 			# a block wall comes out 2 cells wide; the back wall fills its whole box
-			straight = (int(st["w"]) <= 3) if not sh[4] else (n_in >= int(st["w"]) * int(st["h"]) * 0.5)
+			# (a back wall goes up only where nothing is behind yet: what was already there, a tree's trunk where no stretch
+			# near the start is clear of kit 2's broad trees, counts as covered; 30 Nov)
+			var n_other := 0
+			for ok_n in others.values():
+				n_other += int(ok_n)
+			straight = (int(st["w"]) <= 3) if not sh[4] else (n_in + n_other >= int(st["w"]) * int(st["h"]) * 0.5)
 		shape_res.append("%s %s: preview %d cells (ok %s), %d used, %d in the world, box %s%s" % [Build.SHAPES[int(sh[2])], Defs.NAMES[mt], laid_prev, prev_ok, used, n_in, str([st.get("w"), st.get("h")]),
 			(", already behind: %s" % str(others)) if not others.is_empty() else ""])
 		if not (prev_ok and used > 20 and n_in >= used * 0.9 and straight):
