@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "painted_lady": {
+      "asset_id": "painted_lady",
+      "action": "wing_fan",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "painted_lady_01",
+        "painted_lady_02",
+        "painted_lady_03",
+        "painted_lady_04"
+      ],
+      "inspection_durations_ms": [
+        230,
+        130,
+        180,
+        175
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "meadow_crocus": {
+      "asset_id": "meadow_crocus",
+      "action": "open",
+      "frame_count": 4,
+      "playback": "reversible",
+      "sequence": [
+        "meadow_crocus_01",
+        "meadow_crocus_02",
+        "meadow_crocus_03",
+        "meadow_crocus_04"
+      ],
+      "inspection_durations_ms": [
+        240,
+        170,
+        170,
+        440
+      ],
+      "timing_source": "adjustable_inspection_default",
+      "forward_sequence": [
+        "meadow_crocus_01",
+        "meadow_crocus_02",
+        "meadow_crocus_03",
+        "meadow_crocus_04"
+      ],
+      "reverse_sequence": [
+        "meadow_crocus_04",
+        "meadow_crocus_03",
+        "meadow_crocus_02",
+        "meadow_crocus_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false
+    }
+  }
+}

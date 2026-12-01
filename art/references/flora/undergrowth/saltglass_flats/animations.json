@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "brine_blister": {
+      "asset_id": "brine_blister",
+      "action": "bubble",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "brine_blister_01",
+        "brine_blister_02",
+        "brine_blister_03",
+        "brine_blister_04"
+      ],
+      "inspection_durations_ms": [
+        260,
+        150,
+        170,
+        130
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "brine_pink": {
+      "asset_id": "brine_pink",
+      "action": "open",
+      "frame_count": 4,
+      "playback": "reversible",
+      "sequence": [
+        "brine_pink_01",
+        "brine_pink_02",
+        "brine_pink_03",
+        "brine_pink_04"
+      ],
+      "inspection_durations_ms": [
+        190,
+        140,
+        155,
+        240
+      ],
+      "timing_source": "adjustable_inspection_default",
+      "forward_sequence": [
+        "brine_pink_01",
+        "brine_pink_02",
+        "brine_pink_03",
+        "brine_pink_04"
+      ],
+      "reverse_sequence": [
+        "brine_pink_04",
+        "brine_pink_03",
+        "brine_pink_02",
+        "brine_pink_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false
+    }
+  }
+}

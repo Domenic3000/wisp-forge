@@ -9,7 +9,8 @@ R = '/home/claude/wisp-forge/art/references/flora/'
 OUT = '/home/claude/wisp-forge/game/scripts/tree_art.gd'
 SPECS = json.load(open(R + 'flora.json'))['species']
 VARIANTS = 6
-WOOD, LEAF, ROOT, CACTUS, SNOW = 1, 2, 3, 4, 5
+WOOD, LEAF, ROOT, CACTUS, SNOW, STALK, CAP = 1, 2, 3, 4, 5, 6, 7
+FUNGI = {'mirecap_tower', 'shelf_fungus_column', 'glowing_stalk'}   # (their stalks STALK, their caps and shelves CAP)
 CACTI = {'saguaro', 'prickly_pear'}
 SNOWS = {'snow_spruce': {'#829fa5', '#b2cbd0', '#e2ece7'}}
 
@@ -106,9 +107,9 @@ def grow(sid, seed):
             elif c in SNOWS.get(sid, ()):
                 m = SNOW
             elif c in base_cols:
-                m = CACTUS if sid in CACTI else WOOD
+                m = CACTUS if sid in CACTI else (STALK if sid in FUNGI else WOOD)
             else:
-                m = LEAF
+                m = CAP if sid in FUNGI else LEAF
             mat[y][x] = m
     return dict(sid=sid, seed=seed, w=W, h=H, rx=rx, ry=ry, col=col, mat=mat, sig=tuple((p['file'], p['x'], p['y'], p['flip']) for p in parts))
 
@@ -122,11 +123,11 @@ for sid in SPECS:
         seed += 1
     trees[sid] = got
 pal = sorted({c for vs in trees.values() for t in vs for row in t['col'] for c in row if c})
-assert len(pal) <= 255, len(pal)
+assert len(pal) <= 511, len(pal)
 pi = {c: k + 1 for k, c in enumerate(pal)}
 order = list(SPECS)
 # the buffer: [variant count, species count, per species (first | count << 16), per variant 4 words (pixel offset,
-# w | h << 16, root x | root y << 16, 0)], then the pixels two to a word (colour | what << 8)
+# w | h << 16, root x | root y << 16, crown x + 32768)], then the pixels two to a word (colour | what << 9)
 nv = sum(len(trees[s]) for s in order)
 head = [nv, len(order)]
 vt, px = [], []
@@ -137,11 +138,15 @@ base_words = 2 + len(order) + nv * 4
 for s in order:
     for t in trees[s]:
         off = base_words + len(px) // 2
-        vt += [off, t['w'] | (t['h'] << 16), t['rx'] | (t['ry'] << 16), 0]
+        # (word 3: where its crown is, the mean column of its leaves (caps, snow) from the root, + 32768: gen.comp gives
+        # overlapping leaves to the nearest crown, so a leaning tree keeps its own)
+        lx = [x - t['rx'] for y in range(t['h']) for x in range(t['w']) if t['mat'][y][x] in (LEAF, SNOW, CAP)]
+        co = int(round(sum(lx) / len(lx))) if lx else 0
+        vt += [off, t['w'] | (t['h'] << 16), t['rx'] | (t['ry'] << 16), (co + 32768) & 0xFFFF]
         for y in range(t['h']):
             for x in range(t['w']):
                 c = t['col'][y][x]
-                px.append(0 if c is None else (pi[c] | (t['mat'][y][x] << 8)))
+                px.append(0 if c is None else (pi[c] | (t['mat'][y][x] << 9)))
         if len(px) % 2:
             px.append(0)
 words = head + vt + [px[k] | (px[k + 1] << 16) for k in range(0, len(px), 2)]
@@ -149,9 +154,10 @@ raw = struct.pack('<%dI' % len(words), *words)
 up = max(t['ry'] + 1 for vs in trees.values() for t in vs)
 down = max(t['h'] - t['ry'] - 1 for vs in trees.values() for t in vs)
 side = max(max(t['rx'], t['w'] - 1 - t['rx']) for vs in trees.values() for t in vs)
-src = '''## Trees from the user's "Modular_Biome_Flora_1" kit (30 Nov; user: "i would like to start implementing this type of
+src = '''## Trees from the user's "Modular_Biome_Flora_1" and "_2" kits (30 Nov; user: "i would like to start implementing this type of
 ## trees"). Written by art/work/flora/build_trees.py: each species grown from the kit's parts by %d seeds, every pixel
-## a colour of PAL (1-based) and what it is in the world (1 wood, 2 leaves, 3 roots, 4 cactus, 5 snow). gen_world
+## a colour of PAL (1-based) and what it is in the world (1 wood, 2 leaves, 3 roots, 4 cactus, 5 snow, 6 a mushroom's
+## stalk, 7 its cap). (Kit 2, 30 Nov: 37 species, 372 colours: a cell's colour is 9 bits.) gen_world
 ## loads DATA into a buffer gen.comp reads (`treePx`); render.comp colours a drawn tree's cells from PAL.
 extends RefCounted
 
@@ -173,9 +179,9 @@ static func glsl() -> String:
 	for h in PAL:
 		var c := Color.html(h)
 		pc.append("vec3(%%.4f, %%.4f, %%.4f)" %% [c.r, c.g, c.b])
-	while pc.size() < 256:
+	while pc.size() < 512:
 		pc.append("vec3(0.0)")
-	s += "const vec3 TREE_PAL[256] = vec3[256](%%s);\\n" %% ", ".join(pc)
+	s += "const vec3 TREE_PAL[512] = vec3[512](%%s);\\n" %% ", ".join(pc)
 	for k in SPECIES.size():
 		s += "#define TS_%%s %%d\\n" %% [String(SPECIES[k]).to_upper(), k]
 	return s

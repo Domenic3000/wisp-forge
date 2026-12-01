@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "elder_crozier": {
+      "asset_id": "elder_crozier",
+      "action": "unfurl",
+      "frame_count": 4,
+      "playback": "pingpong",
+      "sequence": [
+        "elder_crozier_01",
+        "elder_crozier_02",
+        "elder_crozier_03",
+        "elder_crozier_04"
+      ],
+      "inspection_durations_ms": [
+        220,
+        170,
+        190,
+        270
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "inkcap_cluster": {
+      "asset_id": "inkcap_cluster",
+      "action": "shed_spores",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "inkcap_cluster_01",
+        "inkcap_cluster_02",
+        "inkcap_cluster_03",
+        "inkcap_cluster_04"
+      ],
+      "inspection_durations_ms": [
+        180,
+        160,
+        160,
+        200
+      ],
+      "timing_source": "adjustable_inspection_default"
+    }
+  }
+}

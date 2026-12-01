@@ -9,7 +9,7 @@
 layout(std430, set = 0, binding = 9) restrict readonly buffer Sites { vec4 s[]; } sites;
 // the drawn trees (tree_art.gd, the user's flora kit, 30 Nov): [variant count, species count, per species (first |
 // count << 16), per variant (pixel offset, w | h << 16, root x | root y << 16, 0)], then pixels two to a word (colour |
-// what << 8: 1 wood, 2 leaves, 3 roots, 4 cactus, 5 snow)
+// what << 9: 1 wood, 2 leaves, 3 roots, 4 cactus, 5 snow, 6 a mushroom's stalk, 7 its cap)
 layout(std430, set = 0, binding = 13) restrict readonly buffer TreeArt { uint t[]; } TA;
 layout(local_size_x = 16, local_size_y = 16) in;
 
@@ -27,8 +27,10 @@ float slopeAt(float th) {
 // Caves into the sides of mountains (terrain 4; user, 27 Nov: "i would like to see caves going into the sides of
 // mountains"): now and then where a tall biome's slope is steep, a tunnel opens in it and runs into the hill (uphill,
 // dipping a little as it goes), wandering, 9-16 tall, ending in a chamber. One mouth at most per SIDE_SLOT columns.
+float siteDist(float th);
 const float SIDE_SLOT = 260.0;
-bool sideCave(vec2 p, float r, float rs) {
+// (`fade` 0..1: near a building site it narrows to a rounded end instead of stopping in a flat wall, 30 Nov)
+bool sideCave(vec2 p, float r, float rs, float fade) {
 	if (r >= rs + 0.5 || rs - r > 140.0) return false;
 	float arc = angleOf(p) * RS0;
 	int k0 = int(floor(arc / SIDE_SLOT));
@@ -45,7 +47,10 @@ bool sideCave(vec2 p, float r, float rs) {
 			ma = surfA(mx / RS0);
 			if (P.p[8 + 2 * int(ma.y)].y < 26.0) continue;          // (only tall land: mountains and the like)
 			rise = surfA((mx + 4.0) / RS0).x - surfA((mx - 4.0) / RS0).x;
-			found = abs(rise) / 8.0 >= 0.45;                         // (a steep side)
+			// (a steep side, clear of building sites: a cave narrows away near one (`carvedAt`), and since the
+			// structures grew a fifth, 30 Nov, more mountainsides are built on; the first steep spot could be by one and the
+			// slot's cave was lost)
+			found = abs(rise) / 8.0 >= 0.45 && siteDist(mx / RS0) > 30.0;
 		}
 		if (!found) continue;
 		float dir = rise > 0.0 ? 1.0 : -1.0;                        // (into the hill: the way the land rises)
@@ -57,7 +62,7 @@ bool sideCave(vec2 p, float r, float rs) {
 		float rc = ma.x - 5.0 - max(x, 0.0) * 0.14 + (sin(max(x, 0.0) / 23.0 + h * 40.0) - sin(h * 40.0)) * 4.0;
 		float hh = 6.0 + 2.5 * sin(x / 17.0 + h * 9.0) + smoothstep(L - 40.0, L, x) * 9.0 * (1.0 - smoothstep(L + 4.0, L + 20.0, x));
 		if (x > L + 4.0) hh *= 1.0 - smoothstep(L + 4.0, L + 20.0, x);
-		if (abs(r - rc) < hh && hh > 1.0) return true;
+		if (abs(r - rc) < hh * fade && hh * fade > 1.0) return true;
 	}
 	return false;
 }
@@ -122,15 +127,23 @@ bool caves2(vec2 p, float r, float d, float k, float df) {
 	return false;
 }
 
+// (30 Nov; user: "i see some weird cave voids that dont look very natural becauve they have very flat end points, and
+// come right up to the surface without making a hole. i dont think small cave structures should come that close to the
+// surface, and should not end with very pointy or squared off ends"): the tunnels stop ~12 under the ground (they ran at
+// full width to 2 under it in the "mouth" patches, under a crust, and thinned to needles from 6), and every fade is a
+// square root over a tunnel's width or so (a rounded cap, not the long S-shaped taper to a point); a side cave narrows
+// to a rounded end by a building site instead of being cut off there in a straight wall.
 bool carvedAt(vec2 p, float r, float rs, float coreR) {
 	float d = rs - r;
-	if (TV4 && r > coreR + 3.0 && siteDist(angleOf(p)) > 40.0 && sideCave(p, r, rs)) return true;
+	if (TV4 && r > coreR + 3.0) {
+		float sd = siteDist(angleOf(p));
+		if (sd > 24.0 && sideCave(p, r, rs, sqrt(clamp((sd - 24.0) / 26.0, 0.0, 1.0)))) return true;
+	}
 	if (d < 2.0 || r <= coreR + 3.0) return false;
 	float th = angleOf(p);
-	float entr = fbm(normalize(p) * RS0 / 34.0, SEED + 11, 1);
 	float wob = (fbm(p / 23.0, SEED + 13, 2) - 0.5) * 14.0;
-	float ks = entr >= 0.72 ? 1.0 : smoothstep(6.0, 22.0, d + wob);
-	float kt = d > 75.0 ? 1.0 : max(smoothstep(4.0, 34.0, siteDist(th) + wob), smoothstep(40.0, 75.0, d + wob));
+	float ks = sqrt(clamp((d + wob - 12.0) / 10.0, 0.0, 1.0));
+	float kt = d > 75.0 ? 1.0 : max(sqrt(clamp((siteDist(th) + wob - 4.0) / 24.0, 0.0, 1.0)), smoothstep(40.0, 75.0, d + wob));
 	float k = ks * kt;
 	if (k < 0.02) return false;
 	float df = clamp(d / max(rs - coreR, 1.0), 0.0, 1.0);
@@ -879,9 +892,10 @@ uint rootlets(float r, float th, int floraType) {
 }
 
 // ---- drawn trees (30 Nov; user: "i would like to start implementing this type of trees") ----
-// Which of the kit's species grows here, for a flora type (-1: its own code-grown tree, the kinds the kit has none of
-// yet: charred trees, palms, giant mushrooms, elder giants). h picks among them.
-int drawnSpecies(int ft, bool snowy, float h) {
+// Which of the kit's species grows here, for a flora type (-1: none). h picks among them; `wet`: its trunk's foot
+// under water (only the giant kelp grows there). (Kit 2, 30 Nov: every flora type with trees has the user's now.)
+int drawnSpecies(int ft, bool snowy, float h, bool wet) {
+	if (wet) return (ft == 6 || ft == 12) ? TS_GIANT_KELP : -1;
 	if (ft == 1) return h < 0.45 ? TS_OLD_OAK : (h < 0.75 ? TS_SILVER_BIRCH : TS_SUGAR_MAPLE);
 	if (ft == 2) {
 		if (snowy) return h < 0.75 ? TS_SNOW_SPRUCE : TS_MOUNTAIN_BIRCH;
@@ -889,10 +903,17 @@ int drawnSpecies(int ft, bool snowy, float h) {
 	}
 	if (ft == 3) return h < 0.34 ? TS_SAGUARO : (h < 0.56 ? TS_PRICKLY_PEAR : (h < 0.78 ? TS_JOSHUA_TREE : TS_OCOTILLO));
 	if (ft == 4) return h < 0.5 ? TS_MARSH_WILLOW : TS_BALD_CYPRESS;
-	if (ft == 7) return TS_JUNGLE_KAPOK;
-	if (ft == 8) return h < 0.7 ? TS_UMBRELLA_ACACIA : (h < 0.88 ? TS_GRASSLAND_HAWTHORN : TS_PRICKLY_PEAR);
-	if (ft == 14) return TS_RED_MANGROVE;
-	if (ft == 17) return h < 0.5 ? TS_PLAINS_COTTONWOOD : TS_GRASSLAND_HAWTHORN;
+	if (ft == 5) return h < 0.6 ? TS_CHARRED_SNAG : TS_EMBER_VEINED_TREE;
+	if (ft == 6 || ft == 12) return TS_COCONUT_PALM;
+	if (ft == 7) return h < 0.4 ? TS_JUNGLE_KAPOK : (h < 0.7 ? TS_STRANGLER_FIG : TS_VINE_DRAPED_CANOPY);
+	if (ft == 8) return h < 0.55 ? TS_UMBRELLA_ACACIA : (h < 0.75 ? TS_SAVANNA_BAOBAB : (h < 0.9 ? TS_GRASSLAND_HAWTHORN : TS_PRICKLY_PEAR));
+	if (ft == 9) return h < 0.4 ? TS_MIRECAP_TOWER : (h < 0.7 ? TS_SHELF_FUNGUS_COLUMN : TS_GLOWING_STALK);
+	if (ft == 11) return TS_BASALT_SCRUB_TREE;
+	if (ft == 13) return h < 0.45 ? TS_SALT_CRUSTED_TREE : TS_SALTBUSH;
+	if (ft == 14) return h < 0.6 ? TS_RED_MANGROVE : TS_BLACK_MANGROVE;
+	if (ft == 15) return h < 0.55 ? TS_CRYSTAL_SPIRES : TS_FROST_GLASS_TREE;
+	if (ft == 16) return h < 0.55 ? TS_ELDER_GIANT : TS_MOSSY_UNDERSTOREY;
+	if (ft == 17) return h < 0.35 ? TS_PLAINS_COTTONWOOD : (h < 0.65 ? TS_GRASSLAND_HAWTHORN : TS_BLOSSOM_TREE);
 	return -1;
 }
 // a species' variant, by a hash
@@ -909,7 +930,7 @@ uint treePx(uvec4 m, int x, int y) {
 	uint wd = TA.t[m.x + k / 2u];
 	return (k & 1u) == 0u ? (wd & 0xFFFFu) : (wd >> 16);
 }
-const uint TREE_MAT[6] = uint[6](0u, M_WOOD, M_LEAF, M_ROOT, M_CACTUS, M_SNOW);
+const uint TREE_MAT[8] = uint[8](0u, M_WOOD, M_LEAF, M_ROOT, M_CACTUS, M_SNOW, M_STALK, M_CAP);
 
 uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnly) {
 	float arc = th * RS0;
@@ -929,7 +950,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 	float bestScore = 1e9;
 	uint bestId = 0u;
 	// (the user's kit trees reach further than the code-grown ones: TREE_SIDE to either side of the trunk)
-	for (int k = -6; k <= 6; k++) {
+	for (int k = -7; k <= 7; k++) {
 		int bb = int(mod(float(b + k), nB));
 		float hb = h2(ivec2(bb, 77), SEED);
 		float st = (float(bb) + 0.2 + 0.6 * h2(ivec2(bb, 78), SEED)) * BW;
@@ -952,9 +973,14 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			vec4 A = biomeA(int(ta.y));
 			snowy = uint(A.z) == M_SNOW || ((int(A.w) & 1) != 0 && ta.x > RS0 + 20.0);
 		}
-		int dsp = (ft == 3 && hb < 0.05) ? -1 : drawnSpecies(ft, snowy, h2(ivec2(bb, 85), SEED));
-		if (dsp >= 0) dens = ft == 1 ? 0.3 : (ft == 2 ? 0.34 : (ft == 3 ? 0.17 : (ft == 4 ? 0.22 : (ft == 7 ? 0.34 : (ft == 8 ? 0.12 :
-			(ft == 14 ? 0.3 : dens))))));
+		// (a desert's odd palm is an oasis's coconut palm; on the sea floor, in the kelp isles' and the shelf's water,
+		// giant kelp; the user's kit 2 gave the basalt, the salt flats and the crystal fields trees of their own)
+		bool twet = tb.y > ta.x + 0.5;
+		int dsp = (ft == 3 && hb < 0.05) ? TS_COCONUT_PALM : drawnSpecies(ft, snowy, h2(ivec2(bb, 85), SEED), twet);
+		if (dsp >= 0) dens = ft == 1 ? 0.3 : (ft == 2 ? 0.34 : (ft == 3 ? 0.17 : (ft == 4 ? 0.22 : (ft == 5 ? 0.2 : (ft == 6 ? 0.18 :
+			(ft == 7 ? 0.34 : (ft == 8 ? 0.12 : (ft == 9 ? 0.3 : (ft == 11 ? 0.1 : (ft == 12 ? 0.2 : (ft == 13 ? 0.1 : (ft == 14 ? 0.3 :
+			(ft == 15 ? 0.12 : (ft == 16 ? 0.24 : dens))))))))))))));
+		if (twet && dsp == TS_GIANT_KELP) dens = 0.35;
 		if (hb >= dens) continue;
 		uvec4 tm = uvec4(0u);
 		float reach = 40.0;
@@ -968,8 +994,10 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 		} else if (abs(da) > 40.0) continue;
 		float sp = abs(tth - spawnA); sp = min(sp, TAU - sp);
 		if (sp * RS0 < 30.0) continue;
-		if (onSite(tth, dsp >= 0 ? reach * 0.6 + 8.0 : 26.0)) continue;
-		if (tb.y > ta.x + 0.5 && !(ft == 14 && tb.y < ta.x + 12.0)) continue; // trunk would be underwater (a mangrove stands in it)
+		// (a drawn tree keeps its whole reach clear of a building's plot: a crown reaching into it was cut by the stamp and
+		// its leaves fell as you came near, 30 Nov, a palm's fronds by a desert temple)
+		if (onSite(tth, dsp >= 0 ? reach + 4.0 : 26.0)) continue;
+		if (tb.y > ta.x + 0.5 && !(ft == 14 && tb.y < ta.x + 12.0) && dsp != TS_GIANT_KELP) continue; // trunk would be underwater (a mangrove stands in it; kelp grows there)
 		if (TV4 && slopeAt(tth) > 0.75) continue;      // (terrain 4: no tree on a slope this steep; scrub grows there)
 		float base = floor(ta.x);
 		vec2 q = vec2(da, r - base);
@@ -985,7 +1013,7 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			int ix = int(tm.z & 0xFFFFu) + (tflip ? -dx : dx);
 			int iy = int(tm.z >> 16) - int(floor(q.y));
 			uint px = treePx(tm, ix, iy);
-			if (px != 0u) { m = TREE_MAT[min(px >> 8, 5u)]; tcol = px & 255u; }
+			if (px != 0u) { m = TREE_MAT[min(px >> 9, 7u)]; tcol = px & 511u; }
 		}
 		else if (q.y < 0.0) {
 			float rw = rootWidth(ft);
@@ -1015,10 +1043,12 @@ uint flora(vec2 p, float r, float th, int floraType, bool inWater, bool rootsOnl
 			// where two mushroom caps overlap, the shorter one is in front: its whole cap shows and the
 			// taller one's shows round it (nearest-trunk split them down a straight line, each its own colour)
 			if (m == M_CAP) sc = 500.0 + (h3 < 0.15 ? 50.0 + floor(hh * 12.0) : 18.0 + floor(hh * 26.0)) * 4.0 + abs(da) * 0.01;
-			if (m == M_SNOW && tcol != 0u) sc = abs(da);
-			// (a drawn tree's cell keeps its colour, bits 5-12 of its id, under 0xA000, and which tree it is in bits 0-4:
-			// neighbouring trees are a slot or more apart, so 31 names keep them apart; plants.comp, render.comp)
-			uint tid = tcol != 0u ? (0xA000u | (tcol << 5) | (uint(bb % 31) + 1u)) : (0x8000u | uint(bb + 1));
+			// (a drawn tree's: wood and stalks win, then the nearest trunk, roots last)
+			if (tcol != 0u) sc = abs(da) - ((m == M_WOOD || m == M_CACTUS || m == M_STALK) ? 1000.0 : 0.0) + (m == M_ROOT ? 2000.0 : 0.0);
+			// (a drawn tree's cell keeps its colour, bits 4-12 of its id (9 bits: kit 2 has 372 colours), under 0xA000, and
+			// which tree it is in bits 0-3: trees 15 slots apart (210 cells) can't overlap, so 15 names keep them apart;
+			// plants.comp, render.comp)
+			uint tid = tcol != 0u ? (0xA000u | (tcol << 4) | (uint(bb % 15) + 1u)) : (0x8000u | uint(bb + 1));
 			if (sc < bestScore) { bestScore = sc; best = m; bestId = tid; }
 		}
 	}
@@ -1428,8 +1458,9 @@ void main() {
 	uint bgm = 0u;   // background decoration (no collisions)
 
 	if (r < rs) {
-		// tree roots in the background just under the surface (behind the earth until you dig)
-		if (r > rs - 18.0) {
+		// tree roots in the background just under the surface (behind the earth until you dig; the user's kit trees'
+		// reach TREE_DOWN under it, 30 Nov)
+		if (r > rs - float(TREE_DOWN) - 2.0) {
 			floraId = 0u;
 			uint rt = flora(p, r, th, floraType, false, true);
 			if (rt != 0u) bgm = rt;
@@ -1485,7 +1516,7 @@ void main() {
 		// above ground: seas / ponds / lava lakes, then plants
 		bool wet = sb.y > 0.0 && r < sb.y;
 		if (wet) m = uint(sb.z);
-		if (r < rs + 115.0) bgm = flora(p, r, th, floraType, wet, false);
+		if (r < rs + float(max(115, TREE_UP + 2))) bgm = flora(p, r, th, floraType, wet, false);     // (the kit's tallest, 30 Nov)
 	}
 
 	// the heart boss's chamber, lined by the world's kind (P.p[121].z, Defs.HEART_CHAMBER): its floor half of

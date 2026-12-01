@@ -4,19 +4,46 @@ Open **viewer.html** after extracting the kit. Select a biome and species to com
 
 Choose **Breeze** or **Gust** to preview wind at that seed. Switch the soil cutaway on to see the underground roots; switch it off to see the usual surface view. The viewer also exports the selected animation strip and its placement and playback JSON.
 
+## Surface-biome expansion
+
+The large-plant catalog now includes 19 additional species. Compare them at a common game-pixel scale in `previews/expansion_overview.png`. The Mirecap tower has a broad gilled cap, the fungus column grows overlapping shelves, and the glowing stalk carries translucent-looking veils painted with opaque teal pixels. Crystal spires catch light along their facets. The giant kelp bends with the underwater current; its holdfast stays registered on the seabed. The same six- and eight-frame action names work across species. The particle manifest defines release conditions, vertical acceleration and wind response for each material.
+
+| Habitat | New large species |
+| --- | --- |
+| Mirecap Grove | Mirecap tower, shelf-fungus column, glowing stalk |
+| Thornvine Jungle | Strangler fig, vine-draped canopy tree |
+| Desert oases, beaches, Kelp Isles | Coconut palm |
+| Cinderwaste, Cloud Sea | Charred snag, ember-veined dead tree |
+| Elder Canopy | Elder giant, mossy understorey tree |
+| Flower Meadows | Blossom tree |
+| Sunken Mangroves | Black mangrove |
+| Goldgrass Savanna | Savanna baobab |
+| Saltglass Flats | Salt-crusted dead tree, saltbush |
+| Crystal Fields | Crystal spires, frost-glass tree |
+| Basalt Columns, Slag Crust | Basalt scrub tree |
+| Kelp Isles, underwater | Giant kelp |
+
+## Biome undergrowth
+
+Open `undergrowth/viewer.html` to browse 144 assets across 12 biomes. Each has ten still plants or habitat details and two animated subjects. Greyspire Peaks and Rimefrost Steppe have independent batches, as do Crystal Fields, Saltglass Flats and Basalt Columns.
+
+Use `undergrowth/index.json` to find each biome’s asset manifest and animation sequences. Paths in each biome manifest are relative to that manifest. Each biome has native frame PNGs, a two-pixel-gutter atlas, an exact grayscale palette-ID atlas, and its own color table with transparent slot 0. Place a still or animated frame using its occupied bottom-row anchor. Ground-anchor edges follow the original forest batch convention. For floating decor such as a lily pad, align that anchor with the water surface.
+
+Animation timing is an adjustable default in milliseconds. For reversible flowers, advance to the open pose on the game trigger and play backward to close, holding the endpoints. For edelweiss, daylight triggers opening and night triggers closing. The viewer provides open/close and step controls. For a ping-pong loop, play the forward frames then the interior reverse frames; omit repeated endpoints.
+
 ## Underground roots and wind
 
-All 18 species have connected subterranean structures. The insertion point (0,0) stays at the root collar on the ground line, even when the PNG extends deep below it. Positive local y is underground. Finished sprites and strips contain the complete roots on transparency. Draw them behind your opaque terrain so roots appear as individual dirt pixels are dug away. In the module catalog, root module groups have an organ value of `root`.
+All 37 large species extend below their soil or seabed anchor. The buried portion can be roots, mycelium, a kelp holdfast or a crystal base. The insertion point (0,0) stays at the root collar on the ground line, even when the PNG extends deep below it. Positive local y is underground. Finished sprites and strips contain the complete roots on transparency. Draw them behind your opaque terrain so roots appear as individual dirt pixels are dug away. In the module catalog, root module groups have an organ value of `root`.
 
 **animations/** contains horizontal PNG strips for all three example seeds of each species. Each example has a six-frame breeze and an eight-frame gust. **animations/index.json** supplies paths, exact frame rectangles, durations in milliseconds and the shared root pixel in each cell. Pin this pixel to the terrain every frame, including when switching from a still image to a padded animation cell. Keep nearest-neighbor sampling enabled.
 
 Crown parts have nine signed wind poses. Stem and branch tips, hanging willow shoots, kapok vines, leaf faces, and needle sprays respond at different rates. The prevailing wind in the supplied strips blows to the right. Keep each tree planted using the soil pixel recorded for that strip.
 
-### Loose leaves, petals and needles
+### Particles
 
-**particles/atlas.png** contains 18 rows of four turning poses in 9 × 9 transparent cells. Each species also has its own strip. **particles/index.json** maps species to files, frame durations, pivot, and suggested drift and fall speeds in native pixels per second. Use its seeded emission points as offsets from the tree’s soil anchor. For a new layout, choose a visible outer crown tip. Saguaro petals originate on flower sockets when a specimen is in bloom.
+The 37 rows of `particles/atlas.png` keep their existing order and four 9 × 9 cells per species. `particles/index.json` now includes the source organ, release conditions, physics and a list of visible emitter pixels for each supplied seed. `particles/README.md` lists all species and supplies the runtime entry points. Use the version 2 sampler for wind, heat and impact. The same clock should run independently of the tree’s animation loop.
 
-Spawn a particle at the emitter, then advance it independently in world space. Apply the signed wind velocity to its horizontal drift. Advance through the four turn frames on its own clock. The tree strips contain only attached foliage. The offline viewer has a Wind particles toggle, and previews/foliage_and_particles.gif shows the two layers together.
+The specimen viewer can preview wind, still air and an impact. When a specimen has a material that can be knocked loose, use its **Impact** button or click the plant near the desired organ. A fruiting cactus without an open blossom has no petal emitter. Review a selection at `previews/materials_in_motion.gif` or compare the native strips at `previews/particle_studies.png`.
 
 ### Bake a new seed
 
@@ -38,7 +65,7 @@ Pass null for the still pose. For custom renderers, each flexible part has a win
 
 **For immediate use:** examples/ contains three assembled PNGs per species, each accompanied by its piece layout. examples/index.json gives the occupied root pixel in every cropped example. previews/species_overview.png shows the full collection. previews/drylands.png and previews/wetlands.png compare variations within species.
 
-## Species
+## Original species
 
 | Habitat | Plants |
 | --- | --- |

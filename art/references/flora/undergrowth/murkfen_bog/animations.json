@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "veined_pitcher": {
+      "asset_id": "veined_pitcher",
+      "action": "open",
+      "frame_count": 4,
+      "playback": "reversible",
+      "sequence": [
+        "veined_pitcher_01",
+        "veined_pitcher_02",
+        "veined_pitcher_03",
+        "veined_pitcher_04"
+      ],
+      "inspection_durations_ms": [
+        220,
+        150,
+        180,
+        420
+      ],
+      "timing_source": "adjustable_inspection_default",
+      "forward_sequence": [
+        "veined_pitcher_01",
+        "veined_pitcher_02",
+        "veined_pitcher_03",
+        "veined_pitcher_04"
+      ],
+      "reverse_sequence": [
+        "veined_pitcher_04",
+        "veined_pitcher_03",
+        "veined_pitcher_02",
+        "veined_pitcher_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false
+    },
+    "marsh_lily": {
+      "asset_id": "marsh_lily",
+      "action": "bloom",
+      "frame_count": 4,
+      "playback": "pingpong",
+      "sequence": [
+        "marsh_lily_01",
+        "marsh_lily_02",
+        "marsh_lily_03",
+        "marsh_lily_04"
+      ],
+      "inspection_durations_ms": [
+        240,
+        210,
+        200,
+        480
+      ],
+      "timing_source": "adjustable_inspection_default"
+    }
+  }
+}

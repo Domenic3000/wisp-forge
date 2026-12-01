@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "singing_quartz": {
+      "asset_id": "singing_quartz",
+      "action": "facet_glint",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "singing_quartz_01",
+        "singing_quartz_02",
+        "singing_quartz_03",
+        "singing_quartz_04"
+      ],
+      "inspection_durations_ms": [
+        200,
+        130,
+        170,
+        250
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "glass_anemone": {
+      "asset_id": "glass_anemone",
+      "action": "open",
+      "frame_count": 4,
+      "playback": "reversible",
+      "sequence": [
+        "glass_anemone_01",
+        "glass_anemone_02",
+        "glass_anemone_03",
+        "glass_anemone_04"
+      ],
+      "inspection_durations_ms": [
+        260,
+        190,
+        190,
+        250
+      ],
+      "timing_source": "adjustable_inspection_default",
+      "forward_sequence": [
+        "glass_anemone_01",
+        "glass_anemone_02",
+        "glass_anemone_03",
+        "glass_anemone_04"
+      ],
+      "reverse_sequence": [
+        "glass_anemone_04",
+        "glass_anemone_03",
+        "glass_anemone_02",
+        "glass_anemone_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false
+    }
+  }
+}

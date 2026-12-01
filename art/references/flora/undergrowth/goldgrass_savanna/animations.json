@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "oat_spray": {
+      "asset_id": "oat_spray",
+      "action": "gust",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "oat_spray_01",
+        "oat_spray_02",
+        "oat_spray_03",
+        "oat_spray_04"
+      ],
+      "inspection_durations_ms": [
+        210,
+        145,
+        150,
+        240
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "torch_aloe": {
+      "asset_id": "torch_aloe",
+      "action": "open",
+      "frame_count": 4,
+      "playback": "reversible",
+      "sequence": [
+        "torch_aloe_01",
+        "torch_aloe_02",
+        "torch_aloe_03",
+        "torch_aloe_04"
+      ],
+      "inspection_durations_ms": [
+        195,
+        145,
+        150,
+        220
+      ],
+      "timing_source": "adjustable_inspection_default",
+      "forward_sequence": [
+        "torch_aloe_01",
+        "torch_aloe_02",
+        "torch_aloe_03",
+        "torch_aloe_04"
+      ],
+      "reverse_sequence": [
+        "torch_aloe_04",
+        "torch_aloe_03",
+        "torch_aloe_02",
+        "torch_aloe_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false
+    }
+  }
+}

@@ -5,17 +5,48 @@
     "joshua_tree",
     "ocotillo"
   ],
+  "basalt_columns": [
+    "basalt_scrub_tree"
+  ],
+  "beaches": [
+    "coconut_palm"
+  ],
+  "cinderwaste": [
+    "charred_snag",
+    "ember_veined_tree"
+  ],
+  "cloud_sea": [
+    "charred_snag",
+    "ember_veined_tree"
+  ],
+  "crystal_fields": [
+    "crystal_spires",
+    "frost_glass_tree"
+  ],
   "desert": [
     "saguaro",
     "prickly_pear",
     "joshua_tree",
     "ocotillo"
   ],
+  "desert_oases": [
+    "coconut_palm"
+  ],
+  "elder_canopy": [
+    "elder_giant",
+    "mossy_understorey"
+  ],
+  "flower_meadows": [
+    "blossom_tree"
+  ],
   "forest": [
     "old_oak",
     "silver_birch",
     "sugar_maple",
     "golden_larch"
+  ],
+  "goldgrass_savanna": [
+    "savanna_baobab"
   ],
   "grassland": [
     "plains_cottonwood",
@@ -26,12 +57,21 @@
   "jungle": [
     "jungle_kapok"
   ],
+  "kelp_isles": [
+    "giant_kelp",
+    "coconut_palm"
+  ],
   "mangrove": [
     "red_mangrove"
   ],
   "marsh": [
     "marsh_willow",
     "bald_cypress"
+  ],
+  "mirecap_grove": [
+    "mirecap_tower",
+    "shelf_fungus_column",
+    "glowing_stalk"
   ],
   "mountains": [
     "snow_spruce",
@@ -51,9 +91,16 @@
   "riverbank": [
     "marsh_willow"
   ],
+  "saltglass_flats": [
+    "salt_crusted_tree",
+    "saltbush"
+  ],
   "savanna": [
     "prickly_pear",
     "umbrella_acacia"
+  ],
+  "slag_crust": [
+    "basalt_scrub_tree"
   ],
   "snowy_mountains": [
     "snow_spruce",
@@ -61,8 +108,15 @@
     "golden_larch",
     "mountain_birch"
   ],
+  "sunken_mangroves": [
+    "black_mangrove"
+  ],
   "swamp": [
     "bald_cypress"
+  ],
+  "thornvine_jungle": [
+    "strangler_fig",
+    "vine_draped_canopy"
   ],
   "tidal_marsh": [
     "red_mangrove"
@@ -70,5 +124,8 @@
   "tundra": [
     "snow_spruce",
     "mountain_birch"
+  ],
+  "underwater": [
+    "giant_kelp"
   ]
 }

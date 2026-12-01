@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "rime_lantern": {
+      "asset_id": "rime_lantern",
+      "action": "unfurl",
+      "frame_count": 4,
+      "playback": "pingpong",
+      "sequence": [
+        "rime_lantern_01",
+        "rime_lantern_02",
+        "rime_lantern_03",
+        "rime_lantern_04"
+      ],
+      "inspection_durations_ms": [
+        225,
+        190,
+        220,
+        250
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "steppe_awn": {
+      "asset_id": "steppe_awn",
+      "action": "wind",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "steppe_awn_01",
+        "steppe_awn_02",
+        "steppe_awn_03",
+        "steppe_awn_04"
+      ],
+      "inspection_durations_ms": [
+        200,
+        145,
+        210,
+        175
+      ],
+      "timing_source": "adjustable_inspection_default"
+    }
+  }
+}

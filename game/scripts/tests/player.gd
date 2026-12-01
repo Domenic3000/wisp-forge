@@ -554,7 +554,9 @@ func _test_ui() -> void:
 ## dropping into it splashes and breathes out bubbles
 func _test_water() -> void:
 	var pc: Vector2i = Build.cell_of(g.player.pos)
-	var st := _clear_stretch(pc.x + 120, 180, 40, 4)
+	# (level within 2 rows: within 4, the spill could pool in a dip and spread only ~30 wide; 30 Nov, the bigger buildings
+	# moved where the stretch was found)
+	var st := _clear_stretch(pc.x + 120, 180, 40, 2)
 	var bad := []
 	var width := 0
 	var splashes0: int = int(g.vfx.stats.get("splashes", 0))

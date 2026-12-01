@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Cinderwaste",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      164,
+      44
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "ash_grass",
+      "display_name": "Ash grass",
+      "kind": "cell_still",
+      "size": [
+        15,
+        12
+      ],
+      "ground_anchor_pixel": [
+        7,
+        11
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "ash_grass",
+          "file": "stills/ash_grass.png",
+          "ground_anchor_pixel": [
+            7,
+            11
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            12
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 15,
+            "h": 12
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "ember_shrub",
+      "display_name": "Ember shrub",
+      "kind": "cell_still",
+      "size": [
+        15,
+        13
+      ],
+      "ground_anchor_pixel": [
+        7,
+        12
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        13
+      ],
+      "frames": [
+        {
+          "id": "ember_shrub",
+          "file": "stills/ember_shrub.png",
+          "ground_anchor_pixel": [
+            7,
+            12
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            13
+          ],
+          "rect": {
+            "x": 19,
+            "y": 2,
+            "w": 15,
+            "h": 13
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "slag_lichen",
+      "display_name": "Slag lichen",
+      "kind": "cell_still",
+      "size": [
+        17,
+        7
+      ],
+      "ground_anchor_pixel": [
+        8,
+        6
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "slag_lichen",
+          "file": "stills/slag_lichen.png",
+          "ground_anchor_pixel": [
+            8,
+            6
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            7
+          ],
+          "rect": {
+            "x": 36,
+            "y": 2,
+            "w": 17,
+            "h": 7
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "cone_husks",
+      "display_name": "Scorched cones",
+      "kind": "cell_still",
+      "size": [
+        13,
+        9
+      ],
+      "ground_anchor_pixel": [
+        6,
+        8
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "cone_husks",
+          "file": "stills/cone_husks.png",
+          "ground_anchor_pixel": [
+            6,
+            8
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            9
+          ],
+          "rect": {
+            "x": 55,
+            "y": 2,
+            "w": 13,
+            "h": 9
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "coal_fern",
+      "display_name": "Coal fern",
+      "kind": "cell_still",
+      "size": [
+        13,
+        17
+      ],
+      "ground_anchor_pixel": [
+        6,
+        16
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "coal_fern",
+          "file": "stills/coal_fern.png",
+          "ground_anchor_pixel": [
+            6,
+            16
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            17
+          ],
+          "rect": {
+            "x": 70,
+            "y": 2,
+            "w": 13,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "burnt_thistle",
+      "display_name": "Burnt thistle",
+      "kind": "cell_still",
+      "size": [
+        11,
+        18
+      ],
+      "ground_anchor_pixel": [
+        5,
+        17
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        18
+      ],
+      "frames": [
+        {
+          "id": "burnt_thistle",
+          "file": "stills/burnt_thistle.png",
+          "ground_anchor_pixel": [
+            5,
+            17
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            18
+          ],
+          "rect": {
+            "x": 85,
+            "y": 2,
+            "w": 11,
+            "h": 18
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "sulfur_cups",
+      "display_name": "Sulfur cups",
+      "kind": "cell_still",
+      "size": [
+        15,
+        8
+      ],
+      "ground_anchor_pixel": [
+        7,
+        7
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "sulfur_cups",
+          "file": "stills/sulfur_cups.png",
+          "ground_anchor_pixel": [
+            7,
+            7
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            8
+          ],
+          "rect": {
+            "x": 98,
+            "y": 2,
+            "w": 15,
+            "h": 8
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "blackened_stump",
+      "display_name": "Blackened stump",
+      "kind": "cell_still",
+      "size": [
+        13,
+        14
+      ],
+      "ground_anchor_pixel": [
+        6,
+        13
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "blackened_stump",
+          "file": "stills/blackened_stump.png",
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "rect": {
+            "x": 115,
+            "y": 2,
+            "w": 13,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "char_sedge",
+      "display_name": "Char sedge",
+      "kind": "cell_still",
+      "size": [
+        13,
+        19
+      ],
+      "ground_anchor_pixel": [
+        6,
+        18
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "char_sedge",
+          "file": "stills/char_sedge.png",
+          "ground_anchor_pixel": [
+            6,
+            18
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            19
+          ],
+          "rect": {
+            "x": 130,
+            "y": 2,
+            "w": 13,
+            "h": 19
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "scoria_rosette",
+      "display_name": "Scoria rosette",
+      "kind": "cell_still",
+      "size": [
+        17,
+        11
+      ],
+      "ground_anchor_pixel": [
+        8,
+        10
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        11
+      ],
+      "frames": [
+        {
+          "id": "scoria_rosette",
+          "file": "stills/scoria_rosette.png",
+          "ground_anchor_pixel": [
+            8,
+            10
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            11
+          ],
+          "rect": {
+            "x": 145,
+            "y": 2,
+            "w": 17,
+            "h": 11
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "smoking_vent",
+      "display_name": "Smoking vent",
+      "kind": "sprite_animated",
+      "size": [
+        19,
+        19
+      ],
+      "ground_anchor_pixel": [
+        9,
+        18
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "smoking_vent_01",
+          "file": "animated/smoking_vent_01.png",
+          "ground_anchor_pixel": [
+            9,
+            18
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            19
+          ],
+          "rect": {
+            "x": 2,
+            "y": 23,
+            "w": 19,
+            "h": 19
+          }
+        },
+        {
+          "id": "smoking_vent_02",
+          "file": "animated/smoking_vent_02.png",
+          "ground_anchor_pixel": [
+            9,
+            18
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            19
+          ],
+          "rect": {
+            "x": 23,
+            "y": 23,
+            "w": 19,
+            "h": 19
+          }
+        },
+        {
+          "id": "smoking_vent_03",
+          "file": "animated/smoking_vent_03.png",
+          "ground_anchor_pixel": [
+            9,
+            18
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            19
+          ],
+          "rect": {
+            "x": 44,
+            "y": 23,
+            "w": 19,
+            "h": 19
+          }
+        },
+        {
+          "id": "smoking_vent_04",
+          "file": "animated/smoking_vent_04.png",
+          "ground_anchor_pixel": [
+            9,
+            18
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            19
+          ],
+          "rect": {
+            "x": 65,
+            "y": 23,
+            "w": 19,
+            "h": 19
+          }
+        }
+      ],
+      "action": "vent",
+      "playback": "loop",
+      "durations_ms": [
+        160,
+        180,
+        200,
+        165
+      ]
+    },
+    {
+      "id": "banked_buds",
+      "display_name": "Banked ember buds",
+      "kind": "sprite_animated",
+      "size": [
+        15,
+        14
+      ],
+      "ground_anchor_pixel": [
+        7,
+        13
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "banked_buds_01",
+          "file": "animated/banked_buds_01.png",
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "rect": {
+            "x": 86,
+            "y": 23,
+            "w": 15,
+            "h": 14
+          }
+        },
+        {
+          "id": "banked_buds_02",
+          "file": "animated/banked_buds_02.png",
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "rect": {
+            "x": 103,
+            "y": 23,
+            "w": 15,
+            "h": 14
+          }
+        },
+        {
+          "id": "banked_buds_03",
+          "file": "animated/banked_buds_03.png",
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "rect": {
+            "x": 120,
+            "y": 23,
+            "w": 15,
+            "h": 14
+          }
+        },
+        {
+          "id": "banked_buds_04",
+          "file": "animated/banked_buds_04.png",
+          "ground_anchor_pixel": [
+            7,
+            13
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            14
+          ],
+          "rect": {
+            "x": 137,
+            "y": 23,
+            "w": 15,
+            "h": 14
+          }
+        }
+      ],
+      "action": "glow",
+      "playback": "loop",
+      "durations_ms": [
+        250,
+        180,
+        245,
+        210
+      ]
+    }
+  ]
+}

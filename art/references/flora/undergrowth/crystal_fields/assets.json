@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Crystal Fields",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      173,
+      40
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "amethyst_cluster",
+      "display_name": "Amethyst cluster",
+      "kind": "cell_still",
+      "size": [
+        21,
+        16
+      ],
+      "ground_anchor_pixel": [
+        10,
+        15
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "amethyst_cluster",
+          "file": "stills/amethyst_cluster.png",
+          "ground_anchor_pixel": [
+            10,
+            15
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            16
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 21,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "opal_rosette",
+      "display_name": "Opal rosette",
+      "kind": "cell_still",
+      "size": [
+        17,
+        11
+      ],
+      "ground_anchor_pixel": [
+        8,
+        10
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        11
+      ],
+      "frames": [
+        {
+          "id": "opal_rosette",
+          "file": "stills/opal_rosette.png",
+          "ground_anchor_pixel": [
+            8,
+            10
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            11
+          ],
+          "rect": {
+            "x": 25,
+            "y": 2,
+            "w": 17,
+            "h": 11
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "glass_sedge",
+      "display_name": "Glass sedge",
+      "kind": "cell_still",
+      "size": [
+        15,
+        17
+      ],
+      "ground_anchor_pixel": [
+        7,
+        16
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "glass_sedge",
+          "file": "stills/glass_sedge.png",
+          "ground_anchor_pixel": [
+            7,
+            16
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            17
+          ],
+          "rect": {
+            "x": 44,
+            "y": 2,
+            "w": 15,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "tourmaline_fan",
+      "display_name": "Tourmaline fan",
+      "kind": "cell_still",
+      "size": [
+        21,
+        14
+      ],
+      "ground_anchor_pixel": [
+        10,
+        13
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "tourmaline_fan",
+          "file": "stills/tourmaline_fan.png",
+          "ground_anchor_pixel": [
+            10,
+            13
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            14
+          ],
+          "rect": {
+            "x": 61,
+            "y": 2,
+            "w": 21,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "quartz_cups",
+      "display_name": "Quartz cups",
+      "kind": "cell_still",
+      "size": [
+        15,
+        11
+      ],
+      "ground_anchor_pixel": [
+        7,
+        10
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        11
+      ],
+      "frames": [
+        {
+          "id": "quartz_cups",
+          "file": "stills/quartz_cups.png",
+          "ground_anchor_pixel": [
+            7,
+            10
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            11
+          ],
+          "rect": {
+            "x": 84,
+            "y": 2,
+            "w": 15,
+            "h": 11
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "chalcedony_lichen",
+      "display_name": "Chalcedony lichen",
+      "kind": "cell_still",
+      "size": [
+        17,
+        7
+      ],
+      "ground_anchor_pixel": [
+        8,
+        6
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "chalcedony_lichen",
+          "file": "stills/chalcedony_lichen.png",
+          "ground_anchor_pixel": [
+            8,
+            6
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            7
+          ],
+          "rect": {
+            "x": 101,
+            "y": 2,
+            "w": 17,
+            "h": 7
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "mirror_fern",
+      "display_name": "Mirror fern",
+      "kind": "cell_still",
+      "size": [
+        15,
+        17
+      ],
+      "ground_anchor_pixel": [
+        7,
+        16
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "mirror_fern",
+          "file": "stills/mirror_fern.png",
+          "ground_anchor_pixel": [
+            7,
+            16
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            17
+          ],
+          "rect": {
+            "x": 120,
+            "y": 2,
+            "w": 15,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "prism_bell",
+      "display_name": "Prism bell",
+      "kind": "cell_still",
+      "size": [
+        15,
+        15
+      ],
+      "ground_anchor_pixel": [
+        7,
+        14
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        15
+      ],
+      "frames": [
+        {
+          "id": "prism_bell",
+          "file": "stills/prism_bell.png",
+          "ground_anchor_pixel": [
+            7,
+            14
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            15
+          ],
+          "rect": {
+            "x": 137,
+            "y": 2,
+            "w": 15,
+            "h": 15
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "sunstone_nodule",
+      "display_name": "Sunstone nodule",
+      "kind": "cell_still",
+      "size": [
+        17,
+        9
+      ],
+      "ground_anchor_pixel": [
+        8,
+        8
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "sunstone_nodule",
+          "file": "stills/sunstone_nodule.png",
+          "ground_anchor_pixel": [
+            8,
+            8
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            9
+          ],
+          "rect": {
+            "x": 154,
+            "y": 2,
+            "w": 17,
+            "h": 9
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "shard_broom",
+      "display_name": "Shard broom",
+      "kind": "cell_still",
+      "size": [
+        19,
+        15
+      ],
+      "ground_anchor_pixel": [
+        9,
+        14
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        15
+      ],
+      "frames": [
+        {
+          "id": "shard_broom",
+          "file": "stills/shard_broom.png",
+          "ground_anchor_pixel": [
+            9,
+            14
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            15
+          ],
+          "rect": {
+            "x": 2,
+            "y": 21,
+            "w": 19,
+            "h": 15
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "singing_quartz",
+      "display_name": "Singing quartz",
+      "kind": "sprite_animated",
+      "size": [
+        19,
+        17
+      ],
+      "ground_anchor_pixel": [
+        9,
+        16
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "singing_quartz_01",
+          "file": "animated/singing_quartz_01.png",
+          "ground_anchor_pixel": [
+            9,
+            16
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            17
+          ],
+          "rect": {
+            "x": 23,
+            "y": 21,
+            "w": 19,
+            "h": 17
+          }
+        },
+        {
+          "id": "singing_quartz_02",
+          "file": "animated/singing_quartz_02.png",
+          "ground_anchor_pixel": [
+            9,
+            16
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            17
+          ],
+          "rect": {
+            "x": 44,
+            "y": 21,
+            "w": 19,
+            "h": 17
+          }
+        },
+        {
+          "id": "singing_quartz_03",
+          "file": "animated/singing_quartz_03.png",
+          "ground_anchor_pixel": [
+            9,
+            16
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            17
+          ],
+          "rect": {
+            "x": 65,
+            "y": 21,
+            "w": 19,
+            "h": 17
+          }
+        },
+        {
+          "id": "singing_quartz_04",
+          "file": "animated/singing_quartz_04.png",
+          "ground_anchor_pixel": [
+            9,
+            16
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            17
+          ],
+          "rect": {
+            "x": 86,
+            "y": 21,
+            "w": 19,
+            "h": 17
+          }
+        }
+      ],
+      "action": "facet_glint",
+      "playback": "loop",
+      "durations_ms": [
+        200,
+        130,
+        170,
+        250
+      ]
+    },
+    {
+      "id": "glass_anemone",
+      "display_name": "Glass anemone",
+      "kind": "sprite_animated",
+      "size": [
+        13,
+        11
+      ],
+      "ground_anchor_pixel": [
+        6,
+        10
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        11
+      ],
+      "frames": [
+        {
+          "id": "glass_anemone_01",
+          "file": "animated/glass_anemone_01.png",
+          "ground_anchor_pixel": [
+            6,
+            10
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            11
+          ],
+          "rect": {
+            "x": 107,
+            "y": 21,
+            "w": 13,
+            "h": 11
+          }
+        },
+        {
+          "id": "glass_anemone_02",
+          "file": "animated/glass_anemone_02.png",
+          "ground_anchor_pixel": [
+            6,
+            10
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            11
+          ],
+          "rect": {
+            "x": 122,
+            "y": 21,
+            "w": 13,
+            "h": 11
+          }
+        },
+        {
+          "id": "glass_anemone_03",
+          "file": "animated/glass_anemone_03.png",
+          "ground_anchor_pixel": [
+            6,
+            10
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            11
+          ],
+          "rect": {
+            "x": 137,
+            "y": 21,
+            "w": 13,
+            "h": 11
+          }
+        },
+        {
+          "id": "glass_anemone_04",
+          "file": "animated/glass_anemone_04.png",
+          "ground_anchor_pixel": [
+            6,
+            10
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            11
+          ],
+          "rect": {
+            "x": 152,
+            "y": 21,
+            "w": 13,
+            "h": 11
+          }
+        }
+      ],
+      "action": "open",
+      "playback": "reversible",
+      "durations_ms": [
+        260,
+        190,
+        190,
+        250
+      ]
+    }
+  ]
+}

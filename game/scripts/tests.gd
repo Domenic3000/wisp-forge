@@ -3101,8 +3101,36 @@ func _test_trees() -> void:
 		await _frames(200)
 		# a picture of each biome's plants at midday (saves/shots/biome_<name>.png)
 		g.get_viewport().get_texture().get_image().save_png(g._real_save_dir().path_join("shots").path_join("biome_%s.png" % bname))
-		var after_t := _plants(g.gpu.read_world(), toff, best_col, gr2)
-		tree_lines.append("%s %d->%d" % [bname, best_n, after_t])
+		var raw_a: PackedByteArray = g.gpu.read_world()
+		var after_t := _plants(raw_a, toff, best_col, gr2)
+		var lost_txt := ""
+		if after_t < int(best_n * 0.99):
+			# (which kinds of plant cell went: 30 Nov, the user's kit trees)
+			var bm0 := _plants_by(raw_t, toff, best_col, b.ground_row(best_col + 60))
+			var bm1 := _plants_by(raw_a, toff, best_col, gr2)
+			var parts := []
+			for mk in bm0:
+				var d: int = int(bm0[mk]) - int(bm1.get(mk, 0))
+				if d != 0:
+					parts.append("%s %d" % [Defs.NAMES[int(mk)], -d])
+			lost_txt = " (" + ", ".join(parts) + ")"
+			# (where: the first lost cells, by column and height over the ground, with their ids then)
+			var gl0: int = b.ground_row(best_col + 60)
+			var shown := 0
+			var ids := {}
+			for j3 in range(maxi(0, gl0 - 112), gl0 + 10):
+				for i3 in 120:
+					var k3 := toff + Defs.raw_idx(j3, posmod(best_col + i3, Defs.NS)) * 4
+					var a0 := raw_t.decode_u32(k3)
+					var a1 := raw_a.decode_u32(k3)
+					if (a0 & 255) == Defs.LEAF and (a1 & 255) != Defs.LEAF:
+						var key := "%x" % (a0 >> 16)
+						ids[key] = int(ids.get(key, 0)) + 1
+						if shown < 6:
+							print("[trees] lost leaf at col +%d, %d over the ground: id %x support %d, now %d / front %d" % [i3, gl0 - j3, a0 >> 16, (a0 >> 8) & 63, a1 & 255, raw_a.decode_u32(Defs.raw_idx(j3, posmod(best_col + i3, Defs.NS)) * 4) & 255])
+							shown += 1
+			print("[trees] lost leaves by id: %s" % str(ids))
+		tree_lines.append("%s %d->%d%s" % [bname, best_n, after_t, lost_txt])
 		# (knitted as the planet is made: nothing should drop; a few leaves may, as weather and the wild go on:
 		# a tree falling apart, the old bug, was far more)
 		if after_t < int(best_n * 0.98):

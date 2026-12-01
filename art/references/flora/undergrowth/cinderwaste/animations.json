@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "smoking_vent": {
+      "asset_id": "smoking_vent",
+      "action": "vent",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "smoking_vent_01",
+        "smoking_vent_02",
+        "smoking_vent_03",
+        "smoking_vent_04"
+      ],
+      "inspection_durations_ms": [
+        160,
+        180,
+        200,
+        165
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "banked_buds": {
+      "asset_id": "banked_buds",
+      "action": "glow",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "banked_buds_01",
+        "banked_buds_02",
+        "banked_buds_03",
+        "banked_buds_04"
+      ],
+      "inspection_durations_ms": [
+        250,
+        180,
+        245,
+        210
+      ],
+      "timing_source": "adjustable_inspection_default"
+    }
+  }
+}

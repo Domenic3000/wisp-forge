@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Sunken Mangroves",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      173,
+      59
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "stilt_seedling",
+      "display_name": "Stilt seedling",
+      "kind": "cell_still",
+      "size": [
+        15,
+        16
+      ],
+      "ground_anchor_pixel": [
+        7,
+        15
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "stilt_seedling",
+          "file": "stills/stilt_seedling.png",
+          "ground_anchor_pixel": [
+            7,
+            15
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            16
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 15,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "sprouting_propagule",
+      "display_name": "Sprouting propagule",
+      "kind": "cell_still",
+      "size": [
+        13,
+        18
+      ],
+      "ground_anchor_pixel": [
+        6,
+        17
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        18
+      ],
+      "frames": [
+        {
+          "id": "sprouting_propagule",
+          "file": "stills/sprouting_propagule.png",
+          "ground_anchor_pixel": [
+            6,
+            17
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            18
+          ],
+          "rect": {
+            "x": 19,
+            "y": 2,
+            "w": 13,
+            "h": 18
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "root_fern",
+      "display_name": "Root fern",
+      "kind": "cell_still",
+      "size": [
+        17,
+        16
+      ],
+      "ground_anchor_pixel": [
+        8,
+        15
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "root_fern",
+          "file": "stills/root_fern.png",
+          "ground_anchor_pixel": [
+            8,
+            15
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            16
+          ],
+          "rect": {
+            "x": 34,
+            "y": 2,
+            "w": 17,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "breathing_roots",
+      "display_name": "Breathing roots",
+      "kind": "cell_still",
+      "size": [
+        19,
+        11
+      ],
+      "ground_anchor_pixel": [
+        9,
+        10
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        11
+      ],
+      "frames": [
+        {
+          "id": "breathing_roots",
+          "file": "stills/breathing_roots.png",
+          "ground_anchor_pixel": [
+            9,
+            10
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            11
+          ],
+          "rect": {
+            "x": 53,
+            "y": 2,
+            "w": 19,
+            "h": 11
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "crab_burrow",
+      "display_name": "Crab burrow",
+      "kind": "cell_still",
+      "size": [
+        17,
+        6
+      ],
+      "ground_anchor_pixel": [
+        8,
+        5
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        6
+      ],
+      "frames": [
+        {
+          "id": "crab_burrow",
+          "file": "stills/crab_burrow.png",
+          "ground_anchor_pixel": [
+            8,
+            5
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            6
+          ],
+          "rect": {
+            "x": 74,
+            "y": 2,
+            "w": 17,
+            "h": 6
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "barnacled_root",
+      "display_name": "Barnacled root",
+      "kind": "cell_still",
+      "size": [
+        19,
+        9
+      ],
+      "ground_anchor_pixel": [
+        9,
+        8
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "barnacled_root",
+          "file": "stills/barnacled_root.png",
+          "ground_anchor_pixel": [
+            9,
+            8
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            9
+          ],
+          "rect": {
+            "x": 93,
+            "y": 2,
+            "w": 19,
+            "h": 9
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "sea_purslane",
+      "display_name": "Sea purslane",
+      "kind": "cell_still",
+      "size": [
+        21,
+        9
+      ],
+      "ground_anchor_pixel": [
+        10,
+        8
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "sea_purslane",
+          "file": "stills/sea_purslane.png",
+          "ground_anchor_pixel": [
+            10,
+            8
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            9
+          ],
+          "rect": {
+            "x": 114,
+            "y": 2,
+            "w": 21,
+            "h": 9
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "oyster_fan",
+      "display_name": "Oyster fan",
+      "kind": "cell_still",
+      "size": [
+        19,
+        10
+      ],
+      "ground_anchor_pixel": [
+        9,
+        9
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        10
+      ],
+      "frames": [
+        {
+          "id": "oyster_fan",
+          "file": "stills/oyster_fan.png",
+          "ground_anchor_pixel": [
+            9,
+            9
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            10
+          ],
+          "rect": {
+            "x": 137,
+            "y": 2,
+            "w": 19,
+            "h": 10
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "glasswort_sprig",
+      "display_name": "Glasswort sprig",
+      "kind": "cell_still",
+      "size": [
+        13,
+        14
+      ],
+      "ground_anchor_pixel": [
+        6,
+        13
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "glasswort_sprig",
+          "file": "stills/glasswort_sprig.png",
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "rect": {
+            "x": 158,
+            "y": 2,
+            "w": 13,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "sea_lavender",
+      "display_name": "Sea lavender",
+      "kind": "cell_still",
+      "size": [
+        15,
+        17
+      ],
+      "ground_anchor_pixel": [
+        7,
+        16
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "sea_lavender",
+          "file": "stills/sea_lavender.png",
+          "ground_anchor_pixel": [
+            7,
+            16
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            17
+          ],
+          "rect": {
+            "x": 2,
+            "y": 22,
+            "w": 15,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "fiddler_burrow",
+      "display_name": "Fiddler crab at its burrow",
+      "kind": "sprite_animated",
+      "size": [
+        17,
+        12
+      ],
+      "ground_anchor_pixel": [
+        8,
+        11
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "fiddler_burrow_01",
+          "file": "animated/fiddler_burrow_01.png",
+          "ground_anchor_pixel": [
+            8,
+            11
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            12
+          ],
+          "rect": {
+            "x": 19,
+            "y": 22,
+            "w": 17,
+            "h": 12
+          }
+        },
+        {
+          "id": "fiddler_burrow_02",
+          "file": "animated/fiddler_burrow_02.png",
+          "ground_anchor_pixel": [
+            8,
+            11
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            12
+          ],
+          "rect": {
+            "x": 38,
+            "y": 22,
+            "w": 17,
+            "h": 12
+          }
+        },
+        {
+          "id": "fiddler_burrow_03",
+          "file": "animated/fiddler_burrow_03.png",
+          "ground_anchor_pixel": [
+            8,
+            11
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            12
+          ],
+          "rect": {
+            "x": 57,
+            "y": 22,
+            "w": 17,
+            "h": 12
+          }
+        },
+        {
+          "id": "fiddler_burrow_04",
+          "file": "animated/fiddler_burrow_04.png",
+          "ground_anchor_pixel": [
+            8,
+            11
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            12
+          ],
+          "rect": {
+            "x": 76,
+            "y": 22,
+            "w": 17,
+            "h": 12
+          }
+        }
+      ],
+      "action": "wave",
+      "playback": "loop",
+      "durations_ms": [
+        330,
+        150,
+        220,
+        160
+      ]
+    },
+    {
+      "id": "tidal_fern",
+      "display_name": "Tidal fern",
+      "kind": "sprite_animated",
+      "size": [
+        21,
+        16
+      ],
+      "ground_anchor_pixel": [
+        10,
+        15
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "tidal_fern_01",
+          "file": "animated/tidal_fern_01.png",
+          "ground_anchor_pixel": [
+            10,
+            15
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            16
+          ],
+          "rect": {
+            "x": 2,
+            "y": 41,
+            "w": 21,
+            "h": 16
+          }
+        },
+        {
+          "id": "tidal_fern_02",
+          "file": "animated/tidal_fern_02.png",
+          "ground_anchor_pixel": [
+            10,
+            15
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            16
+          ],
+          "rect": {
+            "x": 25,
+            "y": 41,
+            "w": 21,
+            "h": 16
+          }
+        },
+        {
+          "id": "tidal_fern_03",
+          "file": "animated/tidal_fern_03.png",
+          "ground_anchor_pixel": [
+            10,
+            15
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            16
+          ],
+          "rect": {
+            "x": 48,
+            "y": 41,
+            "w": 21,
+            "h": 16
+          }
+        },
+        {
+          "id": "tidal_fern_04",
+          "file": "animated/tidal_fern_04.png",
+          "ground_anchor_pixel": [
+            10,
+            15
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            16
+          ],
+          "rect": {
+            "x": 71,
+            "y": 41,
+            "w": 21,
+            "h": 16
+          }
+        }
+      ],
+      "action": "uncurl",
+      "playback": "pingpong",
+      "durations_ms": [
+        240,
+        170,
+        190,
+        250
+      ]
+    }
+  ]
+}

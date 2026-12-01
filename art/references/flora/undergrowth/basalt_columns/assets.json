@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Basalt Columns",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      178,
+      44
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "crack_grass",
+      "display_name": "Crack grass",
+      "kind": "cell_still",
+      "size": [
+        13,
+        12
+      ],
+      "ground_anchor_pixel": [
+        6,
+        11
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "crack_grass",
+          "file": "stills/crack_grass.png",
+          "ground_anchor_pixel": [
+            6,
+            11
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            12
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 13,
+            "h": 12
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "column_scrub",
+      "display_name": "Column scrub",
+      "kind": "cell_still",
+      "size": [
+        19,
+        15
+      ],
+      "ground_anchor_pixel": [
+        9,
+        14
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        15
+      ],
+      "frames": [
+        {
+          "id": "column_scrub",
+          "file": "stills/column_scrub.png",
+          "ground_anchor_pixel": [
+            9,
+            14
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            15
+          ],
+          "rect": {
+            "x": 17,
+            "y": 2,
+            "w": 19,
+            "h": 15
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "rust_lichen",
+      "display_name": "Rust lichen",
+      "kind": "cell_still",
+      "size": [
+        17,
+        7
+      ],
+      "ground_anchor_pixel": [
+        8,
+        6
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "rust_lichen",
+          "file": "stills/rust_lichen.png",
+          "ground_anchor_pixel": [
+            8,
+            6
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            7
+          ],
+          "rect": {
+            "x": 38,
+            "y": 2,
+            "w": 17,
+            "h": 7
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "scree_aloe",
+      "display_name": "Scree aloe",
+      "kind": "cell_still",
+      "size": [
+        15,
+        12
+      ],
+      "ground_anchor_pixel": [
+        7,
+        11
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "scree_aloe",
+          "file": "stills/scree_aloe.png",
+          "ground_anchor_pixel": [
+            7,
+            11
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            12
+          ],
+          "rect": {
+            "x": 57,
+            "y": 2,
+            "w": 15,
+            "h": 12
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "scoria_moss",
+      "display_name": "Scoria moss",
+      "kind": "cell_still",
+      "size": [
+        15,
+        9
+      ],
+      "ground_anchor_pixel": [
+        7,
+        8
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "scoria_moss",
+          "file": "stills/scoria_moss.png",
+          "ground_anchor_pixel": [
+            7,
+            8
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            9
+          ],
+          "rect": {
+            "x": 74,
+            "y": 2,
+            "w": 15,
+            "h": 9
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "soot_fern",
+      "display_name": "Soot fern",
+      "kind": "cell_still",
+      "size": [
+        11,
+        14
+      ],
+      "ground_anchor_pixel": [
+        5,
+        13
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "soot_fern",
+          "file": "stills/soot_fern.png",
+          "ground_anchor_pixel": [
+            5,
+            13
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            14
+          ],
+          "rect": {
+            "x": 91,
+            "y": 2,
+            "w": 11,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "bronze_burr",
+      "display_name": "Bronze burr",
+      "kind": "cell_still",
+      "size": [
+        13,
+        16
+      ],
+      "ground_anchor_pixel": [
+        6,
+        15
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "bronze_burr",
+          "file": "stills/bronze_burr.png",
+          "ground_anchor_pixel": [
+            6,
+            15
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            16
+          ],
+          "rect": {
+            "x": 104,
+            "y": 2,
+            "w": 13,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "lava_spleenwort",
+      "display_name": "Lava spleenwort",
+      "kind": "cell_still",
+      "size": [
+        15,
+        12
+      ],
+      "ground_anchor_pixel": [
+        7,
+        11
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "lava_spleenwort",
+          "file": "stills/lava_spleenwort.png",
+          "ground_anchor_pixel": [
+            7,
+            11
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            12
+          ],
+          "rect": {
+            "x": 119,
+            "y": 2,
+            "w": 15,
+            "h": 12
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "clinker_broomsedge",
+      "display_name": "Clinker broomsedge",
+      "kind": "cell_still",
+      "size": [
+        13,
+        19
+      ],
+      "ground_anchor_pixel": [
+        6,
+        18
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "clinker_broomsedge",
+          "file": "stills/clinker_broomsedge.png",
+          "ground_anchor_pixel": [
+            6,
+            18
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            19
+          ],
+          "rect": {
+            "x": 136,
+            "y": 2,
+            "w": 13,
+            "h": 19
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "basalt_blister",
+      "display_name": "Basalt blisterwort",
+      "kind": "cell_still",
+      "size": [
+        15,
+        11
+      ],
+      "ground_anchor_pixel": [
+        7,
+        10
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        11
+      ],
+      "frames": [
+        {
+          "id": "basalt_blister",
+          "file": "stills/basalt_blister.png",
+          "ground_anchor_pixel": [
+            7,
+            10
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            11
+          ],
+          "rect": {
+            "x": 151,
+            "y": 2,
+            "w": 15,
+            "h": 11
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "heat_calyx",
+      "display_name": "Heat calyx",
+      "kind": "sprite_animated",
+      "size": [
+        13,
+        12
+      ],
+      "ground_anchor_pixel": [
+        6,
+        11
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "heat_calyx_01",
+          "file": "animated/heat_calyx_01.png",
+          "ground_anchor_pixel": [
+            6,
+            11
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            12
+          ],
+          "rect": {
+            "x": 2,
+            "y": 23,
+            "w": 13,
+            "h": 12
+          }
+        },
+        {
+          "id": "heat_calyx_02",
+          "file": "animated/heat_calyx_02.png",
+          "ground_anchor_pixel": [
+            6,
+            11
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            12
+          ],
+          "rect": {
+            "x": 17,
+            "y": 23,
+            "w": 13,
+            "h": 12
+          }
+        },
+        {
+          "id": "heat_calyx_03",
+          "file": "animated/heat_calyx_03.png",
+          "ground_anchor_pixel": [
+            6,
+            11
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            12
+          ],
+          "rect": {
+            "x": 32,
+            "y": 23,
+            "w": 13,
+            "h": 12
+          }
+        },
+        {
+          "id": "heat_calyx_04",
+          "file": "animated/heat_calyx_04.png",
+          "ground_anchor_pixel": [
+            6,
+            11
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            12
+          ],
+          "rect": {
+            "x": 47,
+            "y": 23,
+            "w": 13,
+            "h": 12
+          }
+        }
+      ],
+      "action": "heat_bloom",
+      "playback": "pingpong",
+      "durations_ms": [
+        220,
+        185,
+        180,
+        260
+      ]
+    },
+    {
+      "id": "copper_sedge",
+      "display_name": "Copper sedge",
+      "kind": "sprite_animated",
+      "size": [
+        27,
+        19
+      ],
+      "ground_anchor_pixel": [
+        13,
+        18
+      ],
+      "ground_anchor_edge": [
+        13.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "copper_sedge_01",
+          "file": "animated/copper_sedge_01.png",
+          "ground_anchor_pixel": [
+            13,
+            18
+          ],
+          "ground_anchor_edge": [
+            13.5,
+            19
+          ],
+          "rect": {
+            "x": 62,
+            "y": 23,
+            "w": 27,
+            "h": 19
+          }
+        },
+        {
+          "id": "copper_sedge_02",
+          "file": "animated/copper_sedge_02.png",
+          "ground_anchor_pixel": [
+            13,
+            18
+          ],
+          "ground_anchor_edge": [
+            13.5,
+            19
+          ],
+          "rect": {
+            "x": 91,
+            "y": 23,
+            "w": 27,
+            "h": 19
+          }
+        },
+        {
+          "id": "copper_sedge_03",
+          "file": "animated/copper_sedge_03.png",
+          "ground_anchor_pixel": [
+            13,
+            18
+          ],
+          "ground_anchor_edge": [
+            13.5,
+            19
+          ],
+          "rect": {
+            "x": 120,
+            "y": 23,
+            "w": 27,
+            "h": 19
+          }
+        },
+        {
+          "id": "copper_sedge_04",
+          "file": "animated/copper_sedge_04.png",
+          "ground_anchor_pixel": [
+            13,
+            18
+          ],
+          "ground_anchor_edge": [
+            13.5,
+            19
+          ],
+          "rect": {
+            "x": 149,
+            "y": 23,
+            "w": 27,
+            "h": 19
+          }
+        }
+      ],
+      "action": "wind",
+      "playback": "loop",
+      "durations_ms": [
+        230,
+        155,
+        215,
+        185
+      ]
+    }
+  ]
+}

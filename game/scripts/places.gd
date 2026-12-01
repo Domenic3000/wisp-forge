@@ -401,22 +401,23 @@ static func _record(b, bp, kind: String, x0: int, w: int, y0: int, h: int, label
 
 ## a Wisp Archive: a sealed two-storey hall deep down
 static func _archive(b, x: int, build: bool) -> bool:
-	var W := 124
-	var H := 60
+	# (30 Nov: a fifth bigger, with the buildings; the gallery's storeys were shorter than the 32-tall mage)
+	var W := 148
+	var H := 76
 	if not b._deep_free(x - W / 2 - 6, W + 12):
 		return false
 	var y: int = b.ground_row(x) + b.rng.randi_range(170, 300)
 	b.deep.append(Vector2i(x - W / 2 - 6, x + W / 2 + 6))
 	var bp = b.new_bp(x - W / 2, y, W, H)
 	var fl := H - 3                      # the ground floor's row
-	var m := 30                          # the gallery's floor row
+	var m := 38                          # the gallery's floor row
 	bp.solid(0, 0, W - 1, H - 1, Defs.MASONRY)
 	bp.rect(3, 3, W - 4, H - 4, 0)
 	bp.rect_bg(3, 3, W - 4, H - 4, Defs.BRICK)
 	bp.rect(3, fl, W - 4, fl, Defs.TILE)
 	# the gallery, with a gap to levitate up through
-	var g0 := W / 2 - 8
-	var g1 := W / 2 + 7
+	var g0 := W / 2 - 10
+	var g1 := W / 2 + 9
 	for i in range(3, W - 3):
 		if i < g0 or i > g1:
 			bp.fg(i, m, Defs.PLANK)
@@ -449,7 +450,7 @@ static func _archive(b, x: int, build: bool) -> bool:
 ## a Sealed Sanctum: an antechamber of three braziers, and behind a wall of runestone its vault
 static func _sanctum(b, x: int, build: bool) -> bool:
 	var W := 116
-	var H := 46
+	var H := 54                          # (46 till 30 Nov: taller, with the buildings)
 	if not b._deep_free(x - W / 2 - 6, W + 12):
 		return false
 	var y: int = b.ground_row(x) + b.rng.randi_range(130, 260)

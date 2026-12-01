@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Saltglass Flats",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      180,
+      37
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "salt_crust",
+      "display_name": "Salt crust",
+      "kind": "cell_still",
+      "size": [
+        19,
+        5
+      ],
+      "ground_anchor_pixel": [
+        9,
+        4
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        5
+      ],
+      "frames": [
+        {
+          "id": "salt_crust",
+          "file": "stills/salt_crust.png",
+          "ground_anchor_pixel": [
+            9,
+            4
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            5
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 19,
+            "h": 5
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "brinewort",
+      "display_name": "Brinewort",
+      "kind": "cell_still",
+      "size": [
+        13,
+        14
+      ],
+      "ground_anchor_pixel": [
+        6,
+        13
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "brinewort",
+          "file": "stills/brinewort.png",
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "rect": {
+            "x": 23,
+            "y": 2,
+            "w": 13,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "salt_lavender",
+      "display_name": "Salt lavender",
+      "kind": "cell_still",
+      "size": [
+        13,
+        17
+      ],
+      "ground_anchor_pixel": [
+        6,
+        16
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "salt_lavender",
+          "file": "stills/salt_lavender.png",
+          "ground_anchor_pixel": [
+            6,
+            16
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            17
+          ],
+          "rect": {
+            "x": 38,
+            "y": 2,
+            "w": 13,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "glass_sedge",
+      "display_name": "Glass sedge",
+      "kind": "cell_still",
+      "size": [
+        15,
+        16
+      ],
+      "ground_anchor_pixel": [
+        7,
+        15
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "glass_sedge",
+          "file": "stills/glass_sedge.png",
+          "ground_anchor_pixel": [
+            7,
+            15
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            16
+          ],
+          "rect": {
+            "x": 53,
+            "y": 2,
+            "w": 15,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "halite_knuckles",
+      "display_name": "Halite knuckles",
+      "kind": "cell_still",
+      "size": [
+        19,
+        10
+      ],
+      "ground_anchor_pixel": [
+        9,
+        9
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        10
+      ],
+      "frames": [
+        {
+          "id": "halite_knuckles",
+          "file": "stills/halite_knuckles.png",
+          "ground_anchor_pixel": [
+            9,
+            9
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            10
+          ],
+          "rect": {
+            "x": 70,
+            "y": 2,
+            "w": 19,
+            "h": 10
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "silver_saltbush",
+      "display_name": "Silver saltbush",
+      "kind": "cell_still",
+      "size": [
+        17,
+        10
+      ],
+      "ground_anchor_pixel": [
+        8,
+        9
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        10
+      ],
+      "frames": [
+        {
+          "id": "silver_saltbush",
+          "file": "stills/silver_saltbush.png",
+          "ground_anchor_pixel": [
+            8,
+            9
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            10
+          ],
+          "rect": {
+            "x": 91,
+            "y": 2,
+            "w": 17,
+            "h": 10
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "drift_stick",
+      "display_name": "Salt-worn driftwood",
+      "kind": "cell_still",
+      "size": [
+        17,
+        8
+      ],
+      "ground_anchor_pixel": [
+        8,
+        7
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "drift_stick",
+          "file": "stills/drift_stick.png",
+          "ground_anchor_pixel": [
+            8,
+            7
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            8
+          ],
+          "rect": {
+            "x": 110,
+            "y": 2,
+            "w": 17,
+            "h": 8
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "salt_buttons",
+      "display_name": "Salt buttons",
+      "kind": "cell_still",
+      "size": [
+        17,
+        6
+      ],
+      "ground_anchor_pixel": [
+        8,
+        5
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        6
+      ],
+      "frames": [
+        {
+          "id": "salt_buttons",
+          "file": "stills/salt_buttons.png",
+          "ground_anchor_pixel": [
+            8,
+            5
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            6
+          ],
+          "rect": {
+            "x": 129,
+            "y": 2,
+            "w": 17,
+            "h": 6
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "salt_thrift",
+      "display_name": "Salt thrift",
+      "kind": "cell_still",
+      "size": [
+        13,
+        14
+      ],
+      "ground_anchor_pixel": [
+        6,
+        13
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "salt_thrift",
+          "file": "stills/salt_thrift.png",
+          "ground_anchor_pixel": [
+            6,
+            13
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            14
+          ],
+          "rect": {
+            "x": 148,
+            "y": 2,
+            "w": 13,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "brine_rosette",
+      "display_name": "Brine rosette",
+      "kind": "cell_still",
+      "size": [
+        15,
+        9
+      ],
+      "ground_anchor_pixel": [
+        7,
+        8
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "brine_rosette",
+          "file": "stills/brine_rosette.png",
+          "ground_anchor_pixel": [
+            7,
+            8
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            9
+          ],
+          "rect": {
+            "x": 163,
+            "y": 2,
+            "w": 15,
+            "h": 9
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "brine_blister",
+      "display_name": "Brine blister",
+      "kind": "sprite_animated",
+      "size": [
+        15,
+        10
+      ],
+      "ground_anchor_pixel": [
+        7,
+        9
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        10
+      ],
+      "frames": [
+        {
+          "id": "brine_blister_01",
+          "file": "animated/brine_blister_01.png",
+          "ground_anchor_pixel": [
+            7,
+            9
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            10
+          ],
+          "rect": {
+            "x": 2,
+            "y": 21,
+            "w": 15,
+            "h": 10
+          }
+        },
+        {
+          "id": "brine_blister_02",
+          "file": "animated/brine_blister_02.png",
+          "ground_anchor_pixel": [
+            7,
+            9
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            10
+          ],
+          "rect": {
+            "x": 19,
+            "y": 21,
+            "w": 15,
+            "h": 10
+          }
+        },
+        {
+          "id": "brine_blister_03",
+          "file": "animated/brine_blister_03.png",
+          "ground_anchor_pixel": [
+            7,
+            9
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            10
+          ],
+          "rect": {
+            "x": 36,
+            "y": 21,
+            "w": 15,
+            "h": 10
+          }
+        },
+        {
+          "id": "brine_blister_04",
+          "file": "animated/brine_blister_04.png",
+          "ground_anchor_pixel": [
+            7,
+            9
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            10
+          ],
+          "rect": {
+            "x": 53,
+            "y": 21,
+            "w": 15,
+            "h": 10
+          }
+        }
+      ],
+      "action": "bubble",
+      "playback": "loop",
+      "durations_ms": [
+        260,
+        150,
+        170,
+        130
+      ]
+    },
+    {
+      "id": "brine_pink",
+      "display_name": "Brine pink",
+      "kind": "sprite_animated",
+      "size": [
+        11,
+        14
+      ],
+      "ground_anchor_pixel": [
+        5,
+        13
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "brine_pink_01",
+          "file": "animated/brine_pink_01.png",
+          "ground_anchor_pixel": [
+            5,
+            13
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            14
+          ],
+          "rect": {
+            "x": 70,
+            "y": 21,
+            "w": 11,
+            "h": 14
+          }
+        },
+        {
+          "id": "brine_pink_02",
+          "file": "animated/brine_pink_02.png",
+          "ground_anchor_pixel": [
+            5,
+            13
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            14
+          ],
+          "rect": {
+            "x": 83,
+            "y": 21,
+            "w": 11,
+            "h": 14
+          }
+        },
+        {
+          "id": "brine_pink_03",
+          "file": "animated/brine_pink_03.png",
+          "ground_anchor_pixel": [
+            5,
+            13
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            14
+          ],
+          "rect": {
+            "x": 96,
+            "y": 21,
+            "w": 11,
+            "h": 14
+          }
+        },
+        {
+          "id": "brine_pink_04",
+          "file": "animated/brine_pink_04.png",
+          "ground_anchor_pixel": [
+            5,
+            13
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            14
+          ],
+          "rect": {
+            "x": 109,
+            "y": 21,
+            "w": 11,
+            "h": 14
+          }
+        }
+      ],
+      "action": "open",
+      "playback": "reversible",
+      "durations_ms": [
+        190,
+        140,
+        155,
+        240
+      ]
+    }
+  ]
+}

@@ -251,3 +251,46 @@ Notes for development sessions on this part of the game. The rules that apply ev
   kit's wind (its crowns' nine poses; the cells hold still for now) and its falling leaves (user: "the particles are a
   little much though i dont want tons of them, especially the prickly pear", "the ones with flowers can have a few flower
   particles rarely").
+
+## Structures a fifth bigger (30 Nov; user: "i think we need to increase the size of buildings a little bit with the increased sprite sizes from originally", then "ok yea, also the same thing with the tunels that go down and the underground dungeons/structures" and "i think the doors can stay the same size")
+- buildings.gd: `STOREY` 48 (was 40), `GAP` 17 (14), `YARD` 14 (12); `DOOR` stays 28. Inside, torches 29 above the floor
+  (24), windows set `(STOREY - 40) / 2` higher (`_window`), the timber frame's beam at half a storey and its braces
+  9/20 of one, stone courses 13 up. Cottages 55-74 wide (46-62), their wings 29-36; village houses 53-70 with gaps
+  17-48 (a square from 24); a grown house 53-67; towers 38-46 (32-38); castles: towers 38, curtains 17, courts 34-48,
+  keep 91-115; temples half 55-70 with a sanctum 39 wide and 53 high; stilt huts 38-50 on stilts 12-19 high.
+- Underground: mines' shafts 24 wide (20), 72-156 deep, drifts 48-96 long and 48 high (40), props every 19; catacombs'
+  shrine 43, stairwell 84-144 deep, corridors 48 high (40) and 72-132 long, burial rooms 65 wide and 60 high, niches
+  every 21; the sealed vault 72 x 53 (60 x 44); dungeons' slots 134 x 103 (112 x 86), rooms 79-116 wide and 65-87
+  tall, shafts 26 wide (22), corridors 48 high (40), the gatehouse 48 wide, the halls 96-156 under the ground; places.gd's
+  Wisp Archive 148 x 76 with its gallery at 38 (its storeys were shorter than the mage), the Sealed Sanctum 54 high.
+  Scaffold landings stay 22 apart (a jump). Lairs and the exotic worlds' halls (the Eye, sun wells, the Drowned
+  Choir's temple) are as they were.
+- main `build_rise` 48 (a staircase you build is a storey high; zoom keys step a storey). The structures you build
+  (build.gd) take `Buildings.STOREY`, so they're taller too. GEN_VERSION 44.
+
+## Kit 2: every flora type's trees are the user's (30 Nov; "Modular_Biome_Flora_2": 37 species, undergrowth for 12 biomes, better particles)
+- build_trees.py reads kit 2 (art/references/flora now holds it, with its `undergrowth/` and `particles/` for later): 222
+  variants, 372 colours, so a cell's colour is 9 bits: the id is 0xA000 | colour << 4 | (slot % 15) + 1 (15 names: trees
+  15 slots, 210 cells, apart can't overlap); plants.comp, render.comp, chunks.gd `_pkey`, tests `_tkey` mask 0xE00F.
+  Pixels are colour | what << 9 (6 a mushroom's stalk, STALK; 7 its cap or shelf, CAP); each variant's word 3 is its
+  crown's mean column (+ 32768), kept for later. UP 129, SIDE 73: the loop reaches 7 slots, trees are grown up to
+  TREE_UP + 2 over the ground and roots TREE_DOWN + 2 under it (they stopped at 115 and 18).
+- `drawnSpecies` now: charred (5) snag, ember-veined; shore (6) and kelp isles (12) coconut palm, and under their water
+  giant kelp (`twet`: a trunk under water grows kelp, density 0.35); jungle kapok, strangler fig, vine-draped canopy;
+  savanna adds the baobab; grove (9) Mirecap tower, shelf-fungus column, glowing stalk; basalt (11) scrub tree; salt
+  flats (13) salt-crusted tree, saltbush; mangroves red and black; crystal fields (15) crystal spires, frost-glass tree;
+  elder (16) elder giant, mossy understorey; meadow adds the blossom tree; a desert's odd palm is the coconut palm.
+- A drawn tree keeps its whole reach (+ 4) clear of a building's plot (was 0.6 of it).
+- Knitting (plants.comp): a drawn tree's piece held only a long way round (support 30+) joins a drawn neighbour that holds
+  it 12 better. Two palms' leaning trunks overlapped in a desert grove; the one whose trunk went to the other kept its
+  crown by a 57-cell path, and it fell as you came near (found with the trees test's map of the lost cells: the test now
+  says which materials were lost, `_plants_by`).
+
+## Caves near the surface (30 Nov; user: "i see some weird cave voids that dont look very natural becauve they have very flat end points, and come right up to the surface without making a hole. i dont think small cave structures should come that close to the surface, and should not end with very pointy or squared off ends")
+- gen.comp `carvedAt`: tunnels fade from 12 under the ground over 10 cells (they ran full width to 2 under it in the old
+  "entrance" patches, `entr`, under a crust, and thinned to needles from 6), and every fade is a square root (a rounded
+  cap about a tunnel's width long, not a long S-shaped taper to a point): `ks` by depth, `kt` by a site's distance.
+- Side caves (terrain 4): near a building site they narrow to a rounded end (`sideCave(..., fade)`, from 24 to 50 columns
+  off a site) instead of stopping in a straight wall at 40; a mouth is taken only 30+ from a site (the first steep spot
+  in a slot could be by a site, and the slot's cave was lost). Test "terrain4" now counts hollows 2-9 under steep mountain
+  ground away from sites (only a side cave's mouth is that shallow now): 5 against terrain 3's 0.

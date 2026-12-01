@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Goldgrass Savanna",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      179,
+      46
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "goldgrass",
+      "display_name": "Goldgrass tussock",
+      "kind": "cell_still",
+      "size": [
+        19,
+        17
+      ],
+      "ground_anchor_pixel": [
+        9,
+        16
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "goldgrass",
+          "file": "stills/goldgrass.png",
+          "ground_anchor_pixel": [
+            9,
+            16
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            17
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 19,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "foxtails",
+      "display_name": "Copper foxtails",
+      "kind": "cell_still",
+      "size": [
+        15,
+        20
+      ],
+      "ground_anchor_pixel": [
+        7,
+        19
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        20
+      ],
+      "frames": [
+        {
+          "id": "foxtails",
+          "file": "stills/foxtails.png",
+          "ground_anchor_pixel": [
+            7,
+            19
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            20
+          ],
+          "rect": {
+            "x": 23,
+            "y": 2,
+            "w": 15,
+            "h": 20
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "hookthorn",
+      "display_name": "Hookthorn bush",
+      "kind": "cell_still",
+      "size": [
+        17,
+        14
+      ],
+      "ground_anchor_pixel": [
+        8,
+        13
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "hookthorn",
+          "file": "stills/hookthorn.png",
+          "ground_anchor_pixel": [
+            8,
+            13
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            14
+          ],
+          "rect": {
+            "x": 40,
+            "y": 2,
+            "w": 17,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "veld_lily",
+      "display_name": "Veld lily",
+      "kind": "cell_still",
+      "size": [
+        11,
+        16
+      ],
+      "ground_anchor_pixel": [
+        5,
+        15
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "veld_lily",
+          "file": "stills/veld_lily.png",
+          "ground_anchor_pixel": [
+            5,
+            15
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            16
+          ],
+          "rect": {
+            "x": 59,
+            "y": 2,
+            "w": 11,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "termite_mound",
+      "display_name": "Termite mound",
+      "kind": "cell_still",
+      "size": [
+        17,
+        16
+      ],
+      "ground_anchor_pixel": [
+        8,
+        15
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "termite_mound",
+          "file": "stills/termite_mound.png",
+          "ground_anchor_pixel": [
+            8,
+            15
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            16
+          ],
+          "rect": {
+            "x": 72,
+            "y": 2,
+            "w": 17,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "acacia_seedling",
+      "display_name": "Acacia seedling",
+      "kind": "cell_still",
+      "size": [
+        17,
+        15
+      ],
+      "ground_anchor_pixel": [
+        8,
+        14
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        15
+      ],
+      "frames": [
+        {
+          "id": "acacia_seedling",
+          "file": "stills/acacia_seedling.png",
+          "ground_anchor_pixel": [
+            8,
+            14
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            15
+          ],
+          "rect": {
+            "x": 91,
+            "y": 2,
+            "w": 17,
+            "h": 15
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "zebra_aloe",
+      "display_name": "Zebra aloe",
+      "kind": "cell_still",
+      "size": [
+        17,
+        12
+      ],
+      "ground_anchor_pixel": [
+        8,
+        11
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "zebra_aloe",
+          "file": "stills/zebra_aloe.png",
+          "ground_anchor_pixel": [
+            8,
+            11
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            12
+          ],
+          "rect": {
+            "x": 110,
+            "y": 2,
+            "w": 17,
+            "h": 12
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "veld_daisy",
+      "display_name": "Veld daisy",
+      "kind": "cell_still",
+      "size": [
+        15,
+        12
+      ],
+      "ground_anchor_pixel": [
+        7,
+        11
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "veld_daisy",
+          "file": "stills/veld_daisy.png",
+          "ground_anchor_pixel": [
+            7,
+            11
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            12
+          ],
+          "rect": {
+            "x": 129,
+            "y": 2,
+            "w": 15,
+            "h": 12
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "buffalo_gourd",
+      "display_name": "Buffalo gourd vine",
+      "kind": "cell_still",
+      "size": [
+        21,
+        7
+      ],
+      "ground_anchor_pixel": [
+        10,
+        6
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "buffalo_gourd",
+          "file": "stills/buffalo_gourd.png",
+          "ground_anchor_pixel": [
+            10,
+            6
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            7
+          ],
+          "rect": {
+            "x": 146,
+            "y": 2,
+            "w": 21,
+            "h": 7
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "fan_sedge",
+      "display_name": "Fan sedge",
+      "kind": "cell_still",
+      "size": [
+        15,
+        17
+      ],
+      "ground_anchor_pixel": [
+        7,
+        16
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "fan_sedge",
+          "file": "stills/fan_sedge.png",
+          "ground_anchor_pixel": [
+            7,
+            16
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            17
+          ],
+          "rect": {
+            "x": 2,
+            "y": 24,
+            "w": 15,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "oat_spray",
+      "display_name": "Golden oat spray",
+      "kind": "sprite_animated",
+      "size": [
+        21,
+        20
+      ],
+      "ground_anchor_pixel": [
+        10,
+        19
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        20
+      ],
+      "frames": [
+        {
+          "id": "oat_spray_01",
+          "file": "animated/oat_spray_01.png",
+          "ground_anchor_pixel": [
+            10,
+            19
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            20
+          ],
+          "rect": {
+            "x": 19,
+            "y": 24,
+            "w": 21,
+            "h": 20
+          }
+        },
+        {
+          "id": "oat_spray_02",
+          "file": "animated/oat_spray_02.png",
+          "ground_anchor_pixel": [
+            10,
+            19
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            20
+          ],
+          "rect": {
+            "x": 42,
+            "y": 24,
+            "w": 21,
+            "h": 20
+          }
+        },
+        {
+          "id": "oat_spray_03",
+          "file": "animated/oat_spray_03.png",
+          "ground_anchor_pixel": [
+            10,
+            19
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            20
+          ],
+          "rect": {
+            "x": 65,
+            "y": 24,
+            "w": 21,
+            "h": 20
+          }
+        },
+        {
+          "id": "oat_spray_04",
+          "file": "animated/oat_spray_04.png",
+          "ground_anchor_pixel": [
+            10,
+            19
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            20
+          ],
+          "rect": {
+            "x": 88,
+            "y": 24,
+            "w": 21,
+            "h": 20
+          }
+        }
+      ],
+      "action": "gust",
+      "playback": "loop",
+      "durations_ms": [
+        210,
+        145,
+        150,
+        240
+      ]
+    },
+    {
+      "id": "torch_aloe",
+      "display_name": "Torch aloe",
+      "kind": "sprite_animated",
+      "size": [
+        15,
+        18
+      ],
+      "ground_anchor_pixel": [
+        7,
+        17
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        18
+      ],
+      "frames": [
+        {
+          "id": "torch_aloe_01",
+          "file": "animated/torch_aloe_01.png",
+          "ground_anchor_pixel": [
+            7,
+            17
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            18
+          ],
+          "rect": {
+            "x": 111,
+            "y": 24,
+            "w": 15,
+            "h": 18
+          }
+        },
+        {
+          "id": "torch_aloe_02",
+          "file": "animated/torch_aloe_02.png",
+          "ground_anchor_pixel": [
+            7,
+            17
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            18
+          ],
+          "rect": {
+            "x": 128,
+            "y": 24,
+            "w": 15,
+            "h": 18
+          }
+        },
+        {
+          "id": "torch_aloe_03",
+          "file": "animated/torch_aloe_03.png",
+          "ground_anchor_pixel": [
+            7,
+            17
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            18
+          ],
+          "rect": {
+            "x": 145,
+            "y": 24,
+            "w": 15,
+            "h": 18
+          }
+        },
+        {
+          "id": "torch_aloe_04",
+          "file": "animated/torch_aloe_04.png",
+          "ground_anchor_pixel": [
+            7,
+            17
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            18
+          ],
+          "rect": {
+            "x": 162,
+            "y": 24,
+            "w": 15,
+            "h": 18
+          }
+        }
+      ],
+      "action": "open",
+      "playback": "reversible",
+      "durations_ms": [
+        195,
+        145,
+        150,
+        220
+      ]
+    }
+  ]
+}

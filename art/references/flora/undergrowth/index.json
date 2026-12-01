@@ -1,0 +1,86 @@
+{
+  "murkfen_bog": {
+    "name": "Murkfen Bog",
+    "manifest": "murkfen_bog/assets.json",
+    "animations": "murkfen_bog/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "sunken_mangroves": {
+    "name": "Sunken Mangroves",
+    "manifest": "sunken_mangroves/assets.json",
+    "animations": "sunken_mangroves/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "flower_meadows": {
+    "name": "Flower Meadows",
+    "manifest": "flower_meadows/assets.json",
+    "animations": "flower_meadows/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "elder_canopy": {
+    "name": "Elder Canopy",
+    "manifest": "elder_canopy/assets.json",
+    "animations": "elder_canopy/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "greyspire_peaks": {
+    "name": "Greyspire Peaks",
+    "manifest": "greyspire_peaks/assets.json",
+    "animations": "greyspire_peaks/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "rimefrost_steppe": {
+    "name": "Rimefrost Steppe",
+    "manifest": "rimefrost_steppe/assets.json",
+    "animations": "rimefrost_steppe/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "crystal_fields": {
+    "name": "Crystal Fields",
+    "manifest": "crystal_fields/assets.json",
+    "animations": "crystal_fields/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "basalt_columns": {
+    "name": "Basalt Columns",
+    "manifest": "basalt_columns/assets.json",
+    "animations": "basalt_columns/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "sunscar_dunes": {
+    "name": "Sunscar Dunes",
+    "manifest": "sunscar_dunes/assets.json",
+    "animations": "sunscar_dunes/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "goldgrass_savanna": {
+    "name": "Goldgrass Savanna",
+    "manifest": "goldgrass_savanna/assets.json",
+    "animations": "goldgrass_savanna/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "cinderwaste": {
+    "name": "Cinderwaste",
+    "manifest": "cinderwaste/assets.json",
+    "animations": "cinderwaste/animations.json",
+    "stills": 10,
+    "animated": 2
+  },
+  "saltglass_flats": {
+    "name": "Saltglass Flats",
+    "manifest": "saltglass_flats/assets.json",
+    "animations": "saltglass_flats/animations.json",
+    "stills": 10,
+    "animated": 2
+  }
+}

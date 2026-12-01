@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "tumbleweed": {
+      "asset_id": "tumbleweed",
+      "action": "roll",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "tumbleweed_01",
+        "tumbleweed_02",
+        "tumbleweed_03",
+        "tumbleweed_04"
+      ],
+      "inspection_durations_ms": [
+        150,
+        120,
+        130,
+        140
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "dune_poppy": {
+      "asset_id": "dune_poppy",
+      "action": "open",
+      "frame_count": 4,
+      "playback": "reversible",
+      "sequence": [
+        "dune_poppy_01",
+        "dune_poppy_02",
+        "dune_poppy_03",
+        "dune_poppy_04"
+      ],
+      "inspection_durations_ms": [
+        190,
+        110,
+        135,
+        230
+      ],
+      "timing_source": "adjustable_inspection_default",
+      "forward_sequence": [
+        "dune_poppy_01",
+        "dune_poppy_02",
+        "dune_poppy_03",
+        "dune_poppy_04"
+      ],
+      "reverse_sequence": [
+        "dune_poppy_04",
+        "dune_poppy_03",
+        "dune_poppy_02",
+        "dune_poppy_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false
+    }
+  }
+}

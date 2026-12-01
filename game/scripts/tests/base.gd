@@ -123,7 +123,7 @@ func _tkey(a: int) -> int:
 	var f := (a >> 16) & 0xFFFF
 	var m := a & 255
 	if (f & 0xA000) == 0xA000 and m != Defs.FOLIAGE and m != Defs.FOLIWOOD and m != Defs.FOLIANIM:
-		return f & 0xE01F
+		return f & 0xE00F
 	return f
 
 func _plants(raw: PackedByteArray, toff: int, c0: int, gr: int) -> int:
@@ -136,6 +136,18 @@ func _plants(raw: PackedByteArray, toff: int, c0: int, gr: int) -> int:
 					or bm == Defs.CAP or bm == Defs.STALK or bm == Defs.DRYGRASS:
 				n += 1
 	return n
+
+## `_plants`'s cells by material (material -> count)
+func _plants_by(raw: PackedByteArray, toff: int, c0: int, gr: int) -> Dictionary:
+	var N: int = Defs.NS
+	var out := {}
+	for j in range(maxi(0, gr - 112), gr + 10):
+		for i in 120:
+			var bm := raw.decode_u32(toff + Defs.raw_idx(j, posmod(c0 + i, N)) * 4) & 255
+			if bm == Defs.LEAF or bm == Defs.WOOD or bm == Defs.CACTUS or bm == Defs.COAL or bm == Defs.SNOW \
+					or bm == Defs.CAP or bm == Defs.STALK or bm == Defs.DRYGRASS:
+				out[bm] = int(out.get(bm, 0)) + 1
+	return out
 
 ## positions of powder cells (sand, gravel, snow, ash) in a 150-column window around the ground
 func _powders(raw: PackedByteArray, c0: int, gr: int) -> Dictionary:

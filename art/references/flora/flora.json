@@ -7201,7 +7201,7 @@
         "badlands",
         "savanna"
       ],
-      "description": "Branching blue-green pads with sparse yellow areoles and ripening carmine tunas.",
+      "description": "Blue-green paddles carry cupped apricot flowers or ripening carmine tunas.",
       "groups": {
         "base": [
           {
@@ -7616,20 +7616,20 @@
             "id": "0",
             "file": "parts/prickly_pear/pad_tip/0.png",
             "size": [
-              11,
-              17
+              12,
+              22
             ],
             "anchor": [
               0,
-              15
+              20
             ],
             "sockets": [],
             "organ": "pad_tip",
             "wind": {
               "file": "wind_parts/prickly_pear/pad_tip_0.png",
               "size": [
-                13,
-                18
+                14,
+                23
               ],
               "offset": [
                 -1,
@@ -9739,6 +9739,7621 @@
           "#536244"
         ]
       ]
+    },
+    "mirecap_tower": {
+      "id": "mirecap_tower",
+      "name": "Mirecap tower",
+      "biomes": [
+        "mirecap_grove"
+      ],
+      "description": "A tall fluted stipe supports a broad ochre-spotted cap and radially folded gills.",
+      "groups": {
+        "base": [
+          {
+            "id": "1",
+            "file": "parts/mirecap_tower/base/1.png",
+            "size": [
+              22,
+              66
+            ],
+            "anchor": [
+              11,
+              58
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  11,
+                  56
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "cap",
+                "at": [
+                  13,
+                  1
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/mirecap_tower/base/2.png",
+            "size": [
+              21,
+              72
+            ],
+            "anchor": [
+              12,
+              64
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  12,
+                  62
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "cap",
+                "at": [
+                  8,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "3",
+            "file": "parts/mirecap_tower/base/3.png",
+            "size": [
+              25,
+              61
+            ],
+            "anchor": [
+              11,
+              53
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  11,
+                  51
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "cap",
+                "at": [
+                  16,
+                  1
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "root_net": [
+          {
+            "id": "1",
+            "file": "parts/mirecap_tower/root_net/1.png",
+            "size": [
+              43,
+              23
+            ],
+            "anchor": [
+              24,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/mirecap_tower/root_net/2.png",
+            "size": [
+              46,
+              28
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "3",
+            "file": "parts/mirecap_tower/root_net/3.png",
+            "size": [
+              46,
+              24
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "cap": [
+          {
+            "id": "1",
+            "file": "parts/mirecap_tower/cap/1.png",
+            "size": [
+              67,
+              32
+            ],
+            "anchor": [
+              33,
+              18
+            ],
+            "sockets": [],
+            "organ": "cap",
+            "wind": {
+              "file": "wind_parts/mirecap_tower/cap_1.png",
+              "size": [
+                67,
+                32
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/mirecap_tower/cap/2.png",
+            "size": [
+              79,
+              30
+            ],
+            "anchor": [
+              39,
+              16
+            ],
+            "sockets": [],
+            "organ": "cap",
+            "wind": {
+              "file": "wind_parts/mirecap_tower/cap_2.png",
+              "size": [
+                79,
+                30
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/mirecap_tower/cap/3.png",
+            "size": [
+              71,
+              36
+            ],
+            "anchor": [
+              35,
+              22
+            ],
+            "sockets": [],
+            "organ": "cap",
+            "wind": {
+              "file": "wind_parts/mirecap_tower/cap_3.png",
+              "size": [
+                71,
+                36
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#3a3440",
+          "#65535c"
+        ],
+        [
+          "#3d3040",
+          "#693c49"
+        ]
+      ],
+      "wind_stiffness": 0.4,
+      "motion_medium": "wind"
+    },
+    "shelf_fungus_column": {
+      "id": "shelf_fungus_column",
+      "name": "Shelf-fungus column",
+      "biomes": [
+        "mirecap_grove"
+      ],
+      "description": "Bronze and ivory turkey-tail brackets ascend a split column of dark decaying wood.",
+      "groups": {
+        "base": [
+          {
+            "id": "1",
+            "file": "parts/shelf_fungus_column/base/1.png",
+            "size": [
+              18,
+              59
+            ],
+            "anchor": [
+              9,
+              52
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  9,
+                  50
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  7,
+                  41
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  10,
+                  34
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  9,
+                  26
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  7,
+                  18
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  11,
+                  7
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "top",
+                "at": [
+                  15,
+                  0
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/shelf_fungus_column/base/2.png",
+            "size": [
+              18,
+              66
+            ],
+            "anchor": [
+              9,
+              59
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  9,
+                  57
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  7,
+                  48
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  10,
+                  41
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  9,
+                  33
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  7,
+                  25
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  5,
+                  7
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "top",
+                "at": [
+                  9,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "3",
+            "file": "parts/shelf_fungus_column/base/3.png",
+            "size": [
+              20,
+              54
+            ],
+            "anchor": [
+              9,
+              47
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  9,
+                  45
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  7,
+                  36
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  10,
+                  29
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  9,
+                  21
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  7,
+                  13
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shelf",
+                "at": [
+                  14,
+                  7
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "top",
+                "at": [
+                  18,
+                  0
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "root_net": [
+          {
+            "id": "1",
+            "file": "parts/shelf_fungus_column/root_net/1.png",
+            "size": [
+              43,
+              23
+            ],
+            "anchor": [
+              24,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/shelf_fungus_column/root_net/2.png",
+            "size": [
+              46,
+              28
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "3",
+            "file": "parts/shelf_fungus_column/root_net/3.png",
+            "size": [
+              46,
+              24
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "shelf": [
+          {
+            "id": "1",
+            "file": "parts/shelf_fungus_column/shelf/1.png",
+            "size": [
+              23,
+              19
+            ],
+            "anchor": [
+              1,
+              12
+            ],
+            "sockets": [],
+            "organ": "shelf",
+            "wind": {
+              "file": "wind_parts/shelf_fungus_column/shelf_1.png",
+              "size": [
+                23,
+                19
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/shelf_fungus_column/shelf/2.png",
+            "size": [
+              27,
+              20
+            ],
+            "anchor": [
+              1,
+              13
+            ],
+            "sockets": [],
+            "organ": "shelf",
+            "wind": {
+              "file": "wind_parts/shelf_fungus_column/shelf_2.png",
+              "size": [
+                27,
+                20
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/shelf_fungus_column/shelf/3.png",
+            "size": [
+              31,
+              22
+            ],
+            "anchor": [
+              1,
+              14
+            ],
+            "sockets": [],
+            "organ": "shelf",
+            "wind": {
+              "file": "wind_parts/shelf_fungus_column/shelf_3.png",
+              "size": [
+                31,
+                22
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "top": [
+          {
+            "id": "1",
+            "file": "parts/shelf_fungus_column/top/1.png",
+            "size": [
+              19,
+              18
+            ],
+            "anchor": [
+              6,
+              10
+            ],
+            "sockets": [],
+            "organ": "top",
+            "wind": {
+              "file": "wind_parts/shelf_fungus_column/top_1.png",
+              "size": [
+                19,
+                18
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/shelf_fungus_column/top/2.png",
+            "size": [
+              20,
+              18
+            ],
+            "anchor": [
+              5,
+              11
+            ],
+            "sockets": [],
+            "organ": "top",
+            "wind": {
+              "file": "wind_parts/shelf_fungus_column/top_2.png",
+              "size": [
+                20,
+                18
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/shelf_fungus_column/top/3.png",
+            "size": [
+              22,
+              20
+            ],
+            "anchor": [
+              5,
+              13
+            ],
+            "sockets": [],
+            "organ": "top",
+            "wind": {
+              "file": "wind_parts/shelf_fungus_column/top_3.png",
+              "size": [
+                22,
+                20
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#302d38",
+          "#52404b"
+        ],
+        [
+          "#3c313c",
+          "#5c3e48"
+        ]
+      ],
+      "wind_stiffness": 0.4,
+      "motion_medium": "wind"
+    },
+    "glowing_stalk": {
+      "id": "glowing_stalk",
+      "name": "Glowing stalk",
+      "biomes": [
+        "mirecap_grove"
+      ],
+      "description": "A branching grey-green stipe bears luminous bell caps and trailing blue-green gills.",
+      "groups": {
+        "base": [
+          {
+            "id": "1",
+            "file": "parts/glowing_stalk/base/1.png",
+            "size": [
+              36,
+              64
+            ],
+            "anchor": [
+              17,
+              57
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  17,
+                  55
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  19,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  1,
+                  20
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  32,
+                  9
+                ],
+                "flip": true,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/glowing_stalk/base/2.png",
+            "size": [
+              38,
+              71
+            ],
+            "anchor": [
+              17,
+              64
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  17,
+                  62
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  13,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  1,
+                  25
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  34,
+                  16
+                ],
+                "flip": true,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "3",
+            "file": "parts/glowing_stalk/base/3.png",
+            "size": [
+              40,
+              60
+            ],
+            "anchor": [
+              17,
+              53
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  17,
+                  51
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  22,
+                  1
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  1,
+                  12
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "lantern",
+                "at": [
+                  36,
+                  5
+                ],
+                "flip": true,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "root_net": [
+          {
+            "id": "1",
+            "file": "parts/glowing_stalk/root_net/1.png",
+            "size": [
+              43,
+              23
+            ],
+            "anchor": [
+              24,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/glowing_stalk/root_net/2.png",
+            "size": [
+              46,
+              28
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "3",
+            "file": "parts/glowing_stalk/root_net/3.png",
+            "size": [
+              46,
+              24
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "lantern": [
+          {
+            "id": "1",
+            "file": "parts/glowing_stalk/lantern/1.png",
+            "size": [
+              32,
+              36
+            ],
+            "anchor": [
+              15,
+              21
+            ],
+            "sockets": [],
+            "organ": "lantern",
+            "wind": {
+              "file": "wind_parts/glowing_stalk/lantern_1.png",
+              "size": [
+                32,
+                36
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/glowing_stalk/lantern/2.png",
+            "size": [
+              38,
+              38
+            ],
+            "anchor": [
+              18,
+              23
+            ],
+            "sockets": [],
+            "organ": "lantern",
+            "wind": {
+              "file": "wind_parts/glowing_stalk/lantern_2.png",
+              "size": [
+                38,
+                38
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/glowing_stalk/lantern/3.png",
+            "size": [
+              44,
+              40
+            ],
+            "anchor": [
+              21,
+              25
+            ],
+            "sockets": [],
+            "organ": "lantern",
+            "wind": {
+              "file": "wind_parts/glowing_stalk/lantern_3.png",
+              "size": [
+                44,
+                40
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#252e39",
+          "#374654"
+        ],
+        [
+          "#20353c",
+          "#315658"
+        ]
+      ],
+      "wind_stiffness": 0.4,
+      "motion_medium": "wind"
+    },
+    "giant_kelp": {
+      "id": "giant_kelp",
+      "name": "Giant kelp",
+      "biomes": [
+        "kelp_isles",
+        "underwater"
+      ],
+      "description": "Ochre floats buoy a winding stipe. Broad olive blades unfurl from alternate nodes above a branching holdfast.",
+      "groups": {
+        "base": [
+          {
+            "id": "1",
+            "file": "parts/giant_kelp/base/1.png",
+            "size": [
+              13,
+              84
+            ],
+            "anchor": [
+              7,
+              78
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  7,
+                  76
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "plume",
+                "at": [
+                  5,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "blade",
+                "at": [
+                  3,
+                  61
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  5,
+                  48
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  10,
+                  36
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  9,
+                  22
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  4,
+                  9
+                ],
+                "flip": false,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/giant_kelp/base/2.png",
+            "size": [
+              13,
+              89
+            ],
+            "anchor": [
+              5,
+              83
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  5,
+                  81
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "plume",
+                "at": [
+                  7,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "blade",
+                "at": [
+                  9,
+                  66
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  7,
+                  53
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  2,
+                  41
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  3,
+                  27
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  8,
+                  14
+                ],
+                "flip": true,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "3",
+            "file": "parts/giant_kelp/base/3.png",
+            "size": [
+              13,
+              94
+            ],
+            "anchor": [
+              5,
+              88
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  5,
+                  86
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "plume",
+                "at": [
+                  7,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "blade",
+                "at": [
+                  9,
+                  71
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  7,
+                  58
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  2,
+                  46
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  3,
+                  32
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "blade",
+                "at": [
+                  8,
+                  19
+                ],
+                "flip": false,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "root_net": [
+          {
+            "id": "1",
+            "file": "parts/giant_kelp/root_net/1.png",
+            "size": [
+              38,
+              23
+            ],
+            "anchor": [
+              19,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/giant_kelp/root_net/2.png",
+            "size": [
+              45,
+              25
+            ],
+            "anchor": [
+              22,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "3",
+            "file": "parts/giant_kelp/root_net/3.png",
+            "size": [
+              38,
+              24
+            ],
+            "anchor": [
+              19,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "blade": [
+          {
+            "id": "1",
+            "file": "parts/giant_kelp/blade/1.png",
+            "size": [
+              23,
+              17
+            ],
+            "anchor": [
+              1,
+              12
+            ],
+            "sockets": [],
+            "organ": "blade",
+            "wind": {
+              "file": "wind_parts/giant_kelp/blade_1.png",
+              "size": [
+                29,
+                21
+              ],
+              "offset": [
+                0,
+                -3
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/giant_kelp/blade/2.png",
+            "size": [
+              27,
+              19
+            ],
+            "anchor": [
+              1,
+              14
+            ],
+            "sockets": [],
+            "organ": "blade",
+            "wind": {
+              "file": "wind_parts/giant_kelp/blade_2.png",
+              "size": [
+                33,
+                23
+              ],
+              "offset": [
+                0,
+                -3
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/giant_kelp/blade/3.png",
+            "size": [
+              31,
+              21
+            ],
+            "anchor": [
+              1,
+              16
+            ],
+            "sockets": [],
+            "organ": "blade",
+            "wind": {
+              "file": "wind_parts/giant_kelp/blade_3.png",
+              "size": [
+                37,
+                24
+              ],
+              "offset": [
+                0,
+                -3
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "plume": [
+          {
+            "id": "1",
+            "file": "parts/giant_kelp/plume/1.png",
+            "size": [
+              27,
+              20
+            ],
+            "anchor": [
+              13,
+              18
+            ],
+            "sockets": [],
+            "organ": "plume",
+            "wind": {
+              "file": "wind_parts/giant_kelp/plume_1.png",
+              "size": [
+                39,
+                21
+              ],
+              "offset": [
+                -6,
+                -1
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/giant_kelp/plume/2.png",
+            "size": [
+              35,
+              22
+            ],
+            "anchor": [
+              17,
+              20
+            ],
+            "sockets": [],
+            "organ": "plume",
+            "wind": {
+              "file": "wind_parts/giant_kelp/plume_2.png",
+              "size": [
+                47,
+                23
+              ],
+              "offset": [
+                -6,
+                -1
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/giant_kelp/plume/3.png",
+            "size": [
+              43,
+              24
+            ],
+            "anchor": [
+              21,
+              22
+            ],
+            "sockets": [],
+            "organ": "plume",
+            "wind": {
+              "file": "wind_parts/giant_kelp/plume_3.png",
+              "size": [
+                55,
+                25
+              ],
+              "offset": [
+                -6,
+                -1
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#293b3a",
+          "#455240"
+        ],
+        [
+          "#213c3b",
+          "#35594c"
+        ]
+      ],
+      "wind_stiffness": 1.45,
+      "motion_medium": "current"
+    },
+    "crystal_spires": {
+      "id": "crystal_spires",
+      "name": "Amethyst spires",
+      "biomes": [
+        "crystal_fields"
+      ],
+      "description": "A septum of dark host rock carries translucent amethyst prisms above a deeply embedded mineral vein.",
+      "groups": {
+        "base": [
+          {
+            "id": "1",
+            "file": "parts/crystal_spires/base/1.png",
+            "size": [
+              40,
+              22
+            ],
+            "anchor": [
+              18,
+              14
+            ],
+            "sockets": [
+              {
+                "group": "root_vein",
+                "at": [
+                  18,
+                  13
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spire",
+                "at": [
+                  18,
+                  8
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shard",
+                "at": [
+                  8,
+                  11
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shard",
+                "at": [
+                  27,
+                  11
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/crystal_spires/base/2.png",
+            "size": [
+              40,
+              22
+            ],
+            "anchor": [
+              18,
+              14
+            ],
+            "sockets": [
+              {
+                "group": "root_vein",
+                "at": [
+                  18,
+                  13
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spire",
+                "at": [
+                  18,
+                  8
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "shard",
+                "at": [
+                  8,
+                  11
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shard",
+                "at": [
+                  27,
+                  11
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "3",
+            "file": "parts/crystal_spires/base/3.png",
+            "size": [
+              40,
+              22
+            ],
+            "anchor": [
+              18,
+              14
+            ],
+            "sockets": [
+              {
+                "group": "root_vein",
+                "at": [
+                  18,
+                  13
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spire",
+                "at": [
+                  18,
+                  8
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "shard",
+                "at": [
+                  8,
+                  11
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "shard",
+                "at": [
+                  27,
+                  11
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "root_vein": [
+          {
+            "id": "1",
+            "file": "parts/crystal_spires/root_vein/1.png",
+            "size": [
+              40,
+              27
+            ],
+            "anchor": [
+              21,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/crystal_spires/root_vein/2.png",
+            "size": [
+              40,
+              27
+            ],
+            "anchor": [
+              21,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "3",
+            "file": "parts/crystal_spires/root_vein/3.png",
+            "size": [
+              40,
+              27
+            ],
+            "anchor": [
+              21,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "spire": [
+          {
+            "id": "1",
+            "file": "parts/crystal_spires/spire/1.png",
+            "size": [
+              32,
+              57
+            ],
+            "anchor": [
+              15,
+              55
+            ],
+            "sockets": [],
+            "organ": "spire",
+            "wind": {
+              "file": "wind_parts/crystal_spires/spire_1.png",
+              "size": [
+                32,
+                57
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/crystal_spires/spire/2.png",
+            "size": [
+              33,
+              61
+            ],
+            "anchor": [
+              15,
+              59
+            ],
+            "sockets": [],
+            "organ": "spire",
+            "wind": {
+              "file": "wind_parts/crystal_spires/spire_2.png",
+              "size": [
+                33,
+                61
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/crystal_spires/spire/3.png",
+            "size": [
+              34,
+              65
+            ],
+            "anchor": [
+              15,
+              63
+            ],
+            "sockets": [],
+            "organ": "spire",
+            "wind": {
+              "file": "wind_parts/crystal_spires/spire_3.png",
+              "size": [
+                34,
+                65
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "shard": [
+          {
+            "id": "1",
+            "file": "parts/crystal_spires/shard/1.png",
+            "size": [
+              16,
+              20
+            ],
+            "anchor": [
+              3,
+              19
+            ],
+            "sockets": [],
+            "organ": "shard",
+            "wind": {
+              "file": "wind_parts/crystal_spires/shard_1.png",
+              "size": [
+                16,
+                20
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/crystal_spires/shard/2.png",
+            "size": [
+              18,
+              23
+            ],
+            "anchor": [
+              3,
+              22
+            ],
+            "sockets": [],
+            "organ": "shard",
+            "wind": {
+              "file": "wind_parts/crystal_spires/shard_2.png",
+              "size": [
+                18,
+                23
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/crystal_spires/shard/3.png",
+            "size": [
+              21,
+              26
+            ],
+            "anchor": [
+              3,
+              25
+            ],
+            "sockets": [],
+            "organ": "shard",
+            "wind": {
+              "file": "wind_parts/crystal_spires/shard_3.png",
+              "size": [
+                21,
+                26
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#2a3445",
+          "#464754"
+        ],
+        [
+          "#292e49",
+          "#494567"
+        ]
+      ],
+      "wind_stiffness": 0,
+      "motion_medium": "light"
+    },
+    "frost_glass_tree": {
+      "id": "frost_glass_tree",
+      "name": "Frost-glass tree",
+      "biomes": [
+        "crystal_fields"
+      ],
+      "description": "An icy, angular crown grows from a silver bole. Glass needles catch a narrow line of light at their tips.",
+      "groups": {
+        "base": [
+          {
+            "id": "1",
+            "file": "parts/frost_glass_tree/base/1.png",
+            "size": [
+              44,
+              68
+            ],
+            "anchor": [
+              18,
+              62
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  18,
+                  60
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "point",
+                "at": [
+                  17,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  0,
+                  25
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  7,
+                  38
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  43,
+                  17
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  31,
+                  31
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  2,
+                  5
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  10,
+                  19
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  30,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  22,
+                  8
+                ],
+                "flip": false,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/frost_glass_tree/base/2.png",
+            "size": [
+              44,
+              70
+            ],
+            "anchor": [
+              18,
+              64
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  18,
+                  62
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "point",
+                "at": [
+                  18,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  0,
+                  26
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  7,
+                  40
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  43,
+                  19
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  31,
+                  33
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  2,
+                  7
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  10,
+                  21
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  30,
+                  2
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  22,
+                  10
+                ],
+                "flip": false,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "3",
+            "file": "parts/frost_glass_tree/base/3.png",
+            "size": [
+              45,
+              72
+            ],
+            "anchor": [
+              19,
+              66
+            ],
+            "sockets": [
+              {
+                "group": "root_net",
+                "at": [
+                  19,
+                  64
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "point",
+                "at": [
+                  20,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  27
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  8,
+                  42
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  44,
+                  21
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  32,
+                  35
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  3,
+                  9
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  11,
+                  23
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  31,
+                  4
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "point",
+                "at": [
+                  23,
+                  12
+                ],
+                "flip": false,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "root_net": [
+          {
+            "id": "1",
+            "file": "parts/frost_glass_tree/root_net/1.png",
+            "size": [
+              34,
+              23
+            ],
+            "anchor": [
+              20,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/frost_glass_tree/root_net/2.png",
+            "size": [
+              36,
+              28
+            ],
+            "anchor": [
+              21,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "3",
+            "file": "parts/frost_glass_tree/root_net/3.png",
+            "size": [
+              34,
+              24
+            ],
+            "anchor": [
+              19,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "spray": [
+          {
+            "id": "1",
+            "file": "parts/frost_glass_tree/spray/1.png",
+            "size": [
+              20,
+              19
+            ],
+            "anchor": [
+              2,
+              16
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/frost_glass_tree/spray_1.png",
+              "size": [
+                20,
+                19
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/frost_glass_tree/spray/2.png",
+            "size": [
+              24,
+              21
+            ],
+            "anchor": [
+              2,
+              18
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/frost_glass_tree/spray_2.png",
+              "size": [
+                24,
+                21
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/frost_glass_tree/spray/3.png",
+            "size": [
+              28,
+              23
+            ],
+            "anchor": [
+              2,
+              20
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/frost_glass_tree/spray_3.png",
+              "size": [
+                28,
+                23
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "point": [
+          {
+            "id": "1",
+            "file": "parts/frost_glass_tree/point/1.png",
+            "size": [
+              15,
+              22
+            ],
+            "anchor": [
+              2,
+              20
+            ],
+            "sockets": [],
+            "organ": "point",
+            "wind": {
+              "file": "wind_parts/frost_glass_tree/point_1.png",
+              "size": [
+                15,
+                22
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/frost_glass_tree/point/2.png",
+            "size": [
+              19,
+              24
+            ],
+            "anchor": [
+              2,
+              22
+            ],
+            "sockets": [],
+            "organ": "point",
+            "wind": {
+              "file": "wind_parts/frost_glass_tree/point_2.png",
+              "size": [
+                19,
+                24
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "3",
+            "file": "parts/frost_glass_tree/point/3.png",
+            "size": [
+              23,
+              26
+            ],
+            "anchor": [
+              2,
+              24
+            ],
+            "sockets": [],
+            "organ": "point",
+            "wind": {
+              "file": "wind_parts/frost_glass_tree/point_3.png",
+              "size": [
+                23,
+                26
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#2d3b4c",
+          "#405664"
+        ],
+        [
+          "#263c51",
+          "#365368"
+        ]
+      ],
+      "wind_stiffness": 0.25,
+      "motion_medium": "wind"
+    },
+    "strangler_fig": {
+      "id": "strangler_fig",
+      "name": "Strangler fig",
+      "biomes": [
+        "thornvine_jungle"
+      ],
+      "description": "Interwoven fig trunks form tall windows between pillars of aerial roots.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/strangler_fig/base/0.png",
+            "size": [
+              60,
+              73
+            ],
+            "anchor": [
+              32,
+              67
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  32,
+                  67
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  22
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  10,
+                  8
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  50,
+                  9
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  58,
+                  22
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/strangler_fig/base/1.png",
+            "size": [
+              61,
+              77
+            ],
+            "anchor": [
+              27,
+              71
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  27,
+                  71
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  22
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  11,
+                  9
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  29,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  50,
+                  10
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  59,
+                  22
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/strangler_fig/base/2.png",
+            "size": [
+              62,
+              82
+            ],
+            "anchor": [
+              23,
+              76
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  23,
+                  76
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  22
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  12,
+                  10
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  31,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  50,
+                  11
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  60,
+                  22
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/strangler_fig/roots/0.png",
+            "size": [
+              63,
+              32
+            ],
+            "anchor": [
+              31,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/strangler_fig/roots/1.png",
+            "size": [
+              68,
+              32
+            ],
+            "anchor": [
+              34,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/strangler_fig/roots/2.png",
+            "size": [
+              63,
+              32
+            ],
+            "anchor": [
+              29,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/strangler_fig/crown/0.png",
+            "size": [
+              43,
+              26
+            ],
+            "anchor": [
+              20,
+              16
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/strangler_fig/crown_0.png",
+              "size": [
+                49,
+                26
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/strangler_fig/crown/1.png",
+            "size": [
+              45,
+              26
+            ],
+            "anchor": [
+              22,
+              16
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/strangler_fig/crown_1.png",
+              "size": [
+                55,
+                26
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/strangler_fig/crown/2.png",
+            "size": [
+              47,
+              26
+            ],
+            "anchor": [
+              24,
+              16
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/strangler_fig/crown_2.png",
+              "size": [
+                54,
+                26
+              ],
+              "offset": [
+                -5,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#302f32",
+          "#50423d"
+        ],
+        [
+          "#243c3b",
+          "#355449"
+        ]
+      ],
+      "wind_stiffness": 0.6,
+      "motion_medium": "wind"
+    },
+    "vine_draped_canopy": {
+      "id": "vine_draped_canopy",
+      "name": "Vine-draped canopy tree",
+      "biomes": [
+        "thornvine_jungle"
+      ],
+      "description": "A spreading forest roof carries looping cable vines and pointed leaves.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/vine_draped_canopy/base/0.png",
+            "size": [
+              70,
+              86
+            ],
+            "anchor": [
+              39,
+              80
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  39,
+                  80
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "liana",
+                "at": [
+                  5,
+                  22
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  15
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  18,
+                  11
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  14,
+                  4
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  33,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  51,
+                  12
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  55,
+                  5
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  64,
+                  21
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  68,
+                  14
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/vine_draped_canopy/base/1.png",
+            "size": [
+              71,
+              90
+            ],
+            "anchor": [
+              34,
+              84
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  34,
+                  84
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "liana",
+                "at": [
+                  5,
+                  22
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  15
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  19,
+                  12
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  15,
+                  5
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  35,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  51,
+                  13
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  55,
+                  6
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  65,
+                  21
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  69,
+                  14
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/vine_draped_canopy/base/2.png",
+            "size": [
+              72,
+              95
+            ],
+            "anchor": [
+              30,
+              89
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  30,
+                  89
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "liana",
+                "at": [
+                  5,
+                  22
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  15
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  20,
+                  13
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  16,
+                  6
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  37,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  51,
+                  14
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  55,
+                  7
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "liana",
+                "at": [
+                  66,
+                  21
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  70,
+                  14
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/vine_draped_canopy/roots/0.png",
+            "size": [
+              64,
+              25
+            ],
+            "anchor": [
+              34,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/vine_draped_canopy/roots/1.png",
+            "size": [
+              52,
+              28
+            ],
+            "anchor": [
+              26,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/vine_draped_canopy/roots/2.png",
+            "size": [
+              55,
+              26
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/vine_draped_canopy/crown/0.png",
+            "size": [
+              51,
+              19
+            ],
+            "anchor": [
+              24,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/vine_draped_canopy/crown_0.png",
+              "size": [
+                58,
+                19
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/vine_draped_canopy/crown/1.png",
+            "size": [
+              55,
+              18
+            ],
+            "anchor": [
+              27,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/vine_draped_canopy/crown_1.png",
+              "size": [
+                63,
+                18
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/vine_draped_canopy/crown/2.png",
+            "size": [
+              57,
+              17
+            ],
+            "anchor": [
+              29,
+              10
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/vine_draped_canopy/crown_2.png",
+              "size": [
+                63,
+                17
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "liana": [
+          {
+            "id": "0",
+            "file": "parts/vine_draped_canopy/liana/0.png",
+            "size": [
+              23,
+              30
+            ],
+            "anchor": [
+              10,
+              0
+            ],
+            "sockets": [],
+            "organ": "liana",
+            "wind": {
+              "file": "wind_parts/vine_draped_canopy/liana_0.png",
+              "size": [
+                36,
+                30
+              ],
+              "offset": [
+                -9,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/vine_draped_canopy/liana/1.png",
+            "size": [
+              23,
+              34
+            ],
+            "anchor": [
+              10,
+              0
+            ],
+            "sockets": [],
+            "organ": "liana",
+            "wind": {
+              "file": "wind_parts/vine_draped_canopy/liana_1.png",
+              "size": [
+                36,
+                34
+              ],
+              "offset": [
+                -9,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/vine_draped_canopy/liana/2.png",
+            "size": [
+              23,
+              38
+            ],
+            "anchor": [
+              10,
+              0
+            ],
+            "sockets": [],
+            "organ": "liana",
+            "wind": {
+              "file": "wind_parts/vine_draped_canopy/liana_2.png",
+              "size": [
+                36,
+                38
+              ],
+              "offset": [
+                -9,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#2c3535",
+          "#464c44"
+        ],
+        [
+          "#1e383b",
+          "#2e544b"
+        ]
+      ],
+      "wind_stiffness": 1,
+      "motion_medium": "wind"
+    },
+    "coconut_palm": {
+      "id": "coconut_palm",
+      "name": "Coconut palm",
+      "biomes": [
+        "desert_oases",
+        "beaches",
+        "kelp_isles"
+      ],
+      "description": "A bowed ringed trunk supports drooping feather fronds and a cluster of coconuts.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/coconut_palm/base/0.png",
+            "size": [
+              24,
+              70
+            ],
+            "anchor": [
+              19,
+              63
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  19,
+                  63
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "high_frond",
+                "at": [
+                  6,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "frond",
+                "at": [
+                  6,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "low_frond",
+                "at": [
+                  6,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "high_frond",
+                "at": [
+                  6,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "frond",
+                "at": [
+                  6,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "low_frond",
+                "at": [
+                  6,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spear",
+                "at": [
+                  6,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/coconut_palm/base/1.png",
+            "size": [
+              22,
+              74
+            ],
+            "anchor": [
+              6,
+              67
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  6,
+                  67
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "high_frond",
+                "at": [
+                  15,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "frond",
+                "at": [
+                  15,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "low_frond",
+                "at": [
+                  15,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "high_frond",
+                "at": [
+                  15,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "frond",
+                "at": [
+                  15,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "low_frond",
+                "at": [
+                  15,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spear",
+                "at": [
+                  15,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/coconut_palm/base/2.png",
+            "size": [
+              32,
+              66
+            ],
+            "anchor": [
+              6,
+              59
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  6,
+                  59
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "high_frond",
+                "at": [
+                  25,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "frond",
+                "at": [
+                  25,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "low_frond",
+                "at": [
+                  25,
+                  1
+                ],
+                "flip": true,
+                "behind": true
+              },
+              {
+                "group": "high_frond",
+                "at": [
+                  25,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "frond",
+                "at": [
+                  25,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "low_frond",
+                "at": [
+                  25,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "spear",
+                "at": [
+                  25,
+                  1
+                ],
+                "flip": false,
+                "behind": true
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/coconut_palm/roots/0.png",
+            "size": [
+              43,
+              28
+            ],
+            "anchor": [
+              20,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/coconut_palm/roots/1.png",
+            "size": [
+              47,
+              27
+            ],
+            "anchor": [
+              23,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/coconut_palm/roots/2.png",
+            "size": [
+              41,
+              27
+            ],
+            "anchor": [
+              19,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "high_frond": [
+          {
+            "id": "0",
+            "file": "parts/coconut_palm/high_frond/0.png",
+            "size": [
+              35,
+              30
+            ],
+            "anchor": [
+              1,
+              29
+            ],
+            "sockets": [],
+            "organ": "high_frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/high_frond_0.png",
+              "size": [
+                43,
+                30
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/coconut_palm/high_frond/1.png",
+            "size": [
+              38,
+              27
+            ],
+            "anchor": [
+              1,
+              25
+            ],
+            "sockets": [],
+            "organ": "high_frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/high_frond_1.png",
+              "size": [
+                46,
+                27
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/coconut_palm/high_frond/2.png",
+            "size": [
+              41,
+              29
+            ],
+            "anchor": [
+              1,
+              27
+            ],
+            "sockets": [],
+            "organ": "high_frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/high_frond_2.png",
+              "size": [
+                49,
+                29
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "frond": [
+          {
+            "id": "0",
+            "file": "parts/coconut_palm/frond/0.png",
+            "size": [
+              50,
+              21
+            ],
+            "anchor": [
+              0,
+              15
+            ],
+            "sockets": [],
+            "organ": "frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/frond_0.png",
+              "size": [
+                58,
+                22
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/coconut_palm/frond/1.png",
+            "size": [
+              55,
+              19
+            ],
+            "anchor": [
+              0,
+              13
+            ],
+            "sockets": [],
+            "organ": "frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/frond_1.png",
+              "size": [
+                63,
+                20
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/coconut_palm/frond/2.png",
+            "size": [
+              60,
+              20
+            ],
+            "anchor": [
+              0,
+              14
+            ],
+            "sockets": [],
+            "organ": "frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/frond_2.png",
+              "size": [
+                68,
+                21
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "low_frond": [
+          {
+            "id": "0",
+            "file": "parts/coconut_palm/low_frond/0.png",
+            "size": [
+              28,
+              30
+            ],
+            "anchor": [
+              0,
+              1
+            ],
+            "sockets": [],
+            "organ": "low_frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/low_frond_0.png",
+              "size": [
+                36,
+                32
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/coconut_palm/low_frond/1.png",
+            "size": [
+              31,
+              26
+            ],
+            "anchor": [
+              0,
+              1
+            ],
+            "sockets": [],
+            "organ": "low_frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/low_frond_1.png",
+              "size": [
+                39,
+                27
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/coconut_palm/low_frond/2.png",
+            "size": [
+              33,
+              29
+            ],
+            "anchor": [
+              0,
+              1
+            ],
+            "sockets": [],
+            "organ": "low_frond",
+            "wind": {
+              "file": "wind_parts/coconut_palm/low_frond_2.png",
+              "size": [
+                41,
+                30
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "spear": [
+          {
+            "id": "0",
+            "file": "parts/coconut_palm/spear/0.png",
+            "size": [
+              7,
+              19
+            ],
+            "anchor": [
+              1,
+              18
+            ],
+            "sockets": [],
+            "organ": "spear",
+            "wind": {
+              "file": "wind_parts/coconut_palm/spear_0.png",
+              "size": [
+                10,
+                19
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/coconut_palm/spear/1.png",
+            "size": [
+              7,
+              21
+            ],
+            "anchor": [
+              1,
+              20
+            ],
+            "sockets": [],
+            "organ": "spear",
+            "wind": {
+              "file": "wind_parts/coconut_palm/spear_1.png",
+              "size": [
+                11,
+                21
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/coconut_palm/spear/2.png",
+            "size": [
+              8,
+              23
+            ],
+            "anchor": [
+              1,
+              22
+            ],
+            "sockets": [],
+            "organ": "spear",
+            "wind": {
+              "file": "wind_parts/coconut_palm/spear_2.png",
+              "size": [
+                12,
+                23
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#493d3c",
+          "#705745"
+        ],
+        [
+          "#243d40",
+          "#34594e"
+        ]
+      ],
+      "wind_stiffness": 1,
+      "motion_medium": "wind"
+    },
+    "elder_giant": {
+      "id": "elder_giant",
+      "name": "Elder giant",
+      "biomes": [
+        "elder_canopy"
+      ],
+      "description": "A towering fluted bole spreads into deep buttresses and a broad tiered crown.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/elder_giant/base/0.png",
+            "size": [
+              73,
+              107
+            ],
+            "anchor": [
+              40,
+              100
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  40,
+                  100
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  34
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  70,
+                  33
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  12,
+                  14
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  56,
+                  10
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  36,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/elder_giant/base/1.png",
+            "size": [
+              73,
+              111
+            ],
+            "anchor": [
+              35,
+              104
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  35,
+                  104
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  34
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  71,
+                  34
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  14,
+                  14
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  56,
+                  11
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  37,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/elder_giant/base/2.png",
+            "size": [
+              75,
+              116
+            ],
+            "anchor": [
+              32,
+              109
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  32,
+                  109
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  2,
+                  34
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  73,
+                  35
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  17,
+                  14
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  57,
+                  12
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  39,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/elder_giant/roots/0.png",
+            "size": [
+              79,
+              32
+            ],
+            "anchor": [
+              37,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/elder_giant/roots/1.png",
+            "size": [
+              86,
+              32
+            ],
+            "anchor": [
+              43,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/elder_giant/roots/2.png",
+            "size": [
+              77,
+              32
+            ],
+            "anchor": [
+              38,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/elder_giant/crown/0.png",
+            "size": [
+              56,
+              30
+            ],
+            "anchor": [
+              26,
+              19
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/elder_giant/crown_0.png",
+              "size": [
+                65,
+                30
+              ],
+              "offset": [
+                -6,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/elder_giant/crown/1.png",
+            "size": [
+              58,
+              30
+            ],
+            "anchor": [
+              29,
+              19
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/elder_giant/crown_1.png",
+              "size": [
+                65,
+                30
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/elder_giant/crown/2.png",
+            "size": [
+              61,
+              29
+            ],
+            "anchor": [
+              31,
+              18
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/elder_giant/crown_2.png",
+              "size": [
+                68,
+                29
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#343437",
+          "#574b41"
+        ],
+        [
+          "#243c3c",
+          "#36584c"
+        ]
+      ],
+      "wind_stiffness": 0.6,
+      "motion_medium": "wind"
+    },
+    "mossy_understorey": {
+      "id": "mossy_understorey",
+      "name": "Mossy understorey tree",
+      "biomes": [
+        "elder_canopy"
+      ],
+      "description": "A low crooked trunk supports ferny boughs and pendant curtains of beard moss.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/mossy_understorey/base/0.png",
+            "size": [
+              40,
+              36
+            ],
+            "anchor": [
+              21,
+              30
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  21,
+                  30
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "beard",
+                "at": [
+                  5,
+                  17
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  10
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  11,
+                  0
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "beard",
+                "at": [
+                  22,
+                  10
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  26,
+                  3
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  38,
+                  10
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/mossy_understorey/base/1.png",
+            "size": [
+              40,
+              40
+            ],
+            "anchor": [
+              16,
+              34
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  16,
+                  34
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "beard",
+                "at": [
+                  5,
+                  17
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  10
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  12,
+                  1
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "beard",
+                "at": [
+                  24,
+                  10
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  28,
+                  3
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  38,
+                  11
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/mossy_understorey/base/2.png",
+            "size": [
+              40,
+              45
+            ],
+            "anchor": [
+              12,
+              39
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  12,
+                  39
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "beard",
+                "at": [
+                  5,
+                  17
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  10
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  13,
+                  2
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "beard",
+                "at": [
+                  26,
+                  10
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  30,
+                  3
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  38,
+                  12
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/mossy_understorey/roots/0.png",
+            "size": [
+              61,
+              28
+            ],
+            "anchor": [
+              30,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/mossy_understorey/roots/1.png",
+            "size": [
+              59,
+              29
+            ],
+            "anchor": [
+              31,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/mossy_understorey/roots/2.png",
+            "size": [
+              59,
+              23
+            ],
+            "anchor": [
+              28,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/mossy_understorey/crown/0.png",
+            "size": [
+              27,
+              18
+            ],
+            "anchor": [
+              12,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/mossy_understorey/crown_0.png",
+              "size": [
+                34,
+                18
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/mossy_understorey/crown/1.png",
+            "size": [
+              30,
+              18
+            ],
+            "anchor": [
+              14,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/mossy_understorey/crown_1.png",
+              "size": [
+                41,
+                18
+              ],
+              "offset": [
+                -6,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/mossy_understorey/crown/2.png",
+            "size": [
+              31,
+              18
+            ],
+            "anchor": [
+              16,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/mossy_understorey/crown_2.png",
+              "size": [
+                39,
+                18
+              ],
+              "offset": [
+                -5,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "beard": [
+          {
+            "id": "0",
+            "file": "parts/mossy_understorey/beard/0.png",
+            "size": [
+              19,
+              19
+            ],
+            "anchor": [
+              9,
+              0
+            ],
+            "sockets": [],
+            "organ": "beard",
+            "wind": {
+              "file": "wind_parts/mossy_understorey/beard_0.png",
+              "size": [
+                37,
+                19
+              ],
+              "offset": [
+                -9,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/mossy_understorey/beard/1.png",
+            "size": [
+              19,
+              21
+            ],
+            "anchor": [
+              9,
+              0
+            ],
+            "sockets": [],
+            "organ": "beard",
+            "wind": {
+              "file": "wind_parts/mossy_understorey/beard_1.png",
+              "size": [
+                37,
+                21
+              ],
+              "offset": [
+                -9,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/mossy_understorey/beard/2.png",
+            "size": [
+              19,
+              22
+            ],
+            "anchor": [
+              9,
+              0
+            ],
+            "sockets": [],
+            "organ": "beard",
+            "wind": {
+              "file": "wind_parts/mossy_understorey/beard_2.png",
+              "size": [
+                37,
+                22
+              ],
+              "offset": [
+                -9,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#393536",
+          "#574c43"
+        ],
+        [
+          "#31413b",
+          "#4a5946"
+        ]
+      ],
+      "wind_stiffness": 1,
+      "motion_medium": "wind"
+    },
+    "blossom_tree": {
+      "id": "blossom_tree",
+      "name": "Blossom tree",
+      "biomes": [
+        "flower_meadows"
+      ],
+      "description": "Dark crooked boughs carry sprays of pink, apricot and cream blossom.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/blossom_tree/base/0.png",
+            "size": [
+              54,
+              51
+            ],
+            "anchor": [
+              30,
+              45
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  30,
+                  45
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  17
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  10,
+                  2
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  25,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  45,
+                  5
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  52,
+                  16
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/blossom_tree/base/1.png",
+            "size": [
+              55,
+              55
+            ],
+            "anchor": [
+              25,
+              49
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  25,
+                  49
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  17
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  11,
+                  3
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  45,
+                  6
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  53,
+                  16
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/blossom_tree/base/2.png",
+            "size": [
+              56,
+              60
+            ],
+            "anchor": [
+              21,
+              54
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  21,
+                  54
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  17
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  12,
+                  4
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  29,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  45,
+                  7
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  54,
+                  16
+                ],
+                "flip": false,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/blossom_tree/roots/0.png",
+            "size": [
+              46,
+              28
+            ],
+            "anchor": [
+              21,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/blossom_tree/roots/1.png",
+            "size": [
+              51,
+              27
+            ],
+            "anchor": [
+              25,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/blossom_tree/roots/2.png",
+            "size": [
+              45,
+              27
+            ],
+            "anchor": [
+              21,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/blossom_tree/crown/0.png",
+            "size": [
+              32,
+              23
+            ],
+            "anchor": [
+              14,
+              14
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/blossom_tree/crown_0.png",
+              "size": [
+                40,
+                24
+              ],
+              "offset": [
+                -6,
+                -1
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/blossom_tree/crown/1.png",
+            "size": [
+              35,
+              23
+            ],
+            "anchor": [
+              17,
+              14
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/blossom_tree/crown_1.png",
+              "size": [
+                44,
+                23
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/blossom_tree/crown/2.png",
+            "size": [
+              36,
+              24
+            ],
+            "anchor": [
+              19,
+              15
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/blossom_tree/crown_2.png",
+              "size": [
+                46,
+                24
+              ],
+              "offset": [
+                -5,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#39303c",
+          "#61474d"
+        ],
+        [
+          "#693e55",
+          "#94596c"
+        ]
+      ],
+      "wind_stiffness": 1,
+      "motion_medium": "wind"
+    },
+    "black_mangrove": {
+      "id": "black_mangrove",
+      "name": "Black mangrove",
+      "biomes": [
+        "sunken_mangroves"
+      ],
+      "description": "Broad dark wood supports silver-backed leaves above a fan of breathing roots.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/black_mangrove/base/0.png",
+            "size": [
+              48,
+              46
+            ],
+            "anchor": [
+              29,
+              40
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  29,
+                  40
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  13
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  11,
+                  1
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  46,
+                  10
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/black_mangrove/base/1.png",
+            "size": [
+              48,
+              50
+            ],
+            "anchor": [
+              24,
+              44
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  24,
+                  44
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  13
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  12,
+                  2
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  29,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  46,
+                  11
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/black_mangrove/base/2.png",
+            "size": [
+              48,
+              55
+            ],
+            "anchor": [
+              20,
+              49
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  20,
+                  49
+                ],
+                "flip": false,
+                "behind": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  13
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  13,
+                  3
+                ],
+                "flip": true,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  31,
+                  0
+                ],
+                "flip": false,
+                "behind": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  46,
+                  12
+                ],
+                "flip": true,
+                "behind": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/black_mangrove/roots/0.png",
+            "size": [
+              74,
+              25
+            ],
+            "anchor": [
+              36,
+              4
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/black_mangrove/roots/1.png",
+            "size": [
+              74,
+              26
+            ],
+            "anchor": [
+              40,
+              5
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/black_mangrove/roots/2.png",
+            "size": [
+              76,
+              31
+            ],
+            "anchor": [
+              36,
+              6
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/black_mangrove/crown/0.png",
+            "size": [
+              37,
+              19
+            ],
+            "anchor": [
+              17,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/black_mangrove/crown_0.png",
+              "size": [
+                43,
+                19
+              ],
+              "offset": [
+                -4,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/black_mangrove/crown/1.png",
+            "size": [
+              40,
+              18
+            ],
+            "anchor": [
+              19,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/black_mangrove/crown_1.png",
+              "size": [
+                51,
+                18
+              ],
+              "offset": [
+                -5,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/black_mangrove/crown/2.png",
+            "size": [
+              41,
+              17
+            ],
+            "anchor": [
+              21,
+              10
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/black_mangrove/crown_2.png",
+              "size": [
+                49,
+                18
+              ],
+              "offset": [
+                -5,
+                -1
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#273336",
+          "#414744"
+        ],
+        [
+          "#243d3c",
+          "#34564a"
+        ]
+      ],
+      "wind_stiffness": 1,
+      "motion_medium": "wind"
+    },
+    "charred_snag": {
+      "id": "charred_snag",
+      "name": "Charred snag",
+      "biomes": [
+        "cinderwaste",
+        "cloud_sea"
+      ],
+      "description": "A split fire-blackened snag with a bared charcoal heart.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/charred_snag/base/0.png",
+            "size": [
+              42,
+              66
+            ],
+            "anchor": [
+              19,
+              58
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  19,
+                  58
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  15
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  41,
+                  14
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/charred_snag/base/1.png",
+            "size": [
+              42,
+              67
+            ],
+            "anchor": [
+              18,
+              59
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  18,
+                  59
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  16
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  41,
+                  15
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/charred_snag/base/2.png",
+            "size": [
+              42,
+              69
+            ],
+            "anchor": [
+              17,
+              61
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  17,
+                  61
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  18
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  41,
+                  17
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/charred_snag/roots/0.png",
+            "size": [
+              57,
+              27
+            ],
+            "anchor": [
+              28,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/charred_snag/roots/1.png",
+            "size": [
+              51,
+              27
+            ],
+            "anchor": [
+              28,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/charred_snag/roots/2.png",
+            "size": [
+              51,
+              27
+            ],
+            "anchor": [
+              25,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "spray": [
+          {
+            "id": "0",
+            "file": "parts/charred_snag/spray/0.png",
+            "size": [
+              17,
+              19
+            ],
+            "anchor": [
+              1,
+              17
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/charred_snag/spray_0.png",
+              "size": [
+                18,
+                19
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/charred_snag/spray/1.png",
+            "size": [
+              17,
+              20
+            ],
+            "anchor": [
+              1,
+              18
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/charred_snag/spray_1.png",
+              "size": [
+                18,
+                20
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/charred_snag/spray/2.png",
+            "size": [
+              17,
+              21
+            ],
+            "anchor": [
+              1,
+              19
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/charred_snag/spray_2.png",
+              "size": [
+                18,
+                21
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#23242c",
+          "#39363b"
+        ],
+        [
+          "#36343b",
+          "#52474a"
+        ]
+      ],
+      "wind_stiffness": 0.35,
+      "motion_medium": "wind"
+    },
+    "ember_veined_tree": {
+      "id": "ember_veined_tree",
+      "name": "Ember-veined dead tree",
+      "biomes": [
+        "cinderwaste",
+        "cloud_sea"
+      ],
+      "description": "Hot furrows run into claws of scorched wood.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/ember_veined_tree/base/0.png",
+            "size": [
+              52,
+              71
+            ],
+            "anchor": [
+              26,
+              63
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  26,
+                  63
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  9
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  49,
+                  22
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  35,
+                  3
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base",
+            "wind": {
+              "file": "wind_parts/ember_veined_tree/base_0.png",
+              "size": [
+                52,
+                71
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/ember_veined_tree/base/1.png",
+            "size": [
+              51,
+              72
+            ],
+            "anchor": [
+              25,
+              64
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  25,
+                  64
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  9
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  49,
+                  23
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  35,
+                  3
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base",
+            "wind": {
+              "file": "wind_parts/ember_veined_tree/base_1.png",
+              "size": [
+                51,
+                72
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/ember_veined_tree/base/2.png",
+            "size": [
+              51,
+              73
+            ],
+            "anchor": [
+              24,
+              65
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  24,
+                  65
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  9
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  49,
+                  24
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  35,
+                  3
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base",
+            "wind": {
+              "file": "wind_parts/ember_veined_tree/base_2.png",
+              "size": [
+                51,
+                73
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/ember_veined_tree/roots/0.png",
+            "size": [
+              56,
+              29
+            ],
+            "anchor": [
+              28,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/ember_veined_tree/roots/1.png",
+            "size": [
+              52,
+              29
+            ],
+            "anchor": [
+              28,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/ember_veined_tree/roots/2.png",
+            "size": [
+              49,
+              29
+            ],
+            "anchor": [
+              25,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "spray": [
+          {
+            "id": "0",
+            "file": "parts/ember_veined_tree/spray/0.png",
+            "size": [
+              17,
+              20
+            ],
+            "anchor": [
+              1,
+              17
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/ember_veined_tree/spray_0.png",
+              "size": [
+                18,
+                20
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/ember_veined_tree/spray/1.png",
+            "size": [
+              18,
+              21
+            ],
+            "anchor": [
+              1,
+              18
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/ember_veined_tree/spray_1.png",
+              "size": [
+                19,
+                21
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/ember_veined_tree/spray/2.png",
+            "size": [
+              19,
+              22
+            ],
+            "anchor": [
+              1,
+              19
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/ember_veined_tree/spray_2.png",
+              "size": [
+                20,
+                22
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#29232e",
+          "#423039"
+        ],
+        [
+          "#733e40",
+          "#a74538"
+        ]
+      ],
+      "wind_stiffness": 0.35,
+      "motion_medium": "wind"
+    },
+    "savanna_baobab": {
+      "id": "savanna_baobab",
+      "name": "Goldgrass baobab",
+      "biomes": [
+        "goldgrass_savanna"
+      ],
+      "description": "A water-swollen trunk divides beneath a high, sparse crown of palmate leaves.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/savanna_baobab/base/0.png",
+            "size": [
+              69,
+              89
+            ],
+            "anchor": [
+              35,
+              81
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  35,
+                  81
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  19
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  13,
+                  4
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  23,
+                  1
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  39,
+                  3
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  53,
+                  9
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  67,
+                  12
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/savanna_baobab/base/1.png",
+            "size": [
+              71,
+              90
+            ],
+            "anchor": [
+              34,
+              82
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  34,
+                  82
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  16
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  14,
+                  5
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  25,
+                  6
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  39,
+                  0
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  54,
+                  10
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  69,
+                  17
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/savanna_baobab/base/2.png",
+            "size": [
+              73,
+              94
+            ],
+            "anchor": [
+              33,
+              86
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  33,
+                  86
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  16
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  15,
+                  9
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  14
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  39,
+                  0
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  55,
+                  14
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  71,
+                  25
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/savanna_baobab/roots/0.png",
+            "size": [
+              78,
+              33
+            ],
+            "anchor": [
+              41,
+              5
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/savanna_baobab/roots/1.png",
+            "size": [
+              77,
+              33
+            ],
+            "anchor": [
+              41,
+              5
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/savanna_baobab/roots/2.png",
+            "size": [
+              74,
+              33
+            ],
+            "anchor": [
+              38,
+              5
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/savanna_baobab/crown/0.png",
+            "size": [
+              47,
+              26
+            ],
+            "anchor": [
+              22,
+              23
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/savanna_baobab/crown_0.png",
+              "size": [
+                48,
+                26
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/savanna_baobab/crown/1.png",
+            "size": [
+              44,
+              27
+            ],
+            "anchor": [
+              20,
+              24
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/savanna_baobab/crown_1.png",
+              "size": [
+                46,
+                27
+              ],
+              "offset": [
+                -1,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/savanna_baobab/crown/2.png",
+            "size": [
+              48,
+              28
+            ],
+            "anchor": [
+              20,
+              25
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/savanna_baobab/crown_2.png",
+              "size": [
+                50,
+                28
+              ],
+              "offset": [
+                -1,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#413a3f",
+          "#655052"
+        ],
+        [
+          "#39443a",
+          "#4d603c"
+        ]
+      ],
+      "wind_stiffness": 0.6,
+      "motion_medium": "wind"
+    },
+    "salt_crusted_tree": {
+      "id": "salt_crusted_tree",
+      "name": "Salt-crusted dead tree",
+      "biomes": [
+        "saltglass_flats"
+      ],
+      "description": "Bleached crooked wood carries crystalline shelves of salt.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/salt_crusted_tree/base/0.png",
+            "size": [
+              51,
+              55
+            ],
+            "anchor": [
+              25,
+              47
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  25,
+                  47
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  18
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  49,
+                  12
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  14,
+                  0
+                ],
+                "behind": false,
+                "flip": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/salt_crusted_tree/base/1.png",
+            "size": [
+              51,
+              57
+            ],
+            "anchor": [
+              24,
+              49
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  24,
+                  49
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  20
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  49,
+                  14
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  14,
+                  0
+                ],
+                "behind": false,
+                "flip": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/salt_crusted_tree/base/2.png",
+            "size": [
+              51,
+              59
+            ],
+            "anchor": [
+              23,
+              51
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  23,
+                  51
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  1,
+                  22
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "spray",
+                "at": [
+                  49,
+                  16
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "spray",
+                "at": [
+                  14,
+                  0
+                ],
+                "behind": false,
+                "flip": true
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/salt_crusted_tree/roots/0.png",
+            "size": [
+              56,
+              21
+            ],
+            "anchor": [
+              28,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/salt_crusted_tree/roots/1.png",
+            "size": [
+              52,
+              21
+            ],
+            "anchor": [
+              28,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/salt_crusted_tree/roots/2.png",
+            "size": [
+              51,
+              21
+            ],
+            "anchor": [
+              25,
+              3
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "spray": [
+          {
+            "id": "0",
+            "file": "parts/salt_crusted_tree/spray/0.png",
+            "size": [
+              20,
+              17
+            ],
+            "anchor": [
+              1,
+              14
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/salt_crusted_tree/spray_0.png",
+              "size": [
+                21,
+                17
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/salt_crusted_tree/spray/1.png",
+            "size": [
+              21,
+              18
+            ],
+            "anchor": [
+              1,
+              15
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/salt_crusted_tree/spray_1.png",
+              "size": [
+                21,
+                18
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/salt_crusted_tree/spray/2.png",
+            "size": [
+              22,
+              19
+            ],
+            "anchor": [
+              1,
+              16
+            ],
+            "sockets": [],
+            "organ": "spray",
+            "wind": {
+              "file": "wind_parts/salt_crusted_tree/spray_2.png",
+              "size": [
+                22,
+                19
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#444047",
+          "#65565a"
+        ],
+        [
+          "#716e7a",
+          "#9f9aa1"
+        ]
+      ],
+      "wind_stiffness": 0.35,
+      "motion_medium": "wind"
+    },
+    "saltbush": {
+      "id": "saltbush",
+      "name": "Saltbush",
+      "biomes": [
+        "saltglass_flats"
+      ],
+      "description": "Silvery spoon leaves shelter a low spreading stool.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/saltbush/base/0.png",
+            "size": [
+              43,
+              27
+            ],
+            "anchor": [
+              22,
+              19
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  22,
+                  19
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  0,
+                  10
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  6,
+                  6
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  15,
+                  1
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  24,
+                  0
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  35,
+                  5
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  42,
+                  11
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  3,
+                  15
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  14,
+                  11
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  36,
+                  14
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  29,
+                  12
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  23,
+                  8
+                ],
+                "behind": false,
+                "flip": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/saltbush/base/1.png",
+            "size": [
+              44,
+              27
+            ],
+            "anchor": [
+              21,
+              19
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  21,
+                  19
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  0,
+                  10
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  7,
+                  4
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  15,
+                  0
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  25,
+                  0
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  35,
+                  3
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  43,
+                  10
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  2,
+                  15
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  13,
+                  11
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  35,
+                  14
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  28,
+                  12
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  22,
+                  8
+                ],
+                "behind": false,
+                "flip": true
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/saltbush/base/2.png",
+            "size": [
+              45,
+              27
+            ],
+            "anchor": [
+              20,
+              19
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  20,
+                  19
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  0,
+                  10
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  8,
+                  5
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  15,
+                  2
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  26,
+                  0
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  35,
+                  4
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  44,
+                  12
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  1,
+                  15
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  12,
+                  11
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  34,
+                  14
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  12
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  21,
+                  8
+                ],
+                "behind": false,
+                "flip": true
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/saltbush/roots/0.png",
+            "size": [
+              39,
+              26
+            ],
+            "anchor": [
+              19,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/saltbush/roots/1.png",
+            "size": [
+              35,
+              26
+            ],
+            "anchor": [
+              19,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/saltbush/roots/2.png",
+            "size": [
+              33,
+              26
+            ],
+            "anchor": [
+              16,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/saltbush/crown/0.png",
+            "size": [
+              21,
+              13
+            ],
+            "anchor": [
+              9,
+              12
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/saltbush/crown_0.png",
+              "size": [
+                24,
+                13
+              ],
+              "offset": [
+                -2,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/saltbush/crown/1.png",
+            "size": [
+              21,
+              14
+            ],
+            "anchor": [
+              9,
+              13
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/saltbush/crown_1.png",
+              "size": [
+                23,
+                14
+              ],
+              "offset": [
+                -1,
+                0
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/saltbush/crown/2.png",
+            "size": [
+              21,
+              15
+            ],
+            "anchor": [
+              9,
+              14
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/saltbush/crown_2.png",
+              "size": [
+                24,
+                15
+              ],
+              "offset": [
+                -1,
+                0
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#4b454b",
+          "#716158"
+        ],
+        [
+          "#4c6264",
+          "#687f7c"
+        ]
+      ],
+      "wind_stiffness": 1,
+      "motion_medium": "wind"
+    },
+    "basalt_scrub_tree": {
+      "id": "basalt_scrub_tree",
+      "name": "Basalt scrub tree",
+      "biomes": [
+        "basalt_columns",
+        "slag_crust"
+      ],
+      "description": "Soot-dark bark carries leeward branches and narrow copper-dusted leaves.",
+      "groups": {
+        "base": [
+          {
+            "id": "0",
+            "file": "parts/basalt_scrub_tree/base/0.png",
+            "size": [
+              48,
+              48
+            ],
+            "anchor": [
+              12,
+              40
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  12,
+                  40
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  4,
+                  10
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  16,
+                  0
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  3
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  40,
+                  9
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  46,
+                  17
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "1",
+            "file": "parts/basalt_scrub_tree/base/1.png",
+            "size": [
+              47,
+              48
+            ],
+            "anchor": [
+              12,
+              40
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  12,
+                  40
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  4,
+                  10
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  17,
+                  1
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  5
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  41,
+                  9
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  46,
+                  18
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          },
+          {
+            "id": "2",
+            "file": "parts/basalt_scrub_tree/base/2.png",
+            "size": [
+              47,
+              47
+            ],
+            "anchor": [
+              12,
+              39
+            ],
+            "sockets": [
+              {
+                "group": "roots",
+                "at": [
+                  12,
+                  39
+                ],
+                "behind": true,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  4,
+                  9
+                ],
+                "behind": false,
+                "flip": true
+              },
+              {
+                "group": "crown",
+                "at": [
+                  18,
+                  1
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  27,
+                  6
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  42,
+                  8
+                ],
+                "behind": false,
+                "flip": false
+              },
+              {
+                "group": "crown",
+                "at": [
+                  46,
+                  18
+                ],
+                "behind": false,
+                "flip": false
+              }
+            ],
+            "organ": "base"
+          }
+        ],
+        "roots": [
+          {
+            "id": "0",
+            "file": "parts/basalt_scrub_tree/roots/0.png",
+            "size": [
+              54,
+              24
+            ],
+            "anchor": [
+              27,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "1",
+            "file": "parts/basalt_scrub_tree/roots/1.png",
+            "size": [
+              50,
+              24
+            ],
+            "anchor": [
+              27,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          },
+          {
+            "id": "2",
+            "file": "parts/basalt_scrub_tree/roots/2.png",
+            "size": [
+              47,
+              24
+            ],
+            "anchor": [
+              24,
+              2
+            ],
+            "sockets": [],
+            "organ": "root"
+          }
+        ],
+        "crown": [
+          {
+            "id": "0",
+            "file": "parts/basalt_scrub_tree/crown/0.png",
+            "size": [
+              27,
+              14
+            ],
+            "anchor": [
+              6,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/basalt_scrub_tree/crown_0.png",
+              "size": [
+                31,
+                15
+              ],
+              "offset": [
+                -2,
+                -1
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "1",
+            "file": "parts/basalt_scrub_tree/crown/1.png",
+            "size": [
+              27,
+              14
+            ],
+            "anchor": [
+              6,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/basalt_scrub_tree/crown_1.png",
+              "size": [
+                31,
+                15
+              ],
+              "offset": [
+                -2,
+                -1
+              ],
+              "neutral": 4
+            }
+          },
+          {
+            "id": "2",
+            "file": "parts/basalt_scrub_tree/crown/2.png",
+            "size": [
+              27,
+              14
+            ],
+            "anchor": [
+              6,
+              11
+            ],
+            "sockets": [],
+            "organ": "crown",
+            "wind": {
+              "file": "wind_parts/basalt_scrub_tree/crown_2.png",
+              "size": [
+                31,
+                15
+              ],
+              "offset": [
+                -2,
+                -1
+              ],
+              "neutral": 4
+            }
+          }
+        ]
+      },
+      "join_shades": [
+        [
+          "#30323a",
+          "#4a4345"
+        ],
+        [
+          "#3b4442",
+          "#59604a"
+        ]
+      ],
+      "wind_stiffness": 1,
+      "motion_medium": "wind"
     }
   }
 }

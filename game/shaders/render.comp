@@ -274,9 +274,9 @@ int folShift(uint a, vec2 cp, vec2 pr) {
 vec3 plantColor(uint b, uint ab, ivec2 w, uint bu, uint bd, uint bl, uint br) {
 	// (drawn foliage, foliage.gd: each cell its own colour from the art)
 	if (b == M_FOLIAGE || b == M_FOLIWOOD) return FOL_PAL[(ab >> 16) & 63u];
-	// (a drawn tree's cell, the user's flora kit, 30 Nov: its own colour, bits 21-28; burnt to coal it's coal's)
-	if ((ab & 0xA0000000u) == 0xA0000000u && (b == M_WOOD || b == M_LEAF || b == M_ROOT || b == M_CACTUS || b == M_SNOW)) {
-		uint tc = (ab >> 21) & 255u;
+	// (a drawn tree's cell, the user's flora kit, 30 Nov: its own colour, bits 20-28; burnt to coal it's coal's)
+	if ((ab & 0xA0000000u) == 0xA0000000u && (b == M_WOOD || b == M_LEAF || b == M_ROOT || b == M_CACTUS || b == M_SNOW || b == M_STALK || b == M_CAP)) {
+		uint tc = (ab >> 20) & 511u;
 		if (tc != 0u) return TREE_PAL[tc];
 	}
 	uint hs = hashu(uint(w.x) * 2654435761u ^ uint(w.y) * 40503u ^ 0x77u);

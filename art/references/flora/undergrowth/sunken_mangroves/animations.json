@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "fiddler_burrow": {
+      "asset_id": "fiddler_burrow",
+      "action": "wave",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "fiddler_burrow_01",
+        "fiddler_burrow_02",
+        "fiddler_burrow_03",
+        "fiddler_burrow_04"
+      ],
+      "inspection_durations_ms": [
+        330,
+        150,
+        220,
+        160
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "tidal_fern": {
+      "asset_id": "tidal_fern",
+      "action": "uncurl",
+      "frame_count": 4,
+      "playback": "pingpong",
+      "sequence": [
+        "tidal_fern_01",
+        "tidal_fern_02",
+        "tidal_fern_03",
+        "tidal_fern_04"
+      ],
+      "inspection_durations_ms": [
+        240,
+        170,
+        190,
+        250
+      ],
+      "timing_source": "adjustable_inspection_default"
+    }
+  }
+}

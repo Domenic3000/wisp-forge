@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "edelweiss": {
+      "asset_id": "edelweiss",
+      "action": "day_open",
+      "frame_count": 4,
+      "playback": "reversible",
+      "sequence": [
+        "edelweiss_01",
+        "edelweiss_02",
+        "edelweiss_03",
+        "edelweiss_04"
+      ],
+      "inspection_durations_ms": [
+        260,
+        210,
+        210,
+        300
+      ],
+      "timing_source": "adjustable_inspection_default",
+      "forward_sequence": [
+        "edelweiss_01",
+        "edelweiss_02",
+        "edelweiss_03",
+        "edelweiss_04"
+      ],
+      "reverse_sequence": [
+        "edelweiss_04",
+        "edelweiss_03",
+        "edelweiss_02",
+        "edelweiss_01"
+      ],
+      "hold_endpoints": true,
+      "automatic_transition": false,
+      "trigger": "Open in daylight and close at night."
+    },
+    "silver_seedhead": {
+      "asset_id": "silver_seedhead",
+      "action": "wind",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "silver_seedhead_01",
+        "silver_seedhead_02",
+        "silver_seedhead_03",
+        "silver_seedhead_04"
+      ],
+      "inspection_durations_ms": [
+        230,
+        200,
+        280,
+        160
+      ],
+      "timing_source": "adjustable_inspection_default"
+    }
+  }
+}

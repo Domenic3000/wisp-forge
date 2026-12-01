@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "animations": {
+    "heat_calyx": {
+      "asset_id": "heat_calyx",
+      "action": "heat_bloom",
+      "frame_count": 4,
+      "playback": "pingpong",
+      "sequence": [
+        "heat_calyx_01",
+        "heat_calyx_02",
+        "heat_calyx_03",
+        "heat_calyx_04"
+      ],
+      "inspection_durations_ms": [
+        220,
+        185,
+        180,
+        260
+      ],
+      "timing_source": "adjustable_inspection_default"
+    },
+    "copper_sedge": {
+      "asset_id": "copper_sedge",
+      "action": "wind",
+      "frame_count": 4,
+      "playback": "loop",
+      "sequence": [
+        "copper_sedge_01",
+        "copper_sedge_02",
+        "copper_sedge_03",
+        "copper_sedge_04"
+      ],
+      "inspection_durations_ms": [
+        230,
+        155,
+        215,
+        185
+      ],
+      "timing_source": "adjustable_inspection_default"
+    }
+  }
+}

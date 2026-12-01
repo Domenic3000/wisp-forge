@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Rimefrost Steppe",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      177,
+      60
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "ice_sedge",
+      "display_name": "Ice sedge",
+      "kind": "cell_still",
+      "size": [
+        17,
+        16
+      ],
+      "ground_anchor_pixel": [
+        8,
+        15
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "ice_sedge",
+          "file": "stills/ice_sedge.png",
+          "ground_anchor_pixel": [
+            8,
+            15
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            16
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 17,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "reindeer_lichen",
+      "display_name": "Reindeer lichen",
+      "kind": "cell_still",
+      "size": [
+        19,
+        12
+      ],
+      "ground_anchor_pixel": [
+        9,
+        11
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        12
+      ],
+      "frames": [
+        {
+          "id": "reindeer_lichen",
+          "file": "stills/reindeer_lichen.png",
+          "ground_anchor_pixel": [
+            9,
+            11
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            12
+          ],
+          "rect": {
+            "x": 21,
+            "y": 2,
+            "w": 19,
+            "h": 12
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "hoarfrost_willow",
+      "display_name": "Frost-tipped dwarf willow",
+      "kind": "cell_still",
+      "size": [
+        21,
+        16
+      ],
+      "ground_anchor_pixel": [
+        10,
+        15
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "hoarfrost_willow",
+          "file": "stills/hoarfrost_willow.png",
+          "ground_anchor_pixel": [
+            10,
+            15
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            16
+          ],
+          "rect": {
+            "x": 42,
+            "y": 2,
+            "w": 21,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "cotton_tussock",
+      "display_name": "Cottongrass tussock",
+      "kind": "cell_still",
+      "size": [
+        15,
+        19
+      ],
+      "ground_anchor_pixel": [
+        7,
+        18
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "cotton_tussock",
+          "file": "stills/cotton_tussock.png",
+          "ground_anchor_pixel": [
+            7,
+            18
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            19
+          ],
+          "rect": {
+            "x": 65,
+            "y": 2,
+            "w": 15,
+            "h": 19
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "snowberry_runner",
+      "display_name": "Snowberry runner",
+      "kind": "cell_still",
+      "size": [
+        19,
+        8
+      ],
+      "ground_anchor_pixel": [
+        9,
+        7
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "snowberry_runner",
+          "file": "stills/snowberry_runner.png",
+          "ground_anchor_pixel": [
+            9,
+            7
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            8
+          ],
+          "rect": {
+            "x": 82,
+            "y": 2,
+            "w": 19,
+            "h": 8
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "rime_pincushion",
+      "display_name": "Snow campion",
+      "kind": "cell_still",
+      "size": [
+        13,
+        8
+      ],
+      "ground_anchor_pixel": [
+        6,
+        7
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        8
+      ],
+      "frames": [
+        {
+          "id": "rime_pincushion",
+          "file": "stills/rime_pincushion.png",
+          "ground_anchor_pixel": [
+            6,
+            7
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            8
+          ],
+          "rect": {
+            "x": 103,
+            "y": 2,
+            "w": 13,
+            "h": 8
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "winter_horsetail",
+      "display_name": "Winter horsetail",
+      "kind": "cell_still",
+      "size": [
+        11,
+        18
+      ],
+      "ground_anchor_pixel": [
+        5,
+        17
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        18
+      ],
+      "frames": [
+        {
+          "id": "winter_horsetail",
+          "file": "stills/winter_horsetail.png",
+          "ground_anchor_pixel": [
+            5,
+            17
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            18
+          ],
+          "rect": {
+            "x": 118,
+            "y": 2,
+            "w": 11,
+            "h": 18
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "bearberry",
+      "display_name": "Bearberry mat",
+      "kind": "cell_still",
+      "size": [
+        19,
+        5
+      ],
+      "ground_anchor_pixel": [
+        9,
+        4
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        5
+      ],
+      "frames": [
+        {
+          "id": "bearberry",
+          "file": "stills/bearberry.png",
+          "ground_anchor_pixel": [
+            9,
+            4
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            5
+          ],
+          "rect": {
+            "x": 131,
+            "y": 2,
+            "w": 19,
+            "h": 5
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "windshorn_juniper",
+      "display_name": "Windshorn juniper",
+      "kind": "cell_still",
+      "size": [
+        23,
+        9
+      ],
+      "ground_anchor_pixel": [
+        11,
+        8
+      ],
+      "ground_anchor_edge": [
+        11.5,
+        9
+      ],
+      "frames": [
+        {
+          "id": "windshorn_juniper",
+          "file": "stills/windshorn_juniper.png",
+          "ground_anchor_pixel": [
+            11,
+            8
+          ],
+          "ground_anchor_edge": [
+            11.5,
+            9
+          ],
+          "rect": {
+            "x": 152,
+            "y": 2,
+            "w": 23,
+            "h": 9
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "snow_cup",
+      "display_name": "Blue snow cups",
+      "kind": "cell_still",
+      "size": [
+        13,
+        13
+      ],
+      "ground_anchor_pixel": [
+        6,
+        12
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        13
+      ],
+      "frames": [
+        {
+          "id": "snow_cup",
+          "file": "stills/snow_cup.png",
+          "ground_anchor_pixel": [
+            6,
+            12
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            13
+          ],
+          "rect": {
+            "x": 2,
+            "y": 23,
+            "w": 13,
+            "h": 13
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "rime_lantern",
+      "display_name": "Rime lantern",
+      "kind": "sprite_animated",
+      "size": [
+        17,
+        14
+      ],
+      "ground_anchor_pixel": [
+        8,
+        13
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "rime_lantern_01",
+          "file": "animated/rime_lantern_01.png",
+          "ground_anchor_pixel": [
+            8,
+            13
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            14
+          ],
+          "rect": {
+            "x": 17,
+            "y": 23,
+            "w": 17,
+            "h": 14
+          }
+        },
+        {
+          "id": "rime_lantern_02",
+          "file": "animated/rime_lantern_02.png",
+          "ground_anchor_pixel": [
+            8,
+            13
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            14
+          ],
+          "rect": {
+            "x": 36,
+            "y": 23,
+            "w": 17,
+            "h": 14
+          }
+        },
+        {
+          "id": "rime_lantern_03",
+          "file": "animated/rime_lantern_03.png",
+          "ground_anchor_pixel": [
+            8,
+            13
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            14
+          ],
+          "rect": {
+            "x": 55,
+            "y": 23,
+            "w": 17,
+            "h": 14
+          }
+        },
+        {
+          "id": "rime_lantern_04",
+          "file": "animated/rime_lantern_04.png",
+          "ground_anchor_pixel": [
+            8,
+            13
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            14
+          ],
+          "rect": {
+            "x": 74,
+            "y": 23,
+            "w": 17,
+            "h": 14
+          }
+        }
+      ],
+      "action": "unfurl",
+      "playback": "pingpong",
+      "durations_ms": [
+        225,
+        190,
+        220,
+        250
+      ]
+    },
+    {
+      "id": "steppe_awn",
+      "display_name": "Steppe awn grass",
+      "kind": "sprite_animated",
+      "size": [
+        31,
+        19
+      ],
+      "ground_anchor_pixel": [
+        15,
+        18
+      ],
+      "ground_anchor_edge": [
+        15.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "steppe_awn_01",
+          "file": "animated/steppe_awn_01.png",
+          "ground_anchor_pixel": [
+            15,
+            18
+          ],
+          "ground_anchor_edge": [
+            15.5,
+            19
+          ],
+          "rect": {
+            "x": 2,
+            "y": 39,
+            "w": 31,
+            "h": 19
+          }
+        },
+        {
+          "id": "steppe_awn_02",
+          "file": "animated/steppe_awn_02.png",
+          "ground_anchor_pixel": [
+            15,
+            18
+          ],
+          "ground_anchor_edge": [
+            15.5,
+            19
+          ],
+          "rect": {
+            "x": 35,
+            "y": 39,
+            "w": 31,
+            "h": 19
+          }
+        },
+        {
+          "id": "steppe_awn_03",
+          "file": "animated/steppe_awn_03.png",
+          "ground_anchor_pixel": [
+            15,
+            18
+          ],
+          "ground_anchor_edge": [
+            15.5,
+            19
+          ],
+          "rect": {
+            "x": 68,
+            "y": 39,
+            "w": 31,
+            "h": 19
+          }
+        },
+        {
+          "id": "steppe_awn_04",
+          "file": "animated/steppe_awn_04.png",
+          "ground_anchor_pixel": [
+            15,
+            18
+          ],
+          "ground_anchor_edge": [
+            15.5,
+            19
+          ],
+          "rect": {
+            "x": 101,
+            "y": 39,
+            "w": 31,
+            "h": 19
+          }
+        }
+      ],
+      "action": "wind",
+      "playback": "loop",
+      "durations_ms": [
+        200,
+        145,
+        210,
+        175
+      ]
+    }
+  ]
+}

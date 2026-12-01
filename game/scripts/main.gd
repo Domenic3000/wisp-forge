@@ -535,7 +535,7 @@ var build_last_stamp := {}
 var _low_hp_t := 0               # when the low-health reminder may show again    # and where its blueprint went
 var build_w := 40             # structures: width ([ and ]), storeys (- and =), style (T)
 var build_floors := 1
-var build_rise := 40          # a staircase's height (one storey: Buildings.STOREY)
+var build_rise := 48          # a staircase's height (one storey: Buildings.STOREY, 48 since 30 Nov)
 var build_style := 0
 var _struct_key := ""
 var _struct := {}             # the planned structure under the cursor (worked out when something changes)
@@ -7927,7 +7927,7 @@ func _build_key(k: int) -> bool:
 		build_rise = clampi(build_rise + (Build.STAIR_STEP if key_is(k, "thicker") else -Build.STAIR_STEP), Build.STAIR_RISE_MIN, Build.STAIR_RISE_MAX)
 		return true
 	if stairs and (key_is(k, "zoom_out") or key_is(k, "zoom_in")):
-		build_rise = clampi(build_rise + (40 if key_is(k, "zoom_in") else -40), Build.STAIR_RISE_MIN, Build.STAIR_RISE_MAX)
+		build_rise = clampi(build_rise + (Buildings.STOREY if key_is(k, "zoom_in") else -Buildings.STOREY), Build.STAIR_RISE_MIN, Build.STAIR_RISE_MAX)
 		return true
 	if key_is(k, "next_design"):
 		var rp := build_piece()
@@ -10811,7 +10811,7 @@ func _respawn() -> void:
 
 # ================================================================== save ===
 const OLD_SAVE_PATH := "user://wispforge_save.json"
-const GEN_VERSION := 43            # bump when the structure generator changes; older planets regenerate
+const GEN_VERSION := 44            # bump when the structure generator changes; older planets regenerate
 # (39, 29 Nov: drawn foliage, the user's batch 1; user: "im not worried about save files alot is going to keep changing";
 # 40, 29 Nov: batch 2, the jungle's and the grove's, on the same word; 41, 30 Nov: the Puffcap's bridged spores)
 const WORLD_MAGIC := 0x57465732   # "WFW2": foreground cells, then the background layer

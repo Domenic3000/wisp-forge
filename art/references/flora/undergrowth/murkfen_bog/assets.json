@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "name": "Murkfen Bog",
+  "asset_count": 12,
+  "still_count": 10,
+  "animated_count": 2,
+  "native_png_count": 18,
+  "palette_file": "palette.json",
+  "atlas": {
+    "image": "atlas.png",
+    "indexed_image": "indexed/palette_ids.png",
+    "size": [
+      171,
+      45
+    ],
+    "transparent_gutter_pixels": 2
+  },
+  "assets": [
+    {
+      "id": "rush_fan",
+      "display_name": "Rush fan",
+      "kind": "cell_still",
+      "size": [
+        19,
+        17
+      ],
+      "ground_anchor_pixel": [
+        9,
+        16
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        17
+      ],
+      "frames": [
+        {
+          "id": "rush_fan",
+          "file": "stills/rush_fan.png",
+          "ground_anchor_pixel": [
+            9,
+            16
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            17
+          ],
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 19,
+            "h": 17
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "bronze_cattails",
+      "display_name": "Bronze cattails",
+      "kind": "cell_still",
+      "size": [
+        15,
+        19
+      ],
+      "ground_anchor_pixel": [
+        7,
+        18
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "bronze_cattails",
+          "file": "stills/bronze_cattails.png",
+          "ground_anchor_pixel": [
+            7,
+            18
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            19
+          ],
+          "rect": {
+            "x": 23,
+            "y": 2,
+            "w": 15,
+            "h": 19
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "sphagnum_pillow",
+      "display_name": "Sphagnum pillow",
+      "kind": "cell_still",
+      "size": [
+        21,
+        7
+      ],
+      "ground_anchor_pixel": [
+        10,
+        6
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "sphagnum_pillow",
+          "file": "stills/sphagnum_pillow.png",
+          "ground_anchor_pixel": [
+            10,
+            6
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            7
+          ],
+          "rect": {
+            "x": 40,
+            "y": 2,
+            "w": 21,
+            "h": 7
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "split_lily_pads",
+      "display_name": "Split lily pads",
+      "kind": "cell_still",
+      "size": [
+        21,
+        6
+      ],
+      "ground_anchor_pixel": [
+        10,
+        5
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        6
+      ],
+      "frames": [
+        {
+          "id": "split_lily_pads",
+          "file": "stills/split_lily_pads.png",
+          "ground_anchor_pixel": [
+            10,
+            5
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            6
+          ],
+          "rect": {
+            "x": 63,
+            "y": 2,
+            "w": 21,
+            "h": 6
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "cotton_sedge",
+      "display_name": "Cotton sedge",
+      "kind": "cell_still",
+      "size": [
+        13,
+        18
+      ],
+      "ground_anchor_pixel": [
+        6,
+        17
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        18
+      ],
+      "frames": [
+        {
+          "id": "cotton_sedge",
+          "file": "stills/cotton_sedge.png",
+          "ground_anchor_pixel": [
+            6,
+            17
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            18
+          ],
+          "rect": {
+            "x": 86,
+            "y": 2,
+            "w": 13,
+            "h": 18
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "marsh_marigold",
+      "display_name": "Marsh marigold",
+      "kind": "cell_still",
+      "size": [
+        15,
+        13
+      ],
+      "ground_anchor_pixel": [
+        7,
+        12
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        13
+      ],
+      "frames": [
+        {
+          "id": "marsh_marigold",
+          "file": "stills/marsh_marigold.png",
+          "ground_anchor_pixel": [
+            7,
+            12
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            13
+          ],
+          "rect": {
+            "x": 101,
+            "y": 2,
+            "w": 15,
+            "h": 13
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "bog_rosemary",
+      "display_name": "Bog rosemary",
+      "kind": "cell_still",
+      "size": [
+        15,
+        16
+      ],
+      "ground_anchor_pixel": [
+        7,
+        15
+      ],
+      "ground_anchor_edge": [
+        7.5,
+        16
+      ],
+      "frames": [
+        {
+          "id": "bog_rosemary",
+          "file": "stills/bog_rosemary.png",
+          "ground_anchor_pixel": [
+            7,
+            15
+          ],
+          "ground_anchor_edge": [
+            7.5,
+            16
+          ],
+          "rect": {
+            "x": 118,
+            "y": 2,
+            "w": 15,
+            "h": 16
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "sundew_rosette",
+      "display_name": "Sundew rosette",
+      "kind": "cell_still",
+      "size": [
+        21,
+        14
+      ],
+      "ground_anchor_pixel": [
+        10,
+        13
+      ],
+      "ground_anchor_edge": [
+        10.5,
+        14
+      ],
+      "frames": [
+        {
+          "id": "sundew_rosette",
+          "file": "stills/sundew_rosette.png",
+          "ground_anchor_pixel": [
+            10,
+            13
+          ],
+          "ground_anchor_edge": [
+            10.5,
+            14
+          ],
+          "rect": {
+            "x": 135,
+            "y": 2,
+            "w": 21,
+            "h": 14
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "horsetail",
+      "display_name": "Water horsetail",
+      "kind": "cell_still",
+      "size": [
+        11,
+        19
+      ],
+      "ground_anchor_pixel": [
+        5,
+        18
+      ],
+      "ground_anchor_edge": [
+        5.5,
+        19
+      ],
+      "frames": [
+        {
+          "id": "horsetail",
+          "file": "stills/horsetail.png",
+          "ground_anchor_pixel": [
+            5,
+            18
+          ],
+          "ground_anchor_edge": [
+            5.5,
+            19
+          ],
+          "rect": {
+            "x": 158,
+            "y": 2,
+            "w": 11,
+            "h": 19
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "frogbit",
+      "display_name": "Frogbit raft",
+      "kind": "cell_still",
+      "size": [
+        17,
+        7
+      ],
+      "ground_anchor_pixel": [
+        8,
+        6
+      ],
+      "ground_anchor_edge": [
+        8.5,
+        7
+      ],
+      "frames": [
+        {
+          "id": "frogbit",
+          "file": "stills/frogbit.png",
+          "ground_anchor_pixel": [
+            8,
+            6
+          ],
+          "ground_anchor_edge": [
+            8.5,
+            7
+          ],
+          "rect": {
+            "x": 2,
+            "y": 23,
+            "w": 17,
+            "h": 7
+          }
+        }
+      ],
+      "action": "still",
+      "playback": "hold",
+      "durations_ms": [
+        0
+      ]
+    },
+    {
+      "id": "veined_pitcher",
+      "display_name": "Veined pitcher",
+      "kind": "sprite_animated",
+      "size": [
+        13,
+        20
+      ],
+      "ground_anchor_pixel": [
+        6,
+        19
+      ],
+      "ground_anchor_edge": [
+        6.5,
+        20
+      ],
+      "frames": [
+        {
+          "id": "veined_pitcher_01",
+          "file": "animated/veined_pitcher_01.png",
+          "ground_anchor_pixel": [
+            6,
+            19
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            20
+          ],
+          "rect": {
+            "x": 21,
+            "y": 23,
+            "w": 13,
+            "h": 20
+          }
+        },
+        {
+          "id": "veined_pitcher_02",
+          "file": "animated/veined_pitcher_02.png",
+          "ground_anchor_pixel": [
+            6,
+            19
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            20
+          ],
+          "rect": {
+            "x": 36,
+            "y": 23,
+            "w": 13,
+            "h": 20
+          }
+        },
+        {
+          "id": "veined_pitcher_03",
+          "file": "animated/veined_pitcher_03.png",
+          "ground_anchor_pixel": [
+            6,
+            19
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            20
+          ],
+          "rect": {
+            "x": 51,
+            "y": 23,
+            "w": 13,
+            "h": 20
+          }
+        },
+        {
+          "id": "veined_pitcher_04",
+          "file": "animated/veined_pitcher_04.png",
+          "ground_anchor_pixel": [
+            6,
+            19
+          ],
+          "ground_anchor_edge": [
+            6.5,
+            20
+          ],
+          "rect": {
+            "x": 66,
+            "y": 23,
+            "w": 13,
+            "h": 20
+          }
+        }
+      ],
+      "action": "open",
+      "playback": "reversible",
+      "durations_ms": [
+        220,
+        150,
+        180,
+        420
+      ]
+    },
+    {
+      "id": "marsh_lily",
+      "display_name": "Marsh lily",
+      "kind": "sprite_animated",
+      "size": [
+        19,
+        11
+      ],
+      "ground_anchor_pixel": [
+        9,
+        10
+      ],
+      "ground_anchor_edge": [
+        9.5,
+        11
+      ],
+      "frames": [
+        {
+          "id": "marsh_lily_01",
+          "file": "animated/marsh_lily_01.png",
+          "ground_anchor_pixel": [
+            9,
+            10
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            11
+          ],
+          "rect": {
+            "x": 81,
+            "y": 23,
+            "w": 19,
+            "h": 11
+          }
+        },
+        {
+          "id": "marsh_lily_02",
+          "file": "animated/marsh_lily_02.png",
+          "ground_anchor_pixel": [
+            9,
+            10
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            11
+          ],
+          "rect": {
+            "x": 102,
+            "y": 23,
+            "w": 19,
+            "h": 11
+          }
+        },
+        {
+          "id": "marsh_lily_03",
+          "file": "animated/marsh_lily_03.png",
+          "ground_anchor_pixel": [
+            9,
+            10
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            11
+          ],
+          "rect": {
+            "x": 123,
+            "y": 23,
+            "w": 19,
+            "h": 11
+          }
+        },
+        {
+          "id": "marsh_lily_04",
+          "file": "animated/marsh_lily_04.png",
+          "ground_anchor_pixel": [
+            9,
+            10
+          ],
+          "ground_anchor_edge": [
+            9.5,
+            11
+          ],
+          "rect": {
+            "x": 144,
+            "y": 23,
+            "w": 19,
+            "h": 11
+          }
+        }
+      ],
+      "action": "bloom",
+      "playback": "pingpong",
+      "durations_ms": [
+        240,
+        210,
+        200,
+        480
+      ]
+    }
+  ]
+}

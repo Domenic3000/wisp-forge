@@ -20,9 +20,13 @@ const KEEP := 0xffff              # keep foreground and background as generated
 const F_FILL := 0x10000           # only fill where there is no solid ground
 const F_ANCHOR := 0x20000         # part of the planet (foundations)
 const F_WALL := 0x40000           # background is a built back wall
-const STOREY := 40                # floor to floor; the mage is 24 tall with the hat, so rooms feel roomy
+# (30 Nov; user: "i think we need to increase the size of buildings a little bit with the increased sprite sizes from
+# originally", agreed at about a fifth bigger, "also the same thing with the tunels that go down and the underground
+# dungeons/structures", and "i think the doors can stay the same size": every structure below is about 1.2 times
+# what it was, but its doorways)
+const STOREY := 48                # floor to floor (40 till 30 Nov); the mage is 32 tall now, so rooms still feel roomy
 const DOOR := 28                  # doorway height (30 till 23 Nov: "too big"; 24 till 30 Nov: no headroom over the mage)
-const GAP := 14                   # the hole in each upper floor that you levitate through
+const GAP := 17                   # the hole in each upper floor that you levitate through (14 till 30 Nov)
 const CHEST_KEEP := 0.45          # share of the possible chest spots that get a chest
 
 var surf: PackedFloat32Array
@@ -1093,8 +1097,8 @@ func _building(bp: BP, ox: int, base: int, w: int, floors: int, st: Dictionary, 
 			i += 18
 		if not ruined and rng.randf() < 0.85:
 			var ti := rng.randi_range(ox + th + 2, ox + w - th - 3)
-			bp.bg(ti, fl - 24, Defs.TORCH)
-			bp.bg(ti, fl - 23, Defs.WOOD)
+			bp.bg(ti, fl - 29, Defs.TORCH)
+			bp.bg(ti, fl - 28, Defs.WOOD)
 		# a chest must stand on solid floor: keep it off the gap you float up through
 		var spots := []
 		for ci in range(ox + th + 2, ox + w - th - 1 - Defs.CHEST_W):
@@ -1109,7 +1113,8 @@ func _building(bp: BP, ox: int, base: int, w: int, floors: int, st: Dictionary, 
 
 ## A window in the back wall, 9 wide, its sill 16 rows above the floor row fl. The style's
 ## "window" picks the shape; "shutters" hangs a pair beside it.
-func _window(bp: BP, i: int, fl: int, st: Dictionary) -> void:
+func _window(bp: BP, i: int, fl_in: int, st: Dictionary) -> void:
+	var fl := fl_in - (STOREY - 40) / 2       # (drawn for 40-row storeys: set higher in the taller rooms)
 	var fr: int = st["post"]
 	match st.get("window", "cross"):
 		"arch":
@@ -1149,7 +1154,7 @@ func _back_frame(bp: BP, i0: int, top: int, i1: int, base: int, floors: int, st:
 			for k in floors:
 				var fl := base - k * STOREY
 				var ceil_j := fl - STOREY + 3
-				bp.rect_bg(i0, fl - 20, i1, fl - 20, Defs.WOOD)
+				bp.rect_bg(i0, fl - STOREY / 2, i1, fl - STOREY / 2, Defs.WOOD)
 				bp.rect_bg(i0, ceil_j, i1, ceil_j, Defs.WOOD)
 				var p := i0 + 1
 				var n := 0
@@ -1158,7 +1163,7 @@ func _back_frame(bp: BP, i0: int, top: int, i1: int, base: int, floors: int, st:
 					# a brace across every other bay, in the lower half
 					if n % 2 == 0 and p + 12 <= i1:
 						for d in 12:
-							bp.bg(p + d, fl - 2 - d * 18 / 12, Defs.WOOD)
+							bp.bg(p + d, fl - 2 - d * (STOREY * 9 / 20) / 12, Defs.WOOD)
 					p += 14
 					n += 1
 				bp.rect_bg(i1, ceil_j, i1, fl - 1, Defs.WOOD)
@@ -1166,7 +1171,7 @@ func _back_frame(bp: BP, i0: int, top: int, i1: int, base: int, floors: int, st:
 			var cm: int = st.get("course", st["back"])
 			for k in floors:
 				var fl := base - k * STOREY
-				bp.rect_bg(i0, fl - 11, i1, fl - 10, cm)
+				bp.rect_bg(i0, fl - 13, i1, fl - 12, cm)
 				bp.rect_bg(i0, fl - STOREY + 4, i1, fl - STOREY + 4, cm)
 			var q := i0 + 9
 			while q < i1 - 3:
@@ -1707,10 +1712,10 @@ func _blockr(seed_r: int, bi: int, bj: int, k: int) -> float:
 	return float(posmod(h, 10007)) / 10007.0
 
 # ------------------------------------------------------------- structures ---
-const YARD := 12
+const YARD := 14
 
 func _cottage(x: int, b: String, ruined: bool, build: bool, label := true, w_in := 0, role := "home") -> bool:
-	var w := w_in if w_in > 0 else rng.randi_range(46, 62)
+	var w := w_in if w_in > 0 else rng.randi_range(55, 74)
 	var floors := 1 if rng.randf() < 0.55 else 2
 	var st := _style(b, "home")
 	var th: int = st["thick"]
@@ -1719,14 +1724,14 @@ func _cottage(x: int, b: String, ruined: bool, build: bool, label := true, w_in 
 	var aw := 0
 	var aside := 0
 	if b != "desert" and w_in == 0 and rng.randf() < 0.4:
-		aw = rng.randi_range(24, 30)
+		aw = rng.randi_range(29, 36)
 		aside = -1 if rng.randf() < 0.5 else 1
 		floors = 2
 	var porch := b != "desert" and rng.randf() < 0.45
 	var full := w + (aw - th if aw > 0 else 0)
 	var tw := full + 2 * YARD + 4
 	var x0 := x - tw / 2
-	if not _site_ok(x0 + YARD, full + 4, 18):
+	if not _site_ok(x0 + YARD, full + 4, 22):
 		return false
 	var base := _median_ground(x0 + YARD, full + 4) - 1
 	var up := floors * STOREY + _roof_h(w, st) + 12
@@ -1781,9 +1786,9 @@ func _town(x: int, b: String, ruined: bool, build: bool) -> bool:
 	var gaps := []
 	var span := 0
 	for k in n:
-		var w := rng.randi_range(44, 58)
+		var w := rng.randi_range(53, 70)
 		widths.append(w)
-		gaps.append(rng.randi_range(14, 40))
+		gaps.append(rng.randi_range(17, 48))
 		span += w + 2 * YARD + 4 + int(gaps[k])
 	# what each house is: a shop always, then maybe a smithy, a tavern or an inn; the rest are homes
 	var roles := ["shop"]
@@ -1798,7 +1803,7 @@ func _town(x: int, b: String, ruined: bool, build: bool) -> bool:
 		var tmp = roles[k]
 		roles[k] = roles[o]
 		roles[o] = tmp
-	if not _site_ok(x - span / 2, span, 50):
+	if not _site_ok(x - span / 2, span, 60):
 		return false
 	var cx := x - span / 2
 	var made := 0
@@ -1814,7 +1819,7 @@ func _town(x: int, b: String, ruined: bool, build: bool) -> bool:
 		cx += tw
 		# the open ground before the next house: sometimes a well, a market stall, lamps, flowers
 		var gap: int = gaps[k]
-		if k < n - 1 and gap >= 20 and rng.randf() < 0.75:
+		if k < n - 1 and gap >= 24 and rng.randf() < 0.75:
 			_town_square(cx, gap, ruined, build)
 		cx += gap
 	if made == 0:
@@ -1825,7 +1830,7 @@ func _town(x: int, b: String, ruined: bool, build: bool) -> bool:
 	var tname := "Ruins of a Village" if ruined else town_name(tseed)
 	towns.append({"x0": posmod(x - span / 2, N0), "w": span, "name": tname, "ruined": ruined, "living": not ruined, "seed": tseed,
 		"biome": b, "houses": houses})
-	labels.append({"x0": posmod(x - span / 2, N0), "w": span, "ymin": ground_row(x) - 170, "ymax": ground_row(x) + 4, "name": tname})
+	labels.append({"x0": posmod(x - span / 2, N0), "w": span, "ymin": ground_row(x) - 205, "ymax": ground_row(x) + 4, "name": tname})
 	return true
 
 ## A village grows (26 Nov, "a village that grows as you help it"; towns.gd `_maybe_grow`): its k-th new house, a
@@ -1841,9 +1846,9 @@ func grow_house(t: Dictionary, k: int) -> Dictionary:
 	var out := {}
 	for tries in 6:
 		var side := 1 if (k + tries / 2) % 2 == 0 else -1
-		var w := rng.randi_range(44, 56)
+		var w := rng.randi_range(53, 67)
 		var tw := w + 2 * YARD + 4
-		var gap := rng.randi_range(14, 30) + (tries / 2) * 40
+		var gap := rng.randi_range(17, 36) + (tries / 2) * 48
 		var x: int = int(t["x0"]) + int(t["w"]) + gap + tw / 2 if side > 0 else int(t["x0"]) - gap - tw / 2
 		_house = {}
 		if _cottage(x, b, false, false, false, w, "home"):
@@ -1873,11 +1878,11 @@ static func town_name(tseed: int) -> String:
 	return String(TOWN_A[nr.randi_range(0, TOWN_A.size() - 1)]) + String(TOWN_B[nr.randi_range(0, TOWN_B.size() - 1)]) + String(TOWN_C[nr.randi_range(0, TOWN_C.size() - 1)])
 
 func _tower(x: int, b: String, ruined: bool, build: bool) -> bool:
-	var w := rng.randi_range(32, 38)
+	var w := rng.randi_range(38, 46)
 	var floors := rng.randi_range(3, 4)
 	var tw := w + 2 * YARD + 4
 	var x0 := x - tw / 2
-	if not _site_ok(x0 + YARD, w + 4, 20):
+	if not _site_ok(x0 + YARD, w + 4, 24):
 		return false
 	var st := _style(b, "fort")
 	var base := _median_ground(x0 + YARD, w + 4) - 1
@@ -1899,21 +1904,21 @@ func _tower(x: int, b: String, ruined: bool, build: bool) -> bool:
 ## Two corner towers, outer walls with gates, courtyards, and a great keep in the middle
 ## holding the lord's hoard and its guards.
 func _castle(x: int, b: String, ruined: bool, build: bool) -> bool:
-	var tw_w := 32
-	var curt := 14
-	var court := rng.randi_range(28, 40)
-	var keep_w := rng.randi_range(76, 96)
+	var tw_w := 38
+	var curt := 17
+	var court := rng.randi_range(34, 48)
+	var keep_w := rng.randi_range(91, 115)
 	var inner := tw_w + curt + court + keep_w + court + curt + tw_w
 	var tw := inner + 2 * YARD
 	var x0 := x - tw / 2
-	if not _site_ok(x0, tw, 80):
+	if not _site_ok(x0, tw, 96):
 		return false
 	var st := _style(b, "fort")
 	st["roof_kind"] = "battle"
 	var g := _ground_range(x0 + YARD, inner)
 	var base := g.x + (g.y - g.x) / 3 - 1   # sits high: tall foundations on the low side
 	var up := 4 * STOREY + 16
-	var bp := BP.new(x0, base - up, tw, up + 70)
+	var bp := BP.new(x0, base - up, tw, up + 84)
 	bp.ruined = ruined
 	var lb := up
 	_yard(bp, 0, tw - 1, lb)
@@ -1931,10 +1936,10 @@ func _castle(x: int, b: String, ruined: bool, build: bool) -> bool:
 	hi = mini(hi, _roof(bp, kx, kt, keep_w, st))
 	# the lord's hoard on the top floor, well guarded
 	var hf := lb - 2 * STOREY
-	_chest(bp, kx + keep_w / 2 - 15, hf, true)
-	_chest(bp, kx + keep_w / 2 + 3, hf)
-	_guard(bp, kx + keep_w / 2 - 24, hf, "skeleton")
-	_guard(bp, kx + keep_w / 2 + 24, hf, "skeleton")
+	_chest(bp, kx + keep_w / 2 - 18, hf, true)
+	_chest(bp, kx + keep_w / 2 + 4, hf)
+	_guard(bp, kx + keep_w / 2 - 29, hf, "skeleton")
+	_guard(bp, kx + keep_w / 2 + 29, hf, "skeleton")
 	var c2 := kx + keep_w + court
 	_guard(bp, kx + keep_w + court / 2, lb, "skeleton")
 	_curtain(bp, c2, lb, curt, 2 * STOREY + 4, st)
@@ -1962,11 +1967,11 @@ func _curtain(bp: BP, ox: int, base: int, w: int, hgt: int, st: Dictionary) -> v
 		i += 2
 
 func _temple(x: int, ruined: bool, build: bool) -> bool:
-	var half := rng.randi_range(46, 58)
+	var half := rng.randi_range(55, 70)
 	var W := half * 2 + 1
 	var tw := W + 2 * YARD
 	var x0 := x - tw / 2
-	if not _site_ok(x0 + YARD, W, 26):
+	if not _site_ok(x0 + YARD, W, 31):
 		return false
 	# a step pyramid of sandstone in the desert, of mossy stone in the jungle
 	var m := Defs.MOSSBLOCK if biome(x) == "jungle" else Defs.SANDSTONE
@@ -1986,30 +1991,30 @@ func _temple(x: int, ruined: bool, build: bool) -> bool:
 	# ceiling steps up under the slopes (a corbelled vault), and where the passage runs out under
 	# the low outer steps it becomes an open cutting, with no back wall standing up into the sky
 	var cx := ox + half
-	_carve_inside(bp, ox, cx - 17, lb - DOOR, lb - 1, m, 4, true)
-	_carve_inside(bp, cx - 16, cx + 16, lb - 44, lb - 1, m, 6, false)
-	_chest(bp, cx - 14, lb, true)
-	_chest(bp, cx + 4, lb)
-	_guard(bp, cx - 8, lb, "skeleton")
-	_guard(bp, cx + 10, lb, "skeleton")
+	_carve_inside(bp, ox, cx - 20, lb - DOOR, lb - 1, m, 4, true)
+	_carve_inside(bp, cx - 19, cx + 19, lb - 53, lb - 1, m, 6, false)
+	_chest(bp, cx - 17, lb, true)
+	_chest(bp, cx + 5, lb)
+	_guard(bp, cx - 10, lb, "skeleton")
+	_guard(bp, cx + 12, lb, "skeleton")
 	if not ruined:
-		bp.bg(cx - 15, lb - 24, Defs.TORCH)
-		bp.bg(cx + 15, lb - 24, Defs.TORCH)
+		bp.bg(cx - 18, lb - 29, Defs.TORCH)
+		bp.bg(cx + 18, lb - 29, Defs.TORCH)
 	if ruined:
-		_ruin(bp, ox, ox + W - 1, lb - steps * 4, lb - 46, "desert")
+		_ruin(bp, ox, ox + W - 1, lb - steps * 4, lb - 55, "desert")
 	_claim(x0, tw, "Buried Temple" if ruined else "Sun Temple", bp.y0, base + 2)
 	_finish(bp, build)
 	return true
 
 func _stilt(x: int, ruined: bool, build: bool) -> bool:
-	var w := rng.randi_range(32, 42)
+	var w := rng.randi_range(38, 50)
 	var tw := w + 2 * YARD + 4
 	var x0 := x - tw / 2
-	if not _site_ok(x0 + YARD, w + 4, 10, true):
+	if not _site_ok(x0 + YARD, w + 4, 12, true):
 		return false
 	var st := _style("marsh", "home")
 	var gnd := _ground_range(x0 + YARD, w + 4)
-	var lift := rng.randi_range(10, 16)
+	var lift := rng.randi_range(12, 19)
 	var base := gnd.x - 1 - lift
 	var up := STOREY + _roof_h(w, st) + 12
 	var bp := BP.new(x0, base - up, tw, up + lift + 40)
@@ -2038,49 +2043,49 @@ func _stilt(x: int, ruined: bool, build: bool) -> bool:
 ## Abandoned mine: a headframe at the top, a shaft with plank landings, and drifts propped
 ## up with timber.
 func _mine(x: int, b: String, ruined: bool, build: bool) -> bool:
-	var sw := 20
-	var depth := rng.randi_range(60, 130)
-	var dl := rng.randi_range(40, 80)
-	var dr := rng.randi_range(40, 80)
+	var sw := 24
+	var depth := rng.randi_range(72, 156)
+	var dl := rng.randi_range(48, 96)
+	var dr := rng.randi_range(48, 96)
 	var tw := sw + dl + dr + 6
 	var x0 := x - dl - 3
 	if not _site_ok(x - 6, sw + 12, 12) or not _deep_free(x0, tw):
 		return false
 	deep.append(Vector2i(x0, x0 + tw))
 	var g0 := ground_row(x)
-	var bp := BP.new(x0, g0 - 26, tw, depth + 56)
+	var bp := BP.new(x0, g0 - 30, tw, depth + 66)
 	bp.ruined = ruined
-	var gl := 26                      # local ground row at the shaft
+	var gl := 30                      # local ground row at the shaft
 	var sx := dl + 3                  # shaft left column
 	# headframe
 	for pc in [sx - 2, sx + sw + 1]:
-		bp.rect(pc, gl - 22, pc, gl - 1, Defs.WOOD)
+		bp.rect(pc, gl - 26, pc, gl - 1, Defs.WOOD)
 		bp.rect(pc, gl, pc, ground_row(bp.x0 + pc) - bp.y0 + 2, Defs.WOOD, F_FILL | F_ANCHOR)
-	bp.rect(sx - 3, gl - 23, sx + sw + 2, gl - 23, Defs.PLANK)
-	bp.bg(sx + sw / 2, gl - 22, Defs.TORCH)
-	_set_in_rock(bp, sx + sw / 2, gl - 22, sx + sw / 2, gl - 22)      # (hung from the beam)
+	bp.rect(sx - 3, gl - 27, sx + sw + 2, gl - 27, Defs.PLANK)
+	bp.bg(sx + sw / 2, gl - 26, Defs.TORCH)
+	_set_in_rock(bp, sx + sw / 2, gl - 26, sx + sw / 2, gl - 26)      # (hung from the beam)
 	# shaft, lined with planking behind (a load-bearing back wall), which carries the landings
 	# where a cave has eaten away the rock beside the shaft
 	bp.rect(sx, gl - 1, sx + sw - 1, gl + depth, 0)
-	bp.rect_bg(sx, gl + 1, sx + sw - 1, gl + depth - 33, Defs.PLANK)
-	_set_in_rock(bp, sx, gl + 1, sx + sw - 1, gl + depth - 33)
+	bp.rect_bg(sx, gl + 1, sx + sw - 1, gl + depth - 40, Defs.PLANK)
+	_set_in_rock(bp, sx, gl + 1, sx + sw - 1, gl + depth - 40)
 	_landings(bp, sx, sx + sw - 1, gl + 22, gl + depth - 6)
 	# drifts at the bottom
 	var fj := gl + depth
 	bp.meta["mine"] = {"sx": sx, "sw": sw, "gl": gl, "fj": fj, "dl": dl, "dr": dr, "depth": depth}
-	bp.rect(sx - dl, fj - 40, sx + sw + dr - 1, fj - 1, 0)
+	bp.rect(sx - dl, fj - 48, sx + sw + dr - 1, fj - 1, 0)
 	var p := sx - dl + 2
 	while p < sx + sw + dr - 2:
 		if p < sx - 2 or p > sx + sw + 1:
 			# props stand against the back of the drift (you walk past them), holding a cap
 			# beam up under the roof
-			bp.rect_bg(p, fj - 39, p + 1, fj - 1, Defs.WOOD)
-			bp.rect(p - 3, fj - 40, p + 4, fj - 40, Defs.PLANK)
-			_set_in_rock(bp, p, fj - 39, p + 1, fj - 1)
+			bp.rect_bg(p, fj - 47, p + 1, fj - 1, Defs.WOOD)
+			bp.rect(p - 3, fj - 48, p + 4, fj - 48, Defs.PLANK)
+			_set_in_rock(bp, p, fj - 47, p + 1, fj - 1)
 			if not ruined and rng.randf() < 0.5:
-				bp.bg(p + 3, fj - 24, Defs.TORCH)
-				_set_in_rock(bp, p + 3, fj - 24, p + 3, fj - 24)
-		p += 16
+				bp.bg(p + 3, fj - 29, Defs.TORCH)
+				_set_in_rock(bp, p + 3, fj - 29, p + 3, fj - 29)
+		p += 19
 	# the landings' brackets and the planking are pinned into the shaft walls (again, after the drift:
 	# carving the front cells clears the anchor flag the back cells share)
 	_set_in_rock(bp, sx - 1, gl + 1, sx + sw, gl + depth - 1)
@@ -2091,24 +2096,24 @@ func _mine(x: int, b: String, ruined: bool, build: bool) -> bool:
 	_guard(bp, sx - dl / 2, fj, "bat")
 	_guard(bp, sx + sw + dr / 2, fj, "bat")
 	if rng.randf() < 0.5:
-		_guard(bp, sx - dl / 2 - 8, fj, "skeleton")
+		_guard(bp, sx - dl / 2 - 10, fj, "skeleton")
 	if ruined:
 		# cave-ins and rotten timber
-		for j2 in range(gl - 23, fj + 1):
+		for j2 in range(gl - 27, fj + 1):
 			for i2 in tw:
 				var f := bp.getf(i2, j2)
 				if (f == Defs.PLANK or f == Defs.WOOD) and rng.randf() < 0.3:
 					bp.fg(i2, j2, 0)
 		for n in rng.randi_range(1, 3):
 			var ci := rng.randi_range(2, tw - 3)
-			var rr := rng.randf_range(4.0, 8.0)
-			for jj in range(fj - 42, fj + 1):
-				for ii in range(ci - 9, ci + 10):
+			var rr := rng.randf_range(5.0, 9.6)
+			for jj in range(fj - 50, fj + 1):
+				for ii in range(ci - 11, ci + 12):
 					if bp.ok(ii, jj) and bp.getf(ii, jj) == 0 and Vector2(ii - ci, (jj - (fj - 10)) * 1.5).length() < rr:
 						bp.fg(ii, jj, Defs.GRAVEL)
 	used.append(Vector2i(x - 6, x + sw + 6))
 	sites.append(Vector2(posmod(x - 6, N0), posmod(x - 6, N0) + sw + 12))
-	labels.append({"x0": posmod(x0, N0), "w": tw, "ymin": g0 - 28, "ymax": g0 + depth + 4,
+	labels.append({"x0": posmod(x0, N0), "w": tw, "ymin": g0 - 32, "ymax": g0 + depth + 4,
 		"name": "Collapsed Mine" if ruined else "Abandoned Mine"})
 	_finish(bp, build)
 	return true
@@ -2116,17 +2121,17 @@ func _mine(x: int, b: String, ruined: bool, build: bool) -> bool:
 ## Catacombs: a small shrine on the surface, a lined stairwell down, and stone corridors
 ## with tombs, burial rooms, treasure, and the dead who keep it.
 func _catacomb(x: int, b: String, ruined: bool, build: bool) -> bool:
-	var shrine := 36
+	var shrine := 43
 	if not _site_ok(x - shrine / 2 - YARD, shrine + 2 * YARD, 8):
 		return false
 	var st := _style(b, "fort")
 	st["roof_kind"] = "flat"
 	var m: int = st["wall"]
-	var depth := rng.randi_range(70, 120)
-	var cl := rng.randi_range(60, 110)
-	var cr := rng.randi_range(60, 110)
-	var tw := cl + cr + shrine + 50
-	var x0 := x - shrine / 2 - cl - 25
+	var depth := rng.randi_range(84, 144)
+	var cl := rng.randi_range(72, 132)
+	var cr := rng.randi_range(72, 132)
+	var tw := cl + cr + shrine + 60
+	var x0 := x - shrine / 2 - cl - 30
 	if not _deep_free(x0, tw):
 		return false
 	deep.append(Vector2i(x0, x0 + tw))
@@ -2134,7 +2139,7 @@ func _catacomb(x: int, b: String, ruined: bool, build: bool) -> bool:
 	var bp := BP.new(x0, g0 - STOREY - 8, tw, STOREY + depth + 34)
 	bp.ruined = ruined
 	var lb := STOREY + 8
-	var sx := cl + 25
+	var sx := cl + 30
 	_yard(bp, sx - YARD, sx + shrine + YARD - 1, lb)
 	_foundation(bp, sx, lb, shrine, m)
 	var top := _building(bp, sx, lb, shrine, 1, st, 3, ruined, "", 0.0)
@@ -2148,34 +2153,34 @@ func _catacomb(x: int, b: String, ruined: bool, build: bool) -> bool:
 	# corridors left and right, with a burial room at each end
 	var c0 := sx - cl
 	var c1 := sx + shrine + cr
-	bp.solid(c0 - 2, fj - 42, c1 + 2, fj + 2, m)
-	for e0 in [c0, c1 - 54]:
-		bp.solid(e0 - 2, fj - 52, e0 + 56, fj + 2, m)
-		bp.rect(e0, fj - 50, e0 + 54, fj - 1, 0)
+	bp.solid(c0 - 2, fj - 50, c1 + 2, fj + 2, m)
+	for e0 in [c0, c1 - 65]:
+		bp.solid(e0 - 2, fj - 62, e0 + 67, fj + 2, m)
+		bp.rect(e0, fj - 60, e0 + 65, fj - 1, 0)
 	# open the corridor through the room walls and the stairwell down into it
-	bp.rect(c0, fj - 40, c1, fj - 1, 0)
+	bp.rect(c0, fj - 48, c1, fj - 1, 0)
 	bp.rect(s0, lb, s1, fj - 1, 0)
-	_landings(bp, s0, s1, lb + 20, fj - 40)
-	for e0 in [c0, c1 - 54]:
-		_chest(bp, e0 + 20, fj, e0 == c0)
-		_guard(bp, e0 + 6, fj, "skeleton")
+	_landings(bp, s0, s1, lb + 20, fj - 48)
+	for e0 in [c0, c1 - 65]:
+		_chest(bp, e0 + 24, fj, e0 == c0)
+		_guard(bp, e0 + 7, fj, "skeleton")
 	# wall niches (tombs), torches and the corridor's watchers
-	var p := c0 + 58
+	var p := c0 + 69
 	var n := 0
-	while p < c1 - 58:
+	while p < c1 - 69:
 		if p < s0 - 3 or p > s1 + 3:
-			bp.rect_bg(p, fj - 20, p + 7, fj - 12, Defs.OBSIDIAN)
+			bp.rect_bg(p, fj - 24, p + 7, fj - 15, Defs.OBSIDIAN)
 			if not ruined and rng.randf() < 0.6:
-				bp.bg(p + 10, fj - 22, Defs.TORCH)
+				bp.bg(p + 10, fj - 26, Defs.TORCH)
 			n += 1
 			if n % 3 == 0:
 				_guard(bp, p + 3, fj, "skeleton")
-		p += 18
+		p += 21
 	_guard(bp, (c0 + s0) / 2, fj, "bat")
 	if ruined:
-		_ruin(bp, c0 - 2, c1 + 2, fj - 52, fj, b, false)
+		_ruin(bp, c0 - 2, c1 + 2, fj - 62, fj, b, false)
 		_ruin(bp, sx, sx + shrine - 1, top - 2, lb, b)
-	_claim(x - shrine / 2 - YARD, shrine + 2 * YARD, "Forgotten Catacombs" if ruined else "Catacombs", g0 - 40, g0 + depth + 6)
+	_claim(x - shrine / 2 - YARD, shrine + 2 * YARD, "Forgotten Catacombs" if ruined else "Catacombs", g0 - 48, g0 + depth + 6)
 	labels.append({"x0": posmod(x0, N0), "w": tw, "ymin": g0 + 8, "ymax": g0 + depth + 6, "name": "Forgotten Catacombs" if ruined else "Catacombs"})
 	_finish(bp, build)
 	return true
@@ -2184,11 +2189,11 @@ func _catacomb(x: int, b: String, ruined: bool, build: bool) -> bool:
 func _vault(x: int, build: bool) -> void:
 	if cdist(x, spawn_col) < 200 or cdist(x, boss_col) < 260:
 		return
-	if not _deep_free(x - 30, 60):
+	if not _deep_free(x - 36, 72):
 		return
-	deep.append(Vector2i(x - 30, x + 30))
-	var w := 60
-	var h := 44
+	deep.append(Vector2i(x - 36, x + 36))
+	var w := 72
+	var h := 53
 	var g := ground_row(x)
 	var y := g + rng.randi_range(140, 260)
 	var bp := BP.new(x - w / 2, y, w, h)
@@ -2198,8 +2203,8 @@ func _vault(x: int, build: bool) -> void:
 	# the one place treasure is sure: two chests, well apart
 	_chest(bp, 6, h - 2, true)
 	_chest(bp, w - 6 - Defs.CHEST_W, h - 2, true)
-	bp.bg(3, h - 22, Defs.TORCH)
-	bp.bg(w - 4, h - 22, Defs.TORCH)
+	bp.bg(3, h - 26, Defs.TORCH)
+	bp.bg(w - 4, h - 26, Defs.TORCH)
 	labels.append({"x0": posmod(x - w / 2, N0), "w": w, "ymin": y, "ymax": y + h, "name": "Sealed Vault"})
 	_finish(bp, build)
 
@@ -2433,11 +2438,11 @@ func _lair_deep(x: int, b: String, build: bool) -> bool:
 ## warden's hall (as big as a slot allows), and the door between them is a ward of runestone that
 ## breaks when the warden dies (wardens.gd grows the warden; main.gd `_warden_falls`).
 const DUNGEONS := 4
-const DSW := 112       # slot width: a room up to 96 wide with its walls and a gap
-const DSH := 86        # slot height: a room up to 72 tall
+const DSW := 134       # slot width: a room up to 116 wide with its walls and a gap (112 till 30 Nov)
+const DSH := 103       # slot height: a room up to 87 tall (86)
 const DW := 5          # wall thickness
-const DSHAFT := 22     # shaft width
-const DCOR := 40       # corridor height
+const DSHAFT := 26     # shaft width (22)
+const DCOR := 48       # corridor height (40)
 
 const DUNGEON_NAMES := {
 	"forest": ["Overgrown Halls", "Rootbound Crypts"], "marsh": ["Drowned Crypts", "Mire Halls"],
@@ -2466,9 +2471,9 @@ func _dungeon(x: int, build: bool) -> bool:
 		var slot_top := 6 + r * DSH
 		var fl := slot_top + DSH - DW - 1          # floor row (solid), shared by the whole row
 		for c in nc:
-			var w := rng.randi_range(66, DSW - 2 * DW - 8)
+			var w := rng.randi_range(79, DSW - 2 * DW - 8)
 			var left := DW + 4 + c * DSW + DW + rng.randi_range(0, DSW - 2 * DW - 6 - w)
-			var h := rng.randi_range(54, DSH - 2 * DW - 6)
+			var h := rng.randi_range(65, DSH - 2 * DW - 6)
 			rooms.append({"r": r, "c": c, "i0": left, "i1": left + w - 1, "top": fl - h, "fl": fl, "on": false, "kind": ""})
 	# --- grow a spanning tree from the entrance (a random room on the top row) ---
 	var ce := rng.randi_range(0, nc - 1)
@@ -2530,11 +2535,11 @@ func _dungeon(x: int, build: bool) -> bool:
 	var entry: Dictionary = rooms[ce]
 	var s0 := (int(entry["i0"]) + int(entry["i1"])) / 2 - DSHAFT / 2     # the shaft's left column, local
 	var gc := dx0 + s0 + DSHAFT / 2
-	var gw := 40
-	if not _site_ok(gc - gw / 2 - 2, gw + 4, 14):
+	var gw := 48
+	if not _site_ok(gc - gw / 2 - 2, gw + 4, 17):
 		return false
 	var base := _median_ground(gc - gw / 2 - 2, gw + 4) - 1
-	var by0 := base + rng.randi_range(80, 130)
+	var by0 := base + rng.randi_range(96, 156)
 	var bh := 6 + nr * DSH + 4
 	if by0 + bh > Defs.ROWS - 20:
 		return false
@@ -2694,8 +2699,8 @@ func _dungeon(x: int, build: bool) -> bool:
 	gbp.rect(gs0, lb, gs0 + DSHAFT - 1, gbp.h - 1, 0)
 	gbp.rect_bg(gs0, lb + 1, gs0 + DSHAFT - 1, gbp.h - 1, back)
 	_landings(gbp, gs0, gs0 + DSHAFT - 1, lb + 22, gbp.h - 6)
-	gbp.bg(ox + 6, lb - 24, Defs.TORCH)
-	gbp.bg(ox + gw - 7, lb - 24, Defs.TORCH)
+	gbp.bg(ox + 6, lb - 29, Defs.TORCH)
+	gbp.bg(ox + gw - 7, lb - 29, Defs.TORCH)
 	_claim(gx0, gtw, name, gbp.y0, base + 2)
 	_finish(gbp, build)
 	return true
@@ -2715,7 +2720,7 @@ func _dungeon_neighbours(rooms: Array, k: int, nc: int, nr: int) -> Array:
 			continue
 		var o: Dictionary = rooms[r2 * nc + c]
 		# a shaft needs the two rooms to overlap enough to drop straight down
-		if mini(rooms[k]["i1"], o["i1"]) - maxi(rooms[k]["i0"], o["i0"]) >= 20:
+		if mini(rooms[k]["i1"], o["i1"]) - maxi(rooms[k]["i0"], o["i0"]) >= 24:
 			out.append(r2 * nc + c)
 	return out
 
@@ -2758,7 +2763,7 @@ func _dungeon_room(bp: BP, rm: Dictionary, st: Dictionary, b: String, sure: bool
 				bp.rect_bg(p, top, p + 2, fl - 1, st["post"] if st["post"] != st["back"] else st.get("course", st["back"]))
 				bp.rect_bg(p - 1, top + 2, p + 3, top + 3, st.get("course", st["back"]))
 				bp.rect_bg(p - 1, fl - 2, p + 3, fl - 1, st.get("course", st["back"]))
-				p += 15
+				p += 18
 			_guard(bp, mid, fl, "skeleton")
 		"guard":
 			_guard(bp, i0 + 10, fl, "skeleton")
@@ -2768,15 +2773,15 @@ func _dungeon_room(bp: BP, rm: Dictionary, st: Dictionary, b: String, sure: bool
 			# roots and creepers hanging from the ceiling
 			for n in rng.randi_range(5, 9):
 				var vc := rng.randi_range(i0, i1)
-				for k in rng.randi_range(5, 14):
+				for k in rng.randi_range(6, 17):
 					bp.bg(vc, top + k, Defs.WOOD if b == "desert" or b == "ashland" else Defs.LEAF, false)
-			_guard(bp, i0 + 12, fl - 20, "bat")
-			_guard(bp, i1 - 12, fl - 20, "bat")
+			_guard(bp, i0 + 12, fl - 24, "bat")
+			_guard(bp, i1 - 12, fl - 24, "bat")
 		"crypt":
 			var n2 := i0 + 5
 			while n2 + 8 < i1 - 3:
-				bp.rect_bg(n2, fl - 20, n2 + 8, fl - 11, Defs.OBSIDIAN)
-				bp.rect_bg(n2 + 1, fl - 19, n2 + 7, fl - 12, 0)
+				bp.rect_bg(n2, fl - 24, n2 + 8, fl - 13, Defs.OBSIDIAN)
+				bp.rect_bg(n2 + 1, fl - 23, n2 + 7, fl - 14, 0)
 				n2 += 15
 			_guard(bp, mid, fl, "skeleton")
 		"treasure":
@@ -2804,7 +2809,7 @@ func _dungeon_room(bp: BP, rm: Dictionary, st: Dictionary, b: String, sure: bool
 				bp.rect_bg(p2, top, p2 + 3, fl - 1, st["post"] if st["post"] != st["back"] else st.get("course", st["back"]))
 				bp.rect_bg(p2 - 2, top + 2, p2 + 5, top + 4, st.get("course", st["back"]))
 				bp.rect_bg(p2 - 2, fl - 3, p2 + 5, fl - 1, st.get("course", st["back"]))
-				p2 += 22
+				p2 += 26
 			for bx in [i0 + 6, i1 - 8]:
 				bp.rect(bx, fl - 3, bx + 2, fl - 1, st["wall"])
 				bp.bg(bx + 1, fl - 4, Defs.TORCH)
@@ -2813,8 +2818,8 @@ func _dungeon_room(bp: BP, rm: Dictionary, st: Dictionary, b: String, sure: bool
 			_chest(bp, i1 - 5 - Defs.CHEST_W, fl, true)
 			_guard(bp, mid, fl, "skeleton")
 	if torches:
-		bp.bg(i0 + 3, fl - 24, Defs.TORCH)
-		bp.bg(i1 - 3, fl - 24, Defs.TORCH)
+		bp.bg(i0 + 3, fl - 29, Defs.TORCH)
+		bp.bg(i1 - 3, fl - 29, Defs.TORCH)
 	# age: a rubble heap now and then, moss staining the back wall in the wetter biomes
 	if rm["kind"] != "reliquary" and rm["kind"] != "pool" and not rm.get("down", false) and rng.randf() < 0.35:
 		var mc := rng.randi_range(i0 + 4, i1 - 4)
